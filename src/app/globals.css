@@ -1,0 +1,462 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.never-match-dark-mode-disabled));
+
+@theme {
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-heading: var(--font-museo), serif;
+
+  --color-brand-red: #98141a;
+  --color-brand-red-dark: #7a0f14;
+  --color-brand-yellow: #fff200;
+  --color-brand-gold: #fad000;
+  --color-brand-magenta: #e3007e;
+  --color-brand-dark: #212121;
+  --color-brand-light: #f8fafc;
+
+
+}
+
+:root {
+  --home-red: #98141a;
+  --home-red-rgb: 152, 20, 26;
+  --home-red-light: #b3262c;
+  --home-red-dark: #7a0f14;
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  /* Shared page container: top bar, navbar, hero and sections line up on these edges.
+     From 1024px the gutter clears the 64px floating social bar on the left,
+     and the right gutter matches it so both sides are equal. */
+  --site-gutter: 16px;
+  --site-max: 1280px;
+  --site-width: min(100% - 2 * var(--site-gutter), var(--site-max));
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-gutter: 80px;
+  }
+}
+
+.site-container {
+  width: var(--site-width);
+  margin-inline: auto;
+}
+
+
+
+.gradient-brand-smooth {
+  position: relative;
+
+  background: linear-gradient(135deg,
+      var(--color-brand-red) 0%,
+      #b3262c 35%,
+      #98141a 50%,
+      #7a0f14 75%,
+      var(--color-brand-red-dark) 100%);
+
+  background-size: 250% 250%;
+  animation: brandGradientFlow 12s ease-in-out infinite;
+}
+
+.gradient-brand-smooth::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255, 255, 255, 0.06) 0%,
+      transparent 60%);
+
+  animation: waveFloat 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes brandGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes waveFloat {
+  0% {
+    transform: translate(-5%, -2%) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(5%, 2%) rotate(3deg);
+  }
+
+  100% {
+    transform: translate(-5%, -2%) rotate(0deg);
+  }
+}
+
+body {
+  background-color: var(--background);
+  min-height: 100vh;
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* Ensure Poppins is applied to everything as requested */
+body,
+button,
+input,
+select,
+textarea,
+span,
+p,
+a,
+li {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+/* Ensure Museo is applied to headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-museo), serif;
+}
+
+.clip-path-triangle {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+/* Floating icons in the red header band */
+.nav-float {
+  opacity: 0.3;
+  animation: navFloat 5s ease-in-out infinite;
+}
+
+@keyframes navFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); opacity: 0.26; }
+  25% { transform: translate(4px, -6px) rotate(4deg); opacity: 0.36; }
+  50% { transform: translate(0, -10px) rotate(12deg); opacity: 0.42; }
+  75% { transform: translate(-4px, -4px) rotate(2deg); opacity: 0.34; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-float {
+    animation: none;
+  }
+}
+
+/* News ticker: scrolls left continuously, pauses on hover or keyboard focus */
+.news-ticker-track {
+  animation: newsTicker 45s linear infinite;
+}
+
+.news-ticker:hover .news-ticker-track,
+.news-ticker:focus-within .news-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes newsTicker {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-ticker-track {
+    animation: none;
+  }
+  .news-ticker {
+    overflow-x: auto;
+  }
+}
+
+/* Campus finder results popup: slides up on phones, scales in on larger screens */
+.campus-popup {
+  animation: campusPopupIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes campusPopupIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-popup {
+    animation: none;
+  }
+}
+
+/* "A Different Way to Live & Learn" decorations */
+.ll-trail {
+  animation: llTrail 1.6s linear infinite;
+}
+@keyframes llTrail {
+  to { stroke-dashoffset: -24; }
+}
+
+.ll-plane-group {
+  animation: llPlane 4s ease-in-out infinite;
+}
+@keyframes llPlane {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(8px, -8px) rotate(-3deg); }
+}
+
+.ll-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: llSpark 2.2s ease-in-out infinite;
+}
+@keyframes llSpark {
+  0%, 100% { transform: scale(0.7); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.ll-cap {
+  animation: llCap 4.5s ease-in-out infinite;
+}
+@keyframes llCap {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Dashed journey line whose dashes travel towards the next stage */
+.ll-line {
+  background-image: linear-gradient(90deg, #cbd5e1 50%, transparent 50%);
+  background-size: 14px 2px;
+  animation: llLine 1s linear infinite;
+}
+@keyframes llLine {
+  to { background-position: 14px 0; }
+}
+
+.ll-step {
+  animation: llStep 2.8s ease-in-out infinite;
+}
+@keyframes llStep {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.ll-dot {
+  animation: llDot 2.8s ease-in-out infinite;
+}
+@keyframes llDot {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 currentColor; }
+  50% { transform: scale(1.35); box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-trail, .ll-plane-group, .ll-spark, .ll-cap, .ll-line, .ll-step, .ll-dot {
+    animation: none;
+  }
+}
+
+/* Slowly rotating dashed ring around the college-stream portrait */
+.ll-spin {
+  animation: llSpin 24s linear infinite;
+}
+@keyframes llSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-spin { animation: none; }
+}
+
+/* Event gallery: three photo rows scrolling in alternate directions */
+.eg-left {
+  animation: egLeft 45s linear infinite;
+}
+.eg-right {
+  animation: egRight 45s linear infinite;
+}
+.eg-row:hover .eg-track,
+.eg-row:focus-within .eg-track {
+  animation-play-state: paused;
+}
+@keyframes egLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes egRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eg-left, .eg-right { animation: none; }
+  .eg-row { overflow-x: auto; }
+}
+
+.cm-float {
+  animation: llPlane 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-float { animation: none; }
+}
+
+.cv-spin {
+  animation: llSpin 60s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-spin { animation: none; }
+}
+
+/* Founder and Vision & Mission pages: serif headings, scoped so other pages keep their fonts */
+.founder-page h1,
+.founder-page h2,
+.founder-page h3,
+.founder-page h1 span,
+.founder-page h2 span,
+.founder-page h3 span {
+  font-family: var(--font-founder), serif;
+}
+
+/* Founder page: Leadership Philosophy and Legacy animations */
+.legacy-float {
+  animation: legacyFloat 4.5s ease-in-out infinite;
+}
+@keyframes legacyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* A soft light travels along the gold timeline */
+.legacy-shimmer {
+  background: linear-gradient(90deg, #d4a437 0%, #d4a437 40%, #fff3c4 50%, #d4a437 60%, #d4a437 100%);
+  background-size: 300% 100%;
+  animation: legacyShimmer 4s linear infinite;
+}
+@keyframes legacyShimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -150% 0; }
+}
+
+/* Gold ring that ripples out from each milestone */
+.legacy-pulse {
+  animation: legacyPulse 3.2s ease-out infinite;
+}
+@keyframes legacyPulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 164, 55, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(212, 164, 55, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legacy-float, .legacy-shimmer, .legacy-pulse {
+    animation: none;
+  }
+}
+
+/* Vision & Mission: gold ribbons drift gently */
+.vm-ribbon {
+  animation: vmRibbon 7s ease-in-out infinite;
+}
+@keyframes vmRibbon {
+  0%, 100% { translate: 0 0; opacity: 0.85; }
+  50% { translate: 0 8px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm-ribbon { animation: none; }
+}
+
+/* Mouse pointer glow: gentle bulb-like breathing */
+.cursor-glow-pulse {
+  animation: cursorGlowPulse 2.6s ease-in-out infinite;
+}
+@keyframes cursorGlowPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Core Values wheel: circles orbit the centre; everything pauses while the mouse is over the wheel */
+.cv-orbit {
+  animation: cvOrbit 50s linear infinite;
+}
+.cv-orbit-item {
+  animation: cvOrbitCounter 50s linear infinite;
+}
+@keyframes cvOrbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes cvOrbitCounter {
+  to { transform: rotate(-360deg); }
+}
+.cv-wheel:hover .cv-orbit,
+.cv-wheel:hover .cv-orbit-item,
+.cv-wheel:hover .cv-spin {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-orbit, .cv-orbit-item { animation: none; }
+}
+
+/* Academics section: rocket flying up the right margin (the lane is a size container, so cqh is its height) */
+.rocket-fly {
+  animation: rocketFly 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.rocket-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: rocketFlame 0.28s ease-in-out infinite alternate;
+}
+.rocket-star {
+  animation: rocketStar 2.8s ease-in-out infinite;
+}
+@keyframes rocketFly {
+  0% { transform: translate(-22px, 100cqh) rotate(-8deg); opacity: 0; }
+  8% { opacity: 1; }
+  35% { transform: translate(10px, 62cqh) rotate(9deg); }
+  65% { transform: translate(12px, 30cqh) rotate(-7deg); }
+  92% { opacity: 1; }
+  100% { transform: translate(8px, -130px) rotate(6deg); opacity: 0; }
+}
+@keyframes rocketFlame {
+  from { transform: scaleY(0.82) scaleX(0.92); }
+  to { transform: scaleY(1.08) scaleX(1.04); }
+}
+@keyframes rocketStar {
+  0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rocket-fly { animation: none; transform: translateY(40cqh); }
+  .rocket-flame, .rocket-star { animation: none; }
+}
+
+/* Why Achariya: small animation to the right of the cards */
+.why-cap {
+  animation: whyCapBob 3.2s ease-in-out infinite;
+}
+.why-orbit {
+  transform-box: view-box;
+  transform-origin: 120px 120px;
+  animation: cvOrbit 18s linear infinite;
+}
+.why-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: whyStar 2.8s ease-in-out infinite;
+}
+@keyframes whyCapBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(-2deg); }
+}
+@keyframes whyStar {
+  0%, 100% { opacity: 0.25; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-cap, .why-orbit, .why-star { animation: none; }
+}

@@ -1,0 +1,276 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  BookOpen,
+  Box,
+  Landmark,
+  Brain,
+  Lightbulb,
+  FlaskConical,
+  Users,
+  ArrowRight,
+  PlayCircle,
+  GraduationCap,
+  Settings,
+  ConciergeBell,
+} from "lucide-react";
+
+const BOARDS = [
+  {
+    icon: BookOpen,
+    name: "CBSE",
+    desc: "National curriculum with consistent board-exam toppers.",
+    card: "bg-[linear-gradient(140deg,#fffbea,#fff3c9)] border-amber-100",
+    tile: "bg-brand-gold text-[#14183a]",
+    line: "bg-brand-gold",
+    ghost: "text-amber-300/60",
+  },
+  {
+    icon: Box,
+    name: "ICSE",
+    desc: "Broad, language-rich curriculum with in-depth subjects.",
+    card: "bg-[linear-gradient(140deg,#f4f6ff,#e3e8ff)] border-indigo-100",
+    tile: "bg-indigo-200 text-indigo-700",
+    line: "bg-indigo-400",
+    ghost: "text-indigo-300/60",
+  },
+  {
+    icon: Landmark,
+    name: "State Board",
+    desc: "Tamil Nadu & Puducherry syllabus, taught the Achariya way.",
+    card: "bg-[linear-gradient(140deg,#fff5f5,#ffe1e1)] border-rose-100",
+    tile: "bg-rose-200 text-brand-red",
+    line: "bg-brand-red",
+    ghost: "text-rose-300/60",
+  },
+];
+
+const STREAMS = [
+  { icon: BookOpen, name: "Arts & Science" },
+  { icon: Settings, name: "Engineering" },
+  { icon: ConciergeBell, name: "Hotel Management" },
+];
+
+const APPROACH = [
+  { icon: Brain, text: "Multiple Intelligence & brain-map (BMIT) profiling" },
+  { icon: Lightbulb, text: "Concept-first, 21st-century classrooms" },
+  { icon: FlaskConical, text: "Advanced labs: science, robotics, AI and more" },
+  { icon: Users, text: "Personal mentoring and career guidance" },
+];
+
+// Rocket flying up the empty right margin, only on screens wide enough to have one
+function RocketLane() {
+  return (
+    <div className="hidden min-[1600px]:block pointer-events-none absolute right-0 top-0 bottom-28 [container-type:size]" style={{ width: "calc((100% - var(--site-width)) / 2)" }} aria-hidden="true">
+      {/* Dashed flight path */}
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none">
+        <path d="M34 300C20 230 76 190 66 130S34 50 56 0" stroke="#e0b02c" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="5 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      </svg>
+
+      {/* Twinkling stars */}
+      {[
+        { left: "18%", top: "16%", size: 16, delay: 0 },
+        { left: "78%", top: "28%", size: 12, delay: -0.8 },
+        { left: "22%", top: "58%", size: 12, delay: -1.5 },
+        { left: "80%", top: "72%", size: 16, delay: -2.2 },
+        { left: "60%", top: "8%", size: 10, delay: -2.9 },
+      ].map((star) => (
+        <svg key={star.top} className="rocket-star absolute text-brand-gold" style={{ left: star.left, top: star.top, width: star.size, height: star.size, animationDelay: `${star.delay}s` }} viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0l2.6 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z" />
+        </svg>
+      ))}
+
+      {/* Rocket */}
+      <svg className="rocket-fly absolute left-1/2 top-0 -ml-9 w-[72px] drop-shadow-[0_14px_16px_rgba(122,15,20,0.3)]" viewBox="0 0 72 130" fill="none">
+        <defs>
+          <linearGradient id="rocket-body" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.6" stopColor="#f3eee6" />
+            <stop offset="1" stopColor="#cfc6b8" />
+          </linearGradient>
+          <linearGradient id="rocket-red" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stopColor="#c8353a" />
+            <stop offset="1" stopColor="#7a0f14" />
+          </linearGradient>
+          <linearGradient id="rocket-flame" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#fff3b0" />
+            <stop offset="0.45" stopColor="#fad000" />
+            <stop offset="1" stopColor="#ef6a1a" stopOpacity="0.1" />
+          </linearGradient>
+        </defs>
+        <path className="rocket-flame" d="M26 86C24 102 30 118 36 130C42 118 48 102 46 86Z" fill="url(#rocket-flame)" />
+        <path d="M21 58L6 80L10 92L24 82Z" fill="url(#rocket-red)" />
+        <path d="M51 58L66 80L62 92L48 82Z" fill="url(#rocket-red)" />
+        <path d="M36 2C50 14 54 36 52 62C52 72 50 82 48 88H24C22 82 20 72 20 62C18 36 22 14 36 2Z" fill="url(#rocket-body)" stroke="#14183a" strokeOpacity="0.15" />
+        <path d="M36 2C44 9 48 18 50 28H22C24 18 28 9 36 2Z" fill="url(#rocket-red)" />
+        <circle cx="36" cy="46" r="9.500" fill="#14183a" stroke="#e0b02c" strokeWidth="3" />
+        <path d="M31 43C32 40 35 39 38 39.500" stroke="#ffffff" strokeOpacity="0.8" strokeWidth="1.800" strokeLinecap="round" />
+        <rect x="23" y="72" width="26" height="4" fill="#e0b02c" />
+        <path d="M24 88H48L45 94H27Z" fill="#14183a" />
+      </svg>
+    </div>
+  );
+}
+
+export default function AcademicsOverview() {
+  return (
+    <section className="relative overflow-hidden pt-5 sm:pt-6 pb-24 sm:pb-32 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+      <RocketLane />
+
+      <div className="relative site-container grid gap-10 xl:grid-cols-[0.85fr_1.15fr] items-start">
+        {/* Intro + teaching approach */}
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-10 rounded-full bg-brand-red" />
+            <span className="text-brand-red text-xs font-bold uppercase tracking-[0.25em]">Academics</span>
+          </div>
+          <h2 className="mt-3 font-heading font-black text-4xl sm:text-5xl leading-[1.05] tracking-tight text-[#14183a]">
+            Boards, Streams &amp;
+            <br />
+            <span className="relative inline-block text-brand-red">
+              How We Teach
+              <svg className="absolute left-[30%] -bottom-[0.22em] w-[55%] h-[0.22em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
+              </svg>
+            </span>
+          </h2>
+          <p className="mt-6 text-slate-600 leading-relaxed max-w-xl">
+            Whichever board or stream your child chooses, the Achariya teaching approach stays the same:
+            understand each learner, then teach to how they think.
+          </p>
+
+          <ul className="mt-6 divide-y divide-slate-200/80 max-w-xl">
+            {APPROACH.map((a) => (
+              <li key={a.text} className="flex items-center gap-4 py-3">
+                <span className="w-10 h-10 shrink-0 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center">
+                  <a.icon size={19} />
+                </span>
+                <span className="text-sm sm:text-[15px] text-[#14183a]">{a.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/academics/curriculam"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
+            >
+              Our Curriculum <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/academics/methods-and-learning-styles"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-brand-red/60 text-[#14183a] hover:bg-rose-50 font-bold text-sm px-6 py-3 transition-colors"
+            >
+              <PlayCircle size={18} className="text-brand-red" /> Our Methodology
+            </Link>
+          </div>
+        </div>
+
+        {/* Boards + college streams */}
+        <div className="space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {BOARDS.map((b) => (
+              <div
+                key={b.name}
+                className={`group relative overflow-hidden rounded-2xl border p-5 shadow-[0_12px_30px_-18px_rgba(20,24,58,0.3)] transition-all duration-300 hover:-translate-y-1 ${b.card}`}
+              >
+                <b.icon className={`absolute -bottom-4 -right-4 w-16 h-16 opacity-60 ${b.ghost}`} strokeWidth={1.3} aria-hidden="true" />
+                <span className={`relative w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:-rotate-6 ${b.tile}`}>
+                  <b.icon size={24} />
+                </span>
+                <h3 className="relative mt-4 font-heading font-black text-2xl text-[#14183a]">{b.name}</h3>
+                <span className={`relative mt-2 block h-[3px] w-8 rounded-full ${b.line}`} />
+                <p className="relative mt-3 text-sm text-slate-700 leading-relaxed">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* College streams card */}
+          <div className="relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_88%_85%,#8a1218_0%,rgba(138,18,24,0)_52%),linear-gradient(120deg,#1f2558_0%,#14183a_70%)] text-white ring-1 ring-white/5 shadow-[0_28px_54px_-24px_rgba(20,24,58,0.85)]">
+            <div className="relative z-10 p-5 sm:p-7 md:pr-[39%]">
+              <div className="flex items-center gap-4">
+                <span className="w-14 h-14 shrink-0 rounded-2xl bg-[linear-gradient(140deg,#fbe36a_0%,#e0b02c_55%,#b98310_100%)] text-[#14183a] flex items-center justify-center shadow-lg shadow-black/30">
+                  <GraduationCap size={30} strokeWidth={1.8} />
+                </span>
+                <div>
+                  <h3 className="font-heading font-black text-2xl sm:text-3xl">
+                    College <span className="text-brand-gold">Streams</span>
+                  </h3>
+                  <p className="mt-0.5 text-sm text-white/85">Higher education at Achariya&apos;s own colleges.</p>
+                </div>
+              </div>
+              <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+                {STREAMS.map((s) => (
+                  <div key={s.name} className="group rounded-2xl bg-white text-[#14183a] px-1.5 sm:px-2 pt-3.5 pb-3 flex flex-col items-center text-center shadow-[0_12px_22px_-12px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1">
+                    <span className="w-11 h-11 rounded-full bg-[#fdf3d6] text-brand-red flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                      <s.icon size={22} strokeWidth={1.8} />
+                    </span>
+                    <span className="mt-2 min-h-[2.2em] flex items-center font-heading font-black text-xs sm:text-sm leading-tight">{s.name}</span>
+                    <span className="mt-1.5 h-[3px] w-7 rounded-full bg-brand-gold" aria-hidden="true" />
+                  </div>
+                ))}
+              </div>
+              <Link
+                href="/academics/higher-education"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(140deg,#fbe36a_0%,#f4c430_100%)] text-[#14183a] font-bold text-sm sm:text-base px-7 py-3.5 shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5"
+              >
+                Explore the Colleges <ArrowRight size={17} />
+              </Link>
+            </div>
+            {/* Student on the right (tablet and up), framed by a curved edge and a gold ribbon */}
+            <div className="hidden md:block absolute inset-y-0 right-0 w-[37%]" aria-hidden="true">
+              <div className="absolute inset-0 [clip-path:ellipse(70%_62%_at_72%_50%)]">
+                <Image
+                  src="/images/academics/college-student.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 20vw, 34vw"
+                  className="object-cover object-[50%_15%]"
+                />
+              </div>
+              {/* Gold ring on the photo's curved edge, so it never crosses the face */}
+              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 280 300" preserveAspectRatio="none" fill="none">
+                <defs>
+                  <linearGradient id="college-ribbon" x1="0" x2="1" y1="1" y2="0">
+                    <stop offset="0" stopColor="#c9971c" />
+                    <stop offset="0.45" stopColor="#fbe36a" />
+                    <stop offset="1" stopColor="#e0b02c" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="202" cy="150" rx="196" ry="186" stroke="url(#college-ribbon)" strokeWidth="6" vectorEffect="non-scaling-stroke" />
+                <ellipse cx="202" cy="150" rx="206" ry="196" stroke="#fbe36a" strokeOpacity="0.5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Layered red wave under a gold ribbon that narrows to a point in the middle */}
+      <svg className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-20 sm:h-28" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="academics-ribbon" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#c9971c" />
+            <stop offset="0.12" stopColor="#fbe36a" />
+            <stop offset="0.38" stopColor="#d9a520" />
+            <stop offset="0.72" stopColor="#e8bd34" />
+            <stop offset="0.9" stopColor="#fff1a0" />
+            <stop offset="1" stopColor="#c9971c" />
+          </linearGradient>
+          <linearGradient id="academics-red" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#7a0f14" />
+            <stop offset="0.13" stopColor="#c0262c" />
+            <stop offset="0.36" stopColor="#7a0f14" />
+            <stop offset="0.72" stopColor="#7a0f14" />
+            <stop offset="0.87" stopColor="#c0262c" />
+            <stop offset="1" stopColor="#7a0f14" />
+          </linearGradient>
+        </defs>
+        <path d="M300 102C420 56 570 44 790 76C950 44 1120 8 1440 16V36C1410 34 1360 33 1280 36C1020 46 800 90 590 102Z" fill="#f6d33c" fillOpacity="0.14" />
+        <path d="M0 26C200 36 380 84 590 102C800 90 1020 46 1280 36C1360 33 1410 34 1440 36V92C1400 76 1300 60 1180 62C1000 66 800 92 590 102C340 84 180 60 0 62Z" fill="url(#academics-ribbon)" />
+        <path d="M0 62C180 60 340 84 590 102C800 92 1000 66 1180 62C1300 60 1400 76 1440 92V130H0Z" fill="url(#academics-red)" />
+        <path d="M0 96C200 84 360 96 560 130H0Z" fill="#6d0d12" fillOpacity="0.55" />
+        <path d="M900 130C1040 90 1240 78 1440 120V130Z" fill="#6d0d12" fillOpacity="0.55" />
+      </svg>
+    </section>
+  );
+}
