@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import blogsData from "@/data/blogsData.json";
 import Link from "next/link";
 import { Megaphone } from "lucide-react";
 
@@ -14,16 +14,7 @@ interface NewsItem {
 // One-line scrolling strip of the latest articles. Each item links to its article,
 // and the strip pauses while hovered or focused.
 export default function NewsTicker() {
-  const [items, setItems] = useState<NewsItem[]>([]);
-
-  useEffect(() => {
-    fetch("/api/blogs")
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.success) setItems(json.data.slice(0, 8));
-      })
-      .catch((err) => console.error("Failed to load news:", err));
-  }, []);
+  const items = ([...blogsData].reverse() as NewsItem[]).slice(0, 8);
 
   // Two copies back to back so the loop is seamless
   const loop = [...items, ...items];

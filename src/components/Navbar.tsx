@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 import { navConfig, NavItem } from "@/data/navConfig";
 import Link from "next/link";
-import { slugify } from "@/utils/slugify";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Desktop: Recursive flyout submenu
@@ -311,7 +310,7 @@ const BAND_ICONS = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [menuItems, setMenuItems] = useState<NavItem[]>(navConfig);
+  const menuItems = navConfig;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -325,61 +324,6 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
-
-  useEffect(() => {
-    async function loadSchools() {
-      try {
-        const res = await fetch("/api/schools");
-        const json = await res.json();
-        if (json.success && json.data && json.data.length > 0) {
-          const schools = json.data;
-          const getSchoolsByBoard = (boardName: string) => {
-            return schools
-              .filter((school: any) => school.board === boardName)
-              .map((school: any) => ({
-                label: school.shortName,
-                href: `/${slugify(school.state)}/${slugify(
-                  school.district
-                )}/${slugify(school.shortName)}`,
-              }));
-          };
-          const getSchoolsByType = (type: string) => {
-            return schools
-              .filter((school: any) => school.type === type)
-              .map((school: any) => ({
-                label: school.shortName,
-                href: `/${slugify(school.state)}/${slugify(
-                  school.district
-                )}/${slugify(school.shortName)}`,
-              }));
-          };
-          const schoolList = [
-            { label: "CBSE Schools", isHeader: true },
-            ...getSchoolsByBoard("CBSE"),
-            { label: "State Board Schools", isHeader: true },
-            ...getSchoolsByBoard("State Board"),
-            { label: "Primary Feeder Centers", isHeader: true },
-            ...getSchoolsByType("FEEDER_CENTER"),
-          ];
-          // Fill "Our Institutions > The School" with the live school list
-          const newConfig = navConfig.map((item) =>
-            item.label === "Our Institutions"
-              ? {
-                  ...item,
-                  children: item.children?.map((child) =>
-                    child.label === "The School" ? { ...child, children: schoolList } : child
-                  ),
-                }
-              : item
-          );
-          setMenuItems(newConfig);
-        }
-      } catch (err) {
-        // Fallback silently
-      }
-    }
-    loadSchools();
-  }, []);
 
   const closeDrawer = useCallback(() => setIsOpen(false), []);
 

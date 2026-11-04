@@ -4,46 +4,13 @@ import { useEffect, useState, useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { allSchoolsData } from "@/data/allSchoolsData";
 
 // Import SVGs as static assets from the src/assets/images folder
 import schoolPin from "@/assets/images/school-pin.svg";
 import collegePin from "@/assets/images/clg-pin.svg";
 
-// ─── Campus data ──────────────────────────────────────────────────────────────
-// All Achariya campuses in South India with verified GPS coordinates
-const CAMPUSES = [
-  // Chennai
-  { name: "ASM Alapakkam",           lat: 13.0490, lng: 80.1673, type: "school",  district: "Chennai" },
-  { name: "ABSM KK Nagar",           lat: 13.0404, lng: 80.2122, type: "school",  district: "Chennai" },
-  { name: "ABSM Adyar",              lat: 12.9987, lng: 80.2538, type: "school",  district: "Chennai" },
-  { name: "ABSM Nolambur",           lat: 13.0678, lng: 80.1658, type: "school",  district: "Chennai" },
-  { name: "ABSM Valasaravakkam",     lat: 13.0436, lng: 80.1742, type: "school",  district: "Chennai" },
-  { name: "ABSM RK Nagar",           lat: 13.0570, lng: 80.1820, type: "school",  district: "Chennai" },
-  { name: "ABSM Maduravoyal",        lat: 13.0660, lng: 80.1580, type: "school",  district: "Chennai" },
-  { name: "ABSM Saligramam",         lat: 13.0451, lng: 80.1938, type: "school",  district: "Chennai" },
-  { name: "ABSM Virugambakkam",      lat: 13.0468, lng: 80.1990, type: "school",  district: "Chennai" },
-  { name: "ABSM Thirunagar",         lat: 13.0436, lng: 80.1760, type: "school",  district: "Chennai" },
-  { name: "ABSM Padmanab Nagar",     lat: 12.9995, lng: 80.2540, type: "school",  district: "Chennai" },
-  // Puducherry
-  { name: "ABSM Kalapet",            lat: 11.9660, lng: 79.9080, type: "school",  district: "Puducherry" },
-  { name: "ASM Puducherry",          lat: 11.9430, lng: 79.8110, type: "school",  district: "Puducherry" },
-  { name: "ABSM Puducherry Main",    lat: 11.9350, lng: 79.8330, type: "school",  district: "Puducherry" },
-  { name: "ACET Puducherry",         lat: 11.9760, lng: 79.8750, type: "college", district: "Puducherry" },
-  // Villupuram
-  { name: "ASM Villupuram",          lat: 11.9390, lng: 79.4910, type: "school",  district: "Villupuram" },
-  { name: "ABSM Villupuram",         lat: 11.9450, lng: 79.4850, type: "school",  district: "Villupuram" },
-  // Cuddalore
-  { name: "ASM Cuddalore",           lat: 11.7480, lng: 79.7690, type: "school",  district: "Cuddalore" },
-  { name: "ABSM Cuddalore",          lat: 11.7520, lng: 79.7740, type: "school",  district: "Cuddalore" },
-  // Trichy
-  { name: "ASM Trichy",              lat: 10.8040, lng: 78.6870, type: "school",  district: "Trichy" },
-  // Erode
-  { name: "ASM Erode",               lat: 11.3410, lng: 77.7270, type: "school",  district: "Erode" },
-  // Coimbatore
-  { name: "ASM Coimbatore",          lat: 11.0168, lng: 76.9558, type: "school",  district: "Coimbatore" },
-  // Karaikal
-  { name: "ABSM Karaikal",           lat: 10.9254, lng: 79.8380, type: "school",  district: "Karaikal" },
-];
+const CAMPUSES = allSchoolsData;
 
 // ─── Map auto-fit component ───────────────────────────────────────────────────
 function FitBounds() {

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
+import blogsData from "@/data/blogsData.json";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,25 +36,8 @@ export default function BlogDetailPage() {
   const params = useParams();
   const slug = params?.slug as string;
 
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchAllBlogs() {
-      try {
-        const res = await fetch("/api/blogs");
-        const json = await res.json();
-        if (json.success) {
-          setPosts(json.data);
-        }
-      } catch (error) {
-        console.error("Failed to load blogs for detail page:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchAllBlogs();
-  }, []);
+  const posts = [...blogsData].reverse() as unknown as BlogPost[];
+  const loading = false;
 
   // 1. Find Current Post
   const currentIdx = useMemo(() => {

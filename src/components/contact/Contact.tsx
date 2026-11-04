@@ -88,22 +88,7 @@ const selectCls =
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function Contact() {
-  const [dynamicSchools, setDynamicSchools] = useState<any[]>(allSchoolsData);
-
-  useEffect(() => {
-    async function loadSchools() {
-      try {
-        const res = await fetch("/api/schools");
-        const json = await res.json();
-        if (json.success && json.data && json.data.length > 0) {
-          setDynamicSchools(json.data);
-        }
-      } catch (err) {
-        // Fallback
-      }
-    }
-    loadSchools();
-  }, []);
+  const dynamicSchools: any[] = allSchoolsData;
 
   const [form, setForm] = useState<FormState>({
     studentName: "",

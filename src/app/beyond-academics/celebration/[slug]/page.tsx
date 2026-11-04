@@ -1,6 +1,7 @@
 "use client";
 
-import React, { use, useState, useEffect } from "react";
+import React, { use } from "react";
+import celebrationsData from "@/data/celebrationsData.json";
 import Image from "next/image";
 import Link from "next/link";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
@@ -67,29 +68,9 @@ export default function SingleFestDetailsPage({ params }: PageProps) {
   const resolvedParams = use(params);
   const { slug } = resolvedParams;
 
-  const [fest, setFest] = useState<CelebrationFest | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    async function loadFest() {
-      try {
-        const res = await fetch(`/api/celebrations/${slug}`);
-        const json = await res.json();
-        if (json.success) {
-          setFest(json.data);
-        } else {
-          setError(json.error || "Celebration not found");
-        }
-      } catch (err) {
-        console.error("Failed to load celebration details:", err);
-        setError("Error loading celebration details");
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadFest();
-  }, [slug]);
+  const fest = (celebrationsData as unknown as CelebrationFest[]).find((c) => c.slug === slug) ?? null;
+  const loading = false;
+  const error = "";
 
   if (loading) {
     return (

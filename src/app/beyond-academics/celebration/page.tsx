@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import celebrationsData from "@/data/celebrationsData.json";
 import Image from "next/image";
 import Link from "next/link";
 import Heading from "@/components/ui/Heading";
@@ -37,26 +38,9 @@ function getFestIcon(iconName: string) {
 }
 
 export default function CelebrationPage() {
-  const [fests, setFests] = useState<CelebrationFest[]>([]);
-  const [loading, setLoading] = useState(true);
+  const fests = celebrationsData as unknown as CelebrationFest[];
+  const loading = false;
   const [searchQuery, setSearchQuery] = useState("");
-
-  useEffect(() => {
-    async function fetchCelebrations() {
-      try {
-        const res = await fetch("/api/celebrations");
-        const json = await res.json();
-        if (json.success) {
-          setFests(json.data);
-        }
-      } catch (err) {
-        console.error("Failed to load celebrations:", err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchCelebrations();
-  }, []);
 
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95 min-h-[60vh]">

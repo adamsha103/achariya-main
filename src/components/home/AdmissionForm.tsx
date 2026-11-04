@@ -142,39 +142,21 @@ export default function AdmissionForm({
       return;
     }
 
-    setStatus("submitting");
-
-    try {
-      const res = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          sourcePage
-        })
-      });
-
-      const json = await res.json();
-      if (json.success) {
-        setStatus("success");
-        setFormData({
-          studentName: "",
-          parentName: "",
-          phone: "",
-          email: "",
-          grade: "",
-          region: "",
-          campus: "",
-          message: "",
-        });
-      } else {
-        setStatus("error");
-        setErrorMessage(json.error || "Failed to submit enquiry.");
-      }
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage("Network error. Please try again later.");
-    }
+    // No backend: hand the enquiry to the visitor's email app
+    const body = [
+      `Student: ${formData.studentName}`,
+      `Parent / Guardian: ${formData.parentName}`,
+      `Phone: ${formData.phone}`,
+      `Email: ${formData.email}`,
+      `Region: ${formData.region}`,
+      `Campus: ${formData.campus}`,
+      `Grade: ${formData.grade}`,
+      `Message: ${formData.message}`,
+      `Sent from: ${sourcePage}`,
+    ].join("\n");
+    window.location.href = `mailto:admissions@achariya.org?subject=${encodeURIComponent(`Admission enquiry: ${formData.studentName}`)}&body=${encodeURIComponent(body)}`;
+    setStatus("success");
+    setFormData({ studentName: "", parentName: "", phone: "", email: "", grade: "", region: "", campus: "", message: "" });
   };
 
   if (status === "success") {
@@ -186,10 +168,10 @@ export default function AdmissionForm({
           </svg>
         </div>
         <h3 className="font-heading font-bold text-xl text-brand-dark/95 dark:text-brand-light/95">
-          Enquiry Registered!
+          Almost done!
         </h3>
         <p className="text-sm text-brand-dark/50 dark:text-brand-light/60 font-medium">
-          Thank you for your interest. Our admissions officer will contact you shortly.
+          Your email app has opened with your enquiry filled in. Press Send to reach our admissions team, or call 1800 890 6019.
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -362,7 +344,7 @@ export default function AdmissionForm({
                 <option value="">Select Campus</option>
                 {filteredCampuses.map((s) => (
                   <option key={s.id} value={s.schoolName}>
-                    {s.shortName} ({s.board})
+                    {s.shortName}
                   </option>
                 ))}
               </select>

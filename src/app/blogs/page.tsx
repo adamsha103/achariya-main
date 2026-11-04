@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import blogsData from "@/data/blogsData.json";
 import Link from "next/link";
 import Image from "next/image";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
@@ -22,27 +23,10 @@ const categories = ["All", "Methodology", "Technology", "Montessori", "Beyond Ac
 
 export default function BlogsPage() {
   const [selectedCat, setSelectedCat] = useState("All");
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const posts = [...blogsData].reverse() as unknown as BlogPost[];
+  const loading = false;
   const [searchQuery, setSearchQuery] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
-
-  useEffect(() => {
-    async function fetchBlogs() {
-      try {
-        const res = await fetch("/api/blogs");
-        const json = await res.json();
-        if (json.success) {
-          setPosts(json.data);
-        }
-      } catch (error) {
-        console.error("Failed to fetch blogs:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchBlogs();
-  }, []);
 
   const filteredPosts = posts.filter((post) => {
     const matchesCategory = selectedCat === "All" || post.category === selectedCat;

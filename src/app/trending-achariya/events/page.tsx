@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import eventsData from "@/data/eventsData.json";
 import Image from "next/image";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { Calendar, MapPin, Clock, ArrowRight, X, CheckCircle, Upload, Loader2, Search, SlidersHorizontal } from "lucide-react";
@@ -23,8 +24,8 @@ interface SchoolEvent {
 
 export default function EventsPage() {
   const [filter, setFilter] = useState<"all" | "upcoming" | "past">("all");
-  const [events, setEvents] = useState<SchoolEvent[]>([]);
-  const [loading, setLoading] = useState(true);
+  const events = eventsData as unknown as SchoolEvent[];
+  const loading = false;
   const [searchQuery, setSearchQuery] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
@@ -115,29 +116,8 @@ export default function EventsPage() {
     }));
   };
 
-  const handleFileChange = async (fieldId: string, file: File) => {
-    setRegistrationFileUploading((prev) => ({ ...prev, [fieldId]: true }));
-    setRegistrationError("");
-
-    const formData = new FormData();
-    formData.append("file", file);
-
-    try {
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const json = await res.json();
-      if (json.success) {
-        handleFieldChange(fieldId, json.url);
-      } else {
-        setRegistrationError(json.error || `Failed to upload file for ${fieldId}`);
-      }
-    } catch (err) {
-      setRegistrationError("File upload error.");
-    } finally {
-      setRegistrationFileUploading((prev) => ({ ...prev, [fieldId]: false }));
-    }
+  const handleFileChange = (fieldId: string, file: File) => {
+    handleFieldChange(fieldId, file.name);
   };
 
   const handleRegisterSubmit = (e: React.FormEvent) => {
@@ -190,23 +170,6 @@ export default function EventsPage() {
 
     setShowSuccessSummary(summary);
   };
-
-  useEffect(() => {
-    async function fetchEvents() {
-      try {
-        const res = await fetch("/api/events");
-        const json = await res.json();
-        if (json.success) {
-          setEvents(json.data);
-        }
-      } catch (error) {
-        console.error("Failed to fetch events:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchEvents();
-  }, []);
 
   const filteredEvents = events.filter((ev) => {
     const matchesStatus = filter === "all" || ev.status === filter;

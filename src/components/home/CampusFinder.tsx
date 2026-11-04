@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation, Users, UserRound, Trophy } from "lucide-react";
-import { slugify } from "@/utils/slugify";
+import { allSchoolsData } from "@/data/allSchoolsData";
 import { higherEducationData } from "@/data/collegesData";
 
 interface SchoolRow {
@@ -94,8 +94,8 @@ function Filter({
 
 export default function CampusFinder() {
   const [tab, setTab] = useState<Tab>("schools");
-  const [schools, setSchools] = useState<SchoolRow[]>([]);
-  const [loading, setLoading] = useState(true);
+  const schools = allSchoolsData.filter((c) => c.type === "school") as SchoolRow[];
+  const loading = false;
 
   // School filters (site brief: State, City, Area, plus Board)
   const [state, setState] = useState("");
@@ -108,16 +108,6 @@ export default function CampusFinder() {
 
   const [popupOpen, setPopupOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    fetch("/api/schools")
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.success && Array.isArray(json.data)) setSchools(json.data);
-      })
-      .catch((err) => console.error("Failed to load schools:", err))
-      .finally(() => setLoading(false));
-  }, []);
 
   // Each filter only offers values that still match the filters chosen before it
   const cityOf = (s: SchoolRow) => s.city || s.district;
@@ -250,7 +240,7 @@ export default function CampusFinder() {
                 <Filter icon={MapPin} label="State" value={state} onChange={(v) => { setState(v); setCity(""); setArea(""); setBoard(""); }} options={states} allLabel="All States" disabled={loading} />
                 <Filter icon={Building2} label="City" value={city} onChange={(v) => { setCity(v); setArea(""); setBoard(""); }} options={cities} allLabel="All Cities" disabled={loading} />
                 <Filter icon={Navigation} label="Area" value={area} onChange={(v) => { setArea(v); setBoard(""); }} options={areas} allLabel="All Areas" disabled={loading || areas.length === 0} />
-                <Filter icon={School} label="Board" value={board} onChange={setBoard} options={boards} allLabel="All Boards" disabled={loading} />
+                <Filter icon={School} label="Board" value={board} onChange={setBoard} options={boards} allLabel="All Boards" disabled={loading || boards.length === 0} />
                 <FindButton loading={loading} onClick={() => setPopupOpen(true)} />
               </div>
             ) : (
@@ -377,7 +367,7 @@ export default function CampusFinder() {
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-[#14183a] leading-snug">{s.schoolName}</p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-                        <span className="font-semibold text-brand-red">{s.board}</span>
+                        {s.board && <span className="font-semibold text-brand-red">{s.board}</span>}
                         {TYPE_LABELS[s.type] && <span>{TYPE_LABELS[s.type]}</span>}
                         <span className="inline-flex items-center gap-1">
                           <MapPin size={12} />
@@ -386,10 +376,10 @@ export default function CampusFinder() {
                       </p>
                     </div>
                     <Link
-                      href={`/${slugify(s.state)}/${slugify(s.district)}/${slugify(s.shortName)}`}
+                      href="/contact"
                       className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2.5 transition-colors"
                     >
-                      View Campus <ArrowRight size={14} />
+                      Enquire <ArrowRight size={14} />
                     </Link>
                   </div>
                 ))}

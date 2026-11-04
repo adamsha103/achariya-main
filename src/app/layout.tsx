@@ -42,17 +42,12 @@ export const metadata: Metadata = {
     "ACHARIYA World Class Education - Pre-Mont to Grade 12. Admissions open for the academic year 2026-27. Empowing Minds... Enriching Lives.",
 };
 
-import { headers } from "next/headers";
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headersList = await headers();
-  const pathname = headersList.get("x-next-pathname") || "";
-  const isAdmin = pathname.startsWith("/admin");
-
   return (
     <html
       lang="en"
@@ -61,19 +56,17 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {/* Faint campus-building overlay across the whole site (fixed, never blocks clicks) */}
-        {!isAdmin && (
-          <div
+                  <div
             aria-hidden="true"
             className="site-bg-overlay"
             style={{ backgroundImage: `url(${siteBg.src})` }}
           />
-        )}
-        {!isAdmin && <Navbar />}
+        <Navbar />
         {children}
-        {!isAdmin && <Footer />}
-        {!isAdmin && <FloatingButtons />}
-        {!isAdmin && <FloatingSocials />}
-        {!isAdmin && <CursorGlow />}
+        <Footer />
+        <FloatingButtons />
+        <FloatingSocials />
+        <CursorGlow />
       </body>
     </html>
   );

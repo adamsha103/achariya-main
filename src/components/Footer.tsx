@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, Smartphone, Mail, MapPin, MessageCircle, ChevronRight, Building2 } from "lucide-react";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
-import { allSchoolsData } from "@/data/allSchoolsData";
 
-// Shown in the campuses row until the school database returns data
+// Shown in the campuses row
 const FEATURED_CAMPUSES = [
   "Achariya Siksha Mandir (ASM)",
   "SSV School",
@@ -39,22 +38,6 @@ const LINK_COLUMNS = [
 ];
 
 export default function Footer() {
-  const [schools, setSchools] = useState<any[]>(allSchoolsData);
-
-  useEffect(() => {
-    async function loadSchools() {
-      try {
-        const res = await fetch("/api/schools");
-        const json = await res.json();
-        if (json.success && json.data && json.data.length > 0) {
-          setSchools(json.data);
-        }
-      } catch (err) {
-        // Safe fallback is allSchoolsData
-      }
-    }
-    loadSchools();
-  }, []);
 
   const socialLinks = [
     {
@@ -231,10 +214,7 @@ export default function Footer() {
             Achariya Group Campuses
           </h4>
           <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-            {(schools.length > 0
-              ? schools.map((s) => ({ key: s.id ?? s.shortName, name: s.shortName, title: s.schoolName, href: s.website || "/#find-campuses", external: Boolean(s.website) }))
-              : FEATURED_CAMPUSES.map((c) => ({ key: c, name: c, title: c, href: "/#find-campuses", external: false }))
-            ).map((c) => (
+            {FEATURED_CAMPUSES.map((c) => ({ key: c, name: c, title: c, href: "/#find-campuses", external: false })).map((c) => (
               <a
                 key={c.key}
                 href={c.href}
