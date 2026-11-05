@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Play, X, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Quote, X, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import voicesBg from "@/assets/images/campus/TT-Building.webp";
 import campusThumb from "@/assets/images/campus/ASM-VL1.webp";
 import { defaultTestimonials } from "./ParentTestimonials";
+import { pageSerif } from "@/components/about/PageHero";
+import { SideSparks } from "@/components/about/SideAnimation";
 
 interface Story {
   name: string;
@@ -24,9 +26,9 @@ const STORIES: Story[] = [...defaultTestimonials.map((t) => ({ ...t, type: "Pare
 const DEFAULT_VIDEO = "/videos/PhotoSlideshow.mp4";
 
 const TYPE_TONE: Record<Story["type"], string> = {
-  Student: "bg-blue-50 text-blue-600",
-  Parent: "bg-rose-50 text-brand-red",
-  Alumni: "bg-amber-50 text-amber-700",
+  Student: "bg-[#14183a] text-[#f0cf7a]",
+  Parent: "bg-[#98141a] text-[#f0cf7a]",
+  Alumni: "bg-[#f0cf7a] text-[#14183a]",
 };
 
 export default function StudentsJourney() {
@@ -87,47 +89,63 @@ export default function StudentsJourney() {
       {/* Campus building photo under a navy tint so the cards stay readable */}
       <div ref={photoRef} className="pointer-events-none absolute inset-x-0 -inset-y-[15%] will-change-transform bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: `url(${voicesBg.src})` }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(20,24,58,0.92)_0%,rgba(28,34,82,0.85)_55%,rgba(14,17,44,0.94)_100%)]" aria-hidden="true" />
-      {/* Big decorative quote marks */}
-      <span className="pointer-events-none absolute left-[6%] top-24 hidden lg:block font-heading font-black text-[11rem] leading-none text-white/10 select-none" aria-hidden="true">&ldquo;</span>
-      <span className="pointer-events-none absolute right-[6%] bottom-32 hidden lg:block font-heading font-black text-[11rem] leading-none text-white/10 select-none" aria-hidden="true">&rdquo;</span>
+      <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+      {/* Stars and sparks in the space on both sides */}
+      {[false, true].map((flip) => (
+        <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+          <SideSparks rise={620} pace={1.5} />
+        </div>
+      ))}
 
       <div className="relative site-container">
         {/* Heading */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
-            <span className="h-[2px] w-10 sm:w-16 rounded-full bg-white/60" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-brand-gold">Students&apos; Journey</span>
-            <span className="h-[2px] w-10 sm:w-16 rounded-full bg-white/60" />
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#f0cf7a]" />
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">Students&apos; Journey</span>
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </div>
-          <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight">Voices of Achariya</h2>
+          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
+            Voices of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>Achariya</span>
+          </h2>
           <p className="mt-3 text-sm sm:text-lg text-white/90 font-medium">Stories from our students, parents and alumni.</p>
         </div>
 
         <div
-          className="mt-8 sm:mt-10 max-w-5xl mx-auto"
+          className="mt-8 sm:mt-10 max-w-6xl mx-auto"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative overflow-hidden rounded-3xl bg-white text-[#14183a] shadow-2xl shadow-red-950/40">
-            <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${index * 100}%)` }}>
+          {/* Gold-framed card: the stories share one space and fade from one to the next */}
+          <div className="rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_34px_60px_-24px_rgba(0,0,0,0.8)]">
+            <div className="grid overflow-hidden rounded-[calc(1.5rem-2px)] bg-[linear-gradient(160deg,#ffffff_0%,#fdf8ef_100%)] text-[#14183a]">
               {STORIES.map((s, i) => {
                 const videoSrc = s.videoUrl ?? DEFAULT_VIDEO;
+                const isCurrent = i === index;
                 return (
-                  <figure key={s.name} className="w-full shrink-0 grid md:grid-cols-[1fr_1.15fr] gap-6 md:gap-8 p-5 sm:p-8" aria-hidden={i !== index}>
+                  <figure
+                    key={s.name}
+                    aria-hidden={!isCurrent}
+                    className={`[grid-area:1/1] grid md:grid-cols-[1fr_1.1fr] transition-opacity duration-700 ${isCurrent ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                  >
                     {/* Quote */}
-                    <div className="flex flex-col md:pr-8 md:border-r border-slate-200">
-                      <span className={`self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${TYPE_TONE[s.type]}`}>
-                        {s.type}
-                      </span>
-                      <span className="mt-3 font-heading font-black text-5xl leading-none text-brand-red/30" aria-hidden="true">&rdquo;</span>
-                      <blockquote className={`mt-1 text-base sm:text-lg leading-relaxed font-semibold ${inView && i === index ? "voice-text" : ""}`}>{s.text}</blockquote>
-                      <figcaption className="mt-auto pt-5 border-t border-slate-200 flex items-center gap-3">
-                        <span className="w-11 h-11 rounded-full bg-brand-red text-white font-heading font-black flex items-center justify-center">
+                    <div className="relative flex flex-col p-6 sm:p-9">
+                      <div className="flex items-center gap-3">
+                        <span className="w-12 h-12 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a] flex items-center justify-center shadow-[0_10px_18px_-8px_rgba(120,75,0,0.8)]">
+                          <Quote size={22} className="fill-current rotate-180" strokeWidth={0} />
+                        </span>
+                        <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${TYPE_TONE[s.type]}`}>
+                          {s.type}
+                        </span>
+                      </div>
+                      <blockquote className={`${pageSerif.className} mt-5 mb-6 text-lg sm:text-2xl leading-relaxed sm:leading-relaxed font-medium italic ${inView && isCurrent ? "voice-text" : ""}`}>{s.text}</blockquote>
+                      <figcaption className="mt-auto pt-5 border-t border-[#e6cf9a] flex items-center gap-3">
+                        <span className="w-12 h-12 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-2 ring-[#e8b531] text-[#f0cf7a] font-bold text-lg flex items-center justify-center">
                           {s.name.charAt(0)}
                         </span>
                         <span>
                           <span className="block font-bold">{s.name}</span>
-                          <span className="block text-xs text-slate-500">{s.role}</span>
+                          <span className="block text-xs sm:text-sm text-slate-600">{s.role}</span>
                         </span>
                       </figcaption>
                     </div>
@@ -136,21 +154,23 @@ export default function StudentsJourney() {
                     <button
                       type="button"
                       onClick={() => setVideo(videoSrc)}
-                      tabIndex={i === index ? 0 : -1}
+                      tabIndex={isCurrent ? 0 : -1}
                       aria-label={`Play video: ${s.name}`}
-                      className="group relative aspect-video rounded-2xl overflow-hidden bg-black cursor-pointer shadow-lg"
+                      className="group relative min-h-[240px] sm:min-h-[320px] overflow-hidden bg-[#14183a] cursor-pointer md:border-l-2 md:border-[#e8b531] max-md:border-t-2 max-md:border-[#e8b531]"
                     >
-                      <Image src={campusThumb} alt="" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                      <span className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/40" />
-                      <span className="absolute top-3 left-3 right-3 flex items-center gap-2 text-left text-white text-xs sm:text-sm font-semibold">
-                        <span className="w-7 h-7 shrink-0 rounded-full bg-brand-gold text-brand-red flex items-center justify-center text-[10px] font-black">A</span>
-                        <span className="truncate">Achariya World Class Education – {s.type} Testimonial</span>
+                      <Image src={campusThumb} alt="" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,17,48,0.72)_0%,rgba(14,17,48,0.05)_38%,rgba(14,17,48,0.05)_62%,rgba(14,17,48,0.8)_100%)]" />
+                      <span className="absolute top-4 left-4 right-4 text-left text-white text-xs sm:text-sm font-semibold truncate">
+                        Achariya World Class Education – {s.type} Testimonial
                       </span>
-                      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-11 rounded-xl bg-[#ff0000] flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110">
-                        <Play size={22} className="fill-white text-white" />
+                      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[72px] h-[72px] sm:w-20 sm:h-20">
+                        <span className="legacy-pulse absolute inset-0 rounded-full" aria-hidden="true" />
+                        <span className="relative w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-4 ring-white text-[#14183a] flex items-center justify-center shadow-2xl transition-transform duration-300 group-hover:scale-110">
+                          <Play size={28} className="fill-current translate-x-0.5" />
+                        </span>
                       </span>
-                      <span className="absolute left-3 bottom-3 rounded-md bg-black/75 text-white text-xs font-semibold px-3 py-1.5">
-                        Watch the story
+                      <span className="absolute left-4 bottom-4 inline-flex items-center gap-1.5 rounded-full border border-[#f0cf7a] bg-[#14183a]/80 text-[#f0cf7a] text-xs sm:text-sm font-bold px-4 py-2">
+                        Watch the story <ArrowRight size={15} />
                       </span>
                     </button>
                   </figure>
@@ -159,30 +179,51 @@ export default function StudentsJourney() {
             </div>
           </div>
 
+          {/* Story tabs in place of dots; a gold bar fills until the next story */}
           {count > 1 && (
-            <div className="mt-7 flex items-center justify-center gap-4">
-              <button type="button" onClick={() => go(-1)} aria-label="Previous story" className="w-10 h-10 rounded-full bg-white/15 hover:bg-white hover:text-brand-red flex items-center justify-center transition-colors cursor-pointer">
+            <div className="mt-6 flex items-center gap-2 sm:gap-4">
+              <button type="button" onClick={() => go(-1)} aria-label="Previous story" className="w-10 h-10 shrink-0 rounded-full border border-[#f0cf7a]/70 text-[#f0cf7a] hover:bg-[#f0cf7a] hover:text-[#14183a] flex items-center justify-center transition-colors cursor-pointer">
                 <ChevronLeft size={20} />
               </button>
-              <div className="flex gap-2">
-                {STORIES.map((s, i) => (
-                  <button
-                    key={s.name}
-                    type="button"
-                    onClick={() => setIndex(i)}
-                    aria-label={`Show story ${i + 1}`}
-                    className={`h-2.5 rounded-full transition-all cursor-pointer ${i === index ? "w-7 bg-brand-gold" : "w-2.5 bg-white/45"}`}
-                  />
-                ))}
+              <div className="flex-1 min-w-0 grid grid-cols-3 gap-2 sm:gap-4">
+                {STORIES.map((s, i) => {
+                  const isCurrent = i === index;
+                  return (
+                    <button
+                      key={s.name}
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-label={`Show story ${i + 1}: ${s.name}`}
+                      aria-current={isCurrent}
+                      className={`relative overflow-hidden flex items-center justify-center md:justify-start gap-2.5 rounded-2xl border px-2 md:px-3 py-2.5 text-left transition-colors cursor-pointer ${isCurrent ? "border-[#e8b531] bg-white/15" : "border-white/20 bg-white/5 hover:bg-white/10"}`}
+                    >
+                      <span className={`w-9 h-9 shrink-0 rounded-full font-bold flex items-center justify-center ${isCurrent ? "bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a]" : "bg-white/15 text-white"}`}>
+                        {s.name.charAt(0)}
+                      </span>
+                      <span className="hidden md:block min-w-0">
+                        <span className={`block truncate text-sm font-bold ${isCurrent ? "text-[#f0cf7a]" : "text-white"}`}>{s.name}</span>
+                        <span className="block truncate text-xs text-white/70">{s.role}</span>
+                      </span>
+                      {isCurrent && (
+                        <span
+                          key={index}
+                          className="voice-progress absolute left-0 bottom-0 h-[3px] w-full origin-left bg-[#f0cf7a]"
+                          style={{ animationPlayState: paused || video ? "paused" : "running" }}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
-              <button type="button" onClick={() => go(1)} aria-label="Next story" className="w-10 h-10 rounded-full bg-white/15 hover:bg-white hover:text-brand-red flex items-center justify-center transition-colors cursor-pointer">
+              <button type="button" onClick={() => go(1)} aria-label="Next story" className="w-10 h-10 shrink-0 rounded-full border border-[#f0cf7a]/70 text-[#f0cf7a] hover:bg-[#f0cf7a] hover:text-[#14183a] flex items-center justify-center transition-colors cursor-pointer">
                 <ChevronRight size={20} />
               </button>
             </div>
           )}
 
           <div className="mt-6 text-center">
-            <Link href="/why-achariya" className="inline-flex items-center gap-2 text-brand-gold font-bold text-base hover:gap-3 transition-all">
+            <Link href="/why-achariya" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#ffe28a_0%,#e8b531_100%)] text-[#14183a] font-bold text-sm sm:text-base px-7 py-3 shadow-[0_14px_26px_-12px_rgba(232,181,49,0.8)] transition-all hover:-translate-y-0.5">
               View All Testimonials <ArrowRight size={18} />
             </Link>
           </div>

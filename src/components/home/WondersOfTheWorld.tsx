@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Sprout, Puzzle, BookOpen, GraduationCap, Users } from "lucide-react";
+import { pageSerif } from "@/components/about/PageHero";
 
 // Import Student Images
 import wow1 from "@/assets/images/students/Mont-2.webp";
@@ -70,10 +71,10 @@ const DEFAULT_ITEMS: WondersOfTheWorldItem[] = [
 
 // Per-card colour themes (cycle if more than four items are passed in)
 const THEMES = [
-  { band: "from-[color:var(--home-red-light,#b3262c)] to-[color:var(--home-red-dark,#7a0f14)]", ring: "ring-[color:var(--home-red-light,#b3262c)]", sub: "text-white/90", icon: Sprout, iconTone: "text-[color:var(--home-red,#98141a)]", glow: "#e0444a" },
-  { band: "from-[#ffd23a] to-[#f59e0b]", ring: "ring-[#ffc93c]", sub: "text-[#9a3b00]", icon: Puzzle, iconTone: "text-[#f04e23]", glow: "#ffc93c" },
-  { band: "from-[#7bd34a] to-[#2f9e2f]", ring: "ring-[#6cc644]", sub: "text-white/90", icon: BookOpen, iconTone: "text-[#2f9e2f]", glow: "#6cc644" },
-  { band: "from-[#b04ce0] to-[#6d1fb0]", ring: "ring-[#a64bd8]", sub: "text-white/90", icon: GraduationCap, iconTone: "text-[#7c3ea1]", glow: "#b04ce0" },
+  { band: "from-[color:var(--home-red-light,#b3262c)] to-[color:var(--home-red-dark,#7a0f14)]", title: "text-white", sub: "text-white/90", icon: Sprout, iconTone: "text-[color:var(--home-red,#98141a)]", glow: "#e0444a" },
+  { band: "from-[#ffd23a] to-[#f59e0b]", title: "text-[#14183a]", sub: "text-[#4a1d00]", icon: Puzzle, iconTone: "text-[#f04e23]", glow: "#ffc93c" },
+  { band: "from-[#7bd34a] to-[#2f9e2f]", title: "text-white", sub: "text-white/90", icon: BookOpen, iconTone: "text-[#2f9e2f]", glow: "#6cc644" },
+  { band: "from-[#b04ce0] to-[#6d1fb0]", title: "text-white", sub: "text-white/90", icon: GraduationCap, iconTone: "text-[#7c3ea1]", glow: "#b04ce0" },
 ];
 
 const toTitleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -94,20 +95,35 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
         {/* Heading */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
-            <span className="h-[2px] w-10 sm:w-14 rounded-full bg-brand-gold" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-white">Explore Our</span>
-            <span className="h-[2px] w-10 sm:w-14 rounded-full bg-brand-gold" />
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#f0cf7a]" />
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">Explore Our</span>
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </div>
-          <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-white">
-            Wonders of <span className="text-brand-gold">the World</span>
+          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-white`}>
+            Wonders of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>the World</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-white/85 font-medium">
             Nurturing children through key developmental milestones from early years to secondary graduation.
           </p>
         </div>
 
+        {/* Journey line from WOW 1 to WOW 4: a dot above the centre of each card, arrows between them */}
+        <div className="hidden lg:block mt-8" aria-hidden="true">
+          <svg data-wave className="w-full h-6 overflow-visible" fill="none">
+            <line className="wow-journey" x1="12.5%" x2="87.5%" y1="12" y2="12" stroke="#f0cf7a" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="1 9" />
+            {["25%", "50%", "75%"].map((x) => (
+              <svg key={x} x={x} y="12" overflow="visible">
+                <path d="M-6 -7L3 0L-6 7" stroke="#f0cf7a" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ))}
+            {["12.5%", "37.5%", "62.5%", "87.5%"].map((x) => (
+              <circle key={x} cx={x} cy="12" r="7" fill="#e8b531" stroke="#14183a" strokeWidth="3" />
+            ))}
+          </svg>
+        </div>
+
         {/* Cards */}
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-10 lg:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {displayItems.map((wow, i) => {
             const t = THEMES[i % THEMES.length];
             return (
@@ -116,9 +132,9 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
               <div className="wow-float h-full" style={{ animationDelay: `${i * -1.25}s` }}>
               <div
                 style={{ ["--wow-glow" as string]: t.glow }}
-                className={`group relative h-full rounded-3xl bg-white p-1.5 ring-4 ${t.ring} shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_50px_8px_var(--wow-glow)]`}
+                className={`group relative h-full rounded-3xl p-[3px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_50px_8px_var(--wow-glow)]`}
               >
-                <div className="relative overflow-hidden rounded-[20px]">
+                <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-3px)] flex flex-col">
                   <div className="relative aspect-[4/4.2] w-full overflow-hidden">
                     <Image
                       src={wow.image}
@@ -130,16 +146,18 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
                   </div>
 
                   {/* Coloured band with the stage icon overlapping the photo */}
-                  <div className={`relative -mt-6 rounded-t-[28px] bg-gradient-to-b ${t.band} px-4 pt-11 pb-5 text-center`}>
+                  <div className={`relative flex-1 -mt-6 rounded-t-[28px] bg-gradient-to-b ${t.band} px-4 pt-11 pb-5 text-center`}>
                     <span className={`absolute left-1/2 -top-8 -translate-x-1/2 w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg ring-4 ring-white/60 transition-transform duration-300 group-hover:scale-110 ${t.iconTone}`}>
                       <t.icon size={28} strokeWidth={2.2} />
                     </span>
-                    <h3 className="font-heading font-black text-2xl text-white tracking-wide drop-shadow-sm">{wow.title}</h3>
+                    <h3 className={`font-heading font-black text-2xl tracking-wide ${t.title}`}>{wow.title}</h3>
                     <p className={`mt-0.5 text-sm font-semibold ${t.sub}`}>{wow.subtitle}</p>
-                    <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs sm:text-sm font-bold text-[#14183a] shadow-sm">
+                    <span className="mt-4 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 lg:px-3 xl:px-4 py-2 text-xs sm:text-sm lg:text-xs xl:text-sm font-bold text-[#14183a] shadow-sm">
                       <Users size={15} /> {toTitleCase(wow.ageLimit)}
                     </span>
                   </div>
+                  {/* Band of light crossing the cards in turn */}
+                  <span className="why-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" style={{ animationDelay: `${i * 2.25}s`, animationFillMode: "backwards" }} aria-hidden="true" />
                 </div>
               </div>
               </div>
