@@ -427,10 +427,10 @@ export default function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={isOpen}
               aria-controls="mobile-drawer"
-              className="group xl:hidden w-11 h-11 rounded-xl bg-[linear-gradient(140deg,#b3262c_0%,#98141a_50%,#7a0f14_100%)] shadow-[0_8px_16px_-6px_rgba(122,15,20,0.7)] flex flex-col items-end justify-center gap-[5px] px-[11px] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+              className="xl:hidden w-11 h-11 rounded-xl bg-[linear-gradient(140deg,#b3262c_0%,#98141a_50%,#7a0f14_100%)] shadow-[0_8px_16px_-6px_rgba(122,15,20,0.7)] flex flex-col items-center justify-center gap-[5px] px-[11px] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
             >
               <span className="block h-[2.5px] w-full rounded-full bg-white" />
-              <span className="block h-[2.5px] w-3/5 rounded-full bg-brand-gold transition-all duration-300 group-hover:w-full" />
+              <span className="block h-[2.5px] w-full rounded-full bg-white" />
               <span className="block h-[2.5px] w-full rounded-full bg-white" />
             </button>
           </nav>
