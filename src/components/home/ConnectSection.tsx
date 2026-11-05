@@ -83,12 +83,38 @@ function PinArt({ className }: { className: string }) {
   );
 }
 
+// Open book between gold lines, closing this section before the Chief Mentor's message
+function BookOrnament() {
+  return (
+    <div className="mt-5 lg:mt-6 flex items-center gap-2 sm:gap-3" aria-hidden="true">
+      <span className="h-[2px] flex-1 rounded-full bg-gradient-to-r from-transparent to-[#e0b13c]" />
+      <span className="size-2 rotate-45 bg-brand-red" />
+      <svg className="w-[120px] sm:w-[150px] h-auto shrink-0 overflow-visible" viewBox="0 0 150 64" fill="none">
+        {[
+          { x: 18, delay: "0s" },
+          { x: 132, delay: "1s" },
+        ].map((s) => (
+          <g key={s.x} transform={`translate(${s.x} 32)`}>
+            <path className="why-star" style={{ animationDelay: s.delay }} d="M0-9Q0 0 9 0 0 0 0 9 0 0-9 0 0 0 0-9Z" fill="#fad000" />
+          </g>
+        ))}
+        <path d="M36 16V55C52 53 65 55 75 62C85 55 98 53 114 55V16Z" fill="var(--color-brand-red)" stroke="#7a0f14" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M75 20C65 11 53 9 41 11V50C53 48 65 50 75 58Z" fill="#fffdf8" stroke="#c9971c" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M75 20C85 11 97 9 109 11V50C97 48 85 50 75 58Z" fill="#fffdf8" stroke="#c9971c" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M48 20C56 19 63 21 69 26M48 29C56 28 63 30 69 35M48 38C56 37 63 39 69 44M102 20C94 19 87 21 81 26M102 29C94 28 87 30 81 35M102 38C94 37 87 39 81 44" stroke="#e3b64a" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <span className="size-2 rotate-45 bg-brand-red" />
+      <span className="h-[2px] flex-1 rounded-full bg-gradient-to-l from-transparent to-[#e0b13c]" />
+    </div>
+  );
+}
+
 // Home-page enquiry section: form and map share one card, short enough to fit a desktop screen.
 export default function ConnectSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden pt-5 lg:pt-6 pb-20 lg:pb-28 bg-white scroll-mt-[136px]"
+      className="relative overflow-hidden pt-5 lg:pt-6 pb-4 lg:pb-5 bg-white scroll-mt-[136px]"
     >
       {/* Side animations in the page margins (wide screens): form on the left, location pin on the right */}
       <div className="hidden min-[1700px]:flex pointer-events-none absolute left-16 top-[30%] w-[calc(50%-704px)] justify-center" aria-hidden="true">
@@ -148,45 +174,8 @@ export default function ConnectSection() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Lotus divider: gold and maroon band tapering into a gold lotus at the centre */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24" aria-hidden="true">
-        <svg data-wave className="absolute inset-0 w-full h-full" viewBox="0 0 1440 96" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="lotus-band-gold" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#c9962a" />
-              <stop offset="35%" stopColor="#f2cf63" />
-              <stop offset="100%" stopColor="#e0b13c" />
-            </linearGradient>
-          </defs>
-          {[false, true].map((mirror) => (
-            <g key={String(mirror)} transform={mirror ? "matrix(-1 0 0 1 1440 0)" : undefined}>
-              <path d="M0 26C110 30 220 50 340 70C440 84 570 84 720 82V84C560 90 420 90 300 78C180 66 80 54 0 52Z" fill="url(#lotus-band-gold)" />
-              <path d="M0 52C80 54 180 66 300 78C360 84 410 87 470 88C340 96 170 94 0 92Z" fill="#7a0f14" />
-            </g>
-          ))}
-        </svg>
-        {/* Lotus keeps its shape at every width, so it sits in its own SVG */}
-        <svg className="absolute left-1/2 bottom-1 -translate-x-1/2 w-[150px] sm:w-[210px] h-auto" viewBox="0 0 210 84" fill="none">
-          <defs>
-            <linearGradient id="lotus-gold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#f6d976" />
-              <stop offset="100%" stopColor="#c9962a" />
-            </linearGradient>
-          </defs>
-          <g stroke="url(#lotus-gold)" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
-            <path d="M105 6C94 20 94 40 105 58C116 40 116 20 105 6Z" fill="#fff8e6" />
-            <path d="M84 16C78 32 84 48 105 58C100 42 96 28 84 16Z" fill="#fff8e6" />
-            <path d="M126 16C132 32 126 48 105 58C110 42 114 28 126 16Z" fill="#fff8e6" />
-            <path d="M64 30C64 44 80 56 105 58C92 48 80 38 64 30Z" fill="#fff8e6" />
-            <path d="M146 30C146 44 130 56 105 58C118 48 130 38 146 30Z" fill="#fff8e6" />
-            <path d="M48 46C60 56 82 62 105 58C84 52 66 48 48 46Z" fill="#fff8e6" />
-            <path d="M162 46C150 56 128 62 105 58C126 52 144 48 162 46Z" fill="#fff8e6" />
-          </g>
-          <circle cx="105" cy="68" r="4" fill="#e0b13c" />
-          <path d="M34 54l4-4 4 4-4 4zM168 54l4-4 4 4-4 4z" fill="#c9962a" />
-        </svg>
+        <BookOrnament />
       </div>
     </section>
   );

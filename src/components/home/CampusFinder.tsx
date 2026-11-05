@@ -261,12 +261,12 @@ export default function CampusFinder() {
         </div>
 
         {/* Quick stats */}
-        <div className="relative mt-5 max-w-[880px] min-[1600px]:max-w-[1000px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 rounded-3xl lg:rounded-full bg-white ring-1 ring-[#f3e6cc] shadow-[0_16px_34px_-22px_rgba(120,0,8,0.45)] px-3 py-3">
+        <div className="relative mt-5 max-w-[880px] min-[1600px]:max-w-[1000px] mx-auto grid grid-cols-[auto_auto] sm:grid-cols-[auto_auto_auto] lg:grid-cols-5 justify-around lg:justify-normal gap-y-4 rounded-3xl lg:rounded-full bg-white ring-1 ring-[#f3e6cc] shadow-[0_16px_34px_-22px_rgba(120,0,8,0.45)] px-3 py-3">
           {QUICK_STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`flex items-center justify-center gap-2.5 px-2 ${i > 0 ? "lg:border-l border-slate-200" : ""} ${
-                i === QUICK_STATS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+              className={`flex items-center lg:justify-center gap-2.5 px-2 ${i > 0 ? "lg:border-l border-slate-200" : ""} ${
+                i === QUICK_STATS.length - 1 ? "col-span-2 sm:col-span-1 max-sm:justify-center" : ""
               }`}
             >
               <span className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center ${s.tone}`}>
