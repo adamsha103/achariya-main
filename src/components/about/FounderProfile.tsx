@@ -106,7 +106,7 @@ export default function FounderProfile() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Founder &amp; Chief Mentor</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem] leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan</h2>
+            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem] leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan</h2>
             <p className="mt-2 font-bold text-[#14183a] text-base sm:text-lg">Founder, Chief Mentor &amp; Managing Director</p>
             <p className="text-sm sm:text-base text-slate-600">Achariya World Class Education</p>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
@@ -194,7 +194,7 @@ export default function FounderProfile() {
                 className="group block rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_40px_-26px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-22px_rgba(120,80,0,0.8)]"
               >
                 <span className="relative h-full flex flex-col sm:flex-row overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]">
-                  <span className="relative overflow-hidden sm:w-[150px] shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-1 px-4 py-4 text-center bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#6d0d12_100%)] text-white">
+                  <span className="relative overflow-hidden sm:w-[150px] shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-1 px-4 py-4 text-center bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] text-white">
                     <item.icon size={120} strokeWidth={1.1} className="pointer-events-none absolute -right-7 -bottom-8 text-white/[0.09]" aria-hidden="true" />
                     <item.icon size={22} strokeWidth={1.8} className="relative shrink-0 text-[#f0cf7a]" aria-hidden="true" />
                     <span className="relative font-bold text-3xl leading-tight lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent" style={{ fontFamily: "var(--font-founder), serif" }}>{item.stat}</span>
@@ -220,7 +220,7 @@ export default function FounderProfile() {
       {/* Dasavadani curriculum */}
       <section className="pb-12 sm:pb-16 bg-[#fbf7f0]">
         <div className="site-container">
-          <div className="relative overflow-hidden rounded-3xl lg:pr-[37%] xl:pr-[35%] bg-[linear-gradient(110deg,#7a0f14_0%,#98141a_55%,#5e0a0f_100%)] text-white p-6 sm:p-10 shadow-[0_24px_50px_-24px_rgba(120,0,8,0.7)]">
+          <div className="relative overflow-hidden rounded-3xl lg:pr-[37%] xl:pr-[35%] bg-[linear-gradient(110deg,#7a0f14_0%,#98141a_55%,#7a0f14_100%)] text-white p-6 sm:p-10 shadow-[0_24px_50px_-24px_rgba(120,0,8,0.7)]">
             <span className="pointer-events-none absolute right-40 -top-10 w-72 h-72 rounded-full bg-[#e3b64a]/20 blur-3xl" aria-hidden="true" />
             <div className="relative flex flex-col sm:flex-row gap-5">
               <span className="w-16 h-16 shrink-0 rounded-full ring-2 ring-[#e3b64a] text-[#e3b64a] flex items-center justify-center">
@@ -260,36 +260,57 @@ export default function FounderProfile() {
       </section>
 
       {/* Awards */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
-        <div className="site-container">
+      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)]">
+        <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+        <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+        {/* Stars and sparks in the space on both sides */}
+        {[false, true].map((flip) => (
+          <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+            <SideSparks rise={600} pace={1.6} />
+          </div>
+        ))}
+        <div className="relative site-container">
           <div className="text-center">
             <div className="flex items-center justify-center gap-3">
-              <span className="h-[2px] w-10 bg-[#98141a]" />
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Recognition</span>
-              <span className="h-[2px] w-10 bg-[#98141a]" />
+              <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#e3b64a]" />
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">Recognition</span>
+              <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#e3b64a]" />
             </div>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl tracking-wide text-[#14183a]">
-              Awards &amp; <span className={MAROON}>Honours</span>
+            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl tracking-wide text-white">
+              Awards &amp; <span className="text-[#f0cf7a]">Honours</span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-700">
+            <p className="mt-3 text-sm sm:text-base text-white/75">
               His contributions to education, leadership and social development have been recognised with several honours.
             </p>
           </div>
           <ul className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {AWARDS.map((a) => {
-              return (
-                <li key={a.name} className="rounded-2xl bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] border border-[#e6cf9a] px-5 py-6 text-center shadow-[0_18px_40px_-24px_rgba(120,80,0,0.55)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a437] hover:shadow-[0_24px_46px_-22px_rgba(120,80,0,0.65)]">
-                  <span className="flex items-center justify-center gap-1.5">
-                    <Image src="/images/awards/laurel-left.webp" alt="" width={52} height={82} className="w-9 sm:w-10 h-auto" />
-                    <AwardEmblem type={a.emblem} />
-                    <Image src="/images/awards/laurel-right.webp" alt="" width={52} height={82} className="w-9 sm:w-10 h-auto" />
+            {AWARDS.map((a, i) => (
+              <li key={a.name} className="aw-rise">
+                {/* Certificate plaque: gold corner brackets grow into a full frame on hover */}
+                <div className="aw-plaque ll-lift group relative flex h-full flex-col xl:flex-row items-center gap-4 overflow-hidden rounded-xl border border-[#e3b64a]/40 bg-[linear-gradient(135deg,rgba(255,255,255,0.13)_0%,rgba(255,255,255,0.03)_100%)] p-5 text-center xl:text-left shadow-[0_22px_40px_-24px_rgba(0,0,0,0.9)]">
+                  <span
+                    className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#f0cf7a]/20 to-transparent"
+                    style={{ animationDelay: `${i * 1.1}s` }}
+                    aria-hidden="true"
+                  />
+                  <span className="relative flex shrink-0 items-center justify-center gap-0.5">
+                    <Image src="/images/awards/laurel-left.webp" alt="" width={52} height={82} className="aw-laurel-left w-7 h-auto" />
+                    <span className="relative">
+                      <span className="aw-glow absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(250,208,0,0.5)_0%,transparent_68%)]" style={{ animationDelay: `${i * 0.4}s` }} aria-hidden="true" />
+                      <span className="ll-icon relative block">
+                        <AwardEmblem type={a.emblem} />
+                      </span>
+                    </span>
+                    <Image src="/images/awards/laurel-right.webp" alt="" width={52} height={82} className="aw-laurel-right w-7 h-auto" />
                   </span>
-                  <h3 className="mt-4 font-bold text-lg sm:text-xl leading-snug text-[#14183a]">{a.name}</h3>
-                  {a.by && <p className={`mt-1 text-xs font-semibold ${MAROON}`}>{a.by}</p>}
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{a.note}</p>
-                </li>
-              );
-            })}
+                  <div className="relative min-w-0">
+                    <h3 className="font-bold text-lg leading-snug text-white">{a.name}</h3>
+                    {a.by && <p className="mt-1 text-[11px] font-semibold uppercase leading-snug tracking-[0.08em] text-[#f0cf7a]">{a.by}</p>}
+                    <p className="mt-1.5 text-sm text-white/80 leading-relaxed">{a.note}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -302,32 +323,11 @@ export default function FounderProfile() {
 // Closing call to action, shown after the profile.
 export function FounderCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7d1015_100%)] text-white py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
       {/* Campus tinted red, fading in from the middle of the band */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[45%] opacity-20 lg:opacity-50 mix-blend-luminosity [mask-image:linear-gradient(270deg,#000_35%,transparent),linear-gradient(180deg,transparent,#000_45%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
         <Image src="/images/founder/cta-building.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_75%]" />
       </div>
-      {/* Animated gold waves and sparks on the left (tablet and up) */}
-      <div className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-[22%] overflow-hidden" aria-hidden="true">
-        <SideSparks />
-      </div>
-      <svg className="hidden sm:block pointer-events-none absolute left-0 bottom-0 w-[38%] h-full [mask-image:linear-gradient(90deg,#000_35%,transparent_90%)]" viewBox="0 0 500 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        {Array.from({ length: 26 }, (_, i) => {
-          // A silky ribbon of fine lines that sweeps down and leaves through the bottom edge
-          const t = i / 25;
-          const startY = 4 + t * 118;
-          const endX = 500 - t * 250;
-          const d = `M0 ${startY}C${endX * 0.32} ${startY + 18} ${endX * 0.62} ${150 + t * 22} ${endX} 212`;
-          return (
-            <g key={i} className="growth-wave" style={{ animationDelay: `${i * -0.22}s` }}>
-              <path d={d} stroke="#f0cf7a" strokeOpacity={0.6 - t * 0.35} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
-              {i % 4 === 0 && (
-                <path d={d} pathLength={100} className="growth-light" stroke="#fff3c4" strokeOpacity="0.9" strokeWidth="1" strokeLinecap="round" style={{ animationDelay: `${i * -0.5}s` }} />
-              )}
-            </g>
-          );
-        })}
-      </svg>
       <div className="relative site-container text-center">
         <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
           Inspired by a Vision. Empowered to <span className="text-[#f2cf63]">Achieve.</span>

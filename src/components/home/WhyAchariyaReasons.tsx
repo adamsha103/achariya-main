@@ -192,7 +192,8 @@ export default function WhyAchariyaReasons() {
                     <path d="M0 12C90 24 210 0 300 10" stroke="#fad000" strokeWidth="2.5" fill="none" vectorEffect="non-scaling-stroke" />
                   </svg>
                 </div>
-                <p className="flex-1 px-4 sm:px-5 pt-2 pb-5 text-sm text-slate-700 leading-relaxed">
+                {/* Overlaps the header by a pixel, or a line shows between them while the card is lifted */}
+                <p className="relative -mt-px flex-1 bg-white px-4 sm:px-5 pt-[9px] pb-5 text-sm text-slate-700 leading-relaxed">
                   {before}
                   <strong className={`font-bold ${r.ink}`}>{r.mark}</strong>
                   {after}

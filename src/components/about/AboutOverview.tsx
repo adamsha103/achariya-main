@@ -403,7 +403,7 @@ export default function AboutOverview() {
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
           <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
-            What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Achariya Unique</span>
+            What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Achariya Unique</span>
           </h2>
           <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {TOPICS.map((topic, i) => (
@@ -413,7 +413,7 @@ export default function AboutOverview() {
                 href={topic.href}
                 className="group block rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-26px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_36px_56px_-24px_rgba(120,80,0,0.9)]"
               >
-                <span className={`relative h-full flex flex-col overflow-hidden rounded-[calc(1.5rem-2px)] text-white ${i % 2 ? "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#6d0d12_100%)]" : "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]"}`}>
+                <span className={`relative h-full flex flex-col overflow-hidden rounded-[calc(1.5rem-2px)] text-white ${i % 2 ? "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)]" : "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]"}`}>
                   <span className="relative block aspect-[16/9] overflow-hidden">
                     <Image
                       src={topic.photo}
@@ -423,7 +423,7 @@ export default function AboutOverview() {
                       className={`object-cover transition-transform duration-700 group-hover:scale-110 ${topic.position}`}
                     />
                     {/* Gold curve leading into the panel */}
-                    <svg className={`absolute inset-x-0 -bottom-px w-full h-7 ${i % 2 ? "text-[#a01a20]" : "text-[#1b2150]"}`} viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true">
+                    <svg className={`absolute inset-x-0 -bottom-px w-full h-7 ${i % 2 ? "text-[#98141a]" : "text-[#1b2150]"}`} viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true">
                       <path d="M0 8C90 28 210 28 300 6V28H0Z" fill="#e8b531" />
                       <path d="M0 13C90 32 210 32 300 11V28H0Z" fill="currentColor" />
                     </svg>
@@ -447,7 +447,7 @@ export default function AboutOverview() {
             ))}
           </div>
           <div className="mt-8 sm:mt-10 mx-auto w-fit max-w-full rounded-2xl sm:rounded-full p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_18px_32px_-18px_rgba(120,0,8,0.8)]">
-            <p className={`${pageSerif.className} rounded-[calc(1rem-2px)] sm:rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_50%,#6d0d12_100%)] px-6 sm:px-10 py-3 text-center font-bold italic text-base sm:text-2xl text-white`}>
+            <p className={`${pageSerif.className} rounded-[calc(1rem-2px)] sm:rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] px-6 sm:px-10 py-3 text-center font-bold italic text-base sm:text-2xl text-white`}>
               From a little more, to a <span className={`${pageSerif.className} text-[#f0cf7a]`}>Lot more.</span> The journey goes on.
             </p>
           </div>
@@ -511,7 +511,7 @@ export default function AboutOverview() {
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
           <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase lining-nums text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
-            Our 25-Year <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Journey</span>
+            Our 25-Year <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Journey</span>
           </h2>
           {/* Vertical on phones and tablets, horizontal from 1024px */}
           <ol className="relative mt-10 grid gap-5 lg:grid-cols-5 lg:gap-4">
@@ -530,7 +530,7 @@ export default function AboutOverview() {
                   {/* Stem joining the medal to its card */}
                   <span className="hidden lg:block h-5 w-[2px] bg-[#c9962c]" aria-hidden="true" />
                   <div className="flex-1 w-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.75)] transition-transform duration-300 group-hover:-translate-y-1">
-                    <div className={`h-full rounded-[calc(1rem-1.5px)] px-4 py-4 ${last ? "bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#6d0d12_100%)] text-white" : "bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]"}`}>
+                    <div className={`h-full rounded-[calc(1rem-1.5px)] px-4 py-4 ${last ? "bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] text-white" : "bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]"}`}>
                       <span className={`${pageSerif.className} block font-bold text-3xl leading-tight lining-nums ${last ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>{step.when}</span>
                       <span className="mt-1.5 lg:mx-auto block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-14" aria-hidden="true" />
                       <p className={`mt-2 text-sm leading-relaxed ${last ? "text-white/90" : "text-slate-600"}`}>{step.desc}</p>
@@ -549,7 +549,7 @@ export default function AboutOverview() {
       </div>
 
       {/* Programmes and initiatives */}
-      <section id="programmes" className="relative overflow-hidden py-12 sm:py-16 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#6d0d12_100%)] scroll-mt-28">
+      <section id="programmes" className="relative overflow-hidden py-12 sm:py-16 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] scroll-mt-28">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Very wide screens: the curriculum on the left and parenting on the right */}
@@ -661,7 +661,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Achievements: the trophy rises above the top edge of the band */}
-      <section className="relative z-10 pb-6 sm:pb-7 bg-[radial-gradient(ellipse_at_18%_50%,#c8353a_0%,#98141a_42%,#6d0d12_100%)] text-white">
+      <section className="relative z-10 pb-6 sm:pb-7 bg-[radial-gradient(ellipse_at_18%_50%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           {BAND_SPARKS.map(([x, y]) => (
             <span key={x} className="legacy-float absolute w-1 h-1 rounded-full bg-brand-gold shadow-[0_0_8px_3px_rgba(250,208,0,0.6)]" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-x / 10}s` }} />
@@ -760,7 +760,7 @@ export default function AboutOverview() {
 // Closing band after the Chief Mentor's Message.
 export function AboutCta() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(100deg,#14183a_0%,#3a1030_55%,#98141a_100%)] text-white">
+    <section className="relative overflow-hidden bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] text-white">
       <div className="absolute inset-y-0 right-0 w-full lg:w-[42%] opacity-25 lg:opacity-100 lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
         <Image src={ctaPhoto} alt="" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
       </div>

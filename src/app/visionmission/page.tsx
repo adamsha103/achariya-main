@@ -40,7 +40,7 @@ const STATEMENTS = [
     rest: "We do this by empowering minds, enriching lives and enlivening each person to celebrate life and to be a cause for celebration.",
     tagsLabel: "We develop",
     tags: ["Physical", "Mental", "Intellectual", "Emotional", "Spiritual"],
-    bg: "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#6d0d12_100%)]",
+    bg: "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)]",
   },
   {
     icon: Target,
@@ -323,14 +323,14 @@ export default function VisionMissionPage() {
         {/* Centre panel with the seven cards around it: three each side and the last one underneath */}
         <div className="site-container grid sm:grid-cols-2 xl:grid-cols-3 xl:auto-rows-fr gap-4 sm:gap-5">
           <div className="relative overflow-hidden rounded-3xl p-[2px] sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:row-span-2 bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
-            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_45%,#6d0d12_100%)] px-6 py-8 flex flex-col items-center justify-center text-center text-white">
+            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)] px-6 py-8 flex flex-col items-center justify-center text-center text-white">
               <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                 <SideSparks rise={340} stars={false} />
               </div>
               {/* Gold medal with a slowly turning ring */}
               <span className="relative w-28 h-28 flex items-center justify-center" aria-hidden="true">
                 <span className="cv-spin absolute inset-0 rounded-full border-2 border-dashed border-[#f0cf7a]/70" />
-                <span className="w-[88px] h-[88px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#6d0d12] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.7)] flex items-center justify-center font-bold text-6xl leading-none lining-nums" style={{ fontFamily: "var(--font-founder), serif" }}>
+                <span className="w-[88px] h-[88px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#7a0f14] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.7)] flex items-center justify-center font-bold text-6xl leading-none lining-nums" style={{ fontFamily: "var(--font-founder), serif" }}>
                   7
                 </span>
               </span>

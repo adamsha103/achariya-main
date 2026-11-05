@@ -233,30 +233,57 @@ h6 {
   50% { transform: translateY(-10px) rotate(5deg); }
 }
 
-/* Dashed journey line whose dashes travel towards the next stage */
-.ll-line {
-  background-image: linear-gradient(90deg, #cbd5e1 50%, transparent 50%);
-  background-size: 14px 2px;
-  animation: llLine 1s linear infinite;
+/* Journey line: a 5s loop. The comet reaches a medal each second; the medal's glow, ripple and falling light are delayed to match */
+.ll-comet {
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff0a8 70%, #ffffff);
+  filter: drop-shadow(0 0 6px rgba(250, 208, 0, 0.95));
+  transform: translateX(-100%);
+  animation: llComet 5s linear infinite;
 }
-@keyframes llLine {
-  to { background-position: 14px 0; }
+@keyframes llComet {
+  0% { left: 0; opacity: 0; }
+  3% { opacity: 1; }
+  80% { left: 100%; opacity: 1; }
+  86%, 100% { left: 100%; opacity: 0; }
 }
-
-.ll-step {
-  animation: llStep 2.8s ease-in-out infinite;
+.ll-medal-glow {
+  animation: llMedalGlow 5s ease-out infinite;
 }
-@keyframes llStep {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+@keyframes llMedalGlow {
+  0%, 16%, 100% { transform: scale(1); filter: none; }
+  5% { transform: scale(1.14); filter: drop-shadow(0 0 12px rgba(250, 208, 0, 0.95)); }
 }
-
-.ll-dot {
-  animation: llDot 2.8s ease-in-out infinite;
+.ll-ripple {
+  opacity: 0;
+  animation: llRipple 5s ease-out infinite;
 }
-@keyframes llDot {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 currentColor; }
-  50% { transform: scale(1.35); box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.06); }
+@keyframes llRipple {
+  0% { transform: scale(1); opacity: 0.9; }
+  20%, 100% { transform: scale(1.8); opacity: 0; }
+}
+.ll-drop {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 9px;
+  margin-left: -2px;
+  border-radius: 999px;
+  background: #fff0a8;
+  box-shadow: 0 0 8px 2px rgba(250, 208, 0, 0.9);
+  opacity: 0;
+  animation: llDrop 5s ease-in infinite;
+}
+@keyframes llDrop {
+  0%, 5% { top: 0; opacity: 0; }
+  7% { top: 0; opacity: 1; }
+  18% { top: 100%; opacity: 1; }
+  21%, 100% { top: 100%; opacity: 0; }
 }
 
 /* Live & Learn and Academics cards: gold light runs round the border and any photo slowly zooms on hover */
@@ -369,6 +396,79 @@ h6 {
   }
 }
 
+/* Founder page Awards: plaques whose corner brackets grow into a frame; a glow breathes behind each medal and the laurels open on hover */
+.aw-plaque {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.aw-plaque::before,
+.aw-plaque::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #f0cf7a;
+  pointer-events: none;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.aw-plaque::before {
+  top: 6px;
+  left: 6px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 6px;
+}
+.aw-plaque::after {
+  right: 6px;
+  bottom: 6px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 6px;
+}
+@media (hover: hover) {
+  .aw-plaque:hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.95), 0 0 34px -8px rgba(250, 208, 0, 0.55);
+  }
+  .aw-plaque:hover::before,
+  .aw-plaque:hover::after {
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+  }
+}
+.aw-glow {
+  animation: awGlow 3.6s ease-in-out infinite;
+}
+@keyframes awGlow {
+  0%, 100% { transform: scale(0.85); opacity: 0.45; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.aw-laurel-left, .aw-laurel-right {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aw-plaque:hover .aw-laurel-left {
+  transform: translateX(-3px) rotate(-10deg);
+}
+.aw-plaque:hover .aw-laurel-right {
+  transform: translateX(3px) rotate(10deg);
+}
+/* The cards rise in as they scroll into view; browsers without scroll animations just show them */
+@supports (animation-timeline: view()) {
+  .aw-rise {
+    animation: awRise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+@keyframes awRise {
+  from { opacity: 0; transform: translateY(34px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-glow, .aw-rise { animation: none; }
+  .aw-laurel-left, .aw-laurel-right, .aw-plaque, .aw-plaque::before, .aw-plaque::after { transition: none; }
+}
+
 /* Stage cards entrance, run by ScrollReveal: the photo unveils, then the bar sweeps and the badge pops */
 .reveal-wait .ll-photo {
   clip-path: inset(0 0 100% 0);
@@ -410,9 +510,12 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ll-trail, .ll-plane-group, .ll-spark, .ll-cap, .ll-line, .ll-step, .ll-dot,
+  .ll-trail, .ll-plane-group, .ll-spark, .ll-cap, .ll-medal-glow,
   .ll-shine, .ll-card:hover::before, .ll-card:hover .ll-shine {
     animation: none;
+  }
+  .ll-comet, .ll-ripple, .ll-drop {
+    display: none;
   }
   .ll-card, .ll-photo img, .ll-badge, .ll-icon, .ll-cta, .ll-cta::before {
     transition: none;

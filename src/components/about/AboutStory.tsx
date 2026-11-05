@@ -39,7 +39,7 @@ export default function AboutStory() {
             </div>
             <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-[3.4rem] leading-[1.1] tracking-wide text-[#14183a]`}>
               One Group.
-              <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Every Learner.</span>
+              <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Every Learner.</span>
             </h2>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
             <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">

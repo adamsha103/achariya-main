@@ -15,7 +15,6 @@ const STAGES = [
     desc: "Hands-on Montessori learning that builds independence and curiosity.",
     href: "/#find-campuses",
     cta: "Explore School",
-    tone: { step: "bg-emerald-50 text-emerald-600 ring-emerald-100", dot: "bg-emerald-500" },
   },
   {
     img: "/images/live-learn/primary.webp",
@@ -26,7 +25,6 @@ const STAGES = [
     desc: "Strong foundations in language, maths and the world around us.",
     href: "/#find-campuses",
     cta: "Explore School",
-    tone: { step: "bg-amber-50 text-amber-600 ring-amber-100", dot: "bg-amber-400" },
   },
   {
     img: "/images/live-learn/middle.webp",
@@ -37,7 +35,6 @@ const STAGES = [
     desc: "Concept-led learning, labs and the 5 Arts shape well-rounded learners.",
     href: "/#find-campuses",
     cta: "Explore School",
-    tone: { step: "bg-purple-50 text-purple-600 ring-purple-100", dot: "bg-purple-500" },
   },
   {
     img: "/images/live-learn/secondary.webp",
@@ -48,7 +45,6 @@ const STAGES = [
     desc: "Board-exam excellence with NEET, JEE and career guidance.",
     href: "/#find-campuses",
     cta: "Explore School",
-    tone: { step: "bg-rose-50 text-brand-red ring-rose-100", dot: "bg-brand-red" },
   },
   {
     img: "/images/live-learn/higher.webp",
@@ -59,7 +55,6 @@ const STAGES = [
     desc: "Career-ready degree programmes at Achariya's colleges.",
     href: "/academics/higher-education",
     cta: "Explore College",
-    tone: { step: "bg-indigo-50 text-indigo-600 ring-indigo-100", dot: "bg-indigo-600" },
   },
 ];
 
@@ -113,21 +108,39 @@ export default function LiveAndLearn() {
           </p>
         </div>
 
-        {/* Journey: step icons joined by a dashed line (desktop) */}
+        {/* Journey (desktop): a comet runs along the gold line; each medal glows as it arrives and light drops down the stem to its card */}
         <div className="hidden lg:grid grid-cols-5 gap-5 mt-10 relative">
-          <span className="ll-line absolute left-[10%] right-[10%] top-7 h-[2px]" aria-hidden="true" />
+          <svg data-wave className="absolute left-[10%] top-[27px] w-[80%] h-[3px]" viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ll-road" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#c9962c" />
+                <stop offset="0.5" stopColor="#f0cf7a" />
+                <stop offset="1" stopColor="#c9962c" />
+              </linearGradient>
+            </defs>
+            <rect width="100" height="3" fill="url(#ll-road)" />
+          </svg>
+          <span className="absolute left-[10%] right-[10%] top-[27px] h-[3px]" aria-hidden="true">
+            <span className="ll-comet" />
+          </span>
           {STAGES.map((s, i) => (
             <div key={s.stage} className="relative flex flex-col items-center">
-              <span style={{ animationDelay: `${i * 0.35}s` }} className={`ll-step w-14 h-14 rounded-full bg-white ring-4 shadow-md flex items-center justify-center ${s.tone.step}`}>
-                <s.stepIcon size={24} />
+              <span className="relative z-10 block w-14 h-14">
+                <span className="ll-ripple absolute inset-0 rounded-full border-2 border-[#e8b531]" style={{ animationDelay: `${i}s` }} aria-hidden="true" />
+                <span className="ll-medal-glow block w-full h-full" style={{ animationDelay: `${i}s` }}>
+                  <Medal icon={s.stepIcon} className="w-14 h-14" iconSize={24} />
+                </span>
               </span>
-              <span style={{ animationDelay: `${i * 0.35}s` }} className={`ll-dot mt-3 w-2.5 h-2.5 rounded-full ${s.tone.dot}`} />
+              {/* Stem joining the medal to its card */}
+              <span className="relative block w-[2px] h-7 bg-gradient-to-b from-[#c9962c] to-[#f0cf7a]" aria-hidden="true">
+                <span className="ll-drop" style={{ animationDelay: `${i}s` }} />
+              </span>
             </div>
           ))}
         </div>
 
         {/* Stage cards */}
-        <ol className="mt-6 lg:mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <ol className="mt-6 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {STAGES.map((s, i) => (
             <li key={s.stage} className={i === STAGES.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}>
               <Link
