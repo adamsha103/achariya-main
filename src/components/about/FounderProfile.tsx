@@ -114,7 +114,7 @@ export default function FounderProfile() {
               <p>
                 Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of Achariya World Class Education. He
                 brings <strong className={`font-bold ${MAROON}`}>25 years of leadership</strong> in the education sector, and has built a high-impact education ecosystem since
-                2000. The name Achariya means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
+                1998. The name Achariya means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
               </p>
               <p>
                 A <strong className={`font-bold ${MAROON}`}>Mechanical Engineer</strong> by training, he brings a structured, systems-oriented approach to institutional
@@ -155,7 +155,7 @@ export default function FounderProfile() {
               <span className="mt-4 block h-[3px] w-16 rounded-full bg-[#e3b64a]" aria-hidden="true" />
             </div>
             <p className="text-sm sm:text-base text-white/90 leading-relaxed lg:pl-12 lg:border-l lg:border-[#e3b64a]/70">
-              Under his strategic direction, Achariya has grown into a network of 46 institutions. Achariya Schools have
+              Under his strategic direction, Achariya has grown into a network of 43 institutions. Achariya Schools have
               transformed tens of thousands of students through a structured blend of academics, skills and holistic
               development.
             </p>

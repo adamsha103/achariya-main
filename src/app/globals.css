@@ -733,7 +733,7 @@ h6 {
 }
 @keyframes valFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-8px); }
 }
 .val-shadow {
   animation: valShadow 6s ease-in-out infinite;
@@ -785,4 +785,37 @@ h6 {
 }
 @media print {
   .cv-fly-wait .cv-fly-item { opacity: 1; }
+}
+
+/* Achariya Values: picture column, card text and icons sized for each screen width */
+.val-text { font-size: 15px; }
+.val-icon-size { width: 44px; height: 44px; }
+@media (max-width: 359px) {
+  .val-text { font-size: 14px; }
+  .val-icon-size { width: 40px; height: 40px; }
+}
+@media (min-width: 640px) {
+  .val-text { font-size: 14px; }
+  .val-icon-size { width: 40px; height: 40px; }
+}
+@media (min-width: 768px) {
+  .val-text { font-size: 15px; }
+  .val-icon-size { width: 44px; height: 44px; }
+}
+@media (min-width: 1024px) {
+  .val-text { font-size: 16px; }
+  .val-icon-size { width: 48px; height: 48px; }
+}
+@media (min-width: 1280px) {
+  .val-grid { grid-template-columns: 1fr clamp(380px, 34vw, 480px) 1fr; }
+  .val-text { font-size: 14px; }
+  .val-icon-size { width: 40px; height: 40px; }
+}
+@media (min-width: 1360px) {
+  .val-text { font-size: 15px; }
+  .val-icon-size { width: 44px; height: 44px; }
+}
+@media (min-width: 1536px) {
+  .val-text { font-size: 16px; }
+  .val-icon-size { width: 48px; height: 48px; }
 }

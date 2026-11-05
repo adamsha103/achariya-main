@@ -35,7 +35,7 @@ const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
 const QUICK_STATS = [
   { icon: School, value: "43", label: "Schools", tone: "bg-rose-100 text-brand-red" },
   { icon: GraduationCap, value: "3", label: "College Streams", tone: "bg-amber-100 text-amber-600" },
-  { icon: Users, value: "25,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
+  { icon: Users, value: "12,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
   { icon: UserRound, value: "1,000+", label: "Faculty", tone: "bg-emerald-100 text-emerald-600" },
   { icon: Trophy, value: "50,000+", label: "Alumni", tone: "bg-purple-100 text-purple-600" },
 ];

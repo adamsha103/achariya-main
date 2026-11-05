@@ -10,8 +10,8 @@ import faqImage from "@/assets/images/campus/ASM-VL1.webp";
 const ICONS = [GraduationCap, BookOpen, Sprout, Bus, Users];
 
 const STATS = [
-  { icon: Building2, value: "43+", label: "Institutions" },
-  { icon: Users, value: "25,000+", label: "Learners" },
+  { icon: Building2, value: "43", label: "Institutions" },
+  { icon: Users, value: "12,000+", label: "Learners" },
   { icon: Trophy, value: "25+", label: "Years of Excellence" },
 ];
 

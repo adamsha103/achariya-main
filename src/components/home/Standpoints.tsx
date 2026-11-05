@@ -39,20 +39,20 @@ function ValueRow({ item, idx, left }: { item: (typeof valuesList)[number]; idx:
   return (
     <li
       style={{ ["--val-delay" as string]: `${(idx % 5) * 110}ms`, ["--val-from" as string]: left ? "-40px" : "40px" }}
-      className={`val-row group relative flex-1 rounded-2xl p-[2px] bg-[linear-gradient(145deg,#e8b531_0%,#d4a437_45%,#a87a18_100%)] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:shadow-[0_20px_32px_-16px_rgba(120,80,0,0.85)] hover:-translate-y-0.5 ${left ? "xl:hover:translate-x-2" : "xl:hover:-translate-x-2"}`}
+      className={`val-row group relative rounded-2xl p-[2px] bg-[linear-gradient(145deg,#e8b531_0%,#d4a437_45%,#a87a18_100%)] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:shadow-[0_20px_32px_-16px_rgba(120,80,0,0.85)] hover:-translate-y-0.5 ${left ? "xl:hover:translate-x-2" : "xl:hover:-translate-x-2"}`}
     >
       {/* Gold connector and dot towards the picture */}
       <span className={`hidden xl:block absolute top-1/2 w-6 h-[2px] bg-[#c9962c] ${left ? "left-full" : "right-full"}`} aria-hidden="true">
         <span className={`absolute -top-[3px] w-2 h-2 rounded-full bg-[#e8b531] ${left ? "right-0" : "left-0"}`} />
       </span>
-      <div className={`h-full flex items-center gap-3.5 rounded-[calc(1rem-2px)] bg-white px-3.5 py-3 ${left ? "xl:flex-row-reverse xl:text-right" : ""}`}>
+      <div className={`h-full flex items-center gap-3 rounded-[calc(1rem-2px)] bg-white px-3 py-2.5 ${left ? "xl:flex-row-reverse xl:text-right" : ""}`}>
         <span
-          className="val-icon flex-shrink-0 w-12 h-12 rounded-full ring-2 ring-white flex items-center justify-center shadow-[0_8px_14px_-6px_rgba(20,24,58,0.5)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-12"
+          className="val-icon val-icon-size flex-shrink-0 rounded-full ring-2 ring-white flex items-center justify-center shadow-[0_8px_14px_-6px_rgba(20,24,58,0.5)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-12"
           style={{ backgroundColor: item.color }}
         >
-          <IconComponent color={iconColor} style={{ color: iconColor }} className="w-6 h-6" strokeWidth={2.2} />
+          <IconComponent color={iconColor} style={{ color: iconColor }} className="w-1/2 h-1/2" strokeWidth={2.2} />
         </span>
-        <span className="relative text-[15px] sm:text-base xl:text-[15px] 2xl:text-base font-bold leading-snug text-[#14183a]">
+        <span className="val-text relative font-bold leading-snug text-[#14183a]">
           {item.text}
           <span className={`absolute -bottom-0.5 h-[2px] w-0 rounded-full bg-brand-gold transition-all duration-300 group-hover:w-full left-0 ${left ? "xl:left-auto xl:right-0" : ""}`} aria-hidden="true" />
         </span>
@@ -105,13 +105,13 @@ export default function StandpointsWheel() {
         </div>
 
         {/* Five values on each side of the picture; below 1280px the picture comes first */}
-        <div ref={listRef} className={`mt-6 grid sm:grid-cols-2 xl:grid-cols-[1fr_minmax(0,480px)_1fr] gap-x-6 gap-y-3 items-stretch ${rows}`}>
+        <div ref={listRef} className={`val-grid mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 items-stretch ${rows}`}>
           {/* WOW Schooling artwork: the four leaves and the centre circle share one square canvas */}
           <div className="sm:col-span-2 xl:col-span-1 xl:order-2 self-center">
-            <div className="relative w-full max-w-[480px] mx-auto aspect-square">
+            <div className="relative w-full max-w-[520px] lg:max-w-[400px] xl:max-w-[480px] mx-auto aspect-square">
               <span className="cv-spin pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]/70" aria-hidden="true" />
-              <span className="val-shadow pointer-events-none absolute left-[20%] right-[20%] top-[90%] h-[5%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(20,24,58,0.28),transparent)]" aria-hidden="true" />
-              <div className="val-float wow-spin absolute -inset-[8%]">
+              <span className="val-shadow pointer-events-none absolute left-[26%] right-[26%] top-[82%] h-[4%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(20,24,58,0.28),transparent)]" aria-hidden="true" />
+              <div className="val-float wow-spin absolute inset-[4%]">
                 <Image
                   src="/images/values/wow-four-leaves.webp"
                   alt="WOW Schooling: Happiness Index, Multiple Intelligence, Leader in Me and 21st Century Skills, around Excellence Through Elite Expressions"
@@ -128,12 +128,12 @@ export default function StandpointsWheel() {
             </div>
           </div>
 
-          <ul data-no-reveal className="xl:order-1 flex flex-col gap-3">
+          <ul data-no-reveal className="xl:order-1 grid auto-rows-fr gap-3">
             {valuesList.slice(0, 5).map((item, idx) => (
               <ValueRow key={item.text} item={item} idx={idx} left />
             ))}
           </ul>
-          <ul data-no-reveal className="xl:order-3 flex flex-col gap-3">
+          <ul data-no-reveal className="xl:order-3 grid auto-rows-fr gap-3">
             {valuesList.slice(5).map((item, idx) => (
               <ValueRow key={item.text} item={item} idx={idx} left={false} />
             ))}

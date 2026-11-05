@@ -61,13 +61,13 @@ export default function Home() {
       {/* Proof: achievements, campuses, testimonials, events */}
       <EventGallery />
       <AchievementsHighlights />
+      <StandpointsWheel />
+      <CoreValuesSection />
       <StudentsJourney />
 
       {/* Existing sections */}
       <OurCampuses />
       <WondersOfTheWorld />
-      <StandpointsWheel />
-      <CoreValuesSection />
       <OurPartners />
       <Faq />
       <BrandLogos />

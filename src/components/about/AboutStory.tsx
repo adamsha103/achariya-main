@@ -13,8 +13,8 @@ const KEY = "font-bold text-[#98141a]";
 
 const STATS = [
   { icon: GraduationCap, value: "25+ Years", label: "of Educational Excellence" },
-  { icon: Users, value: "14,000+", label: "Students" },
-  { icon: Presentation, value: "2,000+", label: "Educators & Professionals" },
+  { icon: Users, value: "12,000+", label: "Students" },
+  { icon: Presentation, value: "1,000+", label: "Educators & Professionals" },
 ];
 
 // Our Story block: copy, campus photo that plays the story video, and three headline figures.
@@ -44,13 +44,13 @@ export default function AboutStory() {
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
             <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
-                Achariya World Class Education <strong className={KEY}>began in 2000</strong> with one conviction: every child carries a <strong className={KEY}>unique kingdom of
+                Achariya World Class Education <strong className={KEY}>began in 1998</strong> with one conviction: every child carries a <strong className={KEY}>unique kingdom of
                 intelligences</strong>, and school should help each child discover, express and master it. That belief started with
                 a single step in Puducherry and has guided every decision we have made since.
               </p>
               <p>
                 Today, this thinking has grown into a family of colleges, schools, companies and initiatives. More than{" "}
-                <strong className={KEY}>14,000 students</strong> learn with us, supported by over <strong className={KEY}>2,000 educators and professionals</strong> who share the same
+                <strong className={KEY}>12,000 students</strong> learn with us, supported by over <strong className={KEY}>1,000 educators and professionals</strong> who share the same
                 purpose.
               </p>
             </div>
@@ -100,12 +100,12 @@ export default function AboutStory() {
                 </span>
               </button>
             </div>
-            {/* Since 2000 seal */}
+            {/* Since 1998 seal */}
             <span className="legacy-float absolute -top-1 right-0 sm:-right-2 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
               <span className="cv-spin absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]" aria-hidden="true" />
               <span className="w-[80px] h-[80px] sm:w-[94px] sm:h-[94px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-[3px] ring-[#e8b531] shadow-[0_14px_24px_-10px_rgba(20,24,58,0.8)] text-center flex flex-col items-center justify-center">
                 <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-white">Since</span>
-                <span className={`${pageSerif.className} mt-0.5 font-bold text-2xl sm:text-3xl leading-none lining-nums text-[#f0cf7a]`}>2000</span>
+                <span className={`${pageSerif.className} mt-0.5 font-bold text-2xl sm:text-3xl leading-none lining-nums text-[#f0cf7a]`}>1998</span>
               </span>
             </span>
           </div>

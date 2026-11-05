@@ -5,9 +5,9 @@ import { Landmark, UserRoundCheck, UsersRound } from "lucide-react";
 import { CountUp } from "../home/AchariyaInNumbers";
 
 const STATS = [
-  { icon: Landmark, end: 46, suffix: "", label: "Institutions" },
-  { icon: UsersRound, end: 14000, suffix: "+", label: "Students" },
-  { icon: UserRoundCheck, end: 2000, suffix: "+", label: "Educators & Professionals" },
+  { icon: Landmark, end: 43, suffix: "", label: "Institutions" },
+  { icon: UsersRound, end: 12000, suffix: "+", label: "Students" },
+  { icon: UserRoundCheck, end: 1000, suffix: "+", label: "Educators & Professionals" },
 ];
 
 // Counters animate the first time they scroll into view.

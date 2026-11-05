@@ -12,12 +12,12 @@ const PHILOSOPHY = [
 
 // TODO: replace the 2005, 2010 and 2020 text with confirmed milestones from Achariya.
 const TIMELINE = [
-  { when: "2000", icon: Flag, text: "Dr. Arawindhan begins building a future-ready, value-driven education ecosystem." },
+  { when: "1998", icon: Flag, text: "Dr. Arawindhan begins building a future-ready, value-driven education ecosystem." },
   { when: "2005", icon: Sprout, text: "Early years spent building strong foundations in academics and values." },
   { when: "2010", icon: Landmark, text: "Achariya grows as a network of schools and institutions." },
   { when: "2015", icon: HandHeart, text: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },
   { when: "2020", icon: Users, text: "A continued focus on multiple intelligences, well-being and joyful learning." },
-  { when: "Today", icon: Sparkles, text: "46 institutions and over 14,000 students, supported by more than 2,000 educators and professionals." },
+  { when: "Today", icon: Sparkles, text: "43 institutions and over 12,000 students, supported by more than 1,000 educators and professionals." },
 ];
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
