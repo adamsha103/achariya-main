@@ -396,6 +396,36 @@ h6 {
   }
 }
 
+/* Header Admission button: maroon wipes across the gold on hover */
+.adm-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s ease, box-shadow 0.35s ease;
+}
+.adm-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #b3262c 0%, #98141a 55%, #7a0f14 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .adm-btn:hover {
+    color: #ffffff;
+    box-shadow: 0 12px 22px -10px rgba(120, 0, 8, 0.8);
+  }
+  .adm-btn:hover::before {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-btn, .adm-btn::before { transition: none; }
+}
+
 /* Founder page Awards: plaques whose corner brackets grow into a frame; a glow breathes behind each medal and the laurels open on hover */
 .aw-plaque {
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease, border-color 0.5s ease;
