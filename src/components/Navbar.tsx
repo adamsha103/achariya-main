@@ -410,14 +410,14 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Admission button (yellow pill) */}
+            {/* Admission button: maroon pill with a gold edge; gold wipes across it on hover */}
             <div className="hidden xl:flex items-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 whitespace-nowrap bg-brand-gold hover:bg-[#ffe135] text-slate-900 font-bold text-xs xl:text-sm px-4 xl:px-6 py-3 rounded-full shadow-md shadow-amber-500/30 transition-all duration-200 hover:-translate-y-0.5"
+                className="ll-cta group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] text-white font-bold text-sm px-6 py-3 shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]"
               >
                 Admission
-                <ArrowRight size={15} className="stroke-[2.5]" />
+                <ArrowRight size={15} className="stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
 
