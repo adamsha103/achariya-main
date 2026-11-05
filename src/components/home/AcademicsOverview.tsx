@@ -14,35 +14,13 @@ import {
   Settings,
   ConciergeBell,
 } from "lucide-react";
+import { SideSparks } from "@/components/about/SideAnimation";
+import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 
 const BOARDS = [
-  {
-    icon: BookOpen,
-    name: "CBSE",
-    desc: "National curriculum with consistent board-exam toppers.",
-    card: "bg-[linear-gradient(140deg,#fffbea,#fff3c9)] border-amber-100",
-    tile: "bg-brand-gold text-[#14183a]",
-    line: "bg-brand-gold",
-    ghost: "text-amber-300/60",
-  },
-  {
-    icon: Box,
-    name: "ICSE",
-    desc: "Broad, language-rich curriculum with in-depth subjects.",
-    card: "bg-[linear-gradient(140deg,#f4f6ff,#e3e8ff)] border-indigo-100",
-    tile: "bg-indigo-200 text-indigo-700",
-    line: "bg-indigo-400",
-    ghost: "text-indigo-300/60",
-  },
-  {
-    icon: Landmark,
-    name: "State Board",
-    desc: "Tamil Nadu & Puducherry syllabus, taught the Achariya way.",
-    card: "bg-[linear-gradient(140deg,#fff5f5,#ffe1e1)] border-rose-100",
-    tile: "bg-rose-200 text-brand-red",
-    line: "bg-brand-red",
-    ghost: "text-rose-300/60",
-  },
+  { icon: BookOpen, name: "CBSE", desc: "National curriculum with consistent board-exam toppers." },
+  { icon: Box, name: "ICSE", desc: "Broad, language-rich curriculum with in-depth subjects." },
+  { icon: Landmark, name: "State Board", desc: "Tamil Nadu & Puducherry syllabus, taught the Achariya way." },
 ];
 
 const STREAMS = [
@@ -145,13 +123,11 @@ export default function AcademicsOverview() {
             understand each learner, then teach to how they think.
           </p>
 
-          <ul className="mt-6 divide-y divide-slate-200/80 max-w-xl">
+          <ul className="mt-6 divide-y divide-[#e6cf9a]/70 max-w-xl">
             {APPROACH.map((a) => (
-              <li key={a.text} className="flex items-center gap-4 py-3">
-                <span className="w-10 h-10 shrink-0 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center">
-                  <a.icon size={19} />
-                </span>
-                <span className="text-sm sm:text-[15px] text-[#14183a]">{a.text}</span>
+              <li key={a.text} className="ll-lift group flex items-center gap-4 py-3">
+                <Medal icon={a.icon} className="w-11 h-11" iconSize={19} />
+                <span className="text-sm sm:text-[15px] font-medium text-[#14183a] transition-transform duration-300 group-hover:translate-x-1">{a.text}</span>
               </li>
             ))}
           </ul>
@@ -159,13 +135,13 @@ export default function AcademicsOverview() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/academics/curriculam"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
+              className="ll-cta group inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] text-white font-bold text-sm px-7 py-3.5 shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]"
             >
-              Our Curriculum <ArrowRight size={16} />
+              Our Curriculum <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/academics/methods-and-learning-styles"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-brand-red/60 text-[#14183a] hover:bg-rose-50 font-bold text-sm px-6 py-3 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-[#c9962c] bg-white text-[#14183a] hover:bg-[#fdf4e1] font-bold text-sm px-6 py-3 transition-colors"
             >
               <PlayCircle size={18} className="text-brand-red" /> Our Methodology
             </Link>
@@ -175,29 +151,36 @@ export default function AcademicsOverview() {
         {/* Boards + college streams */}
         <div className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {BOARDS.map((b) => (
+            {BOARDS.map((b, i) => (
               <div
                 key={b.name}
-                className={`group relative overflow-hidden rounded-2xl border p-5 shadow-[0_12px_30px_-18px_rgba(20,24,58,0.3)] transition-all duration-300 hover:-translate-y-1 ${b.card}`}
+                className={`ll-card group rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
-                <b.icon className={`absolute -bottom-4 -right-4 w-16 h-16 opacity-60 ${b.ghost}`} strokeWidth={1.3} aria-hidden="true" />
-                <span className={`relative w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:-rotate-6 ${b.tile}`}>
-                  <b.icon size={24} />
-                </span>
-                <h3 className="relative mt-4 font-heading font-black text-2xl text-[#14183a]">{b.name}</h3>
-                <span className={`relative mt-2 block h-[3px] w-8 rounded-full ${b.line}`} />
-                <p className="relative mt-3 text-sm text-slate-700 leading-relaxed">{b.desc}</p>
+                <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] p-5 ${IVORY}`}>
+                  <b.icon className="absolute -bottom-4 -right-4 w-20 h-20 text-[#d4a437]/20" strokeWidth={1.2} aria-hidden="true" />
+                  <span
+                    className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent"
+                    style={{ animationDelay: `${i * 1.4 + 1}s` }}
+                    aria-hidden="true"
+                  />
+                  <Medal icon={b.icon} className="relative w-14 h-14" iconSize={25} />
+                  <h3 className="relative mt-4 font-heading font-black text-2xl text-[#14183a]">{b.name}</h3>
+                  <span className="relative mt-2 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                  <p className="relative mt-3 text-sm text-slate-600 leading-relaxed">{b.desc}</p>
+                </div>
               </div>
             ))}
           </div>
 
           {/* College streams card */}
-          <div className="relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_88%_85%,#8a1218_0%,rgba(138,18,24,0)_52%),linear-gradient(120deg,#1f2558_0%,#14183a_70%)] text-white ring-1 ring-white/5 shadow-[0_28px_54px_-24px_rgba(20,24,58,0.85)]">
+          <div className="relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_88%_85%,#8a1218_0%,rgba(138,18,24,0)_52%),linear-gradient(120deg,#1f2558_0%,#14183a_70%)] text-white ring-[1.5px] ring-[#e3b64a]/70 shadow-[0_28px_54px_-24px_rgba(20,24,58,0.85)]">
+            {/* Gold sparks rising behind the content */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-[63%] overflow-hidden" aria-hidden="true">
+              <SideSparks rise={340} stars={false} />
+            </div>
             <div className="relative z-10 p-5 sm:p-7 md:pr-[39%]">
               <div className="flex items-center gap-4">
-                <span className="w-14 h-14 shrink-0 rounded-2xl bg-[linear-gradient(140deg,#fbe36a_0%,#e0b02c_55%,#b98310_100%)] text-[#14183a] flex items-center justify-center shadow-lg shadow-black/30">
-                  <GraduationCap size={30} strokeWidth={1.8} />
-                </span>
+                <Medal icon={GraduationCap} className="w-14 h-14" iconSize={28} />
                 <div>
                   <h3 className="font-heading font-black text-2xl sm:text-3xl">
                     College <span className="text-brand-gold">Streams</span>
@@ -207,20 +190,23 @@ export default function AcademicsOverview() {
               </div>
               <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
                 {STREAMS.map((s) => (
-                  <div key={s.name} className="group rounded-2xl bg-white text-[#14183a] px-1.5 sm:px-2 pt-3.5 pb-3 flex flex-col items-center text-center shadow-[0_12px_22px_-12px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1">
-                    <span className="w-11 h-11 rounded-full bg-[#fdf3d6] text-brand-red flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                      <s.icon size={22} strokeWidth={1.8} />
-                    </span>
-                    <span className="mt-2 min-h-[2.2em] flex items-center font-heading font-black text-xs sm:text-sm leading-tight">{s.name}</span>
-                    <span className="mt-1.5 h-[3px] w-7 rounded-full bg-brand-gold" aria-hidden="true" />
+                  <div key={s.name} className={`ll-lift group rounded-2xl p-[1.5px] shadow-[0_12px_22px_-12px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1 ${GOLD_BORDER}`}>
+                    <div className={`h-full rounded-[calc(1rem-1.5px)] text-[#14183a] px-1.5 sm:px-2 pt-3.5 pb-3 flex flex-col items-center text-center ${IVORY}`}>
+                      <Medal icon={s.icon} className="w-11 h-11" iconSize={20} />
+                      <span className="mt-2 min-h-[2.2em] flex items-center font-heading font-black text-xs sm:text-sm leading-tight">{s.name}</span>
+                      <span className="mt-1.5 h-[2px] w-7 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-12" aria-hidden="true" />
+                    </div>
                   </div>
                 ))}
               </div>
               <Link
                 href="/academics/higher-education"
-                className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(140deg,#fbe36a_0%,#f4c430_100%)] text-[#14183a] font-bold text-sm sm:text-base px-7 py-3.5 shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5"
+                className="group relative overflow-hidden mt-5 inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] font-bold text-sm sm:text-base px-7 py-3.5 shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5"
               >
-                Explore the Colleges <ArrowRight size={17} />
+                <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" aria-hidden="true" />
+                <span className="relative inline-flex items-center gap-2.5">
+                  Explore the Colleges <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
               </Link>
             </div>
             {/* Student on the right (tablet and up), framed by a curved edge and a gold ribbon */}

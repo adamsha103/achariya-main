@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import founderPhoto from "@/assets/images/md/MD.webp";
 import LeadershipStats from "./LeadershipStats";
-import LegacySections from "./LegacySections";
+import { LeadershipPhilosophy } from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
 import PageHero from "./PageHero";
 import SideAnimation, { SideSparks } from "./SideAnimation";
@@ -294,12 +294,12 @@ export default function FounderProfile() {
         </div>
       </section>
 
-      <LegacySections />
+      <LeadershipPhilosophy />
     </>
   );
 }
 
-// Closing call to action, shown after the Chief Mentor's message.
+// Closing call to action, shown after the profile.
 export function FounderCTA() {
   return (
     <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7d1015_100%)] text-white py-12 sm:py-16">

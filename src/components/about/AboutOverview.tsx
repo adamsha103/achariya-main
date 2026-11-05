@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import AboutStory from "@/components/about/AboutStory";
 import AchievementStats from "@/components/about/AchievementStats";
+import { LegacyTimeline } from "@/components/about/LegacySections";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import ctaPhoto from "@/assets/images/campus/AASC-Build.webp";
@@ -541,6 +542,11 @@ export default function AboutOverview() {
           </ol>
         </div>
       </section>
+
+      {/* A Legacy in Action */}
+      <div className={`founder-page ${pageSerif.variable}`}>
+        <LegacyTimeline />
+      </div>
 
       {/* Programmes and initiatives */}
       <section id="programmes" className="relative overflow-hidden py-12 sm:py-16 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#6d0d12_100%)] scroll-mt-28">

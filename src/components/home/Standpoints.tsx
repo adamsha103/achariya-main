@@ -30,6 +30,14 @@ const valuesList = [
   { text: "I CAN to ICON transformation", icon: GraduationCap, color: "#F6E600" }
 ];
 
+// Seats on the giant wheel, placed on its rim
+const WHEEL_LEAVES = [
+  { src: "/images/values/wow-leaf-happiness.webp", width: 288, height: 260, left: "29%", top: "29%", alt: "WOW Schooling exploring Happiness Index" },
+  { src: "/images/values/wow-leaf-intelligence.webp", width: 292, height: 261, left: "71%", top: "29%", alt: "WOW Schooling focusing on Multiple Intelligence" },
+  { src: "/images/values/wow-leaf-skills.webp", width: 296, height: 249, left: "71%", top: "71%", alt: "WOW Schooling nurturing 21st Century Skills" },
+  { src: "/images/values/wow-leaf-leader.webp", width: 299, height: 249, left: "29%", top: "71%", alt: "WOW Schooling based on Leader in Me practices" },
+];
+
 // One value: on wide screens the left column is mirrored, so every icon and gold connector faces the picture
 function ValueRow({ item, idx, left }: { item: (typeof valuesList)[number]; idx: number; left: boolean }) {
   const IconComponent = item.icon;
@@ -106,19 +114,30 @@ export default function StandpointsWheel() {
 
         {/* Five values on each side of the picture; below 1280px the picture comes first */}
         <div ref={listRef} className={`val-grid mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 items-stretch ${rows}`}>
-          {/* WOW Schooling artwork: the four leaves and the centre circle share one square canvas */}
+          {/* WOW Schooling giant wheel: the leaves ride round the still centre circle and stay upright, so their text can always be read */}
           <div className="sm:col-span-2 xl:col-span-1 xl:order-2 self-center">
             <div className="relative w-full max-w-[520px] lg:max-w-[400px] xl:max-w-[480px] mx-auto aspect-square">
               <span className="cv-spin pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]/70" aria-hidden="true" />
               <span className="val-shadow pointer-events-none absolute left-[26%] right-[26%] top-[82%] h-[4%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(20,24,58,0.28),transparent)]" aria-hidden="true" />
               <div className="val-float wow-spin absolute inset-[4%]">
-                <Image
-                  src="/images/values/wow-four-leaves.webp"
-                  alt="WOW Schooling: Happiness Index, Multiple Intelligence, Leader in Me and 21st Century Skills, around Excellence Through Elite Expressions"
-                  fill
-                  sizes="(min-width: 640px) 560px, 100vw"
-                  className="wow-leaves object-contain"
-                />
+                <div className="wow-wheel absolute inset-0">
+                  {/* Rim and spokes */}
+                  <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <circle cx="50" cy="50" r="29.700" stroke="#d4a437" strokeWidth="0.500" />
+                    <path d="M29 29L71 71M71 29L29 71" stroke="#d4a437" strokeWidth="0.500" />
+                  </svg>
+                  {WHEEL_LEAVES.map((leaf) => (
+                    <div
+                      key={leaf.src}
+                      className="absolute w-[35%] -translate-x-1/2 -translate-y-1/2"
+                      style={{ left: leaf.left, top: leaf.top }}
+                    >
+                      <div className="wow-seat">
+                        <Image src={leaf.src} alt={leaf.alt} width={leaf.width} height={leaf.height} sizes="(min-width: 640px) 210px, 40vw" className="w-full h-auto" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
                 {/* Gold rings pulsing out from behind the centre circle */}
                 {[0, 1.3].map((delay) => (
                   <span key={delay} className="val-pulse pointer-events-none absolute left-[37.5%] top-[37.5%] w-1/4 h-1/4 rounded-full border-2 border-[#e8b531]" style={{ animationDelay: `${delay}s` }} aria-hidden="true" />

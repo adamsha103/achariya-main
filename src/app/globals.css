@@ -259,9 +259,163 @@ h6 {
   50% { transform: scale(1.35); box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.06); }
 }
 
+/* Live & Learn and Academics cards: gold light runs round the border and any photo slowly zooms on hover */
+@property --ll-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.ll-card {
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+}
+.ll-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--ll-angle), #e6cf9a 0 40%, #fff0a8 55%, #fad000 65%, #b57f12 78%, #e6cf9a 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.ll-photo img {
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ll-tint {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.ll-badge, .ll-icon {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+/* Gold wipes across the maroon button */
+.ll-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s ease;
+}
+.ll-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #fff0a8 0%, #e8b531 55%, #c58e1c 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* A band of light crosses each photo in turn */
+.ll-shine {
+  transform: translateX(-160%) skewX(-20deg);
+  animation: llShine 10s ease-in-out infinite;
+}
+@keyframes llShine {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  14%, 100% { transform: translateX(420%) skewX(-20deg); }
+}
+@keyframes llShineHover {
+  from { transform: translateX(-160%) skewX(-20deg); }
+  to { transform: translateX(420%) skewX(-20deg); }
+}
+@keyframes llBorder {
+  to { --ll-angle: 360deg; }
+}
+.ll-card:focus-visible {
+  transform: translateY(-10px);
+}
+.ll-card:focus-visible::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .ll-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 56px -24px rgba(120, 0, 8, 0.55), 0 14px 34px -18px rgba(201, 150, 44, 0.65);
+  }
+  .ll-card:hover::before {
+    opacity: 1;
+    animation: llBorder 3s linear infinite;
+  }
+  .ll-card:hover .ll-photo img {
+    transform: scale(1.1);
+  }
+  .ll-card:hover .ll-tint {
+    opacity: 1;
+  }
+  .ll-card:hover .ll-shine {
+    animation: llShineHover 0.9s ease-out both;
+  }
+  .ll-card:hover .ll-badge {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px -8px rgba(201, 150, 44, 0.9);
+  }
+  .ll-card:hover .ll-icon,
+  .ll-lift:hover .ll-icon {
+    transform: rotate(-8deg) scale(1.14);
+  }
+  .ll-card:hover .ll-cta,
+  .ll-cta:hover {
+    color: #14183a;
+  }
+  .ll-card:hover .ll-cta::before,
+  .ll-cta:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Stage cards entrance, run by ScrollReveal: the photo unveils, then the bar sweeps and the badge pops */
+.reveal-wait .ll-photo {
+  clip-path: inset(0 0 100% 0);
+}
+.reveal-wait .ll-bar {
+  transform: scaleX(0);
+}
+.reveal-wait .ll-badge {
+  transform: scale(0);
+}
+.reveal-in .ll-photo {
+  animation: llPhotoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms) both;
+}
+.reveal-in .ll-photo img {
+  animation: llPhotoZoom 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms) both;
+}
+.reveal-in .ll-bar {
+  transform-origin: left;
+  animation: llBarIn 0.6s ease-out calc(var(--reveal-delay, 0ms) + 500ms) both;
+}
+.reveal-in .ll-badge {
+  animation: llBadgeIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 700ms) both;
+}
+@keyframes llPhotoIn {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes llPhotoZoom {
+  from { transform: scale(1.2); }
+  to { transform: scale(1); }
+}
+@keyframes llBarIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes llBadgeIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ll-trail, .ll-plane-group, .ll-spark, .ll-cap, .ll-line, .ll-step, .ll-dot {
+  .ll-trail, .ll-plane-group, .ll-spark, .ll-cap, .ll-line, .ll-step, .ll-dot,
+  .ll-shine, .ll-card:hover::before, .ll-card:hover .ll-shine {
     animation: none;
+  }
+  .ll-card, .ll-photo img, .ll-badge, .ll-icon, .ll-cta, .ll-cta::before {
+    transition: none;
   }
 }
 
@@ -822,6 +976,21 @@ h6 {
 @keyframes valPulse {
   0% { transform: scale(1); opacity: 0.9; }
   100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Achariya Values: a giant wheel. Each leaf turns back as fast as the wheel turns, so it stays upright; hovering stops the ride */
+.wow-wheel {
+  animation: llSpin 30s linear infinite;
+}
+.wow-seat {
+  animation: llSpin 30s linear infinite reverse;
+}
+.wow-spin:hover .wow-wheel,
+.wow-spin:hover .wow-seat {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wow-wheel, .wow-seat { animation: none; }
 }
 
 /* Achariya Core Values: wheel pauses for the hovered value, the ring's colours turn and glow, and circles fly out once */

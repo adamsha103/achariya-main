@@ -41,7 +41,8 @@ function Heading({ first, accent, sub, dark = false }: { first: string; accent: 
   );
 }
 
-export default function LegacySections() {
+// Founder page
+export function LeadershipPhilosophy() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Leadership philosophy */}
@@ -76,8 +77,15 @@ export default function LegacySections() {
           </div>
         </div>
       </section>
+    </MotionConfig>
+  );
+}
 
-      {/* Legacy timeline: vertical on phones and tablets; from 1280px a winding gold road with cards alternating above and below it */}
+// About page. Needs .founder-page and pageSerif.variable around it for the serif headings and years.
+export function LegacyTimeline() {
+  return (
+    <MotionConfig reducedMotion="user">
+      {/* Vertical on phones and tablets; from 1280px a winding gold road with cards alternating above and below it */}
       <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />

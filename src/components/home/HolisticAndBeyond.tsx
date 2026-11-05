@@ -1,37 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Sprout, PersonStanding, Leaf, ArrowRight, ChevronRight, Footprints, Palette, Users, CalendarDays } from "lucide-react";
+import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 
 const HOLISTIC = [
   {
     icon: Heart,
     motion: "hol-heart",
-    tone: "bg-rose-100 text-brand-red",
     title: "Values",
     desc: "Gratitude, respect and compassion, taught through daily practice and stories.",
   },
   {
     icon: Sprout,
     motion: "hol-grow",
-    tone: "bg-lime-100 text-green-600",
     title: "Life Skills",
     desc: "Leadership, teamwork and practical skills, from community service to public speaking.",
   },
   {
     icon: PersonStanding,
     motion: "hol-stretch",
-    tone: "bg-indigo-100 text-indigo-600",
     title: "Wellbeing",
     desc: "Meditation, yoga and mindfulness for a calm, focused and resilient mind.",
   },
 ];
 
+const MAROON_BAND = "from-[#98141a]/95 to-[#6d0d12]/95";
+const NAVY_BAND = "from-[#27306f]/95 to-[#14183a]/95";
+
 const BEYOND = [
-  { img: "/images/beyond/sports.webp", icon: Footprints, label: "Sports", href: "/beyond-academics/sports", band: "from-[#98141a]/95 to-[#7a0f14]/95" },
-  { img: "/images/beyond/arts.webp", icon: Palette, label: "Arts", href: "/beyond-academics/five-arts", band: "from-[#e08a00]/95 to-[#c26a00]/95" },
-  { img: "/images/beyond/clubs.webp", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: "from-[#7c3aed]/95 to-[#5b21b6]/95" },
-  { img: "/images/beyond/events.webp", icon: CalendarDays, label: "Events", href: "/beyond-academics/celebration", band: "from-[#3b4fd8]/95 to-[#2a3aa8]/95" },
+  { img: "/images/beyond/sports.webp", icon: Footprints, label: "Sports", href: "/beyond-academics/sports", band: MAROON_BAND },
+  { img: "/images/beyond/arts.webp", icon: Palette, label: "Arts", href: "/beyond-academics/five-arts", band: NAVY_BAND },
+  { img: "/images/beyond/clubs.webp", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: NAVY_BAND },
+  { img: "/images/beyond/events.webp", icon: CalendarDays, label: "Events", href: "/beyond-academics/celebration", band: MAROON_BAND },
 ];
+
+const GOLD_ARROW = "shrink-0 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:translate-x-1";
 
 function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: string; accent: string; sub: string }) {
   return (
@@ -67,57 +70,70 @@ export default function HolisticAndBeyond() {
         <div className="xl:pr-12">
           <SectionHeading tag="Mind, body & character" plain="Holistic" accent="Education" sub="We grow the whole child, not just the marks." />
           <div className="mt-7 space-y-4">
-            {HOLISTIC.map((h) => (
+            {HOLISTIC.map((h, i) => (
               <Link
                 key={h.title}
                 href="/why-achariya"
-                className="group flex items-center gap-4 rounded-2xl bg-white border border-slate-100 p-4 sm:p-5 shadow-[0_12px_32px_-18px_rgba(120,0,8,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red/25"
+                className={`ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
-                <span className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl flex items-center justify-center ${h.tone}`}>
-                  <h.icon size={28} className={h.motion} />
-                </span>
-                <span className="flex-1">
-                  <span className="block font-heading font-black text-[#14183a] text-xl">{h.title}</span>
-                  <span className="mt-1 block text-sm text-slate-600 leading-relaxed">{h.desc}</span>
-                </span>
-                <span className="w-8 h-8 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center transition-transform group-hover:translate-x-1">
-                  <ChevronRight size={18} />
+                <span className={`relative flex items-center gap-4 overflow-hidden rounded-[calc(1rem-1.5px)] p-4 sm:p-5 ${IVORY}`}>
+                  <span
+                    className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent"
+                    style={{ animationDelay: `${i * 1.4}s` }}
+                    aria-hidden="true"
+                  />
+                  <Medal icon={h.icon} className="relative w-14 h-14 sm:w-16 sm:h-16" iconSize={26} iconClassName={h.motion} />
+                  <span className="relative flex-1">
+                    <span className="block font-heading font-black text-[#14183a] text-xl">{h.title}</span>
+                    <span className="mt-1 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                    <span className="mt-1.5 block text-sm text-slate-600 leading-relaxed">{h.desc}</span>
+                  </span>
+                  <span className={`relative w-8 h-8 ${GOLD_ARROW}`}>
+                    <ChevronRight size={18} />
+                  </span>
                 </span>
               </Link>
             ))}
           </div>
-          <p className="mt-6 mx-auto w-fit flex items-center gap-2 rounded-full bg-emerald-50 px-5 py-2 text-sm text-[#14183a]">
-            <Leaf size={18} className="text-emerald-600" />
+          <p className="mt-6 mx-auto w-fit flex items-center gap-2 rounded-full bg-[#fffaf1] ring-1 ring-[#e6cf9a] px-5 py-2 text-sm font-medium text-[#14183a] shadow-[0_10px_20px_-14px_rgba(120,80,0,0.7)]">
+            <Leaf size={18} className="text-[#b57f12]" />
             Practised daily, from pre-primary to Grade 12.
           </p>
         </div>
 
         {/* Beyond Academics */}
-        <div className="xl:pl-12 xl:border-l border-slate-200">
+        <div className="xl:pl-12 xl:border-l border-[#e6cf9a]">
           <SectionHeading tag="Sports, arts, clubs & events" plain="Beyond" accent="Academics" sub="Every child finds something they love outside the classroom." />
           <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4">
-            {BEYOND.map((b) => (
+            {BEYOND.map((b, i) => (
               <Link
                 key={b.label}
                 href={b.href}
-                className="group relative block rounded-2xl overflow-hidden shadow-[0_12px_30px_-16px_rgba(120,0,8,0.4)] transition-transform duration-300 hover:-translate-y-1"
+                className={`ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
-                <span className="relative block aspect-[4/3] sm:aspect-[266/150] overflow-hidden">
-                  <Image
-                    src={b.img}
-                    alt={b.label}
-                    fill
-                    sizes="(min-width: 1280px) 22vw, 50vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </span>
-                {/* Coloured label band over the bottom of the photo */}
-                <span className={`absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-r ${b.band} px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-white`}>
-                  <span className="flex items-center gap-1.5 sm:gap-2 font-heading font-black text-sm sm:text-lg">
-                    <b.icon size={20} /> {b.label}
+                <span className="relative block overflow-hidden rounded-[calc(1rem-1.5px)]">
+                  <span className="ll-photo relative block aspect-[4/3] sm:aspect-[266/150] overflow-hidden">
+                    <Image
+                      src={b.img}
+                      alt={b.label}
+                      fill
+                      sizes="(min-width: 1280px) 22vw, 50vw"
+                      className="object-cover object-top"
+                    />
+                    <span
+                      className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+                      style={{ animationDelay: `${i * 1.4}s` }}
+                      aria-hidden="true"
+                    />
                   </span>
-                  <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white text-[#14183a] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                    <ChevronRight size={16} />
+                  {/* Maroon or navy label band with a gold edge, over the bottom of the photo */}
+                  <span className={`absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 border-t border-[#e3b64a] bg-gradient-to-r ${b.band} px-2.5 sm:px-4 py-1.5 sm:py-2.5 text-white`}>
+                    <span className="flex items-center gap-1.5 sm:gap-2 font-heading font-black text-sm sm:text-lg">
+                      <b.icon size={20} className="text-[#f0cf7a]" /> {b.label}
+                    </span>
+                    <span className={`w-6 h-6 sm:w-7 sm:h-7 ${GOLD_ARROW}`}>
+                      <ChevronRight size={16} />
+                    </span>
                   </span>
                 </span>
               </Link>
@@ -126,15 +142,15 @@ export default function HolisticAndBeyond() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/beyond-academics/sports"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
+              className="ll-cta group inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] text-white font-bold text-sm px-7 py-3.5 shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]"
             >
-              Explore Sports <ArrowRight size={16} />
+              Explore Sports <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/beyond-academics/celebration"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-brand-red/60 text-brand-red hover:bg-rose-50 font-bold text-sm px-6 py-3 transition-colors"
+              className="group inline-flex items-center gap-2 rounded-full border-2 border-[#c9962c] bg-white text-[#14183a] hover:bg-[#fdf4e1] font-bold text-sm px-6 py-3 transition-colors"
             >
-              Explore Celebrations <ArrowRight size={16} />
+              Explore Celebrations <ArrowRight size={16} className="text-brand-red transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
