@@ -62,7 +62,7 @@ const REASONS = [
 
 export default function WhyAchariyaReasons() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-24 sm:pt-6 sm:pb-32 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
       {/* Faint gold contour lines */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">
@@ -93,7 +93,7 @@ export default function WhyAchariyaReasons() {
             </linearGradient>
           </defs>
           <path d="M40 4.500A252 218 0 0 1 291 222" stroke="#fad000" strokeWidth="3" />
-          <path d="M0 402C90 412 190 390 262 322C206 424 96 456 0 486Z" fill="url(#why-sweep)" />
+          <path d="M0 402C90 412 190 390 262 322C226 410 170 438 0 438Z" fill="url(#why-sweep)" />
         </svg>
       </div>
 
@@ -213,19 +213,6 @@ export default function WhyAchariyaReasons() {
           <span className="hidden sm:block h-[3px] w-24 rounded-full bg-gradient-to-l from-transparent to-brand-gold" aria-hidden="true" />
         </div>
       </div>
-
-      {/* Dark red wave with a gold edge, rising on the right */}
-      <svg className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-16 sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="why-wave-gold" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#c9971c" />
-            <stop offset="0.5" stopColor="#fad000" />
-            <stop offset="1" stopColor="#e0a020" />
-          </linearGradient>
-        </defs>
-        <path d="M0 74C340 112 860 118 1440 8V120H0Z" fill="url(#why-wave-gold)" />
-        <path d="M0 84C340 118 860 124 1440 40V120H0Z" fill="#7a0f14" />
-      </svg>
     </section>
   );
 }

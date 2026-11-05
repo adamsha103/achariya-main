@@ -8,6 +8,81 @@ import collegePin from "@/assets/images/clg-pin.svg";
 
 const AchariyaMap = dynamic(() => import("@/components/contact/AchariyaMap"), { ssr: false });
 
+const SIDE_STARS = [
+  { x: 44, y: 62, delay: "0s" },
+  { x: 198, y: 50, delay: "0.7s" },
+  { x: 212, y: 160, delay: "1.4s" },
+  { x: 26, y: 168, delay: "2.1s" },
+];
+
+// Dashed ring, orbiting dots and twinkling stars shared by both side animations
+function SideRing() {
+  return (
+    <>
+      <circle cx="120" cy="120" r="104" stroke="#e3b64a" strokeWidth="1.5" strokeDasharray="3 8" strokeLinecap="round" opacity="0.7" />
+      <g className="why-orbit">
+        <circle cx="16" cy="120" r="6" fill="var(--color-brand-red)" />
+        <circle cx="224" cy="120" r="5" fill="#14183a" />
+      </g>
+      {SIDE_STARS.map((s) => (
+        <g key={s.x} transform={`translate(${s.x} ${s.y})`}>
+          <path className="why-star" style={{ animationDelay: s.delay }} d="M0-9Q0 0 9 0 0 0 0 9 0 0-9 0 0 0 0-9Z" fill="#fad000" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+// Enquiry form filling itself in: a pencil writes each line, then a tick appears
+function FormArt({ className }: { className: string }) {
+  return (
+    <svg className={`${className} h-auto overflow-visible`} viewBox="0 0 240 250" fill="none">
+      <SideRing />
+      <ellipse cx="120" cy="222" rx="66" ry="7" fill="#e3b64a" opacity="0.3" />
+      <rect x="62" y="44" width="116" height="170" rx="12" fill="#fffdf8" stroke="#c9971c" strokeWidth="2.5" />
+      <path d="M63 56A11 11 0 0 1 74 45H166A11 11 0 0 1 177 56V70H63Z" fill="#14183a" />
+      <rect x="94" y="32" width="52" height="22" rx="7" fill="#e3a91f" stroke="#c9971c" strokeWidth="1.5" />
+      {[84, 108, 132].map((y, i) => (
+        <g key={y}>
+          <rect x="78" y={y} width="84" height="8" rx="4" fill="#f1e9d8" />
+          <rect className={`conn-line-${i + 1}`} x="78" y={y} width="84" height="8" rx="4" fill="var(--color-brand-red)" />
+        </g>
+      ))}
+      <g className="conn-tick">
+        <circle cx="120" cy="178" r="17" fill="#2f9e2f" />
+        <path d="M112 178L118 184 129 172" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <g className="conn-pencil">
+        <g transform="rotate(40)">
+          <rect x="-4.500" y="-46" width="9" height="8" rx="2" fill="var(--color-brand-red)" />
+          <rect x="-4.500" y="-38" width="9" height="26" fill="#fad000" stroke="#c9971c" strokeWidth="1" />
+          <path d="M-4.500 -12H4.500L0 0Z" fill="#14183a" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+// Location pin bouncing over a small map, with rings spreading from the spot
+function PinArt({ className }: { className: string }) {
+  return (
+    <svg className={`${className} h-auto overflow-visible`} viewBox="0 0 240 250" fill="none">
+      <SideRing />
+      <path d="M120 156L200 192 120 228 40 192Z" fill="#fff8ef" stroke="#c9971c" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M72 178L152 214M152 170L88 206M104 164L168 192" stroke="#e8dcc6" strokeWidth="2.5" strokeLinecap="round" />
+      <ellipse className="conn-ring" cx="120" cy="192" rx="30" ry="13" stroke="var(--color-brand-red)" strokeWidth="2" />
+      <ellipse className="conn-ring" style={{ animationDelay: "1.2s" }} cx="120" cy="192" rx="30" ry="13" stroke="var(--color-brand-red)" strokeWidth="2" />
+      <ellipse className="conn-pin-shadow" cx="120" cy="192" rx="13" ry="5" fill="#14183a" opacity="0.35" />
+      <g className="conn-pin">
+        <path d="M120 190C120 190 82 142 82 112A38 38 0 1 1 158 112C158 142 120 190 120 190Z" fill="var(--color-brand-red)" stroke="#7a0f14" strokeWidth="1.5" />
+        <circle cx="120" cy="112" r="23" fill="#fff" stroke="#fad000" strokeWidth="3" />
+        <path d="M110 112V120C110 124 130 124 130 120V112Z" fill="#232a5c" />
+        <path d="M120 100L137 109 120 118 103 109Z" fill="#14183a" />
+      </g>
+    </svg>
+  );
+}
+
 // Home-page enquiry section: form and map share one card, short enough to fit a desktop screen.
 export default function ConnectSection() {
   return (
@@ -15,7 +90,23 @@ export default function ConnectSection() {
       id="contact"
       className="relative overflow-hidden pt-5 lg:pt-6 pb-20 lg:pb-28 bg-white scroll-mt-[136px]"
     >
+      {/* Side animations in the page margins (wide screens): form on the left, location pin on the right */}
+      <div className="hidden min-[1700px]:flex pointer-events-none absolute left-16 top-[30%] w-[calc(50%-704px)] justify-center" aria-hidden="true">
+        <FormArt className="w-[90%] max-w-[220px]" />
+      </div>
+      <div className="hidden min-[1700px]:flex pointer-events-none absolute right-16 top-[30%] w-[calc(50%-704px)] justify-center" aria-hidden="true">
+        <PinArt className="w-[90%] max-w-[220px]" />
+      </div>
+
       <div className="relative site-container">
+        {/* The same animations beside the heading on laptops, where the margins are too narrow */}
+        <div className="hidden xl:max-[1699px]:block pointer-events-none absolute left-0 top-0" aria-hidden="true">
+          <FormArt className="w-[100px]" />
+        </div>
+        <div className="hidden xl:max-[1699px]:block pointer-events-none absolute right-0 top-0" aria-hidden="true">
+          <PinArt className="w-[100px]" />
+        </div>
+
         {/* Heading */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">

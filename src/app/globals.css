@@ -485,6 +485,79 @@ h6 {
 }
 
 /* Why Achariya: small animation to the right of the cards */
+/* Connect with Achariya: enquiry form filling in and a bouncing location pin */
+.conn-pin { animation: connPin 2.4s ease-in-out infinite; }
+.conn-pin-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: connPinShadow 2.4s ease-in-out infinite;
+}
+.conn-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: connRing 2.4s ease-out infinite;
+}
+.conn-line-1, .conn-line-2, .conn-line-3 {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: connLine1 7s linear infinite;
+}
+.conn-line-2 { animation-name: connLine2; }
+.conn-line-3 { animation-name: connLine3; }
+.conn-pencil { animation: connPencil 7s linear infinite; }
+.conn-tick {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: connTick 7s ease-out infinite;
+}
+@keyframes connPin {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes connPinShadow {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(0.65); opacity: 0.18; }
+}
+@keyframes connRing {
+  0% { transform: scale(0.3); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes connLine1 {
+  0% { transform: scaleX(0); }
+  14%, 94% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+@keyframes connLine2 {
+  0%, 17% { transform: scaleX(0); }
+  31%, 94% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+@keyframes connLine3 {
+  0%, 34% { transform: scaleX(0); }
+  48%, 94% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+@keyframes connPencil {
+  0% { transform: translate(78px, 88px); }
+  14% { transform: translate(162px, 88px); }
+  17% { transform: translate(78px, 112px); }
+  31% { transform: translate(162px, 112px); }
+  34% { transform: translate(78px, 136px); }
+  48% { transform: translate(162px, 136px); }
+  56%, 92% { transform: translate(186px, 160px); }
+  100% { transform: translate(78px, 88px); }
+}
+@keyframes connTick {
+  0%, 50% { transform: scale(0); }
+  56% { transform: scale(1.2); }
+  60%, 92% { transform: scale(1); }
+  98%, 100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conn-pin, .conn-pin-shadow, .conn-ring, .conn-pencil, .conn-tick,
+  .conn-line-1, .conn-line-2, .conn-line-3 { animation: none; }
+}
+
 .why-cap {
   animation: whyCapBob 3.2s ease-in-out infinite;
 }

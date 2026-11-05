@@ -41,7 +41,6 @@ const STATEMENTS = [
     tagsLabel: "We develop",
     tags: ["Physical", "Mental", "Intellectual", "Emotional", "Spiritual"],
     bg: "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#6d0d12_100%)]",
-    art: <SunriseMountains className="w-36 sm:w-44 transition-transform duration-500 origin-bottom-right group-hover:scale-105" />,
   },
   {
     icon: Target,
@@ -51,7 +50,6 @@ const STATEMENTS = [
     tagsLabel: "Opportunities for",
     tags: ["Educational", "Vocational", "Social", "Cultural", "Leadership"],
     bg: "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]",
-    art: <SaplingArt className="w-14 sm:w-[72px] transition-transform duration-500 origin-bottom group-hover:scale-110" />,
   },
 ];
 
@@ -118,47 +116,6 @@ function PotentialIcon({ className }: { className?: string }) {
       <circle cx="24" cy="21" r="5.500" />
       <path d="M12 38c0-7.500 5-11.500 12-11.500S36 30.500 36 38" />
       <path d="M7 44h34M12 38h24M18 32l-3 6M30 32l3 6" />
-    </svg>
-  );
-}
-
-// Fine gold line art for the dark Vision and Mission cards
-function SunriseMountains({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 180 66" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <defs>
-        <linearGradient id="vm-ridge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e8c063" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#e8c063" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {/* Sun and rays */}
-      <g stroke="#f0cf7a" strokeWidth="1.3">
-        <path d="M106 34a15 15 0 0 1 30 0" fill="#f6dc8f" fillOpacity="0.45" />
-        <path d="M121 6v8M104 12l4.5 6.5M138 12l-4.5 6.5M92 25l7 3.5M150 25l-7 3.5" />
-      </g>
-      {/* Back ridge */}
-      <path d="M58 64L92 38l13 8 16-14 18 14 12-8 29 26z" fill="url(#vm-ridge)" stroke="#f0cf7a" strokeWidth="1.1" />
-      {/* Front ridge */}
-      <path d="M2 65c14-3 26-10 36-19l12 7 14-13 20 15 12-5 30 15z" fill="#8a1218" stroke="#f0cf7a" strokeWidth="1.3" />
-      {/* Shading strokes on the slopes */}
-      <path d="M64 46l-5 12M68 49l-3 11M72 52l-2 9M38 52l-4 8M42 54l-2 7M121 38l-5 13M125 41l-3 11M129 44l-2 8" stroke="#f0cf7a" strokeWidth="0.8" opacity="0.7" />
-    </svg>
-  );
-}
-
-function SaplingArt({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 72 72" fill="none" stroke="#f0cf7a" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M36 62C36 50 35 42 36 32" strokeWidth="1.8" />
-      {/* Leaves */}
-      <path d="M36 34C33 20 22 12 7 12c0 15 12 24 29 22z" fill="#f6dc8f" fillOpacity="0.4" strokeWidth="1.5" />
-      <path d="M36 42c2-13 13-21 29-21 0 15-13 24-29 21z" fill="#f6dc8f" fillOpacity="0.4" strokeWidth="1.5" />
-      {/* Veins */}
-      <path d="M12 16c7 3 15 9 22 16M17 16l2 6M24 20l1 6M15 22l6 1M60 25c-7 3-15 8-22 15M54 26l-2 6M47 30l-1 6M57 31l-6 1" strokeWidth="0.8" />
-      {/* Ground */}
-      <path d="M12 64c8-4 40-4 48 0" strokeWidth="1.8" />
-      <path d="M20 68h32" strokeWidth="1" opacity="0.6" />
     </svg>
   );
 }
@@ -230,14 +187,11 @@ export default function VisionMissionPage() {
                 {/* Band of light that crosses on hover */}
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-[500%]" aria-hidden="true" />
 
-                <div className="relative flex items-end justify-between gap-4">
-                  <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-full p-[3px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.7)]">
-                    <span className="w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff8d6,#f0cf7a_70%)] text-[#14183a] flex items-center justify-center">
-                      <s.icon className="w-8 h-8" strokeWidth={1.7} />
-                    </span>
+                <span className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 rounded-full p-[3px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.7)]">
+                  <span className="w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff8d6,#f0cf7a_70%)] text-[#14183a] flex items-center justify-center">
+                    <s.icon className="w-8 h-8" strokeWidth={1.7} />
                   </span>
-                  {s.art}
-                </div>
+                </span>
 
                 <h2 className="relative mt-5 font-bold uppercase text-3xl sm:text-5xl tracking-wide">
                   Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">{s.title}</span>
@@ -469,6 +423,10 @@ export default function VisionMissionPage() {
 
       {/* Call to action: text on maroon, campus photo behind a slanted edge */}
       <section className="relative overflow-hidden bg-[linear-gradient(110deg,#7a0f14,#98141a)] text-white">
+        {/* Rising gold sparks and stars on the red side */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[60%] overflow-hidden" aria-hidden="true">
+          <SideSparks rise={360} pace={1.3} />
+        </div>
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[42%] [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
           <Image src={ctaPhoto} alt="Achariya Siksha Mandir campus, Villianur" fill sizes="42vw" className="object-cover" />
         </div>

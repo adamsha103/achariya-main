@@ -154,7 +154,7 @@ export default function CampusFinder() {
       : [stream, collegeCity].filter(Boolean).join(" · ") || "All colleges";
 
   return (
-    <section id="find-campuses" className="relative overflow-hidden pt-5 sm:pt-6 pb-20 sm:pb-28 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)] scroll-mt-28">
+    <section id="find-campuses" className="relative overflow-hidden pt-5 sm:pt-6 pb-8 sm:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)] scroll-mt-28">
       {/* Faint gold contour lines behind the content */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">
@@ -317,12 +317,6 @@ export default function CampusFinder() {
           ))}
         </div>
       </div>
-
-      {/* Red and gold curves along the bottom */}
-      <svg className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-12 sm:h-16" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 26C380 66 900 72 1440 18V80H0Z" fill="#fad000" />
-        <path d="M0 44C380 78 900 82 1440 36V80H0Z" fill="#7a0f14" />
-      </svg>
 
       {/* Results popup */}
       {popupOpen && (
