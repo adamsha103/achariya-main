@@ -177,7 +177,7 @@ export default function WhyAchariyaReasons() {
                 className={`group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:-translate-y-2 ${r.glow}`}
               >
                 {/* Coloured header: icon, title, big number and a band of light */}
-                <div className={`relative overflow-hidden bg-gradient-to-br ${r.band} min-h-[104px] flex items-center gap-3 px-4 pt-3 pb-6`}>
+                <div className={`relative overflow-hidden bg-gradient-to-br ${r.band} min-h-[88px] flex items-center gap-3 px-4 py-3`}>
                   <span className="why-shine absolute inset-y-0 left-0 w-1/4 bg-white/25" style={{ animationDelay: `${i * 1.5}s` }} aria-hidden="true" />
                   <span className={`${pageSerif.className} lining-nums absolute -top-1 right-2 font-black text-6xl text-white/15 select-none`} aria-hidden="true">
                     {i + 1}
@@ -186,14 +186,9 @@ export default function WhyAchariyaReasons() {
                     <r.icon size={26} strokeWidth={2} />
                   </span>
                   <h3 className={`${pageSerif.className} lining-nums relative font-bold text-white text-lg leading-snug`}>{r.title}</h3>
-                  {/* Curved white edge with a gold line */}
-                  <svg className="absolute inset-x-0 -bottom-px w-full h-5" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 12C90 24 210 0 300 10V20H0Z" fill="#ffffff" />
-                    <path d="M0 12C90 24 210 0 300 10" stroke="#fad000" strokeWidth="2.5" fill="none" vectorEffect="non-scaling-stroke" />
-                  </svg>
                 </div>
-                {/* Overlaps the header by a pixel, or a line shows between them while the card is lifted */}
-                <p className="relative -mt-px flex-1 bg-white px-4 sm:px-5 pt-[9px] pb-5 text-sm text-slate-700 leading-relaxed">
+                {/* Straight gold line; overlaps the header by a pixel so no gap shows while the card is lifted */}
+                <p className="relative -mt-px flex-1 border-t-[3px] border-[#fad000] bg-white px-4 sm:px-5 pt-3 pb-5 text-sm text-slate-700 leading-relaxed">
                   {before}
                   <strong className={`font-bold ${r.ink}`}>{r.mark}</strong>
                   {after}
