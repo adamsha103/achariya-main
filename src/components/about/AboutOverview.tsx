@@ -6,6 +6,7 @@ import {
   BookOpen,
   Brain,
   Building2,
+  CalendarDays,
   Dumbbell,
   Flag,
   Globe,
@@ -22,15 +23,20 @@ import {
   Users,
   Rocket,
   PartyPopper,
-  Flower2,
 } from "lucide-react";
 import AboutStory from "@/components/about/AboutStory";
+import AchievementStats from "@/components/about/AchievementStats";
 import { pageSerif } from "@/components/about/PageHero";
+import { SideSparks } from "@/components/about/SideAnimation";
 import ctaPhoto from "@/assets/images/campus/AASC-Build.webp";
 import curriculumPhoto from "@/assets/images/students/Middle.webp";
 import parentingPhoto from "@/assets/images/wow-students/Wow-12.webp";
 import schoolingPhoto from "@/assets/images/wow-students/Wow-6.webp";
-import heguruPhoto from "@/assets/images/students/primarygirl.webp";
+import stagePhoto from "@/assets/images/students/Higher.webp";
+import childCurriculumPhoto from "@/assets/images/wow-students/Wow-1.webp";
+import togetherPhoto from "@/assets/images/wow-students/Wow-in-me.webp";
+import earlyLearningPhoto from "@/assets/images/students/Why-achariya.webp";
+import excellencePhoto from "@/assets/images/wow-students/Wow-7.webp";
 
 const TOPICS = [
   {
@@ -38,36 +44,48 @@ const TOPICS = [
     title: "Learning for Every Stage",
     text: "State Board, CBSE and ICSE schools and career-focused colleges in Arts & Science, Engineering and Hotel Management.",
     href: "/#find-campuses",
+    photo: stagePhoto,
+    position: "object-[50%_30%]",
   },
   {
     icon: Layers,
     title: "A Curriculum Built Around the Child",
     text: "Dasavadani curriculum that integrates academics, leadership, creativity, physical development and life skills.",
     href: "/academics/curriculam",
+    photo: childCurriculumPhoto,
+    position: "object-top",
   },
   {
     icon: Users,
     title: "Learning Together with Parents",
     text: "WOW Parenting Program has engaged and empowered 10,000+ parents, strengthening home-school learning.",
     href: "#programmes",
+    photo: togetherPhoto,
+    position: "object-[50%_25%]",
   },
   {
     icon: Globe,
     title: "Learning Beyond Borders",
     text: "Heguru early learning with 9 centres and 21 more partnerships, and global collaborations with Finland, UK, Japan and France (Indo-French exchange).",
     href: "#global",
+    photo: earlyLearningPhoto,
+    position: "object-[50%_20%]",
   },
   {
     icon: Trophy,
     title: "A Culture of Excellence",
     text: "Our students have earned 600+ world records, 300+ national championships and 1,000+ state-level titles.",
     href: "/awards",
+    photo: excellencePhoto,
+    position: "object-[50%_20%]",
   },
   {
     icon: Rocket,
     title: "The Journey Ahead",
     text: "From Shambala and Maha Shambala towards Future Ready 2035, with real-life learning simulators for every class, from Pre-KG to Grade 12.",
     href: "#future-ready",
+    photo: "/images/why-achariya/students.webp",
+    position: "object-[50%_20%]",
   },
 ];
 
@@ -77,12 +95,6 @@ const AT_A_GLANCE = [
   { icon: UserRound, value: "14,000+", label: "Students" },
   { icon: Users, value: "2,000+", label: "Educators & Professionals" },
 ];
-
-// Fan of curves for the gold mesh; whole numbers only, so server and client render the same markup
-const MESH_PATHS = Array.from(
-  { length: 14 },
-  (_, i) => `M0 ${120 + i * 6}C${40 + i * 3} ${130 + i * 6} ${80 + i * 4} ${190 + i * 3} ${130 + i * 6} 240`
-);
 
 const JOURNEY = [
   { when: "2000", icon: Flag, desc: "The Achariya journey begins with a vision to reimagine education." },
@@ -115,12 +127,6 @@ const ARC_SPOTS = [
 ];
 
 const VALUE_SHINE = "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.5), rgba(255,255,255,0) 55%), linear-gradient(160deg, rgba(255,255,255,0.12), rgba(0,0,0,0.18))";
-
-const ACHIEVEMENTS = [
-  { value: "600+", label: "World Records" },
-  { value: "300+", label: "National Championships" },
-  { value: "1,000+", label: "State-level Titles" },
-];
 
 function FlagFinland({ className = "" }: { className?: string }) {
   return (
@@ -176,15 +182,6 @@ const LAUREL = Array.from({ length: 9 }, (_, k) => {
   return { x: Math.round(130 + 108 * Math.cos(a)), y: Math.round(100 - 92 * Math.sin(a)), rot: 180 - deg };
 });
 const BAND_SPARKS = [[4, 30], [9, 75], [15, 12], [30, 92], [44, 8], [58, 94], [72, 7], [85, 93], [93, 20], [97, 70]];
-const STAGE_LIGHTS = [
-  { x: 372, tilt: -70, color: "#f472b6" },
-  { x: 430, tilt: -24, color: "#fad000" },
-  { x: 490, tilt: 12, color: "#fb7185" },
-  { x: 548, tilt: 44, color: "#fad000" },
-  { x: 606, tilt: 90, color: "#f472b6" },
-];
-const CROWD = Array.from({ length: 19 }, (_, i) => ({ x: 280 + i * 20, y: 246 + ((i * 7) % 3) * 7, arm: i % 4 === 1 }));
-const STAGE_SPARKS = [[408, 34], [444, 20], [472, 44], [506, 16], [536, 40], [566, 24], [590, 48], [456, 66], [522, 70]];
 
 function GoldTrophy() {
   return (
@@ -256,40 +253,6 @@ function GlowingPlant() {
   );
 }
 
-function ConcertStage() {
-  return (
-    <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 640 280" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="about-stage-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#fda4af" stopOpacity="0.95" />
-          <stop offset="0.45" stopColor="#be123c" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#be123c" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="490" cy="120" rx="210" ry="125" fill="url(#about-stage-glow)" />
-      {STAGE_LIGHTS.map((light) => (
-        <path key={light.x} d={`M${light.x} 0l${light.tilt - 26} 200h52z`} fill={light.color} opacity="0.3" />
-      ))}
-      <rect x="350" y="6" width="280" height="4" rx="2" fill="#f8fafc" opacity="0.65" />
-      {STAGE_LIGHTS.map((light) => (
-        <circle key={light.x} cx={light.x} cy="9" r="5" fill="#fff7ed" />
-      ))}
-      {STAGE_SPARKS.map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="2" fill="#fff7ed" />
-      ))}
-      <g fill="#070919">
-        {CROWD.map((person) => (
-          <g key={person.x}>
-            <circle cx={person.x} cy={person.y - 20} r="11" />
-            <rect x={person.x - 14} y={person.y - 9} width="28" height="50" rx="10" />
-            {person.arm && <rect x={person.x + 9} y={person.y - 52} width="6" height="46" rx="3" />}
-          </g>
-        ))}
-      </g>
-    </svg>
-  );
-}
-
 function Eyebrow({ children, center = false, light = false }: { children: React.ReactNode; center?: boolean; light?: boolean }) {
   return (
     <div className={`flex items-center gap-3 ${center ? "justify-center" : ""}`}>
@@ -300,15 +263,45 @@ function Eyebrow({ children, center = false, light = false }: { children: React.
   );
 }
 
-function ArrowDot({ tone = "light" }: { tone?: "light" | "gold" }) {
+// Open book turning its pages, with letters and numbers rising out of it
+function TurningBook() {
   return (
-    <span
-      className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 ${
-        tone === "gold" ? "bg-brand-gold text-[#14183a]" : "bg-amber-100 text-brand-red group-hover:bg-brand-gold"
-      }`}
-    >
-      <ArrowRight size={15} className="stroke-[2.5]" />
-    </span>
+    <svg className="w-full h-auto overflow-visible" viewBox="0 0 200 200" fill="none" stroke="#f0cf7a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle className="cv-spin" style={{ transformBox: "view-box", transformOrigin: "100px 100px" }} cx="100" cy="100" r="96" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="3 8" />
+      {[
+        { x: 66, text: "A", delay: 0 },
+        { x: 100, text: "1", delay: -1.5 },
+        { x: 134, text: "B", delay: -3 },
+        { x: 84, text: "2", delay: -4.5 },
+      ].map((c) => (
+        <text key={c.text} className="prog-rise" style={{ animationDelay: `${c.delay}s` }} x={c.x} y="92" textAnchor="middle" fontSize="20" fontWeight="700" fill="#ffe28a" stroke="none">
+          {c.text}
+        </text>
+      ))}
+      <path d="M100 96C82 84 56 84 34 90V150C56 144 82 144 100 156Z" fill="#f0cf7a" fillOpacity="0.14" />
+      <path d="M100 96C118 84 144 84 166 90V150C144 144 118 144 100 156Z" fill="#f0cf7a" fillOpacity="0.14" />
+      <path d="M46 104C60 101 76 102 88 108M46 118C60 115 76 116 88 122M46 132C60 129 76 130 88 136M154 104C140 101 124 102 112 108M154 118C140 115 124 116 112 122M154 132C140 129 124 130 112 136" strokeOpacity="0.7" strokeWidth="1.4" />
+      {/* The page that turns over from right to left */}
+      <path className="prog-page" d="M100 96C118 84 144 84 166 90V150C144 144 118 144 100 156Z" fill="#c9962c" fillOpacity="0.55" stroke="#fff0a8" />
+      <path d="M100 96V156" />
+    </svg>
+  );
+}
+
+// Parent and child holding hands, with a heart beating above them
+function ParentAndChild() {
+  return (
+    <svg className="w-full h-auto overflow-visible" viewBox="0 0 200 200" fill="none" stroke="#f0cf7a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle className="cv-spin" style={{ transformBox: "view-box", transformOrigin: "100px 100px" }} cx="100" cy="100" r="96" strokeOpacity="0.5" strokeWidth="1.2" strokeDasharray="3 8" />
+      <path className="prog-heart" d="M104 66C84 52 82 32 95 31C100 31 104 35 104 39C104 35 108 31 113 31C126 32 124 52 104 66Z" fill="#ffe28a" stroke="#fff0a8" />
+      <circle cx="74" cy="78" r="14" fill="#f0cf7a" fillOpacity="0.14" />
+      <path d="M52 168V122C52 106 62 97 74 97C86 97 96 106 96 122V168Z" fill="#f0cf7a" fillOpacity="0.14" />
+      <circle cx="134" cy="108" r="11" fill="#f0cf7a" fillOpacity="0.14" />
+      <path d="M116 168V142C116 130 124 124 134 124C144 124 152 130 152 142V168Z" fill="#f0cf7a" fillOpacity="0.14" />
+      {/* Joined hands */}
+      <path d="M96 128C102 138 110 140 118 136" />
+      <path d="M36 168H168" strokeOpacity="0.7" />
+    </svg>
   );
 }
 
@@ -330,24 +323,26 @@ function ProgrammeCard({
   return (
     <Link
       href={href}
-      className="group relative block aspect-[4/3.7] rounded-2xl overflow-hidden bg-[#14183a] text-white ring-1 ring-black/5 shadow-[0_20px_40px_-22px_rgba(20,24,58,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-2 hover:ring-brand-gold hover:shadow-[0_28px_50px_-20px_rgba(122,15,20,0.6)]"
+      className="group block rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_30px_50px_-24px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_38px_60px_-22px_rgba(0,0,0,0.85)]"
     >
-      <Image src={photo} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className={`object-cover ${photoPosition} transition-transform duration-700 group-hover:scale-110`} />
-      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,12,30,0)_30%,rgba(10,12,30,0.72)_62%,rgba(10,12,30,0.95)_100%)]" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <div className="flex items-center gap-3">
-          <span className="shrink-0 w-11 h-11 rounded-xl bg-black/30 ring-1 ring-brand-gold/80 text-brand-gold flex items-center justify-center backdrop-blur-[2px]">
-            <Icon size={23} strokeWidth={1.7} />
+      <span className="relative block aspect-[16/11] lg:aspect-[4/4.2] overflow-hidden rounded-[calc(1.5rem-2px)] bg-[#14183a] text-white">
+        <Image src={photo} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={`object-cover ${photoPosition} transition-transform duration-700 group-hover:scale-110`} />
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,17,48,0)_35%,rgba(14,17,48,0.8)_65%,rgba(14,17,48,0.97)_100%)]" aria-hidden="true" />
+        {/* Gold medal in the top corner */}
+        <span className="absolute top-4 left-4 w-14 h-14 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-white text-[#14183a] shadow-[0_10px_18px_-8px_rgba(0,0,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+          <Icon size={25} strokeWidth={1.8} />
+        </span>
+        <span className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-5 sm:p-6">
+          <span className="flex-1">
+            <span className={`${pageSerif.className} block font-bold text-xl sm:text-2xl leading-tight`}>{title}</span>
+            <span className="mt-2 block h-[2px] w-10 rounded-full bg-[#e8b531] transition-all duration-500 group-hover:w-20" aria-hidden="true" />
+            <span className="mt-2 block text-sm text-white/90 leading-snug">{text}</span>
           </span>
-          <h3 className="font-heading font-black text-lg leading-tight">{title}</h3>
-        </div>
-        <div className="mt-2.5 flex items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm text-white/85 leading-snug">{text}</p>
-          <span className="shrink-0 w-9 h-9 rounded-full bg-white ring-2 ring-brand-gold text-brand-red flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
-            <ArrowRight size={17} className="stroke-[2.5]" />
+          <span className="w-10 h-10 shrink-0 rounded-full bg-[#f0cf7a] text-[#14183a] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+            <ArrowRight size={17} />
           </span>
-        </div>
-      </div>
+        </span>
+      </span>
     </Link>
   );
 }
@@ -393,65 +388,107 @@ export default function AboutOverview() {
       <AboutStory />
 
       {/* What makes Achariya unique */}
-      <section className="pt-5 sm:pt-6 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fffaf6_0%,#ffffff_100%)]">
-        <div className="site-container">
-          <Eyebrow center>Our Approach</Eyebrow>
-          <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase text-2xl sm:text-4xl tracking-tight text-[#14183a]`}>
-            What Makes <span className={`${pageSerif.className} text-brand-red`}>Achariya Unique</span>
+      <section className="relative overflow-hidden pt-2 sm:pt-4 pb-12 sm:pb-16 bg-[linear-gradient(180deg,#f9f1e1_0%,#fffdf8_30%,#fdf8ef_100%)]">
+        {/* Stars and sparks in the space on both sides */}
+        {[false, true].map((flip) => (
+          <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+            <SideSparks rise={560} pace={1.5} />
+          </div>
+        ))}
+        <div className="relative site-container">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Approach</span>
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
+          </div>
+          <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
+            What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Achariya Unique</span>
           </h2>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {TOPICS.map((topic) => (
+          <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {TOPICS.map((topic, i) => (
+              // Gold frame around a photo and a navy or maroon panel, alternating like a checkerboard
               <Link
                 key={topic.title}
                 href={topic.href}
-                className="group flex items-start gap-3.5 rounded-2xl bg-white ring-1 ring-slate-100 p-5 shadow-[0_14px_32px_-22px_rgba(120,0,8,0.45)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-red/30"
+                className="group block rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-26px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_36px_56px_-24px_rgba(120,80,0,0.9)]"
               >
-                <topic.icon size={30} strokeWidth={1.6} className="shrink-0 text-brand-red" />
-                <div className="min-w-0">
-                  <h3 className="font-heading font-black text-base text-[#14183a] leading-snug">{topic.title}</h3>
-                  <div className="mt-2 flex items-center gap-3">
-                    <p className="flex-1 text-[13px] sm:text-sm text-slate-600 leading-relaxed">{topic.text}</p>
-                    <ArrowDot />
-                  </div>
-                </div>
+                <span className={`relative h-full flex flex-col overflow-hidden rounded-[calc(1.5rem-2px)] text-white ${i % 2 ? "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#6d0d12_100%)]" : "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]"}`}>
+                  <span className="relative block aspect-[16/9] overflow-hidden">
+                    <Image
+                      src={topic.photo}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className={`object-cover transition-transform duration-700 group-hover:scale-110 ${topic.position}`}
+                    />
+                    {/* Gold curve leading into the panel */}
+                    <svg className={`absolute inset-x-0 -bottom-px w-full h-7 ${i % 2 ? "text-[#a01a20]" : "text-[#1b2150]"}`} viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 8C90 28 210 28 300 6V28H0Z" fill="#e8b531" />
+                      <path d="M0 13C90 32 210 32 300 11V28H0Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="relative flex-1 flex flex-col px-5 sm:px-6 pb-5 pt-1">
+                    {/* Gold medal on the curve */}
+                    <span className="absolute -top-9 right-5 w-14 h-14 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-white text-[#14183a] shadow-[0_10px_18px_-8px_rgba(0,0,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                      <topic.icon size={25} strokeWidth={1.8} />
+                    </span>
+                    <span className={`${pageSerif.className} block pr-14 font-bold text-xl leading-snug`}>{topic.title}</span>
+                    <span className="mt-2 block h-[2px] w-10 rounded-full bg-[#e8b531] transition-all duration-500 group-hover:w-20" aria-hidden="true" />
+                    <span className="mt-2.5 flex-1 flex items-end gap-3">
+                      <span className="flex-1 self-start text-sm text-white/90 leading-relaxed">{topic.text}</span>
+                      <span className="w-9 h-9 shrink-0 rounded-full bg-[#f0cf7a] text-[#14183a] flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+                        <ArrowRight size={16} />
+                      </span>
+                    </span>
+                  </span>
+                </span>
               </Link>
             ))}
           </div>
-          <div className="mt-8 sm:mt-10 flex items-center justify-center gap-3 sm:gap-5">
-            <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-brand-gold" aria-hidden="true" />
-            <p className={`${pageSerif.className} text-center font-bold italic text-lg sm:text-2xl text-[#14183a]`}>
-              From a little more, to a <span className={`${pageSerif.className} text-brand-red`}>Lot more.</span> The journey goes on.
+          <div className="mt-8 sm:mt-10 mx-auto w-fit max-w-full rounded-2xl sm:rounded-full p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_18px_32px_-18px_rgba(120,0,8,0.8)]">
+            <p className={`${pageSerif.className} rounded-[calc(1rem-2px)] sm:rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_50%,#6d0d12_100%)] px-6 sm:px-10 py-3 text-center font-bold italic text-base sm:text-2xl text-white`}>
+              From a little more, to a <span className={`${pageSerif.className} text-[#f0cf7a]`}>Lot more.</span> The journey goes on.
             </p>
-            <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-brand-gold" aria-hidden="true" />
           </div>
         </div>
       </section>
 
       {/* Group at a glance */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_center,#20275c_0%,#14183a_60%,#0f1230_100%)] text-white">
-        {/* Gold mesh waves in the bottom corners, wide screens only so they stay clear of the figures */}
-        <svg className="hidden xl:block pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none" stroke="#fad000" strokeWidth="1" aria-hidden="true">
-          <g opacity="0.45">
-            {MESH_PATHS.map((d) => (
-              <path key={d} d={d} vectorEffect="non-scaling-stroke" />
-            ))}
-          </g>
-          <g opacity="0.45" transform="translate(1440 0) scale(-1 1)">
-            {MESH_PATHS.map((d) => (
-              <path key={d} d={d} vectorEffect="non-scaling-stroke" />
-            ))}
-          </g>
-        </svg>
+      <section className="relative overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+        <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+        <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+        {/* Stars and sparks in the space on both sides */}
+        {[false, true].map((flip) => (
+          <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+            <SideSparks rise={440} pace={1.3} />
+          </div>
+        ))}
         <div className="relative site-container">
-          <h2 className="text-center font-heading font-black uppercase text-2xl sm:text-4xl tracking-tight">
-            The Group <span className="text-brand-gold">at a Glance</span>
+          <span className="mb-3 flex items-center justify-center gap-3" aria-hidden="true">
+            <span className="h-[2px] w-14 bg-gradient-to-r from-transparent to-[#e3b64a]" />
+            <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />
+            <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#e3b64a]" />
+          </span>
+          <h2 className={`${pageSerif.className} text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
+            The Group <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>at a Glance</span>
           </h2>
-          <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-y-8">
-            {AT_A_GLANCE.map((item, i) => (
-              <div key={item.label} className={`group px-3 text-center ${i % 2 ? "border-l border-white/25" : ""} ${i === 2 ? "lg:border-l lg:border-white/25" : ""}`}>
-                <item.icon size={38} strokeWidth={1.5} className="mx-auto text-brand-gold drop-shadow-[0_0_10px_rgba(250,208,0,0.35)] transition-transform duration-300 group-hover:-translate-y-1" />
-                <div className="mt-3 font-heading font-black text-3xl sm:text-[2.6rem] leading-none">{item.value}</div>
-                <div className="mt-2 text-xs sm:text-sm font-medium text-white/85">{item.label}</div>
+          <div className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-11 sm:gap-x-5">
+            {AT_A_GLANCE.map((item) => (
+              <div
+                key={item.label}
+                className="group relative rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-20px_rgba(232,181,49,0.45)]"
+              >
+                {/* Gold medal sitting on the top edge */}
+                <span className="absolute z-10 -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-[#14183a] text-[#14183a] shadow-[0_10px_18px_-8px_rgba(0,0,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                  <item.icon size={25} strokeWidth={1.8} />
+                </span>
+                <div className="relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] px-3 pt-10 pb-6 text-center">
+                  {/* Band of light that crosses on hover */}
+                  <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-[400%]" aria-hidden="true" />
+                  <div className={`${pageSerif.className} relative font-bold text-3xl sm:text-[2.75rem] leading-none lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>{item.value}</div>
+                  <span className="relative mx-auto mt-3 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                  <div className="relative mt-2.5 text-xs sm:text-sm font-medium text-white/90">{item.label}</div>
+                </div>
               </div>
             ))}
           </div>
@@ -459,56 +496,76 @@ export default function AboutOverview() {
       </section>
 
       {/* 25-year journey */}
-      <section id="journey" className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[linear-gradient(180deg,#fffaf6_0%,#ffffff_100%)] scroll-mt-28">
-        {/* Faint contour lines behind the timeline */}
-        <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none" stroke="#98141a" strokeWidth="1" aria-hidden="true">
-          <g opacity="0.07">
-            <path d="M0 250C240 340 480 380 720 380S1200 340 1440 250" vectorEffect="non-scaling-stroke" />
-            <path d="M0 280C240 360 480 396 720 396S1200 360 1440 280" vectorEffect="non-scaling-stroke" />
-            <path d="M0 220C240 320 480 364 720 364S1200 320 1440 220" vectorEffect="non-scaling-stroke" />
-          </g>
-        </svg>
+      <section id="journey" className="relative overflow-hidden pt-8 pb-12 sm:pt-10 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+        {/* Stars and sparks in the space on both sides */}
+        {[false, true].map((flip) => (
+          <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+            <SideSparks rise={520} pace={1.5} />
+          </div>
+        ))}
         <div className="relative site-container">
-          <Eyebrow center>Our Legacy</Eyebrow>
-          <h2 className="mt-3 text-center font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
-            Our 25-Year <span className="text-brand-red">Journey</span>
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Legacy</span>
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
+          </div>
+          <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase lining-nums text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
+            Our 25-Year <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Journey</span>
           </h2>
           {/* Vertical on phones and tablets, horizontal from 1024px */}
-          <ol className="relative mt-10 grid gap-8 lg:grid-cols-5 lg:gap-0">
-            <span className="absolute left-[27px] top-2 bottom-2 w-[2px] bg-brand-red/50 lg:left-[10%] lg:right-[10%] lg:top-[31px] lg:bottom-auto lg:w-auto lg:h-[2px]" aria-hidden="true" />
-            {/* Small dots halfway between the circles */}
-            {["left-[20%]", "left-[40%]", "left-[60%]", "left-[80%]"].map((pos) => (
-              <span key={pos} className={`hidden lg:block absolute ${pos} top-[32px] -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white ring-[3px] ring-brand-red`} aria-hidden="true" />
-            ))}
-            {JOURNEY.map((step) => (
-              <li key={step.when} className="group relative flex gap-4 lg:flex-col lg:gap-0 lg:items-center lg:text-center lg:px-3">
-                <span className="relative z-10 w-14 h-14 lg:w-16 lg:h-16 shrink-0 rounded-full bg-[linear-gradient(140deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] text-white ring-4 ring-white shadow-[0_0_0_7px_rgba(152,20,26,0.10),0_12px_22px_-8px_rgba(122,15,20,0.65)] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                  <step.icon size={25} strokeWidth={1.8} />
-                </span>
-                <div className="lg:mt-5">
-                  <div className="flex items-center lg:justify-center gap-2.5">
-                    <span className="hidden lg:block h-[2px] w-7 bg-gradient-to-r from-transparent to-brand-red/70" aria-hidden="true" />
-                    <span className="font-heading font-black text-xl lg:text-2xl text-[#14183a]">{step.when}</span>
-                    <span className="hidden lg:block h-[2px] w-7 bg-gradient-to-l from-transparent to-brand-red/70" aria-hidden="true" />
+          <ol className="relative mt-10 grid gap-5 lg:grid-cols-5 lg:gap-4">
+            {/* Gold line through the medals */}
+            <span className="absolute left-[27px] top-2 bottom-2 w-[3px] bg-gradient-to-b from-[#f0cf7a] via-[#c9962c] to-[#98141a] lg:left-[10%] lg:right-[10%] lg:top-[31px] lg:bottom-auto lg:w-auto lg:h-[3px] lg:bg-gradient-to-r" aria-hidden="true" />
+            {JOURNEY.map((step, i) => {
+              const last = i === JOURNEY.length - 1;
+              return (
+                <li key={step.when} className="group relative flex gap-4 lg:flex-col lg:gap-0 lg:items-center lg:text-center">
+                  <span className="relative z-10 w-14 h-14 lg:w-16 lg:h-16 shrink-0">
+                    <span className="legacy-pulse absolute inset-0 rounded-full" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
+                    <span className="relative w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-white text-[#14183a] shadow-[0_12px_22px_-8px_rgba(120,75,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+                      <step.icon size={25} strokeWidth={1.8} />
+                    </span>
+                  </span>
+                  {/* Stem joining the medal to its card */}
+                  <span className="hidden lg:block h-5 w-[2px] bg-[#c9962c]" aria-hidden="true" />
+                  <div className="flex-1 w-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.75)] transition-transform duration-300 group-hover:-translate-y-1">
+                    <div className={`h-full rounded-[calc(1rem-1.5px)] px-4 py-4 ${last ? "bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#6d0d12_100%)] text-white" : "bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]"}`}>
+                      <span className={`${pageSerif.className} block font-bold text-3xl leading-tight lining-nums ${last ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>{step.when}</span>
+                      <span className="mt-1.5 lg:mx-auto block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-14" aria-hidden="true" />
+                      <p className={`mt-2 text-sm leading-relaxed ${last ? "text-white/90" : "text-slate-600"}`}>{step.desc}</p>
+                    </div>
                   </div>
-                  <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
 
       {/* Programmes and initiatives */}
-      <section id="programmes" className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-white scroll-mt-28">
-        <div className="site-container">
-          <h2 className="text-center font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
-            Our <span className="text-brand-red">Programmes</span> &amp; <span className="text-brand-red">Initiatives</span>
+      <section id="programmes" className="relative overflow-hidden py-12 sm:py-16 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#6d0d12_100%)] scroll-mt-28">
+        <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+        <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
+        {/* Very wide screens: the curriculum on the left and parenting on the right */}
+        <div className="hidden min-[1650px]:block pointer-events-none absolute top-1/2 -translate-y-1/2 left-[64px] w-[min(calc((100%-var(--site-width))/2-84px),220px)]" aria-hidden="true">
+          <TurningBook />
+        </div>
+        <div className="hidden min-[1650px]:block pointer-events-none absolute top-1/2 -translate-y-1/2 right-5 w-[min(calc((100%-var(--site-width))/2-40px),220px)]" aria-hidden="true">
+          <ParentAndChild />
+        </div>
+        <div className="relative site-container">
+          <span className="mb-3 flex items-center justify-center gap-3" aria-hidden="true">
+            <span className="h-[2px] w-14 bg-gradient-to-r from-transparent to-[#f0cf7a]" />
+            <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />
+            <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
+          </span>
+          <h2 className={`${pageSerif.className} text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
+            Our <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>Programmes &amp; Initiatives</span>
           </h2>
-          <p className="mt-3 text-center text-sm sm:text-base text-slate-600">
+          <p className="mt-3 text-center text-sm sm:text-base font-medium text-white/90">
             A comprehensive ecosystem that nurtures academic excellence, life skills and future readiness.
           </p>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-9 sm:mt-10 grid lg:grid-cols-3 gap-5 sm:gap-6">
             <ProgrammeCard
               href="/academics/curriculam"
               icon={BookOpen}
@@ -532,14 +589,6 @@ export default function AboutOverview() {
               text="Wellbeing-focused, joyful learning."
               photo={schoolingPhoto}
               photoPosition="object-[50%_25%]"
-            />
-            <ProgrammeCard
-              href="/contact"
-              icon={Flower2}
-              title="Heguru Centres"
-              text="Japanese early learning (9 centres)."
-              photo={heguruPhoto}
-              photoPosition="object-[50%_20%]"
             />
           </div>
         </div>
@@ -626,14 +675,7 @@ export default function AboutOverview() {
               <span className="h-[2px] w-8 rounded-full bg-brand-gold" />
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">Our Achievements</span>
             </div>
-            <div className="mt-4 grid grid-cols-3">
-              {ACHIEVEMENTS.map((item, i) => (
-                <div key={item.label} className={`px-2 sm:px-6 text-center ${i ? "border-l border-white/35" : ""}`}>
-                  <div className="font-heading font-black text-2xl sm:text-5xl drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]">{item.value}</div>
-                  <div className="mt-1 text-xs sm:text-base font-medium text-white/90">{item.label}</div>
-                </div>
-              ))}
-            </div>
+            <AchievementStats />
           </div>
         </div>
       </section>
@@ -681,18 +723,24 @@ export default function AboutOverview() {
             <ArrowRing />
           </Link>
           <Link
-            href="/beyond-academics/celebration"
+            href="https://www.divyayogam.org/happy-shambala/"
+            target="_blank"
+            rel="noreferrer"
             className="group relative overflow-hidden rounded-3xl bg-[#14183a] text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-center ring-1 ring-white/10 shadow-[0_24px_44px_-24px_rgba(20,24,58,0.9)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-gold"
           >
-            <ConcertStage />
-            <span className="absolute inset-0 bg-[linear-gradient(90deg,#14183a_0%,#14183a_38%,rgba(20,24,58,0.75)_55%,rgba(20,24,58,0)_78%)]" aria-hidden="true" />
+            <Image src="/images/shambala/maha-shambala.webp" alt="Maha Shambala gathering, a crowd holding candles at night" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <span className="absolute inset-0 bg-[linear-gradient(90deg,#14183a_0%,#14183a_38%,rgba(20,24,58,0.75)_60%,rgba(20,24,58,0.1)_85%)]" aria-hidden="true" />
             <div className="relative max-w-[62%]">
               <PartyPopper size={32} strokeWidth={1.7} className="text-brand-gold" />
               <h3 className="mt-3 font-heading font-black uppercase text-xl sm:text-3xl tracking-tight leading-tight">
                 Shambala &amp; <span className="block text-brand-gold">Maha Shambala</span>
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed">
-                Annual gatherings that bring our community together and celebrate learning, leadership and life.
+                Join Arawindhan Ji and thousands of seekers worldwide for the Maha Shambala initiation, collective meditation, and spiritual awakening.
+              </p>
+              <p className="mt-3 inline-flex items-start gap-2 rounded-xl sm:rounded-full border border-brand-gold/70 bg-black/30 px-3 py-1.5 text-xs sm:text-sm font-bold text-brand-gold">
+                <CalendarDays size={16} className="shrink-0 mt-px" />
+                12 December 2026, 5:00 PM, Villianur, Puducherry
               </p>
             </div>
             <ArrowRing />

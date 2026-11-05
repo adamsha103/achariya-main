@@ -70,10 +70,10 @@ const DEFAULT_ITEMS: WondersOfTheWorldItem[] = [
 
 // Per-card colour themes (cycle if more than four items are passed in)
 const THEMES = [
-  { band: "from-[color:var(--home-red-light,#b3262c)] to-[color:var(--home-red-dark,#7a0f14)]", ring: "ring-[color:var(--home-red-light,#b3262c)]", sub: "text-white/90", icon: Sprout, iconTone: "text-[color:var(--home-red,#98141a)]" },
-  { band: "from-[#ffd23a] to-[#f59e0b]", ring: "ring-[#ffc93c]", sub: "text-[#9a3b00]", icon: Puzzle, iconTone: "text-[#f04e23]" },
-  { band: "from-[#7bd34a] to-[#2f9e2f]", ring: "ring-[#6cc644]", sub: "text-white/90", icon: BookOpen, iconTone: "text-[#2f9e2f]" },
-  { band: "from-[#b04ce0] to-[#6d1fb0]", ring: "ring-[#a64bd8]", sub: "text-white/90", icon: GraduationCap, iconTone: "text-[#7c3ea1]" },
+  { band: "from-[color:var(--home-red-light,#b3262c)] to-[color:var(--home-red-dark,#7a0f14)]", ring: "ring-[color:var(--home-red-light,#b3262c)]", sub: "text-white/90", icon: Sprout, iconTone: "text-[color:var(--home-red,#98141a)]", glow: "#e0444a" },
+  { band: "from-[#ffd23a] to-[#f59e0b]", ring: "ring-[#ffc93c]", sub: "text-[#9a3b00]", icon: Puzzle, iconTone: "text-[#f04e23]", glow: "#ffc93c" },
+  { band: "from-[#7bd34a] to-[#2f9e2f]", ring: "ring-[#6cc644]", sub: "text-white/90", icon: BookOpen, iconTone: "text-[#2f9e2f]", glow: "#6cc644" },
+  { band: "from-[#b04ce0] to-[#6d1fb0]", ring: "ring-[#a64bd8]", sub: "text-white/90", icon: GraduationCap, iconTone: "text-[#7c3ea1]", glow: "#b04ce0" },
 ];
 
 const toTitleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -111,9 +111,12 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
           {displayItems.map((wow, i) => {
             const t = THEMES[i % THEMES.length];
             return (
+              // Each card floats in turn; the outer wrapper is left free for the scroll entrance
+              <div key={wow.id}>
+              <div className="wow-float h-full" style={{ animationDelay: `${i * -1.25}s` }}>
               <div
-                key={wow.id}
-                className={`group relative rounded-3xl bg-white p-1.5 ring-4 ${t.ring} shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-2`}
+                style={{ ["--wow-glow" as string]: t.glow }}
+                className={`group relative h-full rounded-3xl bg-white p-1.5 ring-4 ${t.ring} shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_50px_8px_var(--wow-glow)]`}
               >
                 <div className="relative overflow-hidden rounded-[20px]">
                   <div className="relative aspect-[4/4.2] w-full overflow-hidden">
@@ -138,6 +141,8 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
                     </span>
                   </div>
                 </div>
+              </div>
+              </div>
               </div>
             );
           })}

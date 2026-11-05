@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Trophy,
   UserCheck,
@@ -100,6 +101,9 @@ const valuesList = [
 ];
 
 export default function CoreValuesSection() {
+  // The value hovered in the list; its circle on the wheel grows and the wheel pauses
+  const [active, setActive] = useState<string | null>(null);
+
   return (
     <section className="relative w-full overflow-hidden pt-5 pb-10 lg:pt-6 lg:pb-8 bg-[linear-gradient(180deg,#ffffff_0%,#fff7f8_100%)]">
       <div className="site-container">
@@ -128,7 +132,12 @@ export default function CoreValuesSection() {
                 const IconComp = item.Icon;
 
                 return (
-                  <div key={item.title} className="group flex gap-3 items-center py-2 border-b border-slate-100">
+                  <div
+                    key={item.title}
+                    onMouseEnter={() => setActive(item.title)}
+                    onMouseLeave={() => setActive(null)}
+                    className="group flex gap-3 items-center py-2 border-b border-slate-100"
+                  >
                     <div
                       className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: `color-mix(in srgb, ${item.color} 13%, transparent)` }}
@@ -149,7 +158,7 @@ export default function CoreValuesSection() {
 
           {/* Right Grid */}
           <div className="flex justify-center">
-            <CoreValuesWheel />
+            <CoreValuesWheel active={active} />
           </div>
         </div>
       </div>

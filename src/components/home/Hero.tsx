@@ -58,9 +58,10 @@ const TRUST_BADGES = [
 // Laurel leaves along an arc: bottom-left curving up to the top-left, mirrored on the right.
 const LAUREL_LEAVES = Array.from({ length: 9 }, (_, k) => {
   const a = ((112 + k * 17) * Math.PI) / 180;
-  const x = 80 + 54 * Math.cos(a);
-  const y = 64 + 54 * Math.sin(a);
-  return { x, y, rot: (a * 180) / Math.PI + 90 - 30, rx: 11 - k * 0.45 };
+  // Rounded so server and client render the same markup
+  const x = Math.round((80 + 54 * Math.cos(a)) * 100) / 100;
+  const y = Math.round((64 + 54 * Math.sin(a)) * 100) / 100;
+  return { x, y, rot: 112 + k * 17 + 60, rx: 11 - k * 0.45 };
 });
 
 function Laurel({
@@ -77,7 +78,7 @@ function Laurel({
   const gid = `laurel-gold-${useId().replace(/:/g, "")}`;
   return (
     <div
-      className="laurel group relative w-[140px] h-[118px] flex items-center justify-center"
+      className="laurel group relative w-[116px] h-[98px] flex items-center justify-center"
       style={{ animationDelay: `${index * 0.6}s` }}
     >
       <svg viewBox="0 0 160 134" className="laurel-svg absolute inset-0 w-full h-full" aria-hidden="true">
@@ -123,13 +124,13 @@ function Laurel({
       </svg>
 
       <div className="relative flex flex-col items-center text-center -mt-2 transition-transform duration-500 group-hover:scale-105">
-        <Icon className="w-5 h-5 text-brand-gold mb-0.5" strokeWidth={2} />
-        <span className="font-heading font-black uppercase text-white text-[10px] sm:text-[11px] leading-[1.1]">
+        <Icon className="w-4 h-4 text-brand-gold mb-0.5" strokeWidth={2} />
+        <span className="font-heading font-black uppercase text-white text-[9px] leading-[1.1]">
           {title.map((line) => (
             <span key={line} className="block">{line}</span>
           ))}
         </span>
-        <span className="mt-0.5 text-brand-gold text-[8px] font-bold uppercase tracking-[0.16em]">
+        <span className="mt-0.5 text-brand-gold text-[7px] font-bold uppercase tracking-[0.12em]">
           {subtitle}
         </span>
       </div>

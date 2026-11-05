@@ -22,6 +22,26 @@ function FitBounds() {
   return null;
 }
 
+// ─── Pins drop in one after another the first time the map is on screen ───────
+function PinDrop() {
+  const map = useMap();
+  useEffect(() => {
+    const container = map.getContainer();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        container.querySelectorAll<HTMLElement>(".achariya-pin").forEach((pin, i) => pin.style.setProperty("--pin-delay", `${i * 70}ms`));
+        container.classList.add("map-pins-drop");
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [map]);
+  return null;
+}
+
 // ─── Map Component ────────────────────────────────────────────────────────────
 export default function AchariyaMap() {
   const [mounted, setMounted] = useState(false);
@@ -36,6 +56,7 @@ export default function AchariyaMap() {
     if (typeof window === "undefined") return undefined;
     return L.icon({
       iconUrl: schoolPin.src,
+      className: "achariya-pin",
       iconSize: [40, 40],
       iconAnchor: [20, 40], // anchor at bottom-center of the pin
       popupAnchor: [0, -40],
@@ -46,6 +67,7 @@ export default function AchariyaMap() {
     if (typeof window === "undefined") return undefined;
     return L.icon({
       iconUrl: collegePin.src,
+      className: "achariya-pin",
       iconSize: [40, 40],
       iconAnchor: [20, 40], // anchor at bottom-center of the pin
       popupAnchor: [0, -40],
@@ -86,6 +108,7 @@ export default function AchariyaMap() {
 
       {/* Auto-fit to all campus pins */}
       <FitBounds />
+      <PinDrop />
 
       {/* Campus pins */}
       {CAMPUSES.map((campus, i) => (

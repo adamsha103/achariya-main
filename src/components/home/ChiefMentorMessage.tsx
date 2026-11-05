@@ -18,10 +18,12 @@ const ChiefMentorMessage = ({
   showReadMore = true,
   showCurves = true,
   premium = false,
+  children,
 }: {
   showReadMore?: boolean;
   showCurves?: boolean;
   premium?: boolean;
+  children?: React.ReactNode;
 }) => {
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
 
@@ -181,6 +183,8 @@ const ChiefMentorMessage = ({
           </div>
         </div>
       </div>
+
+      {children && <div className="relative site-container mt-10 sm:mt-12">{children}</div>}
 
       {/* Layered red waves with a gold ribbon dipping in the middle */}
       {showCurves && (

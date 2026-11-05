@@ -2,6 +2,7 @@ import React from "react";
 import ChiefMentorMessage from "@/components/home/ChiefMentorMessage";
 import { pageSerif } from "@/components/about/PageHero";
 import FounderProfile, { FounderCTA, FounderHero } from "@/components/about/FounderProfile";
+import MentorMessageExtras from "@/components/about/MentorMessageExtras";
 
 export const metadata = {
   title: "Founder & Chief Mentor | Dr. J. Arawindhan | ACHARIYA",
@@ -18,7 +19,9 @@ export default function FounderPage() {
       <FounderProfile />
 
       {/* Chief Mentor Message component */}
-      <ChiefMentorMessage showReadMore={false} showCurves={false} premium />
+      <ChiefMentorMessage showReadMore={false} showCurves={false} premium>
+        <MentorMessageExtras />
+      </ChiefMentorMessage>
 
       {/* Final call to action */}
       <FounderCTA />

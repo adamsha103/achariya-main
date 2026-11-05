@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play, X, ArrowRight } from "lucide-react";
 import Image from "next/image";
@@ -33,7 +33,45 @@ export default function StudentsJourney() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [video, setVideo] = useState<string | null>(null);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
   const count = STORIES.length;
+
+  // The first quote animates when the section is reached. On wider screens the photo drifts
+  // with the scroll, and only while the section is on screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const photo = photoRef.current;
+    if (!section || !photo) return;
+    const drift = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = section.getBoundingClientRect();
+      const fromCentre = box.top + box.height / 2 - window.innerHeight / 2;
+      photo.style.transform = `translate3d(0, ${Math.round(fromCentre * -0.12)}px, 0)`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setInView(true);
+      if (!drift) return;
+      if (entry.isIntersecting) {
+        update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      } else {
+        window.removeEventListener("scroll", onScroll);
+      }
+    }, { threshold: 0.05 });
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // Auto-advance every 7s unless hovered or a video is open
   useEffect(() => {
@@ -45,9 +83,9 @@ export default function StudentsJourney() {
   const go = (d: number) => setIndex((i) => (i + d + count) % count);
 
   return (
-    <section className="relative overflow-hidden pt-14 sm:pt-20 pb-24 sm:pb-32 bg-[#14183a] text-white">
+    <section ref={sectionRef} className="relative overflow-hidden pt-14 sm:pt-20 pb-24 sm:pb-32 bg-[#14183a] text-white">
       {/* Campus building photo under a navy tint so the cards stay readable */}
-      <div className="pointer-events-none absolute inset-0 bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: `url(${voicesBg.src})` }} aria-hidden="true" />
+      <div ref={photoRef} className="pointer-events-none absolute inset-x-0 -inset-y-[15%] will-change-transform bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: `url(${voicesBg.src})` }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(20,24,58,0.92)_0%,rgba(28,34,82,0.85)_55%,rgba(14,17,44,0.94)_100%)]" aria-hidden="true" />
       {/* Big decorative quote marks */}
       <span className="pointer-events-none absolute left-[6%] top-24 hidden lg:block font-heading font-black text-[11rem] leading-none text-white/10 select-none" aria-hidden="true">&ldquo;</span>
@@ -82,7 +120,7 @@ export default function StudentsJourney() {
                         {s.type}
                       </span>
                       <span className="mt-3 font-heading font-black text-5xl leading-none text-brand-red/30" aria-hidden="true">&rdquo;</span>
-                      <blockquote className="mt-1 text-base sm:text-lg leading-relaxed font-semibold">{s.text}</blockquote>
+                      <blockquote className={`mt-1 text-base sm:text-lg leading-relaxed font-semibold ${inView && i === index ? "voice-text" : ""}`}>{s.text}</blockquote>
                       <figcaption className="mt-auto pt-5 border-t border-slate-200 flex items-center gap-3">
                         <span className="w-11 h-11 rounded-full bg-brand-red text-white font-heading font-black flex items-center justify-center">
                           {s.name.charAt(0)}

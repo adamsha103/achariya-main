@@ -6,39 +6,57 @@ import { pageSerif } from "@/components/about/PageHero";
 const REASONS = [
   {
     icon: Trophy,
-    tile: "from-[#c8353a] to-[#7a0f14]",
+    band: "from-[#c8353a] to-[#7a0f14]",
+    ink: "text-[#98141a]",
+    glow: "shadow-[0_20px_38px_-20px_rgba(122,15,20,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(122,15,20,0.85)]",
     title: "25+ Years of Trust",
     desc: "Since 1998, generations of families across Puducherry and Tamil Nadu have chosen Achariya.",
+    mark: "Since 1998",
   },
   {
     icon: Brain,
-    tile: "from-[#e2a93a] to-[#a8690f]",
+    band: "from-[#b97a12] to-[#7d4b06]",
+    ink: "text-[#8f5a08]",
+    glow: "shadow-[0_20px_38px_-20px_rgba(125,75,6,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(125,75,6,0.85)]",
     title: "Multiple Intelligence Learning",
     desc: "Brain-map profiling (BMIT) identifies each child's strengths and shapes how they learn.",
+    mark: "Brain-map profiling (BMIT)",
   },
   {
     icon: School,
-    tile: "from-[#b45cdc] to-[#6d28a8]",
+    band: "from-[#8f3fc4] to-[#4f1d86]",
+    ink: "text-[#6d28a8]",
+    glow: "shadow-[0_20px_38px_-20px_rgba(79,29,134,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(79,29,134,0.85)]",
     title: "43 Schools, 3 College Streams",
     desc: "CBSE, ICSE and State Board schools, plus Arts & Science, Engineering and Hotel Management.",
+    mark: "CBSE, ICSE and State Board",
   },
   {
     icon: Flower2,
-    tile: "from-[#5fb84a] to-[#23802f]",
+    band: "from-[#2f9a45] to-[#14622a]",
+    ink: "text-[#1a7a35]",
+    glow: "shadow-[0_20px_38px_-20px_rgba(20,98,42,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(20,98,42,0.85)]",
     title: "The 5 Arts Curriculum",
     desc: "Meditation, Yoga, Mallakhamb, Silambam and more, practised from pre-primary to Grade 12.",
+    mark: "pre-primary to Grade 12",
   },
   {
     icon: BarChart3,
-    tile: "from-[#4a9bf0] to-[#1f5fc0]",
+    band: "from-[#2f7fe0] to-[#173f9a]",
+    ink: "text-[#1f5fc0]",
+    glow: "shadow-[0_20px_38px_-20px_rgba(23,63,154,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(23,63,154,0.85)]",
     title: "Proven Board Results",
     desc: "461 students scored over 90% in CBSE board exams, with strong NEET and JEE results.",
+    mark: "461 students scored over 90%",
   },
   {
     icon: ShieldCheck,
-    tile: "from-[#ef6470] to-[#c02636]",
+    band: "from-[#0f9a94] to-[#0b5e66]",
+    ink: "text-[#0b7377]",
+    glow: "shadow-[0_20px_38px_-20px_rgba(11,94,102,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(11,94,102,0.85)]",
     title: "Safe, Nurturing Campuses",
     desc: "Green, secure day and boarding campuses with hostel and transport facilities.",
+    mark: "hostel and transport",
   },
 ];
 
@@ -151,30 +169,37 @@ export default function WhyAchariyaReasons() {
 
         {/* Reason cards */}
         <div className="mt-7 sm:mt-8 max-w-[880px] min-[1600px]:max-w-[1000px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {REASONS.map((r) => (
-            <div
-              key={r.title}
-              className="group relative overflow-hidden rounded-2xl bg-white ring-1 ring-[#f3e6cc] p-4 sm:p-5 shadow-[0_18px_36px_-22px_rgba(120,0,8,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold hover:shadow-[0_26px_46px_-22px_rgba(120,0,8,0.55)]"
-            >
-              <div className="flex items-center gap-3.5">
-                <span className={`w-12 h-12 shrink-0 rounded-xl bg-gradient-to-br ${r.tile} text-white flex items-center justify-center shadow-md shadow-black/20 transition-transform duration-300 group-hover:scale-110`}>
-                  <r.icon size={25} strokeWidth={1.9} />
-                </span>
-                <h3 className={`${pageSerif.className} lining-nums font-bold text-[#14183a] text-lg leading-snug`}>{r.title}</h3>
+          {REASONS.map((r, i) => {
+            const [before, after] = r.desc.split(r.mark);
+            return (
+              <div
+                key={r.title}
+                className={`group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:-translate-y-2 ${r.glow}`}
+              >
+                {/* Coloured header: icon, title, big number and a band of light */}
+                <div className={`relative overflow-hidden bg-gradient-to-br ${r.band} min-h-[104px] flex items-center gap-3 px-4 pt-3 pb-6`}>
+                  <span className="why-shine absolute inset-y-0 left-0 w-1/4 bg-white/25" style={{ animationDelay: `${i * 1.5}s` }} aria-hidden="true" />
+                  <span className={`${pageSerif.className} lining-nums absolute -top-1 right-2 font-black text-6xl text-white/15 select-none`} aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className={`relative w-12 h-12 shrink-0 rounded-2xl bg-white ${r.ink} flex items-center justify-center shadow-lg shadow-black/25 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}>
+                    <r.icon size={26} strokeWidth={2} />
+                  </span>
+                  <h3 className={`${pageSerif.className} lining-nums relative font-bold text-white text-lg leading-snug`}>{r.title}</h3>
+                  {/* Curved white edge with a gold line */}
+                  <svg className="absolute inset-x-0 -bottom-px w-full h-5" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 12C90 24 210 0 300 10V20H0Z" fill="#ffffff" />
+                    <path d="M0 12C90 24 210 0 300 10" stroke="#fad000" strokeWidth="2.5" fill="none" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                </div>
+                <p className="flex-1 px-4 sm:px-5 pt-2 pb-5 text-sm text-slate-700 leading-relaxed">
+                  {before}
+                  <strong className={`font-bold ${r.ink}`}>{r.mark}</strong>
+                  {after}
+                </p>
               </div>
-              <p className="mt-3 pr-2 text-sm text-slate-700 leading-relaxed">{r.desc}</p>
-              {/* Gold corner, grows on hover */}
-              <svg className="absolute right-0 bottom-0 w-10 h-8 origin-bottom-right transition-transform duration-300 group-hover:scale-125" viewBox="0 0 40 32" aria-hidden="true">
-                <defs>
-                  <linearGradient id={`why-corner-${r.icon.displayName}`} x1="0" x2="1" y1="1" y2="0">
-                    <stop offset="0" stopColor="#c9971c" />
-                    <stop offset="1" stopColor="#fad000" />
-                  </linearGradient>
-                </defs>
-                <path d="M40 0C38 18 22 30 0 32H40Z" fill={`url(#why-corner-${r.icon.displayName})`} />
-              </svg>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-8 flex items-center justify-center gap-4 sm:gap-6">

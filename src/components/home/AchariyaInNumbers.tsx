@@ -120,7 +120,7 @@ export default function AchariyaInNumbers() {
         </div>
 
         {/* Stat cards: the icon tile sits on the top edge of each card */}
-        <div ref={ref} className="mt-14 lg:mt-72 grid grid-cols-2 md:grid-cols-6 xl:grid-cols-5 gap-x-3 sm:gap-x-5 gap-y-12">
+        <div ref={ref} data-no-reveal className="mt-14 lg:mt-72 grid grid-cols-2 md:grid-cols-6 xl:grid-cols-5 gap-x-3 sm:gap-x-5 gap-y-12">
           {NUMBERS.map((n, i) => (
             <div
               key={n.label}
@@ -130,6 +130,12 @@ export default function AchariyaInNumbers() {
               } xl:col-span-1 ${i === NUMBERS.length - 1 ? "max-md:col-span-2" : ""}`}
             >
             <div className="group relative h-full flex flex-col items-center text-center rounded-3xl bg-white ring-2 ring-[#ecc873] px-3 sm:px-5 pt-11 pb-4 shadow-[0_22px_44px_-22px_rgba(122,15,20,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold hover:shadow-[0_30px_54px_-22px_rgba(122,15,20,0.65)]">
+              {/* Band of light once the number has finished counting */}
+              {inView && (
+                <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+                  <span className="num-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#ffe28a]/80 to-transparent" style={{ animationDelay: `${DURATION + i * 220}ms` }} />
+                </span>
+              )}
               {/* Icon tile */}
               <span className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-2xl bg-[linear-gradient(140deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] ring-[3px] ring-[#ecc873] text-white flex items-center justify-center shadow-lg shadow-red-900/40 transition-transform duration-500 group-hover:scale-110">
                 <n.icon size={30} strokeWidth={1.8} />

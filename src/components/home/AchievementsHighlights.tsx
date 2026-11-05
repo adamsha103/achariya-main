@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Trophy } from "lucide-react";
 import { awardsList } from "@/data/awardsData";
 import { pageSerif } from "@/components/about/PageHero";
+import { SideSparks } from "@/components/about/SideAnimation";
 
 // Highlighted awards for the home carousel; the full list lives on the Awards & Honours page.
 const HIGHLIGHTS = awardsList.slice(0, 10);
@@ -52,6 +53,12 @@ export default function AchievementsHighlights() {
       <span className="pointer-events-none absolute -left-40 top-1/3 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.16),transparent)]" aria-hidden="true" />
       <span className="pointer-events-none absolute -right-40 top-1/4 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.14),transparent)]" aria-hidden="true" />
 
+      {/* Stars and sparks in the space on both sides */}
+      {[false, true].map((flip) => (
+        <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+          <SideSparks rise={620} pace={1.5} />
+        </div>
+      ))}
       <div className="relative site-container">
         {/* Heading */}
         <div className="text-center">

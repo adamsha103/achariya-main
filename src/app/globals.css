@@ -333,17 +333,6 @@ h6 {
   50% { transform: translateY(-6px); }
 }
 
-/* A soft light travels along the gold timeline */
-.legacy-shimmer {
-  background: linear-gradient(90deg, #d4a437 0%, #d4a437 40%, #fff3c4 50%, #d4a437 60%, #d4a437 100%);
-  background-size: 300% 100%;
-  animation: legacyShimmer 4s linear infinite;
-}
-@keyframes legacyShimmer {
-  from { background-position: 150% 0; }
-  to { background-position: -150% 0; }
-}
-
 /* Gold ring that ripples out from each milestone */
 .legacy-pulse {
   animation: legacyPulse 3.2s ease-out infinite;
@@ -354,8 +343,57 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .legacy-float, .legacy-shimmer, .legacy-pulse {
+  .legacy-float, .legacy-pulse {
     animation: none;
+  }
+}
+
+/* Founder page, Growth section: side animation */
+.growth-wave {
+  animation: growthWave 6s ease-in-out infinite;
+}
+@keyframes growthWave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.growth-light {
+  stroke-dasharray: 9 91;
+  animation: growthLight 5.5s linear infinite;
+}
+@keyframes growthLight {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.growth-spark {
+  opacity: 0;
+  animation: growthSpark 8s linear infinite;
+}
+@keyframes growthSpark {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { transform: translateY(var(--spark-rise, -300px)) scale(1); opacity: 0; }
+}
+.growth-star {
+  animation: growthStar 3.3s ease-in-out infinite;
+}
+@keyframes growthStar {
+  0%, 100% { transform: scale(0.5); opacity: 0.25; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.growth-glow {
+  animation: growthGlow 5s ease-in-out infinite;
+}
+@keyframes growthGlow {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .growth-wave, .growth-light, .growth-spark, .growth-star, .growth-glow {
+    animation: none;
+  }
+  .growth-light {
+    display: none;
   }
 }
 
@@ -402,9 +440,9 @@ h6 {
   .cv-orbit, .cv-orbit-item { animation: none; }
 }
 
-/* Academics section: rocket flying up the right margin (the lane is a size container, so cqh is its height) */
+/* Academics section: rocket flying up the right margin to the cap above (the lane is a size container, so cqh is its height) */
 .rocket-fly {
-  animation: rocketFly 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  animation: rocketFly 14s ease-in-out infinite;
 }
 .rocket-flame {
   transform-box: fill-box;
@@ -416,11 +454,22 @@ h6 {
 }
 @keyframes rocketFly {
   0% { transform: translate(-22px, 100cqh) rotate(-8deg); opacity: 0; }
-  8% { opacity: 1; }
-  35% { transform: translate(10px, 62cqh) rotate(9deg); }
-  65% { transform: translate(12px, 30cqh) rotate(-7deg); }
-  92% { opacity: 1; }
-  100% { transform: translate(8px, -130px) rotate(6deg); opacity: 0; }
+  6% { opacity: 1; }
+  25% { transform: translate(10px, 70cqh) rotate(9deg); }
+  50% { transform: translate(-14px, 42cqh) rotate(-7deg); }
+  75% { transform: translate(12px, 16cqh) rotate(6deg); }
+  90% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  96% { transform: translate(0, -40px) rotate(0deg) scale(0.55); opacity: 1; }
+  100% { transform: translate(0, -60px) rotate(0deg) scale(0.3); opacity: 0; }
+}
+.rocket-burst {
+  opacity: 0;
+  animation: rocketBurst 14s linear infinite;
+}
+@keyframes rocketBurst {
+  0%, 93% { transform: scale(0.2); opacity: 0; }
+  97% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
 }
 @keyframes rocketFlame {
   from { transform: scaleY(0.82) scaleX(0.92); }
@@ -432,7 +481,7 @@ h6 {
 }
 @media (prefers-reduced-motion: reduce) {
   .rocket-fly { animation: none; transform: translateY(40cqh); }
-  .rocket-flame, .rocket-star { animation: none; }
+  .rocket-flame, .rocket-star, .rocket-burst { animation: none; }
 }
 
 /* Why Achariya: small animation to the right of the cards */
@@ -457,6 +506,283 @@ h6 {
   0%, 100% { opacity: 0.25; transform: scale(0.6); }
   50% { opacity: 1; transform: scale(1.1); }
 }
+/* Why Achariya: a band of light crosses each card header in turn */
+.why-shine {
+  animation: whyShine 9s ease-in-out infinite;
+}
+@keyframes whyShine {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  18%, 100% { transform: translateX(420%) skewX(-20deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   .why-cap, .why-orbit, .why-star { animation: none; }
+  .why-shine { display: none; }
+}
+
+/* About page, Programmes band: turning book and beating heart at the sides */
+.prog-page {
+  transform-box: view-box;
+  transform-origin: 100px 120px;
+  animation: progPage 6s ease-in-out infinite;
+}
+@keyframes progPage {
+  0%, 25% { transform: scaleX(1); opacity: 1; }
+  75%, 90% { transform: scaleX(-1); opacity: 1; }
+  100% { transform: scaleX(-1); opacity: 0; }
+}
+.prog-rise {
+  opacity: 0;
+  animation: progRise 6s ease-out infinite;
+}
+@keyframes progRise {
+  0% { transform: translateY(16px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-62px); opacity: 0; }
+}
+.prog-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: progHeart 1.8s ease-in-out infinite;
+}
+@keyframes progHeart {
+  0%, 40%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  28% { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prog-page, .prog-rise, .prog-heart { animation: none; }
+  .prog-rise { opacity: 0; }
+}
+
+/* Home page: headings and cards rise and fade in as they scroll into view */
+.reveal-wait {
+  opacity: 0;
+}
+.reveal-in {
+  animation: revealUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms) both;
+}
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Home page: gold section dividers sweep across from the left. A mask, because a clipped element never registers as on screen */
+.wave-wait,
+.wave-in {
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 0% 100% no-repeat;
+  mask: linear-gradient(#000, #000) 0 0 / 0% 100% no-repeat;
+}
+.wave-in {
+  animation: waveDraw 1.4s ease-out both;
+}
+@keyframes waveDraw {
+  from { -webkit-mask-size: 0% 100%; mask-size: 0% 100%; }
+  to { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+}
+
+/* Achariya in Numbers: band of light after the count */
+.num-shine {
+  transform: translateX(-160%) skewX(-20deg);
+  animation: numShine 1s ease-in-out both;
+}
+@keyframes numShine {
+  from { transform: translateX(-160%) skewX(-20deg); }
+  to { transform: translateX(420%) skewX(-20deg); }
+}
+
+/* Our Campuses: gold curve rises, then the medal pops, as each card appears */
+.reveal-wait .oc-curve {
+  transform: translateY(100%);
+}
+.reveal-wait .oc-medal {
+  transform: scale(0);
+}
+.reveal-in .oc-curve {
+  animation: ocCurve 0.7s ease-out calc(var(--reveal-delay, 0ms) + 250ms) both;
+}
+.reveal-in .oc-medal {
+  animation: ocMedal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 600ms) both;
+}
+@keyframes ocCurve {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes ocMedal {
+  from { transform: scale(0) rotate(-40deg); }
+  to { transform: none; }
+}
+
+/* Voices of Achariya: each quote appears from the top down */
+.voice-text {
+  -webkit-mask: linear-gradient(180deg, #000 45%, transparent 55%) 0 100% / 100% 300% no-repeat;
+  mask: linear-gradient(180deg, #000 45%, transparent 55%) 0 100% / 100% 300% no-repeat;
+  animation: voiceText 1.8s ease-out 0.35s both;
+}
+@keyframes voiceText {
+  from { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-text { animation: none; -webkit-mask: none; mask: none; }
+  .num-shine { display: none; }
+}
+@media print {
+  .reveal-wait { opacity: 1; }
+  .wave-wait { -webkit-mask: none; mask: none; }
+}
+
+/* Find Your Campus: button glows softly, and results slide in one by one */
+.find-glow {
+  animation: findGlow 2.6s ease-in-out infinite;
+}
+@keyframes findGlow {
+  0%, 100% { box-shadow: 0 8px 16px -6px rgba(127, 29, 29, 0.45), 0 0 0 0 rgba(250, 208, 0, 0); }
+  50% { box-shadow: 0 8px 22px -4px rgba(127, 29, 29, 0.55), 0 0 18px 4px rgba(250, 208, 0, 0.6); }
+}
+.campus-row {
+  animation: campusRow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes campusRow {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Connect with Achariya: map pins drop in (Leaflet moves pins with transform, so this uses translate) */
+@media (prefers-reduced-motion: no-preference) {
+  .achariya-pin {
+    opacity: 0;
+  }
+  .map-pins-drop .achariya-pin {
+    animation: pinDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pin-delay, 0ms) both;
+  }
+}
+@keyframes pinDrop {
+  from { opacity: 0; translate: 0 -46px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Holistic Education: icons move on hover, and once as the section appears for touch screens */
+.group:hover .hol-heart, .reveal-in .hol-heart {
+  animation: holHeart 1.1s ease-in-out;
+}
+.group:hover .hol-grow, .reveal-in .hol-grow {
+  transform-origin: 50% 100%;
+  animation: holGrow 1.1s ease-out;
+}
+.group:hover .hol-stretch, .reveal-in .hol-stretch {
+  transform-origin: 50% 100%;
+  animation: holStretch 1.1s ease-in-out;
+}
+@keyframes holHeart {
+  0%, 45%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1.05); }
+  38% { transform: scale(1.2); }
+}
+@keyframes holGrow {
+  0% { transform: scale(0.45); }
+  65% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes holStretch {
+  0%, 100% { transform: scale(1, 1); }
+  45% { transform: scale(0.88, 1.2) translateY(-1px); }
+  70% { transform: scale(1.05, 0.96); }
+}
+
+/* Wonders of the World: cards float in turn */
+.wow-float {
+  animation: wowFloat 5s ease-in-out infinite;
+}
+@keyframes wowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* Achariya Values: rows slide in one by one, each icon popping */
+.val-wait .val-row {
+  opacity: 0;
+}
+.val-in .val-row {
+  animation: valRow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) var(--val-delay, 0ms) both;
+}
+.val-in .val-icon {
+  animation: valIcon 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--val-delay, 0ms) + 200ms) both;
+}
+@keyframes valRow {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes valIcon {
+  from { transform: scale(0) rotate(-40deg); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .find-glow, .campus-row, .wow-float { animation: none; }
+  .hol-heart, .hol-grow, .hol-stretch { animation: none !important; }
+}
+@media print {
+  .achariya-pin, .val-wait .val-row { opacity: 1; }
+}
+
+/* Achariya Values: the picture floats, its shadow breathes, and gold rings pulse from the centre circle */
+.val-float {
+  animation: valFloat 6s ease-in-out infinite;
+}
+@keyframes valFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.val-shadow {
+  animation: valShadow 6s ease-in-out infinite;
+}
+@keyframes valShadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.86); opacity: 0.6; }
+}
+.val-pulse {
+  opacity: 0;
+  animation: valPulse 2.6s ease-out infinite;
+}
+@keyframes valPulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Achariya Core Values: wheel pauses for the hovered value, the ring's colours turn and glow, and circles fly out once */
+.cv-wheel-paused .cv-orbit,
+.cv-wheel-paused .cv-orbit-item,
+.cv-wheel-paused .cv-spin {
+  animation-play-state: paused;
+}
+.cv-ring {
+  animation: llSpin 10s linear infinite;
+}
+.cv-ring-glow {
+  animation: cvRingGlow 3.6s ease-in-out infinite;
+}
+@keyframes cvRingGlow {
+  0%, 100% { box-shadow: 0 20px 50px -15px rgba(120, 0, 8, 0.35), 0 0 0 0 rgba(250, 208, 0, 0); }
+  50% { box-shadow: 0 20px 50px -15px rgba(120, 0, 8, 0.35), 0 0 34px 8px rgba(250, 208, 0, 0.55); }
+}
+.cv-fly-wait .cv-fly-item {
+  opacity: 0;
+}
+.cv-fly-in .cv-fly-item {
+  animation: cvFly 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--fly-delay, 0ms) backwards;
+}
+@keyframes cvFly {
+  from { opacity: 0; translate: var(--fly-x) var(--fly-y); scale: 0.3; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .val-float, .val-shadow, .cv-ring, .cv-ring-glow { animation: none; }
+  .val-pulse { display: none; }
+  .cv-ring-glow { box-shadow: 0 20px 50px -15px rgba(120, 0, 8, 0.35); }
+}
+@media print {
+  .cv-fly-wait .cv-fly-item { opacity: 1; }
 }

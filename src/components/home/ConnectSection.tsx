@@ -61,7 +61,7 @@ export default function ConnectSection() {
 
       {/* Lotus divider: gold and maroon band tapering into a gold lotus at the centre */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24" aria-hidden="true">
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1440 96" preserveAspectRatio="none">
+        <svg data-wave className="absolute inset-0 w-full h-full" viewBox="0 0 1440 96" preserveAspectRatio="none">
           <defs>
             <linearGradient id="lotus-band-gold" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#c9962a" />

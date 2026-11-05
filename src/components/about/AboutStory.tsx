@@ -5,9 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Play, Presentation, Users, X } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
+import { SideSparks } from "@/components/about/SideAnimation";
 import campusImg from "@/assets/images/campus/ASM-VL1.webp";
 
 const VIDEO_SRC = "/videos/PhotoSlideshow.mp4";
+const KEY = "font-bold text-[#98141a]";
 
 const STATS = [
   { icon: GraduationCap, value: "25+ Years", label: "of Educational Excellence" },
@@ -20,44 +22,54 @@ export default function AboutStory() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
 
   return (
-    <section id="who-we-are" className="pt-5 sm:pt-6 pb-10 sm:pb-12 bg-[#fffaf6] scroll-mt-28">
-      <div className="site-container">
+    <section id="who-we-are" className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+      {/* Stars and sparks in the space on both sides */}
+      {[false, true].map((flip) => (
+        <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+          <SideSparks rise={560} pace={1.5} />
+        </div>
+      ))}
+      <div className="relative site-container">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-[2px] w-8 rounded-full bg-brand-red" />
-              <span className="text-xs font-bold uppercase tracking-[0.15em] text-brand-red">Our Story</span>
+              <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" />
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Story</span>
+              <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-5xl leading-[1.1] tracking-tight text-[#14183a]`}>
+            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-[3.4rem] leading-[1.1] tracking-wide text-[#14183a]`}>
               One Group.
-              <span className={`${pageSerif.className} block text-brand-red`}>Every Learner.</span>
+              <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Every Learner.</span>
             </h2>
-            <div className="mt-5 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
+            <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
-                Achariya World Class Education began in 2000 with one conviction: every child carries a unique kingdom of
-                intelligences, and school should help each child discover, express and master it. That belief started with
+                Achariya World Class Education <strong className={KEY}>began in 2000</strong> with one conviction: every child carries a <strong className={KEY}>unique kingdom of
+                intelligences</strong>, and school should help each child discover, express and master it. That belief started with
                 a single step in Puducherry and has guided every decision we have made since.
               </p>
               <p>
-                Today, this thinking has grown into a family of colleges, schools, companies and initiatives. More than
-                14,000 students learn with us, supported by over 2,000 educators and professionals who share the same
+                Today, this thinking has grown into a family of colleges, schools, companies and initiatives. More than{" "}
+                <strong className={KEY}>14,000 students</strong> learn with us, supported by over <strong className={KEY}>2,000 educators and professionals</strong> who share the same
                 purpose.
               </p>
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href="#journey"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-red-900/25 transition-all hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#e8b531] bg-[linear-gradient(140deg,#b3262c_0%,#98141a_60%,#7a0f14_100%)] text-white font-bold text-sm px-7 py-3 shadow-[0_14px_26px_-12px_rgba(120,0,8,0.8)] transition-all hover:-translate-y-0.5 hover:gap-3"
               >
                 Our Journey <ArrowRight size={16} />
               </Link>
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className="group inline-flex items-center gap-2.5 font-bold text-sm text-[#14183a] hover:text-brand-red transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2.5 font-bold text-sm text-[#14183a] hover:text-[#98141a] transition-colors cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-full bg-white ring-2 ring-brand-red text-brand-red flex items-center justify-center transition-colors group-hover:bg-brand-red group-hover:text-white">
-                  <Play size={15} className="fill-current translate-x-px" />
+                <span className="w-11 h-11 rounded-full p-[2px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-[0_10px_18px_-8px_rgba(120,75,0,0.8)] transition-transform group-hover:scale-110">
+                  <span className="w-full h-full rounded-full bg-white text-[#98141a] flex items-center justify-center">
+                    <Play size={15} className="fill-current translate-x-px" />
+                  </span>
                 </span>
                 Watch Our Story
               </button>
@@ -65,41 +77,58 @@ export default function AboutStory() {
           </div>
 
           <div className="relative p-3 sm:p-4">
-            <span className="absolute left-0 top-0 w-2/5 h-3/5 rounded-3xl bg-brand-gold" aria-hidden="true" />
-            <span className="absolute right-0 bottom-0 w-2/5 h-3/5 rounded-3xl bg-brand-gold" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => setIsVideoOpen(true)}
-              aria-label="Play our story video"
-              className="group relative block w-full aspect-[16/10] rounded-3xl overflow-hidden ring-4 ring-white shadow-xl cursor-pointer"
-            >
-              <Image
-                src={campusImg}
-                alt="Achariya campus building and gardens"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white shadow-2xl flex items-center justify-center">
-                <Play size={24} className="fill-brand-red text-brand-red translate-x-0.5" />
+            <span className="absolute left-0 top-0 w-2/5 h-3/5 rounded-3xl bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" aria-hidden="true" />
+            <span className="absolute right-0 bottom-0 w-2/5 h-3/5 rounded-3xl bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" aria-hidden="true" />
+            <div className="relative rounded-3xl bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-1 shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                aria-label="Play our story video"
+                className="group relative block w-full aspect-[16/10] rounded-[1.3rem] overflow-hidden ring-4 ring-white cursor-pointer"
+              >
+                <Image
+                  src={campusImg}
+                  alt="Achariya campus building and gardens"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="legacy-pulse absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full p-[3px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-2xl transition-transform duration-300 group-hover:scale-110">
+                  <span className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                    <Play size={24} className="fill-[#98141a] text-[#98141a] translate-x-0.5" />
+                  </span>
+                </span>
+              </button>
+            </div>
+            {/* Since 2000 seal */}
+            <span className="legacy-float absolute -top-1 right-0 sm:-right-2 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+              <span className="cv-spin absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]" aria-hidden="true" />
+              <span className="w-[80px] h-[80px] sm:w-[94px] sm:h-[94px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-[3px] ring-[#e8b531] shadow-[0_14px_24px_-10px_rgba(20,24,58,0.8)] text-center flex flex-col items-center justify-center">
+                <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-white">Since</span>
+                <span className={`${pageSerif.className} mt-0.5 font-bold text-2xl sm:text-3xl leading-none lining-nums text-[#f0cf7a]`}>2000</span>
               </span>
-            </button>
+            </span>
           </div>
         </div>
 
-        <div className="mt-10 sm:mt-12 grid sm:grid-cols-3 gap-y-6">
-          {STATS.map((stat, i) => (
-            <div
-              key={stat.value}
-              className={`flex items-center justify-center gap-4 px-4 ${i ? "sm:border-l sm:border-slate-200" : ""}`}
-            >
-              <stat.icon size={38} strokeWidth={1.6} className="shrink-0 text-brand-red" />
-              <div className="leading-tight">
-                <div className={`${pageSerif.className} lining-nums font-bold text-xl sm:text-2xl text-[#14183a]`}>{stat.value}</div>
-                <div className="mt-0.5 text-xs sm:text-sm text-slate-600">{stat.label}</div>
+        {/* Headline figures */}
+        <div className="mt-10 sm:mt-12 rounded-2xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-24px_rgba(20,24,58,0.8)]">
+          <div className="grid sm:grid-cols-3 gap-y-5 rounded-[calc(1rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#2a3270_0%,#14183a_65%,#0e1130_100%)] px-4 py-6">
+            {STATS.map((stat, i) => (
+              <div
+                key={stat.value}
+                className={`group flex items-center sm:justify-center gap-4 sm:px-3 ${i ? "sm:border-l sm:border-[#e3b64a]/35" : ""}`}
+              >
+                <span className="w-14 h-14 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a] shadow-[0_10px_18px_-8px_rgba(0,0,0,0.7)] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <stat.icon size={26} strokeWidth={1.7} />
+                </span>
+                <div className="leading-tight">
+                  <div className={`${pageSerif.className} lining-nums font-bold text-2xl sm:text-3xl text-[#f0cf7a]`}>{stat.value}</div>
+                  <div className="mt-0.5 text-xs sm:text-sm text-white/85">{stat.label}</div>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 

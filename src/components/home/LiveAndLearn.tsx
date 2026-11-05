@@ -74,7 +74,7 @@ export default function LiveAndLearn() {
         <path d="M158 44L164 64L168 50Z" fill="#e08a00" />
         <path d="M176 -4l4-5M186 -1l7-3M168 -6l-1-6" stroke="#f5b800" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
-      <svg className="hidden xl:block pointer-events-none absolute right-[3%] top-36 w-36 ll-cap" viewBox="0 0 130 100" fill="none" aria-hidden="true">
+      <svg className="hidden xl:block pointer-events-none absolute right-[max(8px,calc((100%-var(--site-width))/4-72px))] top-36 w-36 ll-cap" viewBox="0 0 130 100" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="ll-cap-gold" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#fff4b8" />

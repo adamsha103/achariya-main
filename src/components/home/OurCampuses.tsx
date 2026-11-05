@@ -51,15 +51,15 @@ export default function OurCampuses() {
                   sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <svg className="absolute inset-x-0 bottom-0 w-full h-8" viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
+                <svg className="oc-curve absolute inset-x-0 bottom-0 w-full h-8" viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
                   <path d="M0 10C80 30 220 30 300 10V32H0Z" fill="#fad000" />
                   <path d="M0 18C80 36 220 36 300 18V32H0Z" fill="#ffffff" />
                 </svg>
               </div>
 
               {/* Body */}
-              <div className="relative flex-1 flex flex-col items-center text-center px-5 pb-6 pt-10">
-                <span className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-brand-red text-white flex items-center justify-center ring-4 ring-white shadow-lg shadow-red-900/30 transition-transform duration-300 group-hover:scale-110">
+              <div className="relative -mt-0.5 bg-white flex-1 flex flex-col items-center text-center px-5 pb-6 pt-10">
+                <span className="oc-medal absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-brand-red text-white flex items-center justify-center ring-4 ring-white shadow-lg shadow-red-900/30 transition-transform duration-300 group-hover:scale-110">
                   <c.icon size={24} />
                 </span>
                 <h3 className="font-heading font-black text-[#14183a] text-lg leading-snug">{c.name}</h3>

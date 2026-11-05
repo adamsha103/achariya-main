@@ -410,12 +410,13 @@ export default function AdmissionForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className={`w-full text-white font-sans font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer ${
+          className={`relative overflow-hidden w-full text-white font-sans font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer ${
             compact
               ? "py-3 px-6 text-sm bg-[linear-gradient(180deg,#b3262c,#7a0f14)] hover:brightness-110 ring-2 ring-brand-gold/70"
               : "py-3.5 px-6 text-xs uppercase tracking-wider bg-brand-red hover:bg-brand-red-dark"
           }`}
         >
+          {compact && <span className="why-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/35 to-transparent" aria-hidden="true" />}
           {status === "submitting" ? (
             <>
               <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">

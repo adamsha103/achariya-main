@@ -5,18 +5,21 @@ import { Heart, Sprout, PersonStanding, Leaf, ArrowRight, ChevronRight, Footprin
 const HOLISTIC = [
   {
     icon: Heart,
+    motion: "hol-heart",
     tone: "bg-rose-100 text-brand-red",
     title: "Values",
     desc: "Gratitude, respect and compassion, taught through daily practice and stories.",
   },
   {
     icon: Sprout,
+    motion: "hol-grow",
     tone: "bg-lime-100 text-green-600",
     title: "Life Skills",
     desc: "Leadership, teamwork and practical skills, from community service to public speaking.",
   },
   {
     icon: PersonStanding,
+    motion: "hol-stretch",
     tone: "bg-indigo-100 text-indigo-600",
     title: "Wellbeing",
     desc: "Meditation, yoga and mindfulness for a calm, focused and resilient mind.",
@@ -71,7 +74,7 @@ export default function HolisticAndBeyond() {
                 className="group flex items-center gap-4 rounded-2xl bg-white border border-slate-100 p-4 sm:p-5 shadow-[0_12px_32px_-18px_rgba(120,0,8,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red/25"
               >
                 <span className={`w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl flex items-center justify-center ${h.tone}`}>
-                  <h.icon size={28} />
+                  <h.icon size={28} className={h.motion} />
                 </span>
                 <span className="flex-1">
                   <span className="block font-heading font-black text-[#14183a] text-xl">{h.title}</span>

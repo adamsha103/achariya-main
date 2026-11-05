@@ -4,7 +4,7 @@ import AchariyaInNumbers from "@/components/home/AchariyaInNumbers";
 import CampusFinder from "@/components/home/CampusFinder";
 import WhyAchariyaReasons from "@/components/home/WhyAchariyaReasons";
 import LiveAndLearn from "@/components/home/LiveAndLearn";
-import AcademicsOverview from "@/components/home/AcademicsOverview";
+import AcademicsOverview, { RocketLane } from "@/components/home/AcademicsOverview";
 import HolisticAndBeyond from "@/components/home/HolisticAndBeyond";
 import ChiefMentorMessage from "@/components/home/ChiefMentorMessage";
 import AchievementsHighlights from "@/components/home/AchievementsHighlights";
@@ -20,6 +20,7 @@ import Faq from "@/components/home/Faq";
 import ConnectSection from "@/components/home/ConnectSection";
 import BrandLogos from "@/components/home/BrandLogos";
 import FiveArts from "@/components/home/FiveArtsShowcase";
+import ScrollReveal from "@/components/home/ScrollReveal";
 
 // Homepage order follows the "Website Flow" brief: trust is built first,
 // and the admission enquiry form comes last.
@@ -46,8 +47,12 @@ export default function Home() {
       <WhyAchariyaReasons />
       <ConnectSection />
       <ChiefMentorMessage />
-      <LiveAndLearn />
-      <AcademicsOverview />
+      {/* The rocket flies across both of these sections */}
+      <div className="relative">
+        <LiveAndLearn />
+        <AcademicsOverview />
+        <RocketLane />
+      </div>
       <HolisticAndBeyond />
       <FiveArts />
 
@@ -56,16 +61,19 @@ export default function Home() {
       {/* Proof: achievements, campuses, testimonials, events */}
       <EventGallery />
       <AchievementsHighlights />
-      <OurCampuses />
       <StudentsJourney />
 
       {/* Existing sections */}
+      <OurCampuses />
       <WondersOfTheWorld />
       <StandpointsWheel />
       <CoreValuesSection />
       <OurPartners />
       <Faq />
       <BrandLogos />
+
+      {/* Headings, cards and gold dividers animate in as they scroll into view */}
+      <ScrollReveal />
     </main>
   );
 }

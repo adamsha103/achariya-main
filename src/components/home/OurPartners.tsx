@@ -171,7 +171,7 @@ export default function OurPartners() {
       <div className="mt-10 space-y-4">
         {[partners.slice(0, Math.ceil(partners.length / 2)), partners.slice(Math.ceil(partners.length / 2))].map((row, r) => (
           <div key={r} className="eg-row overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-            <div className={"eg-track flex w-max gap-4 md:gap-6 " + (r % 2 ? "eg-right" : "eg-left") + " [animation-duration:60s]"}>
+            <div className={"eg-track flex w-max gap-4 md:gap-6 " + (r % 2 ? "eg-right" : "eg-left")} style={{ animationDuration: "200s" }}>
               {[...row, ...row].map((partner, k) => (
                 <div
                   key={k}

@@ -58,13 +58,14 @@ const APPROACH = [
   { icon: Users, text: "Personal mentoring and career guidance" },
 ];
 
-// Rocket flying up the empty right margin, only on screens wide enough to have one
-function RocketLane() {
+// Rocket flying up the empty right margin to the cap in the section above, only on screens wide enough to have one.
+// Sits in a wrapper around both sections; its top is just under the cap, and both share the same centre line.
+export function RocketLane() {
   return (
-    <div className="hidden min-[1600px]:block pointer-events-none absolute right-0 top-0 bottom-28 [container-type:size]" style={{ width: "calc((100% - var(--site-width)) / 2)" }} aria-hidden="true">
+    <div className="hidden min-[1600px]:block pointer-events-none absolute right-0 top-[250px] bottom-28 [container-type:size]" style={{ width: "calc((100% - var(--site-width)) / 2)" }} aria-hidden="true">
       {/* Dashed flight path */}
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 300" preserveAspectRatio="none" fill="none">
-        <path d="M34 300C20 230 76 190 66 130S34 50 56 0" stroke="#e0b02c" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="5 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <path d="M34 300C20 230 76 190 66 130S34 50 50 0" stroke="#e0b02c" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="5 8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
 
       {/* Twinkling stars */}
@@ -74,11 +75,17 @@ function RocketLane() {
         { left: "22%", top: "58%", size: 12, delay: -1.5 },
         { left: "80%", top: "72%", size: 16, delay: -2.2 },
         { left: "60%", top: "8%", size: 10, delay: -2.9 },
+        { left: "14%", top: "40%", size: 14, delay: -1.1 },
+        { left: "84%", top: "48%", size: 10, delay: -2.5 },
+        { left: "70%", top: "88%", size: 12, delay: -0.4 },
       ].map((star) => (
         <svg key={star.top} className="rocket-star absolute text-brand-gold" style={{ left: star.left, top: star.top, width: star.size, height: star.size, animationDelay: `${star.delay}s` }} viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 0l2.6 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z" />
         </svg>
       ))}
+
+      {/* Gold burst at the cap as the rocket arrives */}
+      <span className="rocket-burst absolute left-1/2 -top-[50px] -ml-[70px] -mt-[70px] w-[140px] h-[140px] rounded-full bg-[radial-gradient(circle,rgba(250,208,0,0.75)_0%,rgba(250,208,0,0.25)_45%,transparent_70%)]" />
 
       {/* Rocket */}
       <svg className="rocket-fly absolute left-1/2 top-0 -ml-9 w-[72px] drop-shadow-[0_14px_16px_rgba(122,15,20,0.3)]" viewBox="0 0 72 130" fill="none">
@@ -115,7 +122,6 @@ function RocketLane() {
 export default function AcademicsOverview() {
   return (
     <section className="relative overflow-hidden pt-5 sm:pt-6 pb-24 sm:pb-32 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
-      <RocketLane />
 
       <div className="relative site-container grid gap-10 xl:grid-cols-[0.85fr_1.15fr] items-start">
         {/* Intro + teaching approach */}

@@ -17,6 +17,7 @@ import LeadershipStats from "./LeadershipStats";
 import LegacySections from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
 import PageHero from "./PageHero";
+import SideAnimation, { SideSparks } from "./SideAnimation";
 
 const MAROON = "text-[#98141a]";
 
@@ -27,10 +28,10 @@ const CREDENTIALS = [
 ];
 
 const IMPACT = [
-  { icon: Users, href: "/academics/academic-initiatives/wow-in-me", title: "WOW Parenting Program", text: "Directly engaged and empowered 10,000+ parents, strengthening parent–child alignment and learning outcomes." },
-  { icon: Target, href: "/academics", title: "Heguru Centres", text: "9 centres are running, with expansion planned through 21 new strategic partnerships across regions." },
-  { icon: Presentation, href: "/academics/higher-education", title: "Professional Development", text: "Trained 500+ doctors and 10,000+ engineers and teachers, extending Achariya’s impact across higher education, healthcare and professional sectors." },
-  { icon: Trophy, href: "/awards", title: "Student Achievement", text: "600+ world records, 300+ national champions and 1,000+ state-level champions across the Achariya ecosystem." },
+  { icon: Users, stat: "10,000+", unit: "Parents", href: "/academics/academic-initiatives/wow-in-me", title: "WOW Parenting Program", text: "Directly engaged and empowered 10,000+ parents, strengthening parent–child alignment and learning outcomes." },
+  { icon: Target, stat: "9", unit: "Centres", href: "/academics", title: "Heguru Centres", text: "9 centres are running, with expansion planned through 21 new strategic partnerships across regions." },
+  { icon: Presentation, stat: "500+", unit: "Doctors Trained", href: "/academics/higher-education", title: "Professional Development", text: "Trained 500+ doctors and 10,000+ engineers and teachers, extending Achariya’s impact across higher education, healthcare and professional sectors." },
+  { icon: Trophy, stat: "600+", unit: "World Records", href: "/awards", title: "Student Achievement", text: "600+ world records, 300+ national champions and 1,000+ state-level champions across the Achariya ecosystem." },
 ];
 
 
@@ -48,14 +49,6 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
-function CenterRule() {
-  return (
-    <span className="mx-auto mb-3 flex items-center justify-center" aria-hidden="true">
-      <span className="h-[3px] w-14 rounded-full bg-[#98141a]" />
-    </span>
-  );
-}
-
 export function FounderHero() {
   return <PageHero label="Leadership • Vision • Legacy" title="Founder & Chief Mentor" crumb="Founder & Chief Mentor" />;
 }
@@ -65,46 +58,79 @@ export default function FounderProfile() {
   return (
     <>
       {/* Founder profile */}
-      <section id="profile" className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-white scroll-mt-28">
-        <div className="site-container grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <section id="profile" className="relative overflow-hidden pt-6 pb-14 sm:pt-8 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+        {/* Stars and sparks in the space on both sides */}
+        {[false, true].map((flip) => (
+          <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+            <SideSparks rise={520} pace={1.5} />
+          </div>
+        ))}
+        <div className="relative site-container grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
-            <div className="mx-auto max-w-md rounded-[28px] bg-gradient-to-br from-[#f0cf7a] via-[#c9962c] to-[#f0cf7a] p-1.5 shadow-[0_24px_50px_-22px_rgba(120,80,0,0.6)]">
-              <Image
-                src={founderPhoto}
-                alt="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director of Achariya World Class Education"
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="w-full h-auto rounded-[23px]"
-                priority
-              />
+            <div className="relative mx-auto max-w-md lg:max-w-none lg:mr-3">
+              {/* Offset gold arch behind the photo */}
+              <span className="absolute inset-0 translate-x-3 translate-y-3 [border-radius:50%_50%_32px_32px/48%_48%_32px_32px] bg-gradient-to-br from-[#f0cf7a] to-[#c9962c] opacity-40" aria-hidden="true" />
+              {/* Gold arch frame */}
+              <div className="relative [border-radius:50%_50%_32px_32px/48%_48%_32px_32px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-[5px] shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
+                <div className="[border-radius:50%_50%_27px_27px/48%_48%_27px_27px] bg-white p-[5px]">
+                  <div className="relative aspect-[20/21] overflow-hidden [border-radius:50%_50%_22px_22px/48%_48%_22px_22px]">
+                    <Image
+                      src={founderPhoto}
+                      alt="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director of Achariya World Class Education"
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 90vw"
+                      className="object-cover object-[50%_30%]"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
+              {/* 25 Years seal */}
+              <span className="legacy-float absolute top-[12%] -right-1 sm:-right-5 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
+                <span className="cv-spin absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]" aria-hidden="true" />
+                <span className="w-[80px] h-[80px] sm:w-[94px] sm:h-[94px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-[3px] ring-[#e8b531] shadow-[0_14px_24px_-10px_rgba(20,24,58,0.8)] text-center flex flex-col items-center justify-center">
+                  <span className="font-bold text-3xl sm:text-4xl leading-none lining-nums text-[#f0cf7a]" style={{ fontFamily: "var(--font-founder), serif" }}>25</span>
+                  <span className="mt-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-white">Years</span>
+                </span>
+              </span>
+              {/* Ribbon across the foot of the photo */}
+              <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-[#e8b531] bg-[linear-gradient(140deg,#b3262c_0%,#98141a_60%,#7a0f14_100%)] px-5 sm:px-6 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]">
+                Leadership • Vision • Legacy
+              </span>
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span className="h-[2px] w-10 bg-[#98141a]" />
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">Founder &amp; Chief Mentor</span>
-              <span className="h-[2px] w-10 bg-[#98141a]" />
+              <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" />
+              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Founder &amp; Chief Mentor</span>
+              <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`mt-3 font-bold uppercase text-3xl sm:text-5xl tracking-wide ${MAROON}`}>Dr. J. Arawindhan</h2>
+            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem] leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan</h2>
             <p className="mt-2 font-bold text-[#14183a] text-base sm:text-lg">Founder, Chief Mentor &amp; Managing Director</p>
             <p className="text-sm sm:text-base text-slate-600">Achariya World Class Education</p>
+            <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
             <div className="mt-4 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
                 Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of Achariya World Class Education. He
-                brings 25 years of leadership in the education sector, and has built a high-impact education ecosystem since
-                2000. The name Achariya means “Guru”.
+                brings <strong className={`font-bold ${MAROON}`}>25 years of leadership</strong> in the education sector, and has built a high-impact education ecosystem since
+                2000. The name Achariya means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
               </p>
               <p>
-                A Mechanical Engineer by training, he brings a structured, systems-oriented approach to institutional
+                A <strong className={`font-bold ${MAROON}`}>Mechanical Engineer</strong> by training, he brings a structured, systems-oriented approach to institutional
                 leadership and educational innovation. His vision was to build a future-ready, value-driven education
                 ecosystem.
               </p>
             </div>
-            <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0">
-              {CREDENTIALS.map((c, i) => (
-                <li key={c.title} className={`flex items-center gap-3 ${i > 0 ? "sm:pl-5 sm:border-l sm:border-[#e5d3a8]" : ""}`}>
-                  <c.icon size={32} strokeWidth={1.5} className="shrink-0 text-[#c9962c]" />
-                  <span className="leading-tight">
+            <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {CREDENTIALS.map((c) => (
+                <li key={c.title} className="group flex items-center gap-2 xl:gap-3 rounded-2xl border border-[#e6cf9a] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] p-2.5 xl:p-3 shadow-[0_16px_30px_-22px_rgba(120,80,0,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a437]">
+                  <span className="w-10 h-10 xl:w-12 xl:h-12 shrink-0 rounded-full p-[2px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)]">
+                    <span className="w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] text-[#f0cf7a] flex items-center justify-center">
+                      <c.icon size={22} strokeWidth={1.7} className="transition-transform duration-300 group-hover:scale-110" />
+                    </span>
+                  </span>
+                  <span className="leading-tight min-w-0">
                     <span className="block font-bold text-sm text-[#14183a]">{c.title}</span>
                     <span className="block text-xs text-slate-600">{c.text}</span>
                   </span>
@@ -117,28 +143,7 @@ export default function FounderProfile() {
 
       {/* Growth under his leadership */}
       <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_center,#1b2556_0%,#111a44_60%,#0c1336_100%)] text-white">
-        {/* Fine gold waves in the two bottom corners */}
-        {[false, true].map((flip) => (
-          <svg
-            key={String(flip)}
-            className={`hidden sm:block pointer-events-none absolute bottom-0 w-[30%] h-32 lg:h-40 [mask-image:linear-gradient(90deg,#000_35%,transparent_95%)] ${flip ? "right-0 -scale-x-100" : "left-0"}`}
-            viewBox="0 0 400 160"
-            preserveAspectRatio="none"
-            fill="none"
-            aria-hidden="true"
-          >
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <path
-                key={i}
-                d={`M0 ${30 + i * 15}C110 ${50 + i * 13} 220 ${135 + i * 2} 400 ${100 + i * 7}`}
-                stroke="#d4a437"
-                strokeOpacity={0.75 - i * 0.05}
-                strokeWidth="0.9"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </svg>
-        ))}
+        <SideAnimation className="hidden sm:block w-[30%]" zoneClassName="w-[55%]" />
         <div className="relative site-container">
           <div className="grid lg:grid-cols-[auto_1fr] gap-5 lg:gap-12 items-start">
             <div>
@@ -160,30 +165,51 @@ export default function FounderProfile() {
       </section>
 
       {/* Beyond the classroom */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fbf7f0]">
-        <div className="site-container">
+      <section className="relative overflow-hidden pt-6 pb-12 sm:pt-8 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fbf7f0_70%)]">
+        {/* Stars and sparks in the space on both sides */}
+        {[false, true].map((flip) => (
+          <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
+            <SideSparks rise={520} pace={1.5} />
+          </div>
+        ))}
+        <div className="relative site-container">
           <div className="text-center">
-            <CenterRule />
+            <span className="mb-3 flex items-center justify-center gap-3" aria-hidden="true">
+              <span className="h-[2px] w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
+              <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" />
+              <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
+            </span>
             <h2 className="font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]">
               A Vision That Goes Beyond
               <br />
               <span className={MAROON}>the Classroom</span>
             </h2>
           </div>
-          <div className="mt-8 sm:mt-10 grid md:grid-cols-2 gap-4 sm:gap-5">
+          <div className="mt-8 sm:mt-10 grid lg:grid-cols-2 gap-4 sm:gap-5">
             {IMPACT.map((item) => (
+              // Gold frame around a maroon figure panel and the white text panel
               <Link
                 key={item.title}
                 href={item.href}
-                className="group flex items-center gap-4 rounded-2xl bg-white border border-[#f0e6d2] p-5 shadow-[0_14px_36px_-24px_rgba(120,80,0,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a437]"
+                className="group block rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_40px_-26px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-22px_rgba(120,80,0,0.8)]"
               >
-                <item.icon size={40} strokeWidth={1.4} className={`shrink-0 ${MAROON}`} />
-                <span className="flex-1">
-                  <span className="block font-bold text-lg text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{item.title}</span>
-                  <span className="mt-1 block text-sm text-slate-600 leading-relaxed">{item.text}</span>
-                </span>
-                <span className="w-9 h-9 shrink-0 rounded-full bg-[#fbeed3] text-[#98141a] flex items-center justify-center transition-transform group-hover:translate-x-1">
-                  <ArrowRight size={16} />
+                <span className="relative h-full flex flex-col sm:flex-row overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]">
+                  <span className="relative overflow-hidden sm:w-[150px] shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-1 px-4 py-4 text-center bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#6d0d12_100%)] text-white">
+                    <item.icon size={120} strokeWidth={1.1} className="pointer-events-none absolute -right-7 -bottom-8 text-white/[0.09]" aria-hidden="true" />
+                    <item.icon size={22} strokeWidth={1.8} className="relative shrink-0 text-[#f0cf7a]" aria-hidden="true" />
+                    <span className="relative font-bold text-3xl leading-tight lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent" style={{ fontFamily: "var(--font-founder), serif" }}>{item.stat}</span>
+                    <span className="relative text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white/90">{item.unit}</span>
+                  </span>
+                  <span className="flex-1 flex items-center gap-3 p-4 sm:p-5">
+                    <span className="flex-1">
+                      <span className="block font-bold text-lg sm:text-xl text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{item.title}</span>
+                      <span className="mt-1.5 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                      <span className="mt-2 block text-sm text-slate-600 leading-relaxed">{item.text}</span>
+                    </span>
+                    <span className="w-9 h-9 shrink-0 rounded-full bg-[#fbeed3] text-[#98141a] flex items-center justify-center transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#98141a] group-hover:text-[#f0cf7a]">
+                      <ArrowRight size={16} />
+                    </span>
+                  </span>
                 </span>
               </Link>
             ))}
@@ -281,22 +307,24 @@ export function FounderCTA() {
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[45%] opacity-20 lg:opacity-50 mix-blend-luminosity [mask-image:linear-gradient(270deg,#000_35%,transparent),linear-gradient(180deg,transparent,#000_45%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
         <Image src="/images/founder/cta-building.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_75%]" />
       </div>
-      {/* Fine gold waves on the left (tablet and up) */}
+      {/* Animated gold waves and sparks on the left (tablet and up) */}
+      <div className="hidden sm:block pointer-events-none absolute inset-y-0 left-0 w-[22%] overflow-hidden" aria-hidden="true">
+        <SideSparks />
+      </div>
       <svg className="hidden sm:block pointer-events-none absolute left-0 bottom-0 w-[38%] h-full [mask-image:linear-gradient(90deg,#000_35%,transparent_90%)]" viewBox="0 0 500 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
         {Array.from({ length: 26 }, (_, i) => {
           // A silky ribbon of fine lines that sweeps down and leaves through the bottom edge
           const t = i / 25;
           const startY = 4 + t * 118;
           const endX = 500 - t * 250;
+          const d = `M0 ${startY}C${endX * 0.32} ${startY + 18} ${endX * 0.62} ${150 + t * 22} ${endX} 212`;
           return (
-            <path
-              key={i}
-              d={`M0 ${startY}C${endX * 0.32} ${startY + 18} ${endX * 0.62} ${150 + t * 22} ${endX} 212`}
-              stroke="#f0cf7a"
-              strokeOpacity={0.6 - t * 0.35}
-              strokeWidth="0.7"
-              vectorEffect="non-scaling-stroke"
-            />
+            <g key={i} className="growth-wave" style={{ animationDelay: `${i * -0.22}s` }}>
+              <path d={d} stroke="#f0cf7a" strokeOpacity={0.6 - t * 0.35} strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
+              {i % 4 === 0 && (
+                <path d={d} pathLength={100} className="growth-light" stroke="#fff3c4" strokeOpacity="0.9" strokeWidth="1" strokeLinecap="round" style={{ animationDelay: `${i * -0.5}s` }} />
+              )}
+            </g>
           );
         })}
       </svg>

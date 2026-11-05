@@ -21,7 +21,8 @@ const brands = [
 
 export default function BrandLogos() {
   return (
-    <section aria-label="Achariya schools and colleges" className="bg-[#ececec] py-8 sm:py-10 overflow-hidden">
+    <section aria-label="Achariya schools and colleges" className="relative bg-[#ececec] py-8 sm:py-10 overflow-hidden">
+      <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#fad000,var(--home-red,#98141a),#fad000)]" aria-hidden="true" />
       {/* The set is repeated so the strip stays full on wide screens; pauses on hover */}
       <div className="eg-row overflow-hidden">
         <div className="eg-track eg-left flex w-max items-center [animation-duration:35s]">

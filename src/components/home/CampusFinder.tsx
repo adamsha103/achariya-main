@@ -359,8 +359,8 @@ export default function CampusFinder() {
               )}
 
               {tab === "schools" &&
-                schoolResults.map((s) => (
-                  <div key={s.schoolCode} className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-2xl border border-slate-100 p-4 hover:border-brand-red/40 hover:shadow-md transition">
+                schoolResults.map((s, i) => (
+                  <div key={s.schoolCode} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }} className="campus-row flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-2xl border border-slate-100 p-4 hover:border-brand-red/40 hover:shadow-md transition">
                     <span className="w-11 h-11 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center">
                       <School size={20} />
                     </span>
@@ -385,8 +385,8 @@ export default function CampusFinder() {
                 ))}
 
               {tab === "colleges" &&
-                collegeResults.map((c) => (
-                  <div key={c.id} className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-slate-100 p-4 hover:border-brand-red/40 hover:shadow-md transition">
+                collegeResults.map((c, i) => (
+                  <div key={c.id} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }} className="campus-row flex flex-col sm:flex-row gap-4 rounded-2xl border border-slate-100 p-4 hover:border-brand-red/40 hover:shadow-md transition">
                     <span className="relative w-16 h-16 shrink-0 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden">
                       <Image src={c.logo} alt="" fill sizes="64px" className="object-contain p-1.5" />
                     </span>
@@ -435,7 +435,7 @@ function FindButton({ loading, onClick }: { loading: boolean; onClick: () => voi
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 text-white font-bold text-sm px-5 py-3 shadow-lg shadow-red-900/25 transition-all hover:-translate-y-0.5 cursor-pointer"
+      className="find-glow inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 text-white font-bold text-sm px-5 py-3 transition-all hover:-translate-y-0.5 cursor-pointer"
     >
       <Search size={17} />
       Find Campus
