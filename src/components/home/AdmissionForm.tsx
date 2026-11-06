@@ -10,6 +10,8 @@ interface AdmissionFormProps {
   sourcePage?: string;
   // Tighter layout with field icons, for sitting inside another card
   compact?: boolean;
+  // Leaves out the "Admission Enquiry" title and intro line
+  hideHeading?: boolean;
 }
 
 const FIELD_ICONS: Record<string, LucideIcon> = {
@@ -27,7 +29,8 @@ export default function AdmissionForm({
   defaultRegion = "",
   defaultCampus = "",
   sourcePage = "home",
-  compact = false
+  compact = false,
+  hideHeading = false
 }: AdmissionFormProps) {
   const labelCls = compact
     ? "block text-xs font-bold text-[#14183a] mb-1"
@@ -185,7 +188,7 @@ export default function AdmissionForm({
 
   return (
     <div className={compact ? "" : "bg-white dark:bg-brand-dark/90 border border-brand-dark/10 dark:border-brand-dark/50 shadow-xl rounded-2xl p-6 md:p-8"}>
-      {compact ? (
+      {hideHeading ? null : compact ? (
         <div className="flex items-center gap-3 mb-3">
           <span className="w-11 h-11 shrink-0 rounded-xl bg-[linear-gradient(140deg,#c23a3f,#7a0f14)] text-white flex items-center justify-center shadow-md">
             <GraduationCap size={22} />
