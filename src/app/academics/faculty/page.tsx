@@ -80,11 +80,11 @@ export default function FacultyPage() {
               <h2 className="font-bold text-lg leading-snug">Achariya World Class Education</h2>
               <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#f0cf7a]">Empowering Minds. Enriching Lives.</p>
               <div className="mt-4 space-y-2 text-sm font-medium">
-                <a href="mailto:admissions@achariya.org" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
-                  <Mail size={15} className="shrink-0" /> admissions@achariya.org
+                <a href="mailto:hello@achariya.org" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
+                  <Mail size={15} className="shrink-0" /> hello@achariya.org
                 </a>
-                <a href="tel:18008906019" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
-                  <Phone size={15} className="shrink-0" /> 1800 890 6019
+                <a href="tel:18008901969" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
+                  <Phone size={15} className="shrink-0" /> 1800 890 1969
                 </a>
                 <a href="tel:+916232396232" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
                   <Phone size={15} className="shrink-0" /> +91 62323 96232

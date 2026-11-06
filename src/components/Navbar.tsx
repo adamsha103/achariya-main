@@ -352,11 +352,11 @@ export default function Navbar() {
           <div className="site-container flex justify-center md:justify-end items-center text-[11px] sm:text-xs md:text-sm font-medium">
             <div className="flex items-center gap-2.5 sm:gap-4 flex-wrap justify-center">
               <a
-                href="tel:18008906019"
+                href="tel:18008901969"
                 className="flex items-center gap-1.5 hover:text-brand-yellow transition duration-200"
               >
                 <PhoneCall size={14} className="text-white/90" />
-                1800 890 6019 <span className="hidden sm:inline">(Toll Free)</span>
+                1800 890 1969 <span className="hidden sm:inline">(Toll Free)</span>
               </a>
               <span className="text-white/40">|</span>
               <a
@@ -368,11 +368,11 @@ export default function Navbar() {
               </a>
               <span className="hidden sm:inline text-white/40">|</span>
               <a
-                href="mailto:admissions@achariya.org"
+                href="mailto:hello@achariya.org"
                 className="hidden sm:flex items-center gap-1.5 hover:text-brand-yellow transition duration-200"
               >
                 <Mail size={14} className="text-white/90" />
-                admissions@achariya.org
+                hello@achariya.org
               </a>
             </div>
           </div>
@@ -518,9 +518,9 @@ export default function Navbar() {
             >
               Admission <ArrowRight size={16} className="stroke-[2.5]" />
             </Link>
-            <a href="tel:18008906019" className="flex items-center justify-center gap-2 text-white/85 hover:text-brand-gold text-xs font-medium transition-colors">
+            <a href="tel:18008901969" className="flex items-center justify-center gap-2 text-white/85 hover:text-brand-gold text-xs font-medium transition-colors">
               <PhoneCall size={14} className="text-brand-gold" />
-              1800 890 6019 (Toll Free)
+              1800 890 1969 (Toll Free)
             </a>
           </div>
         </div>

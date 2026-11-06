@@ -208,8 +208,8 @@ export default function Contact() {
                     <a href="tel:+916232396232" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
                       +91 62323 96232
                     </a>
-                    <a href="tel:18008906019" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors flex items-center gap-1.5">
-                      1800 890 6019 <span className="text-[10px] text-brand-dark/40 dark:text-brand-light/50 font-normal font-mono uppercase tracking-wider">(Toll-Free)</span>
+                    <a href="tel:18008901969" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors flex items-center gap-1.5">
+                      1800 890 1969 <span className="text-[10px] text-brand-dark/40 dark:text-brand-light/50 font-normal font-mono uppercase tracking-wider">(Toll-Free)</span>
                     </a>
                   </div>
                 </div>
@@ -224,8 +224,8 @@ export default function Contact() {
                   <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
                     Email Support
                   </h4>
-                  <a href="mailto:admissions@achariya.org" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
-                    admissions@achariya.org
+                  <a href="mailto:hello@achariya.org" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
+                    hello@achariya.org
                   </a>
                 </div>
               </div>

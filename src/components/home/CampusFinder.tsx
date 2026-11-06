@@ -347,7 +347,7 @@ export default function CampusFinder() {
                   <p className="font-bold text-[#14183a]">No campuses match these filters.</p>
                   <p className="text-sm text-slate-500 mt-1">
                     Try fewer filters, or call us on{" "}
-                    <a href="tel:18008906019" className="text-brand-red font-semibold">1800 890 6019</a> (toll free).
+                    <a href="tel:18008901969" className="text-brand-red font-semibold">1800 890 1969</a> (toll free).
                   </p>
                 </div>
               )}

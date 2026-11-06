@@ -159,10 +159,10 @@ export default function Footer() {
             <span className="mt-2 block h-[3px] w-8 rounded-full bg-brand-gold" />
             <ul className="mt-5 space-y-4 text-sm">
               <li>
-                <a href="tel:18008906019" className="flex items-center gap-3 text-white hover:text-brand-gold transition-colors">
+                <a href="tel:18008901969" className="flex items-center gap-3 text-white hover:text-brand-gold transition-colors">
                   <span className="w-9 h-9 shrink-0 rounded-xl bg-white/10 text-brand-gold flex items-center justify-center"><Phone size={16} /></span>
                   <span>
-                    <span className="block font-semibold">1800 890 6019</span>
+                    <span className="block font-semibold">1800 890 1969</span>
                     <span className="block text-xs text-white/55">Admission Helpdesk · Toll-Free</span>
                   </span>
                 </a>
@@ -177,10 +177,10 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:admissions@achariya.org" className="flex items-center gap-3 text-white hover:text-brand-gold transition-colors">
+                <a href="mailto:hello@achariya.org" className="flex items-center gap-3 text-white hover:text-brand-gold transition-colors">
                   <span className="w-9 h-9 shrink-0 rounded-xl bg-white/10 text-brand-gold flex items-center justify-center"><Mail size={16} /></span>
                   <span>
-                    <span className="block font-semibold break-all">admissions@achariya.org</span>
+                    <span className="block font-semibold break-all">hello@achariya.org</span>
                     <span className="block text-xs text-white/55">Email Support</span>
                   </span>
                 </a>
