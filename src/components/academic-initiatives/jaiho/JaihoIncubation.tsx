@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Heading from "@/components/ui/Heading";
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Rocket, Target, Lightbulb } from "lucide-react";
 import incubationImg from "@/assets/images/students/Why-achariya.webp";
 
@@ -13,27 +13,27 @@ const JaihoIncubation = () => {
       title: "Startup Ideation",
       icon: Lightbulb,
       desc: "Nurturing raw ideas into structured business hypotheses.",
-      bgColor: "bg-blue-600 dark:bg-blue-500",
+      bgColor: "bg-[#14183a]",
     },
     {
       title: "Pitching Models",
       icon: Target,
       desc: "Creating business pitches to present to investors and mentors.",
-      bgColor: "bg-pink-600 dark:bg-pink-500",
+      bgColor: "bg-[#98141a]",
     },
     {
       title: "Incubation Support",
       icon: Rocket,
       desc: "Leveraging workspace, resources, and mentoring for real execution.",
-      bgColor: "bg-teal-600 dark:bg-teal-500",
+      bgColor: "bg-[#b57f12]",
     },
   ];
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6">
+    <section className="py-12 sm:py-16 site-container">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-stretch">
         {/* Left Side: Stretched Image */}
-        <div className="relative w-full h-full lg:col-span-6 min-h-[300px] lg:min-h-full rounded-2xl overflow-hidden shadow-md">
+        <div className="relative w-full h-full lg:col-span-6 min-h-[300px] lg:min-h-full rounded-3xl overflow-hidden ring-[5px] ring-[#d4a437] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <Image
             src={incubationImg}
             alt="Startup Incubation Support"
@@ -45,11 +45,7 @@ const JaihoIncubation = () => {
 
         {/* Right Side: Content */}
         <div className="lg:col-span-6 flex flex-col gap-6 justify-center">
-          <Heading
-            smallTag="Incubation & Innovation"
-            title="Startup Incubation Support"
-            align="left"
-          />
+          <SectionHeading label="Incubation & Innovation" align="left">Startup Incubation Support</SectionHeading>
 
           <p className="text-sm md:text-base text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
             We provide our students with robust workspace support, mentoring resources, and pitching programs to foster a true startup ecosystem. Here is how we guide each step:
@@ -65,7 +61,7 @@ const JaihoIncubation = () => {
                 transition={{ duration: 0.6, delay: i * 0.1 }}
                 className="group relative"
               >
-                <div className="relative p-5 flex flex-row items-start gap-4 rounded-xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-sm hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 overflow-hidden">
+                <div className="relative p-5 flex flex-row items-start gap-4 rounded-xl ring-1 ring-[#ecdfc6] bg-white shadow-sm hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 overflow-hidden">
                   <div className={`w-10 h-10 rounded-full ${step.bgColor} text-white flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105`}>
                     <step.icon size={20} />
                   </div>

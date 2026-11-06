@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
+import { GrowthStrip } from "@/components/academics/InfluentialFactors";
 import { EnergyToExpression, LifeBlueprint, ThreeCPractices, ThreeDEducation, WowJourney } from "@/components/academics/WowSchooling";
 import SubPageShell, { subPageMeta } from "@/components/ui/SubPageShell";
 import { WOW_GROUP as GROUP, findSubPage } from "@/data/subPages";
@@ -31,6 +32,7 @@ export default async function WowSectionPage({ params }: Props) {
   return (
     <SubPageShell group={GROUP} page={page} cta={<CurriculumCTA />}>
       <Section />
+      {section === "3d-education" && <GrowthStrip />}
     </SubPageShell>
   );
 }

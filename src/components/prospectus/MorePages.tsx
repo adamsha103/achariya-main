@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Award, ChefHat, ChevronRight, Cpu, GraduationCap, Medal, Music2, Trophy, type LucideIcon } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import CountUp from "@/components/ui/CountUp";
 
 // Content from pages 51 to 59 of the Achariya prospectus, for the pages it belongs to
 
@@ -86,7 +87,15 @@ export function Shambala() {
         <SectionHeading label="Oneness Meditation" dark>
           <span className="text-[#f0cf7a]">Shambala</span>
         </SectionHeading>
-        <div className="mt-8 grid lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
+        <div className="mt-8 grid sm:grid-cols-3 gap-3">
+          {[{ v: "12.12.12", t: "The First Oneness Meditation" }, { v: "12,000", t: "Achariyans Came Together" }, { v: "World Peace", t: "And Harmony" }].map((s) => (
+            <div key={s.t} className="rounded-2xl bg-[#e8b531]/10 ring-1 ring-[#e8b531]/60 px-4 py-5 text-center">
+              <span className={`${pageSerif.className} block font-bold text-3xl sm:text-4xl text-[#f0cf7a]`}>{s.v === "12,000" ? <CountUp value={s.v} /> : s.v}</span>
+              <span className="mt-1 block text-sm font-semibold text-white/90">{s.t}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 grid lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
           <Photo src={img("shambala-main")} alt="Thousands of Achariyans holding candles in a spiral at night" className="lg:col-span-7 aspect-[3/2] lg:aspect-auto lg:min-h-[420px]" sizes="(min-width: 1024px) 55vw, 94vw" />
           <div className="lg:col-span-5 space-y-3">
             {[
@@ -219,6 +228,48 @@ export function OurInstitutions() {
   );
 }
 
+const CAMPUS_PHOTOS = [
+  { src: "/images/infrastructure/asm-villianur.webp", name: "Achariya Siksha Mandir" },
+  { src: "/images/infrastructure/absm-thengaitittu.webp", name: "Achariya Bala Siksha Mandir" },
+  { src: "/images/infrastructure/aklavya-thengaitittu.webp", name: "Aklavya International School" },
+  { src: "/images/infrastructure/sri-sampourna-villianur.webp", name: "Achariya Sri Sampourna Vidyalayam" },
+  { src: img("aasc"), name: "Achariya Arts and Science College" },
+  { src: img("acet"), name: "Achariya College of Engineering Technology" },
+];
+
+// The group in numbers, and its campuses
+export function InstitutionsShowcase() {
+  return (
+    <>
+      <section className={`py-10 sm:py-14 ${NAVY}`}>
+        <div className="site-container grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[{ v: "51", t: "Schools and Colleges" }, { v: "14,000+", t: "Students" }, { v: "1,000+", t: "Educators and Professionals" }, { v: "1998", t: "Our College Education Began" }].map((s) => (
+            <div key={s.t} className="rounded-2xl bg-white/[0.07] ring-1 ring-[#e8b531]/60 px-3 py-5 text-center">
+              <span className={`${pageSerif.className} block font-bold text-3xl sm:text-5xl text-[#f0cf7a]`}>{s.v === "1998" ? s.v : <CountUp value={s.v} />}</span>
+              <span className="mt-1 block text-xs sm:text-sm font-semibold text-white/90">{s.t}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className={`py-10 sm:py-16 ${CREAM}`}>
+        <div className="site-container">
+          <SectionHeading label="Where Achariyans Learn">
+            Our <span className="text-[#98141a]">Campuses</span>
+          </SectionHeading>
+          <div className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {CAMPUS_PHOTOS.map((c) => (
+              <figure key={c.name} className="group relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#14183a] ring-1 ring-[#c9962c]/50">
+                <Image src={c.src} alt={c.name} fill sizes="(min-width: 1024px) 30vw, 47vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0e1130]/95 to-transparent px-3 pt-8 pb-2.5 font-bold text-xs sm:text-sm text-white">{c.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 // ── Academic Rules ──
 const RULES = [
   "Offering gifts (cash or kind) to the members of the teaching staff, either by parents or by students, is prohibited. Serious action shall be taken if the management comes to know of such cases.",
@@ -238,13 +289,13 @@ const RULES = [
 export function AcademicRules() {
   return (
     <section className={`py-10 sm:py-16 ${CREAM}`}>
-      <div className="site-container max-w-4xl">
+      <div className="site-container">
         <SectionHeading label="For Parents & Students">
           Academic Rules <span className="text-[#98141a]">&amp; Regulations</span>
         </SectionHeading>
-        <ol className="mt-8 space-y-3">
+        <ol className="mt-8 grid lg:grid-cols-2 gap-3">
           {RULES.map((rule, i) => (
-            <li key={rule} className="flex gap-4 items-start rounded-2xl bg-white ring-1 ring-[#ecdfc6] p-4 sm:p-5">
+            <li key={rule} className="flex gap-4 items-start rounded-2xl bg-white ring-1 ring-[#ecdfc6] p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#c9962c]">
               <span className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-2 ring-[#e8b531] font-bold text-sm text-[#f0cf7a]">{i + 1}</span>
               <span className="text-sm sm:text-[15px] leading-relaxed text-slate-700">{rule}</span>
             </li>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Sparkles } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import CountUp from "@/components/ui/CountUp";
 
 // Content from pages 47 to 53 of the Achariya prospectus
 
@@ -282,6 +283,30 @@ export function ImpactCreation() {
   );
 }
 
+// The path from 3C to 5H, also shown on the 3D Education page
+export function GrowthStrip() {
+  return (
+    <section className={`py-10 sm:py-14 ${MAROON}`}>
+      <div className="site-container">
+        <SectionHeading label="WOW T Upgrade" dark>
+          3D Growth <span className="text-[#f2cf63]">Through</span>
+        </SectionHeading>
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {GROWTH.map((step, i) => (
+            <div key={`${step.tag}-${i}`} className="rounded-3xl bg-white p-5 text-[#14183a] transition-transform duration-300 hover:-translate-y-1">
+              <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#8f6c22]">{step.lead}</span>
+              <span className="mt-1 block font-bold text-4xl" style={{ ...SERIF, color: step.color }}>{step.tag}</span>
+              <ul className="mt-2 space-y-1 text-sm font-medium text-slate-700">
+                {step.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function WhyAchariyaSchool() {
   return (
     <>
@@ -293,7 +318,7 @@ export function WhyAchariyaSchool() {
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {STATS.map((stat) => (
               <div key={stat.label} className={`text-center transition-transform duration-300 hover:-translate-y-1 ${CARD}`}>
-                <span className="block font-bold text-3xl sm:text-5xl lining-nums text-[#98141a]" style={SERIF}>{stat.value}</span>
+                <span className="block font-bold text-3xl sm:text-5xl lining-nums text-[#98141a]" style={SERIF}><CountUp value={stat.value} /></span>
                 <span className="mt-1 block font-bold text-sm sm:text-base text-[#14183a]">{stat.label}</span>
                 <span className="mt-1 block text-xs sm:text-sm leading-relaxed text-slate-600">{stat.note}</span>
               </div>
@@ -310,7 +335,7 @@ export function WhyAchariyaSchool() {
           <div className="mt-8 grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
             {[{ value: 372, label: "Joined Medicine" }, { value: 1068, label: "Joined Engineering" }].map((item) => (
               <div key={item.label} className="rounded-3xl bg-white/[0.07] ring-1 ring-[#e8b531]/60 p-6 text-center">
-                <span className="block font-bold text-5xl lining-nums text-[#f0cf7a]" style={SERIF}>{item.value}</span>
+                <span className="block font-bold text-5xl lining-nums text-[#f0cf7a]" style={SERIF}><CountUp value={item.value} /></span>
                 <span className="mt-1 block font-bold">{item.label}</span>
                 <span className="block text-xs text-white/70">Results 2017 to 2021</span>
               </div>
@@ -321,7 +346,7 @@ export function WhyAchariyaSchool() {
             {RESULTS_2020.map((row) => (
               <div key={row.score} className="overflow-hidden rounded-2xl bg-white text-center last:col-span-2 sm:last:col-span-1">
                 <span className="block py-2 text-white font-bold" style={{ backgroundColor: row.color }}>{row.score} and above</span>
-                <span className="block py-2.5 font-bold text-2xl lining-nums text-[#14183a]" style={SERIF}>{row.count}</span>
+                <span className="block py-2.5 font-bold text-2xl lining-nums text-[#14183a]" style={SERIF}><CountUp value={row.count} /></span>
                 <span className="block pb-2 text-xs font-semibold text-slate-600">students</span>
               </div>
             ))}

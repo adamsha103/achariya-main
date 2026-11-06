@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Heading from "@/components/ui/Heading";
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Target, Lightbulb, Compass, Award } from "lucide-react";
 
 const JaihoOverview = () => {
@@ -15,19 +15,15 @@ const JaihoOverview = () => {
   ];
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6">
+    <section className="py-8 sm:py-12 site-container">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left column: Title and Intro */}
         <div className="lg:col-span-6 space-y-6">
-          <Heading
-            smallTag="Entrepreneurship & Financial Literacy"
-            title="JAIHO Academic Initiative"
-            align="left"
-          />
+          <SectionHeading label="Entrepreneurship & Financial Literacy" align="left">JAIHO Academic Initiative</SectionHeading>
           <p className="text-base md:text-lg text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
             JAIHO (&ldquo;Journey to Achieve, Inspire, Harness Opportunities&rdquo;) is Achariya&rsquo;s premier entrepreneurship and financial-literacy initiative. The program is designed to cultivate a culture where students do not just aim to be job seekers, but become innovators, creators, and entrepreneurs of tomorrow.
           </p>
-          <div className="p-6 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-brand-light/30 dark:bg-brand-dark/60">
+          <div className="p-6 rounded-2xl bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] [&_p]:!text-white/90 [&_h4]:!text-[#f0cf7a]">
             <h4 className="text-lg font-heading font-extrabold text-brand-red dark:text-brand-yellow uppercase mb-2">
               Our Primary Objective
             </h4>
@@ -50,7 +46,7 @@ const JaihoOverview = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="flex items-center gap-4 p-4 rounded-xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-xs hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300"
+                className="flex items-center gap-4 p-4 rounded-xl ring-1 ring-[#ecdfc6] bg-white shadow-xs hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300"
               >
                 <div className={`w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center font-heading font-extrabold text-lg text-white ${item.color}`}>
                   {item.letter}

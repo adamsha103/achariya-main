@@ -1,5 +1,5 @@
 import { pageSerif } from "@/components/about/PageHero";
-import FiveArtsDetail, { FiveArtsCTA, FiveArtsScene, TopFiveArts } from "@/components/beyond-academics/FiveArtsDetail";
+import FiveArtsDetail, { ArtBenefits, FiveArtsCTA, FiveArtsScene, TopFiveArts } from "@/components/beyond-academics/FiveArtsDetail";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
 import PremiumHero from "@/components/ui/PremiumHero";
@@ -24,6 +24,7 @@ export default function FiveArtsPage() {
       <TopFiveArts />
       <FiveArtsDetail />
       <FiveArtsScene />
+      <ArtBenefits />
       <QuickAnswers faqs={FIVE_ARTS_FAQS} title="5 Arts: Quick Answers" maroon />
       <FiveArtsCTA />
     </main>

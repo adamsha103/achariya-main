@@ -1,4 +1,4 @@
-import { OurInstitutions } from "@/components/prospectus/MorePages";
+import { InstitutionsShowcase, OurInstitutions } from "@/components/prospectus/MorePages";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
 import { SinglePageShell } from "@/components/ui/SubPageShell";
 import { pageMeta } from "@/lib/seo";
@@ -13,6 +13,7 @@ export default function InstitutionsPage() {
   return (
     <SinglePageShell title="Our Institutions" subtitle="I Am Proud to Be an Achariyan" trail={[{"name":"About Us","path":"/about"},{"name":"Our Institutions","path":"/about/our-institutions"}]} cta={<CurriculumCTA />}>
       <OurInstitutions />
+      <InstitutionsShowcase />
     </SinglePageShell>
   );
 }

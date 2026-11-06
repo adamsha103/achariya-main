@@ -65,17 +65,17 @@ export const ICT_LAB: Photo[] = [
 ];
 
 export const AUDITORIUM: Photo[] = [
-  { src: img("auditorium-1"), alt: "Hundreds of Aklavya International School students gathered on the auditorium steps" },
-  { src: img("auditorium-2"), alt: "Young students gathered in front of the auditorium entrance" },
-  { src: img("auditorium-3"), alt: "Students performing on stage at a Citation Day celebration" },
-  { src: img("auditorium-4"), alt: "The auditorium stage set for the Achariya World Record 2020 event" },
+  { src: img("auditorium-1"), label: "Aklavya International School", alt: "Hundreds of Aklavya International School students gathered on the auditorium steps" },
+  { src: img("auditorium-2"), label: "International Kids Film Festival", alt: "Young students gathered in front of the auditorium entrance" },
+  { src: img("auditorium-3"), label: "Citation Day Celebration", alt: "Students performing on stage at a Citation Day celebration" },
+  { src: img("auditorium-4"), label: "Achariya World Record 2020", alt: "The auditorium stage set for the Achariya World Record 2020 event" },
   { src: img("auditorium-5"), alt: "Students and parents seated in rows inside the auditorium" },
 ];
 
 export const CENTRE_OF_EXCELLENCE: Photo[] = [
   { src: img("excellence-1"), alt: "A wood-floored Centre of Excellence room with a large screen and red floor cushions" },
   { src: img("excellence-2"), alt: "An eye-testing machine and chair at the Centre of Excellence" },
-  { src: img("excellence-3"), alt: "The WOW Academy reception at the Centre of Excellence" },
+  { src: img("excellence-3"), label: "WOW Academy", alt: "The WOW Academy reception at the Centre of Excellence" },
 ];
 
 export const SPORTS_FACILITIES: Photo[] = [

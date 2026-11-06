@@ -27,6 +27,24 @@ import groupActivity from "@/assets/images/wow-students/Wow-1.webp";
 import yogaDisplay from "@/assets/images/wow-students/Wow-13.webp";
 import wowInMe from "@/assets/images/wow-students/Wow-in-me.webp";
 
+import wow2 from "@/assets/images/wow-students/Wow-2.webp";
+import wow3 from "@/assets/images/wow-students/Wow-3.webp";
+import wow6 from "@/assets/images/wow-students/Wow-6.webp";
+import wow7 from "@/assets/images/wow-students/Wow-7.webp";
+import wow8 from "@/assets/images/wow-students/Wow-8.webp";
+import wow10 from "@/assets/images/wow-students/Wow-10.webp";
+import wow11 from "@/assets/images/wow-students/Wow-11.webp";
+import wow14 from "@/assets/images/wow-students/Wow-14.webp";
+import wow15 from "@/assets/images/wow-students/Wow-15.webp";
+import wow16 from "@/assets/images/wow-students/Wow-16.webp";
+import lab1 from "@/assets/images/labs/Lab-1.webp";
+import lab6 from "@/assets/images/labs/Lab-6.webp";
+import sports2 from "@/assets/images/sports/sports-2.webp";
+import sports3 from "@/assets/images/sports/sports-3.webp";
+import sports8 from "@/assets/images/sports/sports-8.webp";
+import hostelBuilding from "@/assets/images/hostel/Hostel-2.webp";
+import transportBus from "@/assets/images/transports/Transport-3.webp";
+
 type Banner = { photo: StaticImageData | string; photoPosition?: string };
 
 // One banner photo per page. A page's sub-pages share it unless they have their own entry.
@@ -41,6 +59,31 @@ export const PAGE_BANNERS = {
   "/academics/academic-initiatives/wow-in-me": { photo: wowInMe },
   "/academics/advanced-laboratories": { photo: biologyLab, photoPosition: "object-[50%_68%]" },
   "/academics/curriculum": { photo: curriculum },
+  "/campus-life/five-arts/meditation": { photo: wow11, photoPosition: "object-[50%_30%]" },
+  "/campus-life/five-arts/yoga": { photo: yogaDisplay, photoPosition: "object-[50%_55%]" },
+  "/campus-life/five-arts/malkhamb": { photo: wow14, photoPosition: "object-[50%_40%]" },
+  "/campus-life/five-arts/chess": { photo: wow16, photoPosition: "object-[50%_40%]" },
+  "/academics/wow-schooling/3c-practices": { photo: wow6, photoPosition: "object-[50%_30%]" },
+  "/academics/wow-schooling/3d-education": { photo: lab1, photoPosition: "object-[50%_35%]" },
+  "/academics/wow-schooling/life-blueprint": { photo: robotics, photoPosition: "object-[50%_20%]" },
+  "/academics/wow-schooling/energy-to-expression": { photo: wow10, photoPosition: "object-[50%_30%]" },
+  "/academics/wow-schooling/wow-journey": { photo: groupActivity, photoPosition: "object-[50%_25%]" },
+  "/academics/curriculum/5h-curriculum": { photo: wow2, photoPosition: "object-[50%_30%]" },
+  "/academics/curriculum/icse-isc-campus": { photo: wow3, photoPosition: "object-[50%_30%]" },
+  "/academics/curriculum/health-physical-education": { photo: sportsDay, photoPosition: "object-[50%_45%]" },
+  "/academics/curriculum/multi-sport-activities": { photo: sports2, photoPosition: "object-[50%_40%]" },
+  "/academics/curriculum/music-arts-clubs": { photo: wow7, photoPosition: "object-[50%_40%]" },
+  "/campus-life/infrastructure/think-rooms": { photo: lab6, photoPosition: "object-[50%_50%]" },
+  "/campus-life/infrastructure/enriching-ict-labs": { photo: computerLabMentoring, photoPosition: "object-[50%_35%]" },
+  "/campus-life/infrastructure/auditorium": { photo: auditorium, photoPosition: "object-[50%_45%]" },
+  "/campus-life/infrastructure/centre-of-excellence": { photo: biologyLab, photoPosition: "object-[50%_60%]" },
+  "/campus-life/infrastructure/sports-infrastructure": { photo: sports3, photoPosition: "object-[50%_40%]" },
+  "/campus-life/infrastructure/school-transport": { photo: transportBus, photoPosition: "object-[50%_45%]" },
+  "/campus-life/infrastructure/residential-facilities": { photo: hostelBuilding, photoPosition: "object-[50%_50%]" },
+  "/academics/influential-factors/empowering-strategies": { photo: wow8, photoPosition: "object-[50%_30%]" },
+  "/academics/influential-factors/enriching-strategies": { photo: sports8, photoPosition: "object-[50%_30%]" },
+  "/academics/influential-factors/impact-creation": { photo: wow15, photoPosition: "object-[50%_30%]" },
+  "/academics/influential-factors/why-achariya-school": { photo: communityMeeting, photoPosition: "object-[50%_30%]" },
   "/academics/influential-factors": { photo: sportsDay, photoPosition: "object-[50%_45%]" },
   "/campus-life/shambala": { photo: "/images/influential/shambala-main.webp", photoPosition: "object-center" },
   "/academics/wow-schooling": { photo: groupActivity, photoPosition: "object-[50%_12%]" },

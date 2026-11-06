@@ -2,20 +2,15 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Heading from "@/components/ui/Heading";
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { BookOpen, Users, Award, Briefcase, Zap, GraduationCap } from "lucide-react";
 
 const JaihoPrograms = () => {
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 bg-brand-light/30 dark:bg-brand-dark/20 w-full">
-      <div className="container mx-auto px-6">
+    <section className="py-12 sm:py-16 bg-[#f9f1e1] w-full">
+      <div className="site-container">
         <div className="mb-12">
-          <Heading
-            smallTag="Academic Pathways"
-            title="School and College Integration"
-            subtitle="How JAIHO prepares students at every level of education for future leadership."
-            align="center"
-          />
+          <SectionHeading label="Academic Pathways" intro="How JAIHO prepares students at every level of education for future leadership." align="center">School and College Integration</SectionHeading>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
@@ -25,7 +20,7 @@ const JaihoPrograms = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col p-8 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
+            className="flex flex-col p-8 rounded-2xl ring-1 ring-[#ecdfc6] bg-white shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
           >
             <div className="absolute top-4 right-4 text-brand-red/10">
               <Users size={120} strokeWidth={1} />
@@ -63,7 +58,7 @@ const JaihoPrograms = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col p-8 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
+            className="flex flex-col p-8 rounded-2xl ring-1 ring-[#ecdfc6] bg-white shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
           >
             <div className="absolute top-4 right-4 text-brand-gold/10">
               <GraduationCap size={120} strokeWidth={1} />

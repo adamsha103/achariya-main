@@ -1,39 +1,31 @@
 "use client";
 
-import React from "react";
-import BannerAndBreadCrumbWithImage from "@/components/ui/BannerAndBreadCrumbWithImage";
-import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
-
-// Import JAIHO sub-components
+import Image from "next/image";
+import { pageSerif } from "@/components/about/PageHero";
+import JaihoIncubation from "@/components/academic-initiatives/jaiho/JaihoIncubation";
 import JaihoOverview from "@/components/academic-initiatives/jaiho/JaihoOverview";
 import JaihoPrograms from "@/components/academic-initiatives/jaiho/JaihoPrograms";
-import JaihoIncubation from "@/components/academic-initiatives/jaiho/JaihoIncubation";
+import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
 import { JaihoEntrepreneurSchool } from "@/components/prospectus/MorePages";
+import BrandBand from "@/components/ui/BrandBand";
+import PremiumHero from "@/components/ui/PremiumHero";
+import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
 
-const Page = () => {
+export default function JaihoPage() {
   return (
-    <div className="min-h-screen bg-brand-light dark:bg-brand-dark/95">
-      {/* Initiative Logo Banner */}
-      <BannerAndBreadCrumbWithImage logoSrc={jaihoLogo} logoAlt="JAIHO Logo" />
-
-      {/* Section 1: Overview */}
-      <div className="bg-white dark:bg-brand-dark/60">
-        <JaihoOverview />
+    <main className={`founder-page flex-1 bg-[#fdf8ef] ${pageSerif.variable}`}>
+      <PremiumHero title="JaiHo Academy" subtitle="Born to Win" />
+      <BrandBand />
+      <div className="flex justify-center pb-2">
+        <span className="rounded-2xl bg-white px-5 py-3 ring-1 ring-[#e6cf9a] shadow-[0_14px_26px_-18px_rgba(120,80,0,0.8)]">
+          <Image src={jaihoLogo} alt="JAIHO logo" className="h-16 sm:h-20 w-auto object-contain" />
+        </span>
       </div>
-
+      <JaihoOverview />
       <JaihoEntrepreneurSchool />
-
-      {/* Section 2: School & College Programs */}
-      <div>
-        <JaihoPrograms />
-      </div>
-
-      {/* Section 3: Incubation & Startup Support */}
-      <div className="bg-white dark:bg-brand-dark/60">
-        <JaihoIncubation />
-      </div>
-    </div>
+      <JaihoPrograms />
+      <JaihoIncubation />
+      <CurriculumCTA />
+    </main>
   );
-};
-
-export default Page;
+}

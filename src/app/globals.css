@@ -1457,3 +1457,15 @@ h6 {
   0%, 100% { box-shadow: 0 0 10px 1px var(--glow, #e8b531); }
   50% { box-shadow: 0 0 26px 7px var(--glow, #e8b531); }
 }
+
+/* Photos on the premium pages open large when clicked */
+.founder-page figure {
+  cursor: zoom-in;
+}
+.prem-lightbox {
+  animation: premFade 0.25s ease both;
+}
+@keyframes premFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

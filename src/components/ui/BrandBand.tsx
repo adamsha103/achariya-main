@@ -1,10 +1,12 @@
 import { pageSerif } from "@/components/about/PageHero";
+import PagePolish from "@/components/ui/PagePolish";
 import { LotusRule, Mandala } from "@/components/ui/Premium";
 
 // The group's name and tagline, shown at the top of a page's content
 export default function BrandBand() {
   return (
     <section className="relative overflow-hidden bg-[#fdf8ef] pt-4 sm:pt-6 pb-6 sm:pb-9 text-center">
+      <PagePolish />
       <Mandala className="prem-spin hidden md:block absolute -left-24 -top-24 w-72 h-72 text-[#c9962c]/25" />
       <Mandala className="prem-spin hidden md:block absolute -right-24 -top-24 w-72 h-72 text-[#c9962c]/25" />
       <div className="relative site-container">

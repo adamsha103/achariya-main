@@ -4,8 +4,11 @@ import React, { useState } from "react";
 import celebrationsData from "@/data/celebrationsData.json";
 import Image from "next/image";
 import Link from "next/link";
-import Heading from "@/components/ui/Heading";
 import PremiumHero from "@/components/ui/PremiumHero";
+import BrandBand from "@/components/ui/BrandBand";
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
+import { pageSerif } from "@/components/about/PageHero";
 import { CelebrationHighlights } from "@/components/prospectus/MorePages";
 import { Sparkles, Calendar, Heart, Award, Gift, Music, Flame, BookOpen, Smile, Activity, Loader2, Search, X } from "lucide-react";
 
@@ -43,18 +46,15 @@ export default function CelebrationPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95 min-h-[60vh]">
+    <main className={`founder-page flex-1 bg-[#fdf8ef] min-h-[60vh] ${pageSerif.variable}`}>
       {/* Banner */}
       <PremiumHero title="School Celebrations" subtitle="Vibrant Student Life" />
+      <BrandBand />
 
       {/* ── Section 1: Overview ───────────────────────────────────────── */}
-      <section className="pt-5 pb-16 container mx-auto px-6 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
+      <section className="pb-8 sm:pb-12 site-container">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          <Heading
-            smallTag="celebrating life"
-            title="Spreading Joy, Leadership & Cultural Harmony"
-            align="center"
-          />
+          <SectionHeading label="celebrating life" align="center">Spreading Joy, Leadership & Cultural Harmony</SectionHeading>
           <p className="font-sans text-brand-dark/70 dark:text-brand-light/75 leading-relaxed text-base">
             At ACHARIYA, our mission is to develop individuals who not only excel intellectually but also learn to celebrate life. Through festivals, events, exhibitions, and performance arts, we foster creative self-expression, cultural harmony, and collaborative spirit. Every event is designed to give students ownership, building leadership, organizational skills, and confidence.
           </p>
@@ -62,15 +62,10 @@ export default function CelebrationPage() {
       </section>
 
       {/* ── Section 2: Celebrations Grid ──────────────────────────────── */}
-      <section className="pt-5 pb-16 container mx-auto px-6">
+      <section className="pb-12 sm:pb-16 site-container">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 pb-6 border-b border-brand-dark/5 dark:border-white/5">
           <div className="text-center md:text-left">
-            <Heading
-              smallTag="major events"
-              title="Festivals & Highlights"
-              subtitle="Explore the highlights of community energy and creative displays celebrated across our campuses annually."
-              align="left"
-            />
+            <SectionHeading label="major events" intro="Explore the highlights of community energy and creative displays celebrated across our campuses annually." align="left">Festivals & Highlights</SectionHeading>
           </div>
           <div className="relative w-full md:w-80">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
@@ -110,7 +105,7 @@ export default function CelebrationPage() {
               <Link
                 key={fest.slug}
                 href={`/campus-life/celebration/${fest.slug}`}
-                className="group bg-white dark:bg-[#1a1a1a] border border-brand-dark/5 dark:border-white/5 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer"
+                className="prem-sheen group bg-white ring-1 ring-[#e6cf9a] hover:ring-[#c9962c] rounded-3xl overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer"
               >
                 {/* Image */}
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -127,14 +122,14 @@ export default function CelebrationPage() {
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-lg bg-brand-red/5 dark:bg-brand-yellow/5 flex items-center justify-center flex-shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#fbeed3] flex items-center justify-center flex-shrink-0">
                         {getFestIcon(fest.iconName)}
                       </div>
-                      <h3 className="font-heading font-black text-brand-dark dark:text-white uppercase text-sm tracking-wide">
+                      <h3 className="font-bold text-[#14183a] text-lg leading-snug">
                         {fest.title}
                       </h3>
                     </div>
-                    <p className="font-sans text-xs text-brand-dark/60 dark:text-brand-light/60 leading-relaxed">
+                    <p className="text-sm text-slate-600 leading-relaxed">
                       {fest.desc}
                     </p>
                   </div>
@@ -145,6 +140,7 @@ export default function CelebrationPage() {
         )}
       </section>
       <CelebrationHighlights />
+      <CurriculumCTA />
     </main>
   );
 }

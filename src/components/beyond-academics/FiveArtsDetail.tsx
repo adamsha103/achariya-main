@@ -72,6 +72,18 @@ export const ARTS: Art[] = [
   },
 ];
 
+// What each art builds, from its own description
+const BUILDS: Record<string, string[]> = {
+  meditation: ["Emotional Regulation", "Inner Calm", "Concentration"],
+  yoga: ["Postural Health", "Breathing Discipline", "Calm Mind", "Resilience"],
+  malkhamb: ["Core Strength", "Agility", "Flexibility", "Fearlessness"],
+  silambam: ["Reflexes", "Rhythm", "Coordination", "Cultural Pride"],
+  chess: ["Strategic Thinking", "Patience", "Foresight", "Decision-Making"],
+};
+
+const BENEFITS = ["Improve academic focus and reduce distraction","Sharpen emotional intelligence and empathy","Build muscle memory, motor skills, and brain-body coordination","Foster cultural pride, inner stability, and ethical strength","Align students with higher levels of self-discipline and self-respect"];
+const DELIVERY = ["Delivered weekly by trained masters and coaches","Performance rubrics and growth journals maintained","Participation in school festivals, interschool meets, and 5 Arts Day","Integrated into school schedule with non-academic grading","Regular orientation for parents and teachers on its impact"];
+
 function Medallion({ art, size = "w-20 h-20" }: { art: Art; size?: string }) {
   return (
     <span
@@ -224,7 +236,41 @@ export function ArtSection({ art, index }: { art: Art; index: number }) {
           </div>
           <p className="mt-4 font-semibold italic text-lg text-[#98141a]">{art.subtitle}</p>
           <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700">{art.text}</p>
+          <h3 className="mt-5 font-bold text-xs uppercase tracking-[0.16em] text-[#8f6c22]">What It Builds</h3>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {BUILDS[art.id].map((item, i) => (
+              <span key={item} style={{ "--i": i } as React.CSSProperties} className="cur-chip rounded-full bg-[#fbf3e2] ring-1 ring-[#e6cf9a] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#14183a]">{item}</span>
+            ))}
+          </div>
           <p className="mt-4 inline-block rounded-full bg-[#14183a] px-4 py-2 text-xs sm:text-sm font-bold text-[#f0cf7a]">Mandatory for Each Achariyan</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Why the 5 Arts matter and how they are taught
+export function ArtBenefits() {
+  const list = (items: string[]) => (
+    <ul className="mt-4 space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-sm sm:text-[15px] leading-relaxed text-white/90">
+          <span className="mt-[7px] w-2 h-2 shrink-0 rotate-45 bg-[#e8b531]" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section className="py-10 sm:py-14 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+      <div className="site-container grid md:grid-cols-2 gap-5">
+        <div className="rounded-3xl bg-white/[0.06] ring-1 ring-white/15 p-5 sm:p-7 transition-colors duration-300 hover:ring-[#e8b531]">
+          <h2 className="font-bold text-xl sm:text-2xl text-[#f0cf7a]">The 5 Arts Help Students</h2>
+          {list(BENEFITS)}
+        </div>
+        <div className="rounded-3xl bg-white/[0.06] ring-1 ring-white/15 p-5 sm:p-7 transition-colors duration-300 hover:ring-[#e8b531]">
+          <h2 className="font-bold text-xl sm:text-2xl text-[#f0cf7a]">How They Are Taught</h2>
+          {list(DELIVERY)}
         </div>
       </div>
     </section>

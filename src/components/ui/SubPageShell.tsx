@@ -6,6 +6,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
+import { bannerFor } from "@/data/pageBanners";
 import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -32,6 +33,48 @@ function GroupLinks({ group, current }: { group: SubPageGroup; current: string }
         ))}
       </div>
     </nav>
+  );
+}
+
+// What this page is about, under the page links
+function Lead({ page }: { page: SubPage }) {
+  return (
+    <div className="bg-[#fdf8ef] pt-5 pb-7 sm:pb-9">
+      <p className="site-container max-w-3xl text-center text-base sm:text-xl italic leading-relaxed text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{page.text}</p>
+    </div>
+  );
+}
+
+// The next pages of the group, as photo cards
+function Related({ group, current }: { group: SubPageGroup; current: string }) {
+  const i = group.pages.findIndex((page) => page.slug === current);
+  const pages = [1, 2, 3].map((n) => group.pages[(i + n) % group.pages.length]).filter((page) => page.slug !== current);
+  return (
+    <section className="py-10 sm:py-14 bg-[#f9f1e1]">
+      <div className="site-container">
+        <div className="flex items-center justify-center gap-3" aria-hidden="true">
+          <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
+          <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />
+          <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
+        </div>
+        <h2 className="mt-3 text-center font-bold uppercase text-xl sm:text-3xl tracking-wide text-[#14183a]">More in <span className="text-[#98141a]">{group.label}</span></h2>
+        <div className="mt-6 grid sm:grid-cols-3 gap-4 sm:gap-5">
+          {pages.map((page) => {
+            const photo = bannerFor(subHref(group, page))?.photo;
+            return (
+              <Link key={page.slug} href={subHref(group, page)} className="prem-sheen group relative block aspect-[3/2] overflow-hidden rounded-3xl bg-[#14183a] ring-1 ring-[#c9962c]/60 shadow-[0_20px_36px_-24px_rgba(60,30,0,0.9)]">
+                {photo && <Image src={page.image && !bannerFor(subHref(group, page)) ? page.image : photo} alt="" fill sizes="(min-width: 640px) 30vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />}
+                <span className="absolute inset-0 bg-gradient-to-t from-[#0e1130]/95 via-[#0e1130]/35 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 text-white">
+                  <span className="font-bold text-base sm:text-lg leading-snug" style={{ fontFamily: "var(--font-founder), serif" }}>{page.label}</span>
+                  <span className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-[#e8b531] text-[#14183a] transition-transform duration-300 group-hover:translate-x-1"><ChevronRight size={17} aria-hidden="true" /></span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -79,7 +122,9 @@ export default function SubPageShell({ group, page, children, cta, subtitle }: {
       <PremiumHero title={page.label} subtitle={subtitle ?? group.label} />
       <BrandBand />
       <GroupLinks group={group} current={page.slug} />
+      <Lead page={page} />
       {children}
+      <Related group={group} current={page.slug} />
       <PrevNext group={group} current={page.slug} />
       {cta}
     </main>
@@ -101,27 +146,27 @@ export function SinglePageShell({ title, subtitle, trail, children, cta }: { tit
 
 // Overview page cards: one card opens each page of the group
 export function SubPageCards({ group, dark = false }: { group: SubPageGroup; dark?: boolean }) {
+  const size = "w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.34px)]";
+  const sizeFour = "w-full sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]";
   return (
     <section className={`py-10 sm:py-16 ${dark ? "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]" : "bg-[#f9f1e1]"}`}>
-      <div className={`site-container grid sm:grid-cols-2 gap-4 sm:gap-5 ${group.pages.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-        {group.pages.map((page, i) => (
-          <Link key={page.slug} href={subHref(group, page)} className="prem-sheen group relative flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_20px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
-            {page.image ? (
-              <span className="relative block aspect-[3/2] overflow-hidden bg-[#14183a]">
-                <Image src={page.image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="site-container flex flex-wrap justify-center gap-5">
+        {group.pages.map((page, i) => {
+          const photo = page.image ?? bannerFor(subHref(group, page))?.photo;
+          return (
+            <Link key={page.slug} href={subHref(group, page)} className={`prem-sheen group relative flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_20px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c] ${group.pages.length === 4 ? sizeFour : size}`}>
+              <span className="relative block aspect-[3/2] overflow-hidden bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_70%)]">
+                {photo && <Image src={photo} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
+                <span className="absolute left-3 top-3 w-10 h-10 rounded-full flex items-center justify-center bg-[#14183a] ring-2 ring-[#e8b531] font-bold lining-nums text-[#f0cf7a]" style={{ fontFamily: "var(--font-founder), serif" }}>{i + 1}</span>
               </span>
-            ) : (
-              <span className="flex items-center justify-center py-7 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_70%)]">
-                <span className="w-16 h-16 rounded-full flex items-center justify-center ring-[3px] ring-[#e8b531] font-bold text-2xl lining-nums text-[#f0cf7a] transition-transform duration-300 group-hover:scale-110" style={{ fontFamily: "var(--font-founder), serif" }}>{i + 1}</span>
+              <span className="flex-1 flex flex-col p-5">
+                <span className="font-bold text-lg sm:text-xl leading-snug text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{page.label}</span>
+                <span className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{page.text}</span>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#98141a]">View page <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
               </span>
-            )}
-            <span className="flex-1 flex flex-col p-5">
-              <span className="font-bold text-lg sm:text-xl leading-snug text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{page.label}</span>
-              <span className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{page.text}</span>
-              <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#98141a]">View page <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-            </span>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

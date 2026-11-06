@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ARTS, ArtSection, FiveArtsCTA } from "@/components/beyond-academics/FiveArtsDetail";
+import { ARTS, ArtBenefits, ArtSection, FiveArtsCTA } from "@/components/beyond-academics/FiveArtsDetail";
 import SubPageShell, { subPageMeta } from "@/components/ui/SubPageShell";
 import { FIVE_ARTS_GROUP, findSubPage } from "@/data/subPages";
 
@@ -21,6 +21,7 @@ export default async function ArtPage({ params }: Props) {
   return (
     <SubPageShell group={FIVE_ARTS_GROUP} page={page} subtitle={ARTS[index].subtitle} cta={<FiveArtsCTA />}>
       <ArtSection art={ARTS[index]} index={index} />
+      <ArtBenefits />
     </SubPageShell>
   );
 }
