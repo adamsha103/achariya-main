@@ -3,16 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Smartphone, Mail, MapPin, MessageCircle, ChevronRight, Building2 } from "lucide-react";
+import { Phone, Smartphone, Mail, MapPin, MessageCircle, ChevronRight } from "lucide-react";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
-
-// Shown in the campuses row
-const FEATURED_CAMPUSES = [
-  "Achariya Siksha Mandir (ASM)",
-  "SSV School",
-  "Achariya Arts & Science College",
-  "Achariya College of Engineering & Technology",
-];
 
 const LINK_COLUMNS = [
   {
@@ -98,7 +90,7 @@ export default function Footer() {
 
       <div className="relative site-container space-y-12">
         {/* Row 1: brand, links, contact */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-10 border-b border-white/10 pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-10">
           {/* Brand */}
           <div className="space-y-5">
             <Link href="/" className="inline-flex items-center gap-3 group" aria-label="Achariya home">
@@ -208,29 +200,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Row 2: Campuses */}
-        <div className="flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-8">
-          <h4 className="shrink-0 font-heading font-black text-white uppercase text-sm tracking-widest text-center lg:text-left">
-            Achariya Group Campuses
-          </h4>
-          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-            {FEATURED_CAMPUSES.map((c) => ({ key: c, name: c, title: c, href: "/#find-campuses", external: false })).map((c) => (
-              <a
-                key={c.key}
-                href={c.href}
-                {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                title={c.title}
-                className="group flex items-center gap-3 rounded-xl bg-white/[0.06] ring-1 ring-white/15 hover:ring-brand-gold/60 hover:bg-white/10 px-4 py-3 transition-all"
-              >
-                <Building2 size={22} className="shrink-0 text-brand-gold" />
-                <span className="flex-1 text-xs sm:text-sm font-semibold text-white leading-snug">{c.name}</span>
-                <ChevronRight size={16} className="shrink-0 text-brand-gold transition-transform group-hover:translate-x-1" />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Row 3: copyright and legal links */}
+        {/* Row 2: copyright and legal links */}
         <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-white/70 gap-4">
           <p className="text-center md:text-left">
             &copy; {new Date().getFullYear()} ACHARIYA World Class Education. All Rights Reserved. Empowering Minds... Enriching Lives.
