@@ -6,8 +6,6 @@ import { allSchoolsData } from "@/data/allSchoolsData";
 import Heading from "@/components/ui/Heading";
 import AdmissionForm from "@/components/home/AdmissionForm";
 // Import SVGs as static assets from the src/assets/images folder
-import schoolPin from "@/assets/images/school-pin.svg";
-import collegePin from "@/assets/images/clg-pin.svg";
 import Image from "next/image";
 import { Phone, Mail, MapPin } from "lucide-react";
 import facebookIcon from "@/assets/images/sm/3dicons-facebook-front-color.webp";
@@ -284,25 +282,14 @@ export default function Contact() {
         {/* ── LEFT: Leaflet Map Column ──────────────────────────────────────── */}
         <div className="lg:col-span-6 w-full flex flex-col justify-center group relative">
           <div
-            className="w-full h-full min-h-[450px] lg:min-h-0 relative overflow-hidden shadow-2xl transition-all duration-300"
-            style={{ borderRadius: "16px" }}
+            className="w-full h-full min-h-[450px] lg:min-h-0 relative overflow-hidden rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)]"
           >
-            <AchariyaMap />
+            <div className="h-full overflow-hidden rounded-[calc(1rem-1.5px)]">
+              <AchariyaMap />
+            </div>
           </div>
 
-          {/* Legend below map */}
-          <div className="mt-4 flex items-center absolute top-2 right-4 shadow-lg z-20 gap-2 justify-center bg-white p-1 rounded-sm">
-            <div className="flex items-center gap-2">
-              <Image src={schoolPin} alt="school pin" width={20} height={20}/>
-              <span className="text-[10px] font-sans font-semibold text-brand-dark/50 uppercase tracking-wider">Schools</span>
-            </div>
-            <div>|</div>
-            <div className="flex items-center gap-2">
-              <Image src={collegePin} alt="college pin" width={20} height={20}/>
-              <span className="text-[10px] font-sans font-semibold text-brand-dark/50 uppercase tracking-wider">Colleges</span>
-            </div>
           </div>
-        </div>
 
         
 

@@ -3,8 +3,6 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import AdmissionForm from "@/components/home/AdmissionForm";
-import schoolPin from "@/assets/images/school-pin.svg";
-import collegePin from "@/assets/images/clg-pin.svg";
 
 const AchariyaMap = dynamic(() => import("@/components/contact/AchariyaMap"), { ssr: false });
 
@@ -162,15 +160,6 @@ export default function ConnectSection() {
           <div className="relative h-[340px] lg:h-auto rounded-2xl overflow-hidden ring-4 ring-white shadow-[0_14px_34px_-14px_rgba(20,24,58,0.45)] [&_.leaflet-container]:!min-h-0">
             <div className="absolute inset-0">
               <AchariyaMap />
-            </div>
-            <div className="absolute top-3 right-3 z-20 flex items-center gap-3 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#14183a] shadow-lg">
-              <span className="flex items-center gap-1.5">
-                <Image src={schoolPin} alt="" width={18} height={18} /> Schools
-              </span>
-              <span className="h-4 w-px bg-slate-200" />
-              <span className="flex items-center gap-1.5">
-                <Image src={collegePin} alt="" width={18} height={18} /> Colleges
-              </span>
             </div>
           </div>
         </div>
