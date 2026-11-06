@@ -20,7 +20,6 @@ import Faq from "@/components/home/Faq";
 import ConnectSection from "@/components/home/ConnectSection";
 import BrandLogos from "@/components/home/BrandLogos";
 import FiveArts from "@/components/home/FiveArtsShowcase";
-import ScrollReveal from "@/components/home/ScrollReveal";
 import JsonLd from "@/components/seo/JsonLd";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { HOME_FAQS } from "@/data/pageFaqs";
@@ -110,8 +109,6 @@ export default function Home() {
       <Faq />
       <BrandLogos />
 
-      {/* Headings, cards and gold dividers animate in as they scroll into view */}
-      <ScrollReveal />
     </main>
   );
 }

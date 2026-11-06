@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 // Longest entrance on a card, including the Our Campuses curve and medal
 const CLEANUP_MS = 1700;
+const CONTAINERS = ".site-container, .container";
 
 // Headings and cards to reveal; the items of a grid are returned one by one so they can stagger.
 function collect(parent: Element, depth = 0): { el: HTMLElement; order: number }[] {
@@ -12,16 +14,21 @@ function collect(parent: Element, depth = 0): { el: HTMLElement; order: number }
   Array.from(parent.children).forEach((child, i) => {
     if (!(child instanceof HTMLElement) || child.hasAttribute("data-no-reveal")) return;
     const style = getComputedStyle(child);
-    if (style.display === "none" || style.position === "absolute" || style.animationName !== "none") return;
+    if (style.display === "none" || style.position === "absolute" || !["none", "textRise", "textGleam"].includes(style.animationName)) return;
     if (style.display === "grid" && child.children.length > 1 && depth < 2) found.push(...collect(child, depth + 1));
+    // A block taller than the screen reveals its parts, otherwise most of it would pass without animating
+    else if (child.offsetHeight > window.innerHeight && child.children.length > 1 && depth < 4) found.push(...collect(child, depth + 1));
     else found.push({ el: child, order: isGrid ? i : 0 });
   });
   return found;
 }
 
-// Home page: headings and cards rise and fade in, and the gold section dividers sweep across, as they scroll into view.
+// Every page: headings, text and cards rise and fade in, and the gold section dividers sweep across, as they scroll into view.
+// This only marks what has come into view; globals.css does the animating.
 // Only what starts below the screen is hidden, and only once this has run, so the page still shows in full without it.
 export default function ScrollReveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -30,10 +37,13 @@ export default function ScrollReveal() {
     const items: { el: Element; wait: string; run: string }[] = [];
     const isBelowScreen = (el: Element) => el.getBoundingClientRect().top >= window.innerHeight;
 
-    // The hero and news ticker are already on screen
-    Array.from(document.querySelectorAll("main section")).slice(2).forEach((section) => {
-      section.querySelectorAll(".site-container").forEach((container) => {
-        if (container.parentElement?.closest(".site-container")) return;
+    // The hero is already on screen, and on the home page the news ticker too
+    Array.from(document.querySelectorAll("main section")).slice(pathname === "/" ? 2 : 1).forEach((section) => {
+      // Some sections are the container themselves, and some have no container at all
+      const inner = section.matches(CONTAINERS) ? [section] : Array.from(section.querySelectorAll(CONTAINERS));
+      const containers = inner.length || section.parentElement?.closest("section") ? inner : [section];
+      containers.forEach((container) => {
+        if (container.parentElement?.closest(CONTAINERS)) return;
         collect(container, getComputedStyle(container).display === "grid" ? 1 : 0).forEach(({ el, order }) => {
           if (!isBelowScreen(el)) return;
           el.style.setProperty("--reveal-delay", `${Math.min(order, 5) * stagger}ms`);
@@ -73,7 +83,7 @@ export default function ScrollReveal() {
       timers.forEach((t) => clearTimeout(t));
       items.forEach((item) => item.el.classList.remove(item.wait, item.run));
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

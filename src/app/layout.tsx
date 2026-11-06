@@ -7,6 +7,7 @@ import "./globals.css";
 import FloatingButtons from "@/components/ui/FloatingButtons";
 import FloatingSocials from "@/components/ui/FloatingSocials";
 import CursorGlow from "@/components/ui/CursorGlow";
+import ScrollReveal from "@/components/home/ScrollReveal";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL, organizationSchema } from "@/lib/seo";
 import siteBg from "@/assets/images/campus/AASC-Build-2.webp";
@@ -78,6 +79,8 @@ export default function RootLayout({
         <FloatingButtons />
         <FloatingSocials />
         <CursorGlow />
+        {/* Headings, text, cards and gold dividers animate in as they scroll into view */}
+        <ScrollReveal />
       </body>
     </html>
   );

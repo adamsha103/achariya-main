@@ -1038,6 +1038,39 @@ h6 {
   to { opacity: 1; transform: none; }
 }
 
+/* Text animation on every page: inside a block that is revealing, the heading comes first, then the text after it */
+.reveal-in :is(h2, h3, h4) {
+  animation: textRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--reveal-delay, 0ms) + 100ms) both;
+}
+.reveal-in p {
+  animation: textRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--reveal-delay, 0ms) + 250ms) both;
+}
+.reveal-in li {
+  animation: textRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--reveal-delay, 0ms) + 350ms) both;
+}
+@keyframes textRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The page title, already on screen when the page opens */
+  main h1 {
+    animation: textRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* The first content after the page banner, also on screen when the page opens */
+  :is(main > section:nth-of-type(2), main > div:first-child + section, main > nav + div) :is(h2, h3, h4, p, li) {
+    animation: textRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  }
+  /* Gold and maroon gradient headings glow softly */
+  main .bg-clip-text {
+    animation: textGleam 5s ease-in-out infinite;
+  }
+}
+@keyframes textGleam {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.28); }
+}
+
 /* Home page: gold section dividers sweep across from the left. A mask, because a clipped element never registers as on screen */
 .wave-wait,
 .wave-in {
