@@ -21,16 +21,8 @@ export const HOME_FAQS: Faq[] = [
     answer: "ACHARIYA schools follow the CBSE, ICSE and State Board curriculums, depending on the campus. Teaching is shaped by the Dasavadani curriculum, which brings together academics, leadership, creativity, physical development and life skills.",
   },
   {
-    question: "What makes ACHARIYA's Montessori model unique?",
-    answer: "Our pre-primary education is built on the scientific Montessori model. It emphasizes self-directed activity, hands-on learning, and collaborative play, enabling toddlers to build self-help skills and organic confidence.",
-  },
-  {
     question: "Does the campus provide secure transport facilities?",
     answer: "Yes, we operate a fleet of GPS-tracked school buses covering key residential areas. Every bus is operated by verified drivers and accompanied by a chaperone to ensure child safety during pick-ups and drops.",
-  },
-  {
-    question: "How does ACHARIYA integrate co-curricular activities?",
-    answer: "We feature various clubs and sports academies including classical/western music, dance, coding, robotics, martial arts, track athletics, and weekly yoga sessions to foster well-rounded student development.",
   },
 ];
 
