@@ -100,11 +100,11 @@ export default function LibraryPage() {
       </section>
 
       {/* Enquiry */}
-      <section id="enquiry" className="py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)] scroll-mt-[136px]">
+      <section id="enquiry" aria-label="Admission enquiry" className="py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)] scroll-mt-[136px]">
         <div className="site-container">
           <div className={`mx-auto max-w-3xl rounded-3xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}>
             <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-7">
-              <AdmissionForm sourcePage="library" compact />
+              <AdmissionForm sourcePage="library" compact hideHeading />
             </div>
           </div>
         </div>
