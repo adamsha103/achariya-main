@@ -41,8 +41,7 @@ const STATEMENTS = [
   {
     icon: Eye,
     title: "Vision",
-    lead: "To be a world-class educational institution that develops the physical, mental, intellectual, emotional and spiritual personality of every individual.",
-    rest: "We do this by empowering minds, enriching lives and enlivening each person to celebrate life and to be a cause for celebration.",
+    lead: "To be the World Class Educational Institutions developing the physical, mental, intellectual, emotional and spiritual personality of every individual through empowering minds, enriching lives and enlivening them to celebrate life and be the cause for celebration.",
     tagsLabel: "We develop",
     tags: ["Physical", "Mental", "Intellectual", "Emotional", "Spiritual"],
     bg: "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)]",
@@ -50,8 +49,7 @@ const STATEMENTS = [
   {
     icon: Target,
     title: "Mission",
-    lead: "To empower minds and enrich lives by providing the best of world-class infrastructure, with opportunities for educational, vocational, social, cultural and leadership development.",
-    rest: "These opportunities build skills for lifelong personal and collaborative achievement, and bring out human potential to meet the diverse and changing needs of humanity.",
+    lead: "To Empower Minds and Enrich lives, by providing the best of the World Class infrastructure with opportunities for Educational, Vocational, Social, Cultural & Leadership development that promote learning Skills for the life-long personal and collaborative achievement and accomplishments through manifesting human potential to meet the diverse and changing needs of humanity.",
     tagsLabel: "Opportunities for",
     tags: ["Educational", "Vocational", "Social", "Cultural", "Leadership"],
     bg: "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]",
@@ -205,8 +203,7 @@ export default function VisionMissionPage() {
                 </h2>
                 <span className="relative mt-3 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />
 
-                <p className="relative mt-5 text-base sm:text-lg font-medium leading-relaxed">{s.lead}</p>
-                <p className="relative mt-3 mb-6 text-sm sm:text-base text-[#f6dc8f] leading-relaxed">{s.rest}</p>
+                <p className="relative mt-5 mb-6 text-base sm:text-lg font-medium leading-relaxed">{s.lead}</p>
 
                 {/* Key words from the statement above */}
                 <div className="relative mt-auto pt-5 border-t border-[#e3b64a]/30">

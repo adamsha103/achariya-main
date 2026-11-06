@@ -37,21 +37,33 @@ export default function AboutStory() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Story</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-[3.4rem] leading-[1.1] tracking-wide text-[#14183a]`}>
-              One Group.
-              <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Every Learner.</span>
+            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-2xl sm:text-[2.2rem] leading-[1.15] tracking-wide text-[#14183a]`}>
+              Celebrating TWO Decades
+              <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>of Excellence in Education</span>
             </h2>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
             <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
-                Achariya World Class Education <strong className={KEY}>began in 1998</strong> with one conviction: every child carries a <strong className={KEY}>unique kingdom of
-                intelligences</strong>, and school should help each child discover, express and master it. That belief started with
-                a single step in Puducherry and has guided every decision we have made since. Our college education began in 1998, and our schools started in 2000.
+                We at <strong className={KEY}>ACHARIYA WORLD CLASS EDUCATION</strong> made our beginnings at the dawn of the millennium, humble in origins,
+                lofty in aspirations. Two decades on, we take great pride in having revolutionized the space of education, staying away from the
+                outdated 20th century - INFORMATION based - schooling and embracing the updated, 21st Century, INTELLIGENCE based schooling.
               </p>
               <p>
-                Today, this thinking has grown into a family of colleges, schools, companies and initiatives. More than{" "}
-                <strong className={KEY}>14,000 students</strong> learn with us, supported by over <strong className={KEY}>1,000 educators and professionals</strong> who share the same
-                purpose.
+                At the centre of ACHARIYA’s phenomenal success story lies the <strong className={KEY}>Multiple Intelligence (MI)</strong> based schooling. Our teachers see
+                every child as a future Icon and using advanced tools like BMIT (Brain Mapping Intelligence Tests) map a child’s interests to their
+                inherent abilities and guide them to their destination of glory.
+              </p>
+              <p>
+                Standing tall as testimony to our approach are thousands of our alumni, excelling in their own ways across fields like academics,
+                sports, fine arts, law, Business, science &amp; technology, medicine and research.
+              </p>
+              <p>
+                Managed by the ACHARIYA Educational Public Trust, the Group now constitutes <strong className={KEY}>51 schools and Colleges</strong> across South India,
+                with over <strong className={KEY}>14,000 happy students</strong>.
+              </p>
+              <p>
+                As the ACHARIYA Family grows in leaps and bounds every year, our gratitude to the growing community of new age parents who chose
+                ACHARIYA’S new age schooling for their children.
               </p>
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

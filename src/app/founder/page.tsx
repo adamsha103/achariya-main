@@ -1,6 +1,7 @@
 import React from "react";
 import { pageSerif } from "@/components/about/PageHero";
 import FounderProfile, { FounderCTA, FounderHero } from "@/components/about/FounderProfile";
+import FounderMessage from "@/components/about/FounderMessage";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
 import { FOUNDER_FAQS } from "@/data/pageFaqs";
@@ -54,6 +55,9 @@ export default function FounderPage() {
 
       {/* Full profile: journey, growth, impact, curriculum, awards, philosophy */}
       <FounderProfile />
+
+      {/* Our Motto and the Chief Mentor's message */}
+      <FounderMessage />
 
       <QuickAnswers faqs={FOUNDER_FAQS} title="About the Founder: Quick Answers" />
 
