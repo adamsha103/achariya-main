@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ChevronRight, Flower2 } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import { FIVE_ARTS_GROUP } from "@/data/subPages";
 import FiveArtsVisual from "../FiveArtElements";
 import meditationPhoto from "@/assets/images/art-elements/medi.webp";
 import malkhambArt from "@/assets/images/art-elements/art-1.webp";
@@ -14,10 +15,10 @@ import silambamPhoto from "@/assets/images/sports/art-4.webp";
 import chessPhoto from "@/assets/images/wow-students/Wow-16.webp";
 import introPhoto from "@/assets/images/wow-students/Wow-13.webp";
 
-type Art = { id: string; title: string; subtitle: string; text: string; photo: StaticImageData; alt: string; art?: StaticImageData; color: string };
+export type Art = { id: string; title: string; subtitle: string; text: string; photo: StaticImageData; alt: string; art?: StaticImageData; color: string };
 
-// In the order of the prospectus. Each id is where the matching art on the home page opens.
-const ARTS: Art[] = [
+// In the order of the prospectus. Each id is that art's own address.
+export const ARTS: Art[] = [
   {
     id: "meditation",
     title: "Meditation",
@@ -87,7 +88,7 @@ function GoldFrame({ children, className = "" }: { children: React.ReactNode; cl
   return <div className={`group rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)] ${className}`}>{children}</div>;
 }
 
-// The prospectus panel: the five arts every student learns, each opening its section below
+// The prospectus panel: the five arts every student learns, each opening its own page
 export function TopFiveArts() {
   return (
     <section className="py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#f9f1e1_100%)]">
@@ -102,10 +103,10 @@ export function TopFiveArts() {
           <ul className="relative mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-3">
             {ARTS.map((art, i) => (
               <li key={art.id} className="last:col-span-2 sm:last:col-span-1">
-                <a href={`#${art.id}`} style={{ "--i": i } as React.CSSProperties} className="cur-chip group inline-flex flex-col items-center gap-2.5">
+                <Link href={`${FIVE_ARTS_GROUP.href}/${art.id}`} style={{ "--i": i } as React.CSSProperties} className="cur-chip group inline-flex flex-col items-center gap-2.5">
                   <span className="transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1"><Medallion art={art} /></span>
                   <span className="font-bold text-sm sm:text-base uppercase tracking-wide transition-colors group-hover:text-[#f2cf63]">{art.title}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -115,10 +116,10 @@ export function TopFiveArts() {
   );
 }
 
+// What the 5 Arts are
 export default function FiveArtsDetail() {
   return (
     <>
-      {/* What the 5 Arts are */}
       <section className="pb-10 sm:pb-16 bg-[#f9f1e1]">
         <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
           <div>
@@ -150,38 +151,34 @@ export default function FiveArtsDetail() {
           <FiveArtsVisual />
         </div>
       </div>
-
-      {/* One section for each art */}
-      <section className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
-        <div className="site-container">
-          <SectionHeading label="Explore Each Art">
-            The Five <span className="text-[#98141a]">Arts</span>
-          </SectionHeading>
-          <div className="mt-10 sm:mt-14 space-y-10 lg:space-y-16">
-            {ARTS.map((art, i) => (
-              <article key={art.id} id={art.id} className="grid lg:grid-cols-2 gap-5 lg:gap-14 items-center scroll-mt-40">
-                <GoldFrame className={i % 2 ? "lg:order-last" : ""}>
-                  <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)] bg-[#14183a]">
-                    <Image src={art.photo} alt={art.alt} fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  </div>
-                </GoldFrame>
-                <div>
-                  <div className="flex items-center gap-4">
-                    <Medallion art={art} size="w-16 h-16" />
-                    <div>
-                      <span className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">Art 0{i + 1}</span>
-                      <h3 className="mt-0.5 font-bold text-2xl sm:text-3xl leading-tight text-[#14183a]">{art.title}</h3>
-                    </div>
-                  </div>
-                  <p className="mt-3 font-semibold italic text-[#98141a]">{art.subtitle}</p>
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700">{art.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
+  );
+}
+
+// One art's own page
+export function ArtSection({ art, index }: { art: Art; index: number }) {
+  return (
+    <section className="py-10 sm:py-16 bg-[radial-gradient(ellipse_at_bottom,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+      <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-14 items-center">
+        <GoldFrame>
+          <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)] bg-[#14183a]">
+            <Image src={art.photo} alt={art.alt} fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        </GoldFrame>
+        <div>
+          <div className="flex items-center gap-4">
+            <Medallion art={art} />
+            <div>
+              <span className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">Art 0{index + 1} of the Top 5 Arts</span>
+              <h2 className="mt-0.5 font-bold text-3xl sm:text-4xl leading-tight text-[#14183a]">{art.title}</h2>
+            </div>
+          </div>
+          <p className="mt-4 font-semibold italic text-lg text-[#98141a]">{art.subtitle}</p>
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700">{art.text}</p>
+          <p className="mt-4 inline-block rounded-full bg-[#14183a] px-4 py-2 text-xs sm:text-sm font-bold text-[#f0cf7a]">Mandatory for Each Achariyan</p>
+        </div>
+      </div>
+    </section>
   );
 }
 

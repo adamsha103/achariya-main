@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import { MoreLink } from "@/components/ui/SubPageShell";
 import { HelpCircle } from "lucide-react";
 
 interface FAQItem {
@@ -245,6 +246,7 @@ export default function HelpDeskPage() {
 
         </div>
       </section>
+      <MoreLink href="/help-desk/academic-rules" title="Academic Rules & Regulations" text="The rules for parents and students at Achariya schools." />
     </main>
   );
 }

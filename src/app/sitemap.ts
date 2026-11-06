@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/blogs";
+import { allSubPageHrefs } from "@/data/subPages";
 import { absoluteUrl } from "@/lib/seo";
 
 const MAIN_PAGES = ["/", "/about", "/founder", "/visionmission", "/blogs"];
@@ -12,6 +13,7 @@ const OTHER_PAGES = [
   "/academics",
   "/academics/curriculum",
   "/academics/wow-schooling",
+  "/academics/influential-factors",
   "/academics/faculty",
   "/academics/library",
   "/academics/higher-education",
@@ -38,6 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...MAIN_PAGES.map((path) => ({ url: absoluteUrl(path), priority: path === "/" ? 1 : 0.9 })),
     ...BLOG_POSTS.map((p) => ({ url: absoluteUrl(`/blogs/${p.slug}`), lastModified: p.date, priority: 0.7 })),
-    ...OTHER_PAGES.map((path) => ({ url: absoluteUrl(path), priority: 0.6 })),
+    ...[...OTHER_PAGES, ...allSubPageHrefs()].map((path) => ({ url: absoluteUrl(path), priority: 0.6 })),
   ];
 }

@@ -1,8 +1,8 @@
 import React from "react";
 import Hostel from "@/components/beyond-academics/Hostel";
 import HostelGallery from "@/components/beyond-academics/HostelGallery";
-import ResidentialSchools from "@/components/beyond-academics/ResidentialSchools";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import { MoreLink } from "@/components/ui/SubPageShell";
 
 export const metadata = {
   title: "Premium Hostel Facilities | ACHARIYA Hostels",
@@ -18,7 +18,7 @@ export default function HostelPage() {
       {/* Content wrapper */}
       <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
         <Hostel />
-        <ResidentialSchools />
+        <MoreLink href="/campus-life/hostel/residential-schools" title="Residential Schools" text="See our residential schools, our values and our boarding aims." />
         <HostelGallery />
       </div>
     </main>

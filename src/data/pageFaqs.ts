@@ -113,6 +113,17 @@ export const INFRASTRUCTURE_FAQS: Faq[] = [
   },
 ];
 
+export const INFLUENTIAL_FAQS: Faq[] = [
+  {
+    question: "What are the Influential Factors at Achariya?",
+    answer: "They are the strategies Achariya uses to build proactive support and accelerate constant progression: empowering strategies such as WOW @ Home and Six Thinking Hats, enriching strategies in fitness and sports, and impact creation through WOW Schooling.",
+  },
+  {
+    question: "What is the WOW in Me formula?",
+    answer: "Education = Excellence, where Energy = Expression, Expression = Positivity + Possibility (P²), P² = Expertise and Expertise = Excellence. In short: peak positive energy = peak expression = peak possibility.",
+  },
+];
+
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",

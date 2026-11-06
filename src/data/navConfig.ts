@@ -1,5 +1,7 @@
 
 
+import { CURRICULUM_GROUP, FIVE_ARTS_GROUP, INFLUENTIAL_GROUP, INFRASTRUCTURE_GROUP, WOW_GROUP, navChildren } from "@/data/subPages";
+
 export interface NavItem {
   label: string;
   href?: string;
@@ -37,7 +39,12 @@ export const navConfig: NavItem[] = [
       { label: "About Us", href: "/about" },
       { label: "Founder & Chief Mentor", href: "/founder" },
       { label: "Vision & Mission", href: "/visionmission" },
-      { label: "Awards & Honours", href: "/awards" },
+      { label: "Our Institutions", href: "/about/our-institutions" },
+      {
+        label: "Awards & Honours",
+        href: "/awards",
+        children: [{ label: "Rankings & Records", href: "/awards/rankings-and-records" }],
+      },
     ],
   },
 
@@ -50,7 +57,11 @@ export const navConfig: NavItem[] = [
         label: "The School",
         children: [{ label: "Find Your Nearest Campus", href: "/#find-campuses" }],
       },
-      { label: "The College", href: "/academics/higher-education" },
+      {
+        label: "The College",
+        href: "/academics/higher-education",
+        children: [{ label: "Courses Offered", href: "/academics/higher-education/courses-offered" }],
+      },
       { label: "Branch Landing Pages", href: "/#find-campuses" },
     ],
   },
@@ -64,25 +75,17 @@ export const navConfig: NavItem[] = [
       {
         label: "Curriculum",
         href: "/academics/curriculum",
-        children: [
-          { label: "5 H Curriculum", href: "/academics/curriculum#five-h" },
-          { label: "Every Stage", href: "/academics/curriculum#stages" },
-          { label: "ICSE / ISC Campus", href: "/academics/curriculum#icse" },
-          { label: "Health & Physical Education", href: "/academics/curriculum#physical-education" },
-          { label: "Multi Sport Activities", href: "/academics/curriculum#sports" },
-          { label: "Music, Arts & Clubs", href: "/academics/curriculum#arts" },
-        ],
+        children: navChildren(CURRICULUM_GROUP),
       },
       {
         label: "WOW Schooling",
         href: "/academics/wow-schooling",
-        children: [
-          { label: "3C Practices", href: "/academics/wow-schooling#three-c" },
-          { label: "3D Education", href: "/academics/wow-schooling#three-d" },
-          { label: "Life Blueprint", href: "/academics/wow-schooling#life-blueprint" },
-          { label: "Energy to Expression", href: "/academics/wow-schooling#energy" },
-          { label: "The WOW Journey", href: "/academics/wow-schooling#journey" },
-        ],
+        children: navChildren(WOW_GROUP),
+      },
+      {
+        label: "Influential Factors",
+        href: "/academics/influential-factors",
+        children: navChildren(INFLUENTIAL_GROUP),
       },
       { label: "Faculty", href: "/academics/faculty" },
       { label: "Library", href: "/academics/library" },
@@ -108,38 +111,22 @@ export const navConfig: NavItem[] = [
       {
         label: "Infrastructure & Facilities",
         href: "/campus-life/infrastructure",
-        children: [
-          { label: "Our Campuses", href: "/campus-life/infrastructure#campuses" },
-          { label: "Think Rooms", href: "/campus-life/infrastructure#think-rooms" },
-          { label: "Enriching & ICT Labs", href: "/campus-life/infrastructure#labs" },
-          { label: "Auditorium", href: "/campus-life/infrastructure#auditorium" },
-          { label: "Centre of Excellence", href: "/campus-life/infrastructure#centre-of-excellence" },
-          { label: "Sports Infrastructure", href: "/campus-life/infrastructure#sports-infrastructure" },
-          { label: "Health, Food & Safety", href: "/campus-life/infrastructure#health-safety" },
-          { label: "School Transport", href: "/campus-life/infrastructure#school-transport" },
-          { label: "Residential Facilities", href: "/campus-life/infrastructure#residential" },
-        ],
+        children: navChildren(INFRASTRUCTURE_GROUP),
       },
       { label: "Sports", href: "/campus-life/sports" },
       {
         label: "5 Arts",
         href: "/campus-life/five-arts",
-        // All on one page: each item opens that art's own section
-        children: [
-          { label: "Meditation", href: "/campus-life/five-arts#meditation" },
-          { label: "Yoga", href: "/campus-life/five-arts#yoga" },
-          { label: "Malkhamb", href: "/campus-life/five-arts#malkhamb" },
-          { label: "Silambam", href: "/campus-life/five-arts#silambam" },
-          { label: "Chess", href: "/campus-life/five-arts#chess" },
-        ],
+        children: navChildren(FIVE_ARTS_GROUP),
       },
       {
         label: "Hostel",
         href: "/campus-life/hostel",
-        children: [{ label: "Residential Schools", href: "/campus-life/hostel#residential-schools" }],
+        children: [{ label: "Residential Schools", href: "/campus-life/hostel/residential-schools" }],
       },
       { label: "Transport", href: "/campus-life/transport" },
       { label: "Celebrations & Events", href: "/campus-life/celebration" },
+      { label: "Shambala", href: "/campus-life/shambala" },
       { label: "Community Service", href: "/campus-life/community-service" },
     ],
   },
@@ -165,6 +152,7 @@ export const navConfig: NavItem[] = [
       { label: "Admission", href: "/contact" },
       // No careers page yet
       { label: "Careers", href: "/contact" },
+      { label: "Academic Rules", href: "/help-desk/academic-rules" },
       { label: "Contact Us", href: "/contact" },
     ],
   },

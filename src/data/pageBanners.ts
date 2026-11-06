@@ -41,6 +41,8 @@ export const PAGE_BANNERS = {
   "/academics/academic-initiatives/wow-in-me": { photo: wowInMe },
   "/academics/advanced-laboratories": { photo: biologyLab, photoPosition: "object-[50%_68%]" },
   "/academics/curriculum": { photo: curriculum },
+  "/academics/influential-factors": { photo: sportsDay, photoPosition: "object-[50%_45%]" },
+  "/campus-life/shambala": { photo: "/images/influential/shambala-main.webp", photoPosition: "object-center" },
   "/academics/wow-schooling": { photo: groupActivity, photoPosition: "object-[50%_12%]" },
   "/academics/faculty": { photo: computerLabMentoring, photoPosition: "object-[50%_30%]" },
   "/academics/higher-education": { photo: college },

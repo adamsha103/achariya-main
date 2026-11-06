@@ -5,15 +5,6 @@ import montessoriPoster from "@/assets/images/banners-and-poster/New-Internation
 import { CLUBS, HPE_HUB, HPE_OBJECTIVES, HPE_OUTCOMES, ICSE_STATS, MUSIC_DANCE, SPORTS, SPORTS_LEARNING, SPORTS_OBJECTIVES } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";
 
-const JUMP_LINKS = [
-  { label: "5 H Curriculum", href: "#five-h" },
-  { label: "Every Stage", href: "#stages" },
-  { label: "ICSE / ISC", href: "#icse" },
-  { label: "Physical Education", href: "#physical-education" },
-  { label: "Sports", href: "#sports" },
-  { label: "Music, Arts & Clubs", href: "#arts" },
-];
-
 function GoldFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`group rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)] ${className}`}>{children}</div>;
 }
@@ -58,13 +49,6 @@ export function CurriculumIntro() {
             Achariya&apos;s academic systems focus on multiple intelligence capabilities, customized learning paths and deep domain
             coaching to mold children into global leaders of tomorrow.
           </p>
-          <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
-            {JUMP_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="rounded-full bg-white ring-1 ring-[#e6cf9a] px-4 py-2 text-xs sm:text-sm font-bold text-[#14183a] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14183a] hover:text-[#f0cf7a]">
-                {link.label}
-              </a>
-            ))}
-          </nav>
         </div>
         <GoldFrame className="lg:col-span-5 w-full max-w-[440px] mx-auto">
           <div className="relative aspect-square overflow-hidden rounded-[calc(1.5rem-5px)]">

@@ -3,7 +3,7 @@ import { pageSerif } from "@/components/about/PageHero";
 // The group's name and tagline, shown at the top of a page's content
 export default function BrandBand() {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_bottom,#ffffff_0%,#fdf8ef_70%,#f9f1e1_100%)] pt-8 sm:pt-12 text-center">
+    <section className="bg-[radial-gradient(ellipse_at_bottom,#ffffff_0%,#fdf8ef_70%,#f9f1e1_100%)] py-6 sm:py-9 text-center">
       <div className="site-container">
         <p className={`${pageSerif.className} font-bold uppercase text-xl sm:text-3xl lg:text-4xl tracking-wide leading-tight text-[#98141a]`}>Achariya World Class Education</p>
         <div className="mt-2.5 flex items-center justify-center gap-3">

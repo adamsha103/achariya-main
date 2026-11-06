@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import { CelebrationHighlights } from "@/components/prospectus/MorePages";
 import { Sparkles, Calendar, Heart, Award, Gift, Music, Flame, BookOpen, Smile, Activity, Loader2, Search, X } from "lucide-react";
 
 interface CelebrationFest {
@@ -143,6 +144,7 @@ export default function CelebrationPage() {
           </div>
         )}
       </section>
+      <CelebrationHighlights />
     </main>
   );
 }

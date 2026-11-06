@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BusFront, Cctv, ChevronRight, HeartPulse, ShieldCheck, Sparkles, Utensils } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import {
-  AUDITORIUM, CAFETERIA_PHOTOS, CENTRE_OF_EXCELLENCE, ENRICHING_LAB, HEALTH_EQUIPMENT, HEALTH_PHOTO, HEALTH_TEXT, HOSTEL_PHOTOS, ICT_LAB, JUMP_LINKS, OTHER_CAMPUSES, PILLARS,
+  AUDITORIUM, CAFETERIA_PHOTOS, CENTRE_OF_EXCELLENCE, ENRICHING_LAB, HEALTH_EQUIPMENT, HEALTH_PHOTO, HEALTH_TEXT, HOSTEL_PHOTOS, ICT_LAB, OTHER_CAMPUSES, PILLARS,
   PUDUCHERRY_CAMPUSES, RESIDENTIAL_FACILITIES, RESIDENTIAL_MORE, SECURITY, SPORTS_FACILITIES, THINK_PHOTOS, THINK_SKILLS, TRANSPORT_PHOTOS, TRANSPORT_POINTS, TRANSPORT_TEXT, type Photo,
 } from "@/data/infrastructure";
 import introPhoto from "@/assets/images/campus/TT-Building.webp";
@@ -96,20 +96,13 @@ export function InfrastructureIntro() {
           </div>
         </div>
       </div>
-      <nav aria-label="On this page" className="site-container mt-8 flex flex-wrap justify-center gap-2">
-        {JUMP_LINKS.map((link) => (
-          <a key={link.href} href={link.href} className="rounded-full bg-white ring-1 ring-[#e6cf9a] px-4 py-2 text-xs sm:text-sm font-bold text-[#14183a] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14183a] hover:text-[#f0cf7a]">
-            {link.label}
-          </a>
-        ))}
-      </nav>
     </section>
   );
 }
 
 export function Campuses() {
   return (
-    <section id="campuses" className="pb-12 sm:pb-20 pt-4 bg-[#f9f1e1] scroll-mt-36">
+    <section id="campuses" className="py-10 sm:py-16 bg-[#f9f1e1] scroll-mt-36">
       <div className="site-container">
         <SectionHeading label="Where We Learn">
           Our <span className="text-[#98141a]">Campuses</span>
@@ -343,7 +336,7 @@ export function Residential() {
           ))}
         </div>
         <div className="mt-6 text-center">
-          <Link href="/campus-life/hostel#residential-schools" className="inline-flex items-center gap-1 text-sm font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
+          <Link href="/campus-life/hostel/residential-schools" className="inline-flex items-center gap-1 text-sm font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
             See our residential schools <ChevronRight size={16} aria-hidden="true" />
           </Link>
         </div>

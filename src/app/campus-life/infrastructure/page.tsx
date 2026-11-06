@@ -1,11 +1,11 @@
 import { pageSerif } from "@/components/about/PageHero";
-import {
-  Auditorium, Campuses, CentreOfExcellence, HealthAndSafety, InfrastructureCTA, InfrastructureIntro, Labs, Residential, SchoolTransport, SportsInfrastructure, ThinkRooms,
-} from "@/components/beyond-academics/Infrastructure";
+import { InfrastructureCTA, InfrastructureIntro } from "@/components/beyond-academics/Infrastructure";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import BrandBand from "@/components/ui/BrandBand";
+import { SubPageCards } from "@/components/ui/SubPageShell";
+import { INFRASTRUCTURE_GROUP } from "@/data/subPages";
 import { INFRASTRUCTURE_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -24,15 +24,7 @@ export default function InfrastructurePage() {
       <BannerAndBreadCrumb title="Infrastructure & Facilities" />
       <BrandBand />
       <InfrastructureIntro />
-      <Campuses />
-      <ThinkRooms />
-      <Labs />
-      <Auditorium />
-      <CentreOfExcellence />
-      <SportsInfrastructure />
-      <HealthAndSafety />
-      <SchoolTransport />
-      <Residential />
+      <SubPageCards group={INFRASTRUCTURE_GROUP} />
       <QuickAnswers faqs={INFRASTRUCTURE_FAQS} title="Facilities: Quick Answers" />
       <InfrastructureCTA />
     </main>

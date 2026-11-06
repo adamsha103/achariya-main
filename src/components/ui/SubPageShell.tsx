@@ -1,0 +1,145 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { pageSerif } from "@/components/about/PageHero";
+import JsonLd from "@/components/seo/JsonLd";
+import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import BrandBand from "@/components/ui/BrandBand";
+import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
+import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+
+export const subPageMeta = (group: SubPageGroup, page: SubPage) =>
+  pageMeta({ title: `${page.label} | ${group.label} | Achariya`, description: page.text, path: subHref(group, page) });
+
+// Links to the other pages of the group
+function GroupLinks({ group, current }: { group: SubPageGroup; current: string }) {
+  return (
+    <nav aria-label={`${group.label} pages`} className="bg-[#fdf8ef] pb-1">
+      <div className="site-container flex flex-wrap justify-center gap-2">
+        <Link href={group.href} className="rounded-full bg-[#98141a] px-4 py-2 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#7a0f14]">
+          {group.label}
+        </Link>
+        {group.pages.map((page) => (
+          <Link
+            key={page.slug}
+            href={subHref(group, page)}
+            aria-current={page.slug === current ? "page" : undefined}
+            className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold ring-1 transition-all duration-300 hover:-translate-y-0.5 ${page.slug === current ? "bg-[#14183a] text-[#f0cf7a] ring-[#e8b531]" : "bg-white text-[#14183a] ring-[#e6cf9a] hover:bg-[#14183a] hover:text-[#f0cf7a]"}`}
+          >
+            {page.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function PrevNext({ group, current }: { group: SubPageGroup; current: string }) {
+  const i = group.pages.findIndex((page) => page.slug === current);
+  const prev = group.pages[i - 1];
+  const next = group.pages[i + 1];
+  const box = "group flex-1 rounded-2xl bg-white ring-1 ring-[#e6cf9a] px-4 py-3.5 transition-all duration-300 hover:ring-[#c9962c] hover:-translate-y-0.5";
+  const small = "block text-[11px] font-bold uppercase tracking-[0.16em] text-[#8f6c22]";
+  return (
+    <div className="bg-[#fbf7f0] py-8">
+      <div className="site-container flex flex-col sm:flex-row gap-3">
+        {prev ? (
+          <Link href={subHref(group, prev)} className={box}>
+            <span className={small}>Previous</span>
+            <span className="mt-0.5 flex items-center gap-1 font-bold text-[#14183a]"><ChevronLeft size={16} aria-hidden="true" /> {prev.label}</span>
+          </Link>
+        ) : (
+          <Link href={group.href} className={box}>
+            <span className={small}>Back to</span>
+            <span className="mt-0.5 flex items-center gap-1 font-bold text-[#14183a]"><ChevronLeft size={16} aria-hidden="true" /> {group.label}</span>
+          </Link>
+        )}
+        {next ? (
+          <Link href={subHref(group, next)} className={`${box} sm:text-right`}>
+            <span className={small}>Next</span>
+            <span className="mt-0.5 flex items-center sm:justify-end gap-1 font-bold text-[#14183a]">{next.label} <ChevronRight size={16} aria-hidden="true" /></span>
+          </Link>
+        ) : (
+          <Link href={group.href} className={`${box} sm:text-right`}>
+            <span className={small}>Back to</span>
+            <span className="mt-0.5 flex items-center sm:justify-end gap-1 font-bold text-[#14183a]">{group.label} <ChevronRight size={16} aria-hidden="true" /></span>
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// A page of a group: banner, heading, links to the other pages, its own content, then previous and next
+export default function SubPageShell({ group, page, children, cta }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode }) {
+  return (
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: group.main.label, path: group.main.href }, { name: group.label, path: group.href }, { name: page.label, path: subHref(group, page) }])} />
+      <BannerAndBreadCrumb title={page.label} />
+      <BrandBand />
+      <GroupLinks group={group} current={page.slug} />
+      {children}
+      <PrevNext group={group} current={page.slug} />
+      {cta}
+    </main>
+  );
+}
+
+// A single page under a main page, with no group around it
+export function SinglePageShell({ title, trail, children, cta }: { title: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode }) {
+  return (
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...trail])} />
+      <BannerAndBreadCrumb title={title} />
+      <BrandBand />
+      {children}
+      {cta}
+    </main>
+  );
+}
+
+// Overview page cards: one card opens each page of the group
+export function SubPageCards({ group, dark = false }: { group: SubPageGroup; dark?: boolean }) {
+  return (
+    <section className={`py-10 sm:py-16 ${dark ? "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]" : "bg-[#f9f1e1]"}`}>
+      <div className={`site-container grid sm:grid-cols-2 gap-4 sm:gap-5 ${group.pages.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        {group.pages.map((page, i) => (
+          <Link key={page.slug} href={subHref(group, page)} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_20px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
+            {page.image ? (
+              <span className="relative block aspect-[3/2] overflow-hidden bg-[#14183a]">
+                <Image src={page.image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              </span>
+            ) : (
+              <span className="flex items-center justify-center py-7 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_70%)]">
+                <span className="w-16 h-16 rounded-full flex items-center justify-center ring-[3px] ring-[#e8b531] font-bold text-2xl lining-nums text-[#f0cf7a] transition-transform duration-300 group-hover:scale-110" style={{ fontFamily: "var(--font-founder), serif" }}>{i + 1}</span>
+              </span>
+            )}
+            <span className="flex-1 flex flex-col p-5">
+              <span className="font-bold text-lg sm:text-xl leading-snug text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{page.label}</span>
+              <span className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600">{page.text}</span>
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#98141a]">View page <ChevronRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// A band on an existing page that opens its new sub page
+export function MoreLink({ href, title, text }: { href: string; title: string; text: string }) {
+  return (
+    <section className="py-8 sm:py-10 bg-[#fbf7f0]">
+      <div className="site-container">
+        <Link href={href} className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl p-5 sm:p-7 text-white bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] ring-1 ring-[#e3b64a]/60">
+          <span>
+            <span className={`${pageSerif.className} block font-bold text-xl sm:text-2xl text-[#f0cf7a]`}>{title}</span>
+            <span className="block mt-1 text-sm sm:text-base text-white/85">{text}</span>
+          </span>
+          <span className="shrink-0 inline-flex items-center gap-1 font-bold text-sm">Open page <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+        </Link>
+      </div>
+    </section>
+  );
+}

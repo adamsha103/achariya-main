@@ -5,14 +5,6 @@ import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 
 // Content from pages 21 to 24 of the Achariya prospectus
 
-const JUMP_LINKS = [
-  { label: "3C Practices", href: "#three-c" },
-  { label: "3D Education", href: "#three-d" },
-  { label: "Life Blueprint", href: "#life-blueprint" },
-  { label: "Energy to Expression", href: "#energy" },
-  { label: "The WOW Journey", href: "#journey" },
-];
-
 const WOW_LEVELS = [
   { level: "WOW Level 1", meaning: "World of Wonders", steps: ["Curiosity", "Connectivity", "Creativity"] },
   { level: "WOW Level 2", meaning: "Working out Wonders", steps: ["Confidence", "Command", "Comfort"] },
@@ -84,13 +76,6 @@ export function WowIntro() {
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
             WOW Schooling is how an Achariyan grows from Avadhany to Dasavadhany, from &ldquo;ICAN&rdquo; to &ldquo;ICON&rdquo;, with a visible learning curve from KG to Grade 12.
           </p>
-          <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
-            {JUMP_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="rounded-full bg-white ring-1 ring-[#e6cf9a] px-4 py-2 text-xs sm:text-sm font-bold text-[#14183a] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#14183a] hover:text-[#f0cf7a]">
-                {link.label}
-              </a>
-            ))}
-          </nav>
         </div>
         <div className="group rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">

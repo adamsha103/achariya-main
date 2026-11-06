@@ -8,11 +8,13 @@ import { GraduationCap, ChefHat } from "lucide-react";
 
 import { higherEducationData } from "@/data/collegesData";
 import BannerAndBreadCrumb from "../ui/BannerAndBreadCrumb";
+import { MoreLink } from "../ui/SubPageShell";
 
 const HigherEducation = () => {
   return (
     <div className="flex-1 bg-white dark:bg-[#0a0a0a]">
       <BannerAndBreadCrumb title="Achariya Higher Education" />
+      <MoreLink href="/academics/higher-education/courses-offered" title="Courses Offered" text="Every course at our Arts and Science, Catering and Hotel Management, and Engineering colleges." />
 
       {/* ── 3-Card Grid Row ── */}
       <section className="pt-5 pb-16 md:pt-6 md:pb-20 container mx-auto px-6 ">

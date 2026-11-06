@@ -1,10 +1,10 @@
 import { pageSerif } from "@/components/about/PageHero";
-import { ArtsAndClubs, CurriculumCTA, CurriculumIntro, IcseCampus, MultiSport, PhysicalEducation } from "@/components/academics/curriculum/CurriculumSections";
-import FiveHCurriculum from "@/components/academics/curriculum/FiveHCurriculum";
-import StageTabs from "@/components/academics/curriculum/StageTabs";
+import { CurriculumCTA, CurriculumIntro } from "@/components/academics/curriculum/CurriculumSections";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import { SubPageCards } from "@/components/ui/SubPageShell";
+import { CURRICULUM_GROUP } from "@/data/subPages";
 import { CURRICULUM_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -23,12 +23,7 @@ export default function CurriculumPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Curriculum", path: PATH }])} />
       <BannerAndBreadCrumb title="Academic Curriculum" />
       <CurriculumIntro />
-      <FiveHCurriculum />
-      <StageTabs />
-      <IcseCampus />
-      <PhysicalEducation />
-      <MultiSport />
-      <ArtsAndClubs />
+      <SubPageCards group={CURRICULUM_GROUP} />
       <QuickAnswers faqs={CURRICULUM_FAQS} title="Curriculum: Quick Answers" />
       <CurriculumCTA />
     </main>

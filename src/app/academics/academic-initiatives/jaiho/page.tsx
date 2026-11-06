@@ -8,6 +8,7 @@ import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
 import JaihoOverview from "@/components/academic-initiatives/jaiho/JaihoOverview";
 import JaihoPrograms from "@/components/academic-initiatives/jaiho/JaihoPrograms";
 import JaihoIncubation from "@/components/academic-initiatives/jaiho/JaihoIncubation";
+import { JaihoEntrepreneurSchool } from "@/components/prospectus/MorePages";
 
 const Page = () => {
   return (
@@ -19,6 +20,8 @@ const Page = () => {
       <div className="bg-white dark:bg-brand-dark/60">
         <JaihoOverview />
       </div>
+
+      <JaihoEntrepreneurSchool />
 
       {/* Section 2: School & College Programs */}
       <div>

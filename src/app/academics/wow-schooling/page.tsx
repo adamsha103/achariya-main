@@ -1,10 +1,12 @@
 import { pageSerif } from "@/components/about/PageHero";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
-import { EnergyToExpression, LifeBlueprint, ThreeCPractices, ThreeDEducation, WowIntro, WowJourney } from "@/components/academics/WowSchooling";
+import { WowIntro } from "@/components/academics/WowSchooling";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import BrandBand from "@/components/ui/BrandBand";
+import { SubPageCards } from "@/components/ui/SubPageShell";
+import { WOW_GROUP } from "@/data/subPages";
 import { WOW_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -23,11 +25,7 @@ export default function WowSchoolingPage() {
       <BannerAndBreadCrumb title="WOW Schooling" />
       <BrandBand />
       <WowIntro />
-      <ThreeCPractices />
-      <ThreeDEducation />
-      <LifeBlueprint />
-      <EnergyToExpression />
-      <WowJourney />
+      <SubPageCards group={WOW_GROUP} />
       <QuickAnswers faqs={WOW_FAQS} title="WOW Schooling: Quick Answers" />
       <CurriculumCTA />
     </main>

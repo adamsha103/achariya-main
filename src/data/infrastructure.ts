@@ -10,18 +10,6 @@ export const PILLARS = [
   "Being the cause of psychosocial development, activating and awakening their inborn abilities",
 ];
 
-export const JUMP_LINKS = [
-  { label: "Our Campuses", href: "#campuses" },
-  { label: "Think Rooms", href: "#think-rooms" },
-  { label: "Enriching & ICT Labs", href: "#labs" },
-  { label: "Auditorium", href: "#auditorium" },
-  { label: "Centre of Excellence", href: "#centre-of-excellence" },
-  { label: "Sports", href: "#sports-infrastructure" },
-  { label: "Health & Safety", href: "#health-safety" },
-  { label: "Transport", href: "#school-transport" },
-  { label: "Residential", href: "#residential" },
-];
-
 export const PUDUCHERRY_CAMPUSES: Photo[] = [
   { src: img("asm-villianur"), label: "Achariya Siksha Mandir", note: "Villianur", alt: "Achariya Siksha Mandir campus at Villianur, with a long arched building and green lawn" },
   { src: img("aklavya-thengaitittu"), label: "Aklavya International School", note: "Thengaitittu", alt: "Aklavya International School building at Thengaitittu" },

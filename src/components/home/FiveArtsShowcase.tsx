@@ -188,7 +188,7 @@ export default function FiveArtsShowcase() {
           {ARTS.map((art, i) => (
             <Link
               key={art.name}
-              href={`${ARTS_HREF}#${art.name.toLowerCase()}`}
+              href={`${ARTS_HREF}/${art.name.toLowerCase()}`}
               className="group absolute z-10 -translate-x-1/2 flex flex-col items-center"
               style={{ left: `${art.x}%`, top: `calc(${art.y}% - var(--o) / 2)` }}
             >
