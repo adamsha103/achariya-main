@@ -15,6 +15,9 @@ interface SchoolRow {
   type: string;
   city?: string;
   address?: { line1?: string; line2?: string; landmark?: string };
+  fullAddress?: string;
+  phones?: string[];
+  classes?: string;
   district: string;
   state: string;
 }
@@ -363,11 +366,17 @@ export default function CampusFinder() {
                       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                         {s.board && <span className="font-semibold text-brand-red">{s.board}</span>}
                         {TYPE_LABELS[s.type] && <span>{TYPE_LABELS[s.type]}</span>}
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin size={12} />
-                          {[s.city, s.district, s.state].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ")}
-                        </span>
+                        {s.classes && <span>{s.classes}</span>}
                       </p>
+                      <p className="mt-1 flex items-start gap-1.5 text-xs text-slate-500">
+                        <MapPin size={12} className="mt-0.5 shrink-0" />
+                        {s.fullAddress}
+                      </p>
+                      {s.phones?.[0] && (
+                        <a href={`tel:${s.phones[0].startsWith("0") ? s.phones[0] : `+91${s.phones[0]}`}`} className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-brand-red">
+                          <Phone size={12} /> {s.phones[0]}
+                        </a>
+                      )}
                     </div>
                     <Link
                       href="/contact"

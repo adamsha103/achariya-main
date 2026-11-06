@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import Image from "next/image";
-import { LocateFixed } from "lucide-react";
+import { LocateFixed, Mail, MapPin, Phone } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import { allSchoolsData } from "@/data/allSchoolsData";
 
@@ -17,7 +17,7 @@ const CAMPUSES = allSchoolsData;
 // ─── Map auto-fit component ───────────────────────────────────────────────────
 const ALL_CAMPUSES = L.latLngBounds(CAMPUSES.map((c) => [c.lat, c.lng]));
 // Room for the pins, the legend and the zoom buttons
-const FIT_OPTIONS: L.FitBoundsOptions = { paddingTopLeft: [50, 70], paddingBottomRight: [40, 30] };
+const FIT_OPTIONS: L.FitBoundsOptions = { paddingTopLeft: [50, 70], paddingBottomRight: [40, 60] };
 
 function FitBounds() {
   const map = useMap();
@@ -27,20 +27,32 @@ function FitBounds() {
   return null;
 }
 
-// ─── Returns to the view of every campus ──────────────────────────────────────
-function ShowAllButton() {
+// ─── Jumps to all campuses, or to a region where pins sit close together ──────
+const VIEWS = [
+  { label: "All Campuses", bounds: ALL_CAMPUSES },
+  { label: "Puducherry", bounds: L.latLngBounds(CAMPUSES.filter((c) => c.district === "Puducherry").map((c) => [c.lat, c.lng])) },
+  { label: "Chennai", bounds: L.latLngBounds(CAMPUSES.filter((c) => c.district === "Chennai").map((c) => [c.lat, c.lng])) },
+];
+
+function ViewButtons() {
   const map = useMap();
   return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        map.flyToBounds(ALL_CAMPUSES, { ...FIT_OPTIONS, duration: 0.8 });
-      }}
-      className="absolute bottom-6 left-3 z-[1000] inline-flex items-center gap-1.5 rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-1 ring-[#e3b64a] px-3.5 py-2 text-xs font-bold text-[#f0cf7a] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
-    >
-      <LocateFixed size={14} /> All Campuses
-    </button>
+    <div className="absolute bottom-6 left-3 right-3 z-[1000] flex flex-wrap gap-1.5 pointer-events-none">
+      {VIEWS.map((v, i) => (
+        <button
+          key={v.label}
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            map.closePopup();
+            map.flyToBounds(v.bounds, { ...FIT_OPTIONS, duration: 0.8 });
+          }}
+          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-1 ring-[#e3b64a] px-3 py-1.5 text-xs font-bold text-[#f0cf7a] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+        >
+          {i === 0 && <LocateFixed size={14} />} {v.label}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -132,7 +144,7 @@ export default function AchariyaMap() {
       {/* Auto-fit to all campus pins */}
       <FitBounds />
       <PinDrop />
-      <ShowAllButton />
+      <ViewButtons />
 
       {/* Campus pins */}
       {CAMPUSES.map((campus, i) => (
@@ -144,13 +156,31 @@ export default function AchariyaMap() {
         >
           <Popup
             closeButton={false}
+            maxWidth={270}
+            autoPanPaddingTopLeft={[10, 64]}
+            autoPanPaddingBottomRight={[10, 10]}
             className="achariya-popup"
           >
-            <span className="block min-w-[170px]">
+            <span className="block w-[230px]">
               <span className="block font-bold text-[14px] leading-snug text-white">{campus.name}</span>
               <span className="mt-1.5 block h-[2px] w-8 rounded-full bg-[#d4a437]" />
               <span className="mt-1.5 block text-[11px] font-semibold text-[#f0cf7a]">
-                {campus.district} • {campus.type === "college" ? "College" : "School"}
+                {[campus.type === "college" ? "College" : "School", campus.board, campus.classes].filter(Boolean).join(" • ")}
+              </span>
+              <span className="mt-2 flex gap-1.5 text-[11.5px] leading-snug text-white/85">
+                <MapPin size={13} className="mt-px shrink-0 text-[#f0cf7a]" /> {campus.fullAddress}
+              </span>
+              <span className="mt-1.5 flex gap-1.5 text-[11.5px]">
+                <Phone size={13} className="mt-px shrink-0 text-[#f0cf7a]" />
+                <span className="flex flex-wrap gap-x-2 gap-y-0.5">
+                  {campus.phones.map((n) => (
+                    <a key={n} href={`tel:${n.startsWith("0") ? n : `+91${n}`}`}>{n}</a>
+                  ))}
+                </span>
+              </span>
+              <span className="mt-1.5 flex gap-1.5 text-[11.5px]">
+                <Mail size={13} className="mt-px shrink-0 text-[#f0cf7a]" />
+                <a href={`mailto:${campus.emails[0]}`} className="break-all">{campus.emails[0]}</a>
               </span>
             </span>
           </Popup>
