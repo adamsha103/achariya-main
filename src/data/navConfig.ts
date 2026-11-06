@@ -59,6 +59,7 @@ export const navConfig: NavItem[] = [
     children: [
       { label: "Methodology & Learning", href: "/academics/methods-and-learning-styles" },
       { label: "Curriculum", href: "/academics/curriculam" },
+      { label: "WOW Schooling", href: "/academics/wow-schooling" },
       { label: "Faculty", href: "/academics/faculty" },
       { label: "Library", href: "/academics/library" },
     ],
@@ -71,6 +72,7 @@ export const navConfig: NavItem[] = [
       { label: "A Day in Achariya Life", href: "/beyond-academics/a-day-in-achariya-life" },
       { label: "Infrastructure", href: "/beyond-academics/infrastructure" },
       { label: "Sports", href: "/beyond-academics/sports" },
+      { label: "5 Arts", href: "/beyond-academics/five-arts" },
       { label: "Hostel", href: "/beyond-academics/hostel" },
       { label: "Transport", href: "/beyond-academics/transport" },
       { label: "Celebrations & Events", href: "/beyond-academics/celebration" },

@@ -6,6 +6,7 @@ const ACADEMICS_LINKS = [
   { label: "Overview", href: "/academics" },
   { label: "Methodology & Learning Styles", href: "/academics/methods-and-learning-styles" },
   { label: "Curriculum", href: "/academics/curriculam" },
+  { label: "WOW Schooling", href: "/academics/wow-schooling" },
   { label: "Higher Education", href: "/academics/higher-education" },
   { label: "Faculty", href: "/academics/faculty" },
   { label: "Library", href: "/academics/library" },

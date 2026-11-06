@@ -64,6 +64,36 @@ export const CURRICULUM_FAQS: Faq[] = [
   },
 ];
 
+export const FIVE_ARTS_FAQS: Faq[] = [
+  {
+    question: "What are the Top 5 Arts at Achariya?",
+    answer: "The Top 5 Arts are Meditation, Yoga, Malkhamb, Silambam and Chess.",
+  },
+  {
+    question: "Are the 5 Arts mandatory?",
+    answer: "Yes. The 5 Arts are mandatory for each Achariyan.",
+  },
+  {
+    question: "At what level do students learn the 5 Arts?",
+    answer: "The 5 Arts are practised across all levels, from Pre-primary to Higher Secondary, through trained masters, structured modules and performance assessments.",
+  },
+];
+
+export const WOW_FAQS: Faq[] = [
+  {
+    question: "What are Achariya's 3C Practices?",
+    answer: "3C is a behavioural system to understand, align and execute. WOW Level 1 (World of Wonders) covers Curiosity, Connectivity and Creativity. WOW Level 2 (Working out Wonders) covers Confidence, Command and Comfort. WOW Level 3 (Wonder of the World) covers Clarity, Competency and Culture.",
+  },
+  {
+    question: "What is 3D Education at Achariya?",
+    answer: "3D Education combines digital learning outside the classroom, direct learning inside the classroom, and delivery of learning outcomes through activities.",
+  },
+  {
+    question: "What is the difference between a career and a life calling?",
+    answer: "A career is what you do for a living and is one's professional achievements. A life calling is something you are meant to do or become, and is one's personal lifetime accomplishment. Achariya's Life Blueprint says: plan your career, prepare for your calling.",
+  },
+];
+
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",

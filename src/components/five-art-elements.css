@@ -85,7 +85,7 @@
 /* Absolute coordinates for Silhouettes (Desktop vs Mobile) */
 /* Desktop percentages */
 @media (min-width: 768px) {
-  /* Art 1: Mallakhamb (Left) */
+  /* Art 1: Malkhamb (Left) */
   .art-item-1 {
     left: 14%;
     bottom: 22%;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { pageSerif } from "@/components/about/PageHero";
-import artMallakhamb from "@/assets/images/art-elements/art-1.webp";
+import artMalkhamb from "@/assets/images/art-elements/art-1.webp";
 import artYoga from "@/assets/images/art-elements/art-2.webp";
 import artMeditation from "@/assets/images/art-elements/art-3-1.webp";
 import artSilambam from "@/assets/images/art-elements/art-4.webp";
@@ -15,7 +15,7 @@ const ARTS_HREF = "/beyond-academics/five-arts";
 
 // x and y are percentages of the stage, chosen to sit on the gold arc
 const ARTS: { name: string; x: number; y: number; art?: StaticImageData; color: string; glow: string }[] = [
-  { name: "Mallakhamb", x: 11, y: 61, art: artMallakhamb, color: "#9d2f9b", glow: "rgba(236,110,233,0.75)" },
+  { name: "Malkhamb", x: 11, y: 61, art: artMalkhamb, color: "#9d2f9b", glow: "rgba(236,110,233,0.75)" },
   { name: "Yoga", x: 27, y: 26, art: artYoga, color: "#c8243f", glow: "rgba(255,120,140,0.75)" },
   { name: "Meditation", x: 50, y: 8, color: "#e8920f", glow: "rgba(255,214,90,0.9)" },
   { name: "Silambam", x: 73, y: 26, art: artSilambam, color: "#2a5fb0", glow: "rgba(120,180,255,0.75)" },
@@ -159,7 +159,7 @@ export default function FiveArtsShowcase() {
             </span>
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base font-medium text-white drop-shadow-[0_1px_4px_rgba(60,0,0,0.6)]">
-            A powerful blend of Meditation, Mallakhamb, Yoga, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.
+            A powerful blend of Meditation, Malkhamb, Yoga, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export default function FiveArtsShowcase() {
           {ARTS.map((art, i) => (
             <Link
               key={art.name}
-              href={ARTS_HREF}
+              href={`${ARTS_HREF}#${art.name.toLowerCase()}`}
               className="group absolute z-10 -translate-x-1/2 flex flex-col items-center"
               style={{ left: `${art.x}%`, top: `calc(${art.y}% - var(--o) / 2)` }}
             >

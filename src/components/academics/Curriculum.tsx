@@ -311,7 +311,7 @@ export default function Curriculum() {
       title: "Fitness & Wellness",
       icon: <Activity className="w-4 h-4 text-emerald-500" />,
       items: [
-        "Yoga, Silambam & Malkambu",
+        "Yoga, Silambam & Malkhamb",
         "Weekly Sports Ladder Program",
         "Chess, Brain Gym & Martial Arts",
         "Daily Fitness Journals & Workouts"

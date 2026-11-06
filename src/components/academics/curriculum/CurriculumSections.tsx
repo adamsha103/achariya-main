@@ -253,6 +253,9 @@ export function ArtsAndClubs() {
                 get more exposure and opportunities to develop their special and visual intelligence. Art and craft are a part of the
                 curriculum at all levels, and students also get special training in mind mapping to understand concepts clearly in all subjects.
               </p>
+              <Link href="/beyond-academics/five-arts" className="mt-3 inline-flex items-center gap-1 font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
+                Explore the Top 5 Arts <ChevronRight size={16} aria-hidden="true" />
+              </Link>
             </ArtCard>
             <ArtCard icon={UsersRound} title="Club Activities">
               <p>Club activities are conducted during school hours to cater to the varied interests of the students. Clubs include:</p>

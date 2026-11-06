@@ -40,7 +40,7 @@ const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [
   { img: g11, title: "Archery", tag: "Sports" },
   { img: g12, title: "Table Tennis", tag: "Sports" },
   { img: g13, title: "Hockey on the Field", tag: "Sports" },
-  { img: g14, title: "Mallakhamb", tag: "5 Arts" },
+  { img: g14, title: "Malkhamb", tag: "5 Arts" },
   { img: g15, title: "Yoga Session", tag: "5 Arts" },
   { img: g16, title: "Silambam", tag: "5 Arts" },
   { img: g17, title: "Inter-School Basketball", tag: "Sports" },

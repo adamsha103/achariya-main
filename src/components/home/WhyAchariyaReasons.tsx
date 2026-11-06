@@ -37,7 +37,7 @@ const REASONS = [
     ink: "text-[#1a7a35]",
     glow: "shadow-[0_20px_38px_-20px_rgba(20,98,42,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(20,98,42,0.85)]",
     title: "The 5 Arts Curriculum",
-    desc: "Meditation, Yoga, Mallakhamb, Silambam and more, practised from pre-primary to Grade 12.",
+    desc: "Meditation, Yoga, Malkhamb, Silambam and more, practised from pre-primary to Grade 12.",
     mark: "pre-primary to Grade 12",
   },
   {

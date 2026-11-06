@@ -136,7 +136,7 @@ const POSTS: BlogPost[] = [
       { type: "list", items: [
         "Boards: CBSE, ICSE and State Board schools, depending on the campus.",
         "Teaching: the Dasavadani curriculum, based on multiple intelligences.",
-        "Beyond the classroom: Meditation, Yoga, Mallakhamb, Silambam and Chess through the 5 Arts.",
+        "Beyond the classroom: Meditation, Yoga, Malkhamb, Silambam and Chess through the 5 Arts.",
         "Facilities: green, secure day and boarding campuses with hostel and transport facilities.",
         "Parents: the WOW Parenting Program, which has engaged 10,000+ parents.",
       ] },
@@ -154,21 +154,21 @@ const POSTS: BlogPost[] = [
   },
   {
     slug: "five-arts-how-they-help-children-grow",
-    title: "The 5 Arts at Achariya: How Yoga, Silambam, Mallakhamb, Chess and Meditation Help Children",
-    description: "What are the 5 Arts at Achariya? Learn what Meditation, Mallakhamb, Yoga, Silambam and Chess each build in a growing child.",
+    title: "The 5 Arts at Achariya: How Yoga, Silambam, Malkhamb, Chess and Meditation Help Children",
+    description: "What are the 5 Arts at Achariya? Learn what Meditation, Malkhamb, Yoga, Silambam and Chess each build in a growing child.",
     category: "Beyond Academics",
     image: "/images/blog/five-arts-silambam.webp",
     imageAlt: "Achariya students practising Silambam on campus",
     date: "2026-11-06",
     author: AUTHOR,
-    answer: "The 5 Arts at Achariya are Meditation, Mallakhamb, Yoga, Silambam and Chess. Students practise them from pre-primary to Grade 12, and together they nurture the body, sharpen the mind and strengthen the spirit.",
+    answer: "The 5 Arts at Achariya are Meditation, Malkhamb, Yoga, Silambam and Chess. Students practise them from pre-primary to Grade 12, and together they nurture the body, sharpen the mind and strengthen the spirit.",
     sections: [
       { type: "heading", text: "Why teach these arts in school?" },
       { type: "paragraph", text: "Children need more than classroom lessons. Regular physical and mental practice can give them focus, discipline and confidence. The 5 Arts also connect students with traditions that have been practised in India for generations." },
       { type: "heading", text: "What does each art build?" },
       { type: "list", items: [
         "Meditation: quiet attention and a calmer response to everyday pressure.",
-        "Mallakhamb: strength, balance and courage, through the traditional Indian art of performing on a wooden pole.",
+        "Malkhamb: strength, balance and courage, through the traditional Indian art of performing on a wooden pole.",
         "Yoga: flexibility, posture and awareness of the breath.",
         "Silambam: coordination, quick reflexes and discipline, through the traditional Tamil art of staff fighting.",
         "Chess: planning, patience and thinking several moves ahead.",
@@ -184,7 +184,7 @@ const POSTS: BlogPost[] = [
       { question: "From what age do students practise the 5 Arts?", answer: "At Achariya, the 5 Arts are practised from pre-primary to Grade 12." },
       { question: "What is Silambam?", answer: "Silambam is a traditional Tamil martial art that uses a long staff. It builds coordination, quick reflexes and discipline." },
     ],
-    tags: ["5 Arts", "Yoga", "Silambam", "Mallakhamb", "Chess", "Meditation"],
+    tags: ["5 Arts", "Yoga", "Silambam", "Malkhamb", "Chess", "Meditation"],
   },
   {
     slug: "wow-parenting-program-learning-together",

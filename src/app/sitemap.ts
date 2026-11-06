@@ -11,6 +11,7 @@ const OTHER_PAGES = [
   "/help-desk",
   "/academics",
   "/academics/curriculam",
+  "/academics/wow-schooling",
   "/academics/faculty",
   "/academics/library",
   "/academics/higher-education",

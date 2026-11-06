@@ -61,7 +61,7 @@ const STEPS: Step[] = [
   {
     time: "Active Hours",
     title: "Sports and the 5 Arts",
-    text: "Meditation, Mallakhamb, Yoga, Silambam and Chess are part of daily schooling, practised from pre-primary to Grade 12. Together with sports coaching, they build a strong body, a sharp mind and a steady spirit.",
+    text: "Meditation, Malkhamb, Yoga, Silambam and Chess are part of daily schooling, practised from pre-primary to Grade 12. Together with sports coaching, they build a strong body, a sharp mind and a steady spirit.",
     icon: Dumbbell,
     photo: artsPhoto,
     alt: "Two students practising Silambam with long sticks on the school lawn",

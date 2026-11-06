@@ -49,7 +49,7 @@ export default function FiveArts() {
           className="absolute inset-0 h-full w-full object-cover opacity-[0.2]"
         />
 
-        {/* ===== MALLAKHAMB ===== */}
+        {/* ===== MALKHAMB ===== */}
         <div
           className="
             absolute z-20
@@ -69,7 +69,7 @@ export default function FiveArts() {
         >
           <img
             src={label5.src}
-            alt="Mallakhamb"
+            alt="Malkhamb"
             className="
               absolute
 
@@ -90,7 +90,7 @@ export default function FiveArts() {
 
           <img
             src={art1.src}
-            alt="Mallakhamb"
+            alt="Malkhamb"
             className="
               object-contain
 
@@ -394,7 +394,7 @@ export default function FiveArts() {
               xl:leading-[1.8]
             "
           >
-            A powerful blend of Meditation, Mallakhamb, Yoga, Silambam, and
+            A powerful blend of Meditation, Malkhamb, Yoga, Silambam, and
             Chess as part of our Achariyan Curriculum that nurtures the body,
             sharpens the mind, and strengthens the spirit.
           </p>

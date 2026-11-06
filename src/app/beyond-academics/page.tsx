@@ -27,7 +27,7 @@ const cards = [
   },
   {
     title: "5 Arts Curriculum",
-    desc: "Nurturing balanced hemispheres through Meditation, Mallakhamb, Yoga, Silambam, and Chess as part of daily schooling.",
+    desc: "Nurturing balanced hemispheres through Meditation, Malkhamb, Yoga, Silambam, and Chess as part of daily schooling.",
     href: "/beyond-academics/five-arts",
     icon: <Palette className="w-6 h-6 text-brand-magenta" />,
     image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",

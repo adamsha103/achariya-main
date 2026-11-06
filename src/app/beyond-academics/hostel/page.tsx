@@ -1,6 +1,7 @@
 import React from "react";
 import Hostel from "@/components/beyond-academics/Hostel";
 import HostelGallery from "@/components/beyond-academics/HostelGallery";
+import ResidentialSchools from "@/components/beyond-academics/ResidentialSchools";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 
 export const metadata = {
@@ -17,6 +18,7 @@ export default function HostelPage() {
       {/* Content wrapper */}
       <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
         <Hostel />
+        <ResidentialSchools />
         <HostelGallery />
       </div>
     </main>
