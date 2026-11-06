@@ -1362,3 +1362,23 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .wow-journey { animation: none; }
 }
+
+/* Curriculum page: a point of light circling the 5 H figure, chips popping in one by one, and a soft change between stages */
+@media (prefers-reduced-motion: no-preference) {
+  .cur-orbit {
+    animation: curOrbit 14s linear infinite;
+  }
+  .reveal-in .cur-chip {
+    animation: curPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--reveal-delay, 0ms) + 200ms + var(--i, 0) * 45ms) both;
+  }
+  .cur-panel {
+    animation: revealUp 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes curOrbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes curPop {
+  from { opacity: 0; transform: scale(0.8) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

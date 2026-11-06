@@ -41,6 +41,29 @@ export const DAY_FAQS: Faq[] = [
   },
 ];
 
+export const CURRICULUM_FAQS: Faq[] = [
+  {
+    question: "What is the Achariya 5 H curriculum?",
+    answer: "The 5 H curriculum develops five domains of a child: Head (knowing), Heart (feeling), Happiness (being), Hand (doing) and Health (living). It was dreamed, designed and delivered by Dr. J. Arawindhan, Chief Mentor of Achariya World Class Education.",
+  },
+  {
+    question: "Which curriculum do Achariya schools follow?",
+    answer: "Achariya runs Montessori pre-primary education and CBSE stages from Primary to Higher Secondary. Its Aklavya campus follows the ICSE / ISC system.",
+  },
+  {
+    question: "How is the CBSE academic year divided?",
+    answer: "At the secondary stage, the academic year has two semesters. The first semester runs from April to September, and the second from October to March.",
+  },
+  {
+    question: "Which sports can Achariya students play?",
+    answer: "The multi sport programme covers Athletics, Badminton, Basket Ball, Foot Ball, Gymnastics, Hockey, Handball, Kabbadi, Kho-Kho, Lawn Tennis, Martial Arts, Skating, Swimming, Table Tennis, Taekwondo, Throw Ball and Volley Ball.",
+  },
+  {
+    question: "What music and club activities are offered?",
+    answer: "Music and dance training includes Veena, Miruthangam, Tabla, Guitar, Keyboard, classical dance forms and western dance. Clubs run during school hours and include science, reading, music, quiz, yoga and memory clubs.",
+  },
+];
+
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",
