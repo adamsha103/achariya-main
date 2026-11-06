@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import Image from "next/image";
@@ -27,31 +27,109 @@ function FitBounds() {
   return null;
 }
 
-// ─── Jumps to all campuses, or to a region where pins sit close together ──────
-const VIEWS = [
-  { label: "All Campuses", bounds: ALL_CAMPUSES },
-  { label: "Puducherry", bounds: L.latLngBounds(CAMPUSES.filter((c) => c.district === "Puducherry").map((c) => [c.lat, c.lng])) },
-  { label: "Chennai", bounds: L.latLngBounds(CAMPUSES.filter((c) => c.district === "Chennai").map((c) => [c.lat, c.lng])) },
-];
+// ─── Filters: campus type (legend) and region (buttons), which combine ─────────
+type CampusType = "school" | "college" | null;
+type Region = "Puducherry" | "Chennai" | null;
 
-function ViewButtons() {
+const REGIONS: Exclude<Region, null>[] = ["Puducherry", "Chennai"];
+
+const matches = (type: CampusType, region: Region) =>
+  CAMPUSES.filter((c) => (!type || c.type === type) && (!region || c.district === region));
+
+const CHIP = "pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-lg ring-1 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+const CHIP_ON = "bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] ring-[#c9962c]";
+const CHIP_OFF = "bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] text-[#f0cf7a] ring-[#e3b64a] enabled:hover:-translate-y-0.5";
+
+function MapFilters({
+  type,
+  region,
+  onType,
+  onRegion,
+}: {
+  type: CampusType;
+  region: Region;
+  onType: (t: CampusType) => void;
+  onRegion: (r: Region) => void;
+}) {
   const map = useMap();
+  const panel = useRef<HTMLDivElement>(null);
+  const firstRun = useRef(true);
+
+  // Clicks on the buttons should not also act on the map underneath
+  useEffect(() => {
+    if (panel.current) L.DomEvent.disableClickPropagation(panel.current);
+  }, []);
+
+  // Frame whatever is now showing
+  useEffect(() => {
+    if (firstRun.current) {
+      firstRun.current = false;
+      return;
+    }
+    map.closePopup();
+    map.flyToBounds(L.latLngBounds(matches(type, region).map((c) => [c.lat, c.lng])), { ...FIT_OPTIONS, maxZoom: 13, duration: 0.8 });
+  }, [map, type, region]);
+
+  const legend = [
+    { value: "school" as const, label: "Schools", icon: schoolPin },
+    { value: "college" as const, label: "Colleges", icon: collegePin },
+  ];
+
   return (
-    <div className="absolute bottom-6 left-3 right-3 z-[1000] flex flex-wrap gap-1.5 pointer-events-none">
-      {VIEWS.map((v, i) => (
+    <div ref={panel} className="absolute inset-0 z-[1000] pointer-events-none">
+      {/* Legend: also the type filter */}
+      <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-white/95 ring-1 ring-[#e6cf9a] p-1 shadow-lg" role="group" aria-label="Filter by campus type">
+        {legend.map((l) => {
+          const on = type === l.value;
+          return (
+            <button
+              key={l.value}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                const next = on ? null : l.value;
+                onType(next);
+                // A region with none of this type would leave an empty map
+                if (next && region && matches(next, region).length === 0) onRegion(null);
+              }}
+              className={`pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold transition-colors duration-200 cursor-pointer ${on ? CHIP_ON : "text-[#14183a] hover:bg-[#fdf4e1]"}`}
+            >
+              <Image src={l.icon} alt="" width={15} height={20} /> {l.label}
+              <span className="font-semibold opacity-70">{matches(l.value, region).length}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* All Campuses clears both filters */}
+      <div className="absolute bottom-6 left-3 right-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by region">
         <button
-          key={v.label}
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
+          aria-pressed={!type && !region}
+          onClick={() => {
+            onType(null);
+            onRegion(null);
+            // Also reframes after the visitor has zoomed or dragged by hand
             map.closePopup();
-            map.flyToBounds(v.bounds, { ...FIT_OPTIONS, duration: 0.8 });
+            map.flyToBounds(ALL_CAMPUSES, { ...FIT_OPTIONS, duration: 0.8 });
           }}
-          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-1 ring-[#e3b64a] px-3 py-1.5 text-xs font-bold text-[#f0cf7a] shadow-lg transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+          className={`${CHIP} ${!type && !region ? CHIP_ON : CHIP_OFF}`}
         >
-          {i === 0 && <LocateFixed size={14} />} {v.label}
+          <LocateFixed size={14} /> All Campuses <span className="font-semibold opacity-70">{CAMPUSES.length}</span>
         </button>
-      ))}
+        {REGIONS.map((r) => (
+          <button
+            key={r}
+            type="button"
+            aria-pressed={region === r}
+            disabled={matches(type, r).length === 0}
+            onClick={() => onRegion(region === r ? null : r)}
+            className={`${CHIP} ${region === r ? CHIP_ON : CHIP_OFF}`}
+          >
+            {r}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -80,6 +158,8 @@ function PinDrop() {
 export default function AchariyaMap() {
   const [mounted, setMounted] = useState(false);
   const [mapKey, setMapKey] = useState(0);
+  const [type, setType] = useState<CampusType>(null);
+  const [region, setRegion] = useState<Region>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -144,12 +224,12 @@ export default function AchariyaMap() {
       {/* Auto-fit to all campus pins */}
       <FitBounds />
       <PinDrop />
-      <ViewButtons />
+      <MapFilters type={type} region={region} onType={setType} onRegion={setRegion} />
 
       {/* Campus pins */}
-      {CAMPUSES.map((campus, i) => (
+      {matches(type, region).map((campus) => (
         <Marker
-          key={i}
+          key={campus.schoolCode}
           position={[campus.lat, campus.lng]}
           icon={campus.type === "college" ? collegeIcon : schoolIcon}
           riseOnHover
@@ -187,17 +267,6 @@ export default function AchariyaMap() {
         </Marker>
       ))}
     </MapContainer>
-
-    {/* Legend */}
-    <div className="pointer-events-none absolute top-3 right-3 z-[1000] flex items-center gap-3 rounded-full bg-white/95 ring-1 ring-[#e6cf9a] px-3.5 py-1.5 text-xs font-bold text-[#14183a] shadow-lg">
-      <span className="flex items-center gap-1.5">
-        <Image src={schoolPin} alt="" width={15} height={20} /> Schools
-      </span>
-      <span className="h-4 w-px bg-[#e6cf9a]" />
-      <span className="flex items-center gap-1.5">
-        <Image src={collegePin} alt="" width={15} height={20} /> Colleges
-      </span>
-    </div>
     </div>
   );
 }
