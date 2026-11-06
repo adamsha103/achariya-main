@@ -50,7 +50,7 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
 export function FounderHero() {
-  return <PageHero label="Leadership • Vision • Legacy" title="Founder & Chief Mentor" crumb="Founder & Chief Mentor" />;
+  return <PageHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" crumb="Founder & Chief Mentor" />;
 }
 
 // Full profile of the Founder, from the "Founder & Chief Mentor" content document.
@@ -95,7 +95,7 @@ export default function FounderProfile() {
               </span>
               {/* Ribbon across the foot of the photo */}
               <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-[#e8b531] bg-[linear-gradient(140deg,#b3262c_0%,#98141a_60%,#7a0f14_100%)] px-5 sm:px-6 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]">
-                Leadership • Vision • Legacy
+                Leadership • Vision • Excellence
               </span>
             </div>
           </div>
