@@ -52,7 +52,7 @@ const TOPICS = [
     icon: Layers,
     title: "A Curriculum Built Around the Child",
     text: "Dasavadani curriculum that integrates academics, leadership, creativity, physical development and life skills.",
-    href: "/academics/curriculam",
+    href: "/academics/curriculum",
     photo: childCurriculumPhoto,
     position: "object-top",
   },
@@ -573,7 +573,7 @@ export default function AboutOverview() {
           </p>
           <div className="mt-9 sm:mt-10 grid lg:grid-cols-3 gap-5 sm:gap-6">
             <ProgrammeCard
-              href="/academics/curriculam"
+              href="/academics/curriculum"
               icon={BookOpen}
               title="Dasavadani Curriculum"
               text="Multiple-intelligence-based holistic learning."

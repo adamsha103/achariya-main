@@ -197,7 +197,7 @@ export function FiveArtsCTA() {
           <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#f6dc8f] to-[#c9962c] ring-1 ring-[#fff0b8]/60 text-[#14183a] font-bold text-sm px-7 py-3.5 shadow-[0_10px_22px_-8px_rgba(60,0,0,0.7)]">
             Find Your Campus <ChevronRight size={16} aria-hidden="true" />
           </Link>
-          <Link href="/beyond-academics/a-day-in-achariya-life" className="inline-flex items-center gap-2 rounded-lg ring-1 ring-white/85 hover:bg-white/10 text-white font-bold text-sm px-7 py-3.5 transition-colors">
+          <Link href="/campus-life/a-day-in-achariya-life" className="inline-flex items-center gap-2 rounded-lg ring-1 ring-white/85 hover:bg-white/10 text-white font-bold text-sm px-7 py-3.5 transition-colors">
             A Day in Achariya Life <ChevronRight size={16} aria-hidden="true" />
           </Link>
         </div>

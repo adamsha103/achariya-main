@@ -324,7 +324,7 @@ export function WowJourney() {
         </div>
 
         <div className="mt-8 text-center">
-          <Link href="/beyond-academics/five-arts" className="inline-flex items-center gap-1 text-sm font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
+          <Link href="/campus-life/five-arts" className="inline-flex items-center gap-1 text-sm font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
             Explore the Top 5 Arts <ChevronRight size={16} aria-hidden="true" />
           </Link>
         </div>

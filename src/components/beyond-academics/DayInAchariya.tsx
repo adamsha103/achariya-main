@@ -29,7 +29,7 @@ const STEPS: Step[] = [
     icon: Bus,
     photo: journeyPhoto,
     alt: "Yellow Achariya school buses lined up on a tree-lined campus road",
-    link: { label: "About our transport", href: "/beyond-academics/transport" },
+    link: { label: "About our transport", href: "/campus-life/transport" },
   },
   {
     time: "Start of the Day",
@@ -47,7 +47,7 @@ const STEPS: Step[] = [
     icon: GraduationCap,
     photo: classroomPhoto,
     alt: "A teacher writing on a smart board in an Achariya classroom",
-    link: { label: "Our curriculum", href: "/academics/curriculam" },
+    link: { label: "Our curriculum", href: "/academics/curriculum" },
   },
   {
     time: "Through the Day",
@@ -65,7 +65,7 @@ const STEPS: Step[] = [
     icon: Dumbbell,
     photo: artsPhoto,
     alt: "Two students practising Silambam with long sticks on the school lawn",
-    link: { label: "Explore the 5 Arts", href: "/beyond-academics/five-arts" },
+    link: { label: "Explore the 5 Arts", href: "/campus-life/five-arts" },
   },
   {
     time: "End of School",
@@ -180,7 +180,7 @@ export default function DayInAchariya() {
                 </li>
               ))}
             </ul>
-            <Link href="/beyond-academics/hostel" className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-[#f0cf7a] hover:text-white transition-colors">
+            <Link href="/campus-life/hostel" className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-[#f0cf7a] hover:text-white transition-colors">
               About hostel life <ChevronRight size={16} aria-hidden="true" />
             </Link>
           </div>

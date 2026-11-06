@@ -108,7 +108,7 @@ export default function CelebrationPage() {
               .map((fest) => (
               <Link
                 key={fest.slug}
-                href={`/beyond-academics/celebration/${fest.slug}`}
+                href={`/campus-life/celebration/${fest.slug}`}
                 className="group bg-white dark:bg-[#1a1a1a] border border-brand-dark/5 dark:border-white/5 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full cursor-pointer"
               >
                 {/* Image */}

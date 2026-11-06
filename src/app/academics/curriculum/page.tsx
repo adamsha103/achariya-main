@@ -8,7 +8,7 @@ import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { CURRICULUM_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-const PATH = "/academics/curriculam";
+const PATH = "/academics/curriculum";
 
 export const metadata = pageMeta({
   title: "Curriculum | CBSE, ICSE, 5 H and Sports at Achariya",

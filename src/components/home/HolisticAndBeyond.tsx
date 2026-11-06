@@ -28,10 +28,10 @@ const MAROON_BAND = "from-[#98141a]/95 to-[#6d0d12]/95";
 const NAVY_BAND = "from-[#27306f]/95 to-[#14183a]/95";
 
 const BEYOND = [
-  { img: "/images/beyond/sports.webp", icon: Footprints, label: "Sports", href: "/beyond-academics/sports", band: MAROON_BAND },
-  { img: "/images/beyond/arts.webp", icon: Palette, label: "Arts", href: "/beyond-academics/five-arts", band: NAVY_BAND },
+  { img: "/images/beyond/sports.webp", icon: Footprints, label: "Sports", href: "/campus-life/sports", band: MAROON_BAND },
+  { img: "/images/beyond/arts.webp", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
   { img: "/images/beyond/clubs.webp", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: NAVY_BAND },
-  { img: "/images/beyond/events.webp", icon: CalendarDays, label: "Events", href: "/beyond-academics/celebration", band: MAROON_BAND },
+  { img: "/images/beyond/events.webp", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
 ];
 
 const GOLD_ARROW = "shrink-0 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:translate-x-1";
@@ -141,13 +141,13 @@ export default function HolisticAndBeyond() {
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/beyond-academics/sports"
+              href="/campus-life/sports"
               className="ll-cta group inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] text-white font-bold text-sm px-7 py-3.5 shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]"
             >
               Explore Sports <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/beyond-academics/celebration"
+              href="/campus-life/celebration"
               className="group inline-flex items-center gap-2 rounded-full border-2 border-[#c9962c] bg-white text-[#14183a] hover:bg-[#fdf4e1] font-bold text-sm px-6 py-3 transition-colors"
             >
               Explore Celebrations <ArrowRight size={16} className="text-brand-red transition-transform duration-300 group-hover:translate-x-1" />

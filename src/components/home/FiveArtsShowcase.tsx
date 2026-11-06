@@ -11,7 +11,7 @@ import artSilambam from "@/assets/images/art-elements/art-4.webp";
 import artChess from "@/assets/images/art-elements/art-5.webp";
 import "./five-arts-showcase.css";
 
-const ARTS_HREF = "/beyond-academics/five-arts";
+const ARTS_HREF = "/campus-life/five-arts";
 
 // x and y are percentages of the stage, chosen to sit on the gold arc
 const ARTS: { name: string; x: number; y: number; art?: StaticImageData; color: string; glow: string }[] = [

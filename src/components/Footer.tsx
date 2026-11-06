@@ -20,10 +20,10 @@ const LINK_COLUMNS = [
   {
     title: "Campus Life",
     links: [
-      { label: "Curriculum", href: "/academics/curriculam" },
+      { label: "Curriculum", href: "/academics/curriculum" },
       { label: "Higher Education", href: "/academics/higher-education" },
-      { label: "Sports", href: "/beyond-academics/sports" },
-      { label: "5 Arts", href: "/beyond-academics/five-arts" },
+      { label: "Sports", href: "/campus-life/sports" },
+      { label: "5 Arts", href: "/campus-life/five-arts" },
       { label: "Blog", href: "/blogs" },
     ],
   },

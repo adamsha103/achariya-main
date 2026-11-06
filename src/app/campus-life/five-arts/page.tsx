@@ -7,7 +7,7 @@ import BrandBand from "@/components/ui/BrandBand";
 import { FIVE_ARTS_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-const PATH = "/beyond-academics/five-arts";
+const PATH = "/campus-life/five-arts";
 
 export const metadata = pageMeta({
   title: "Top 5 Arts Curriculum | Achariya World Class Education",
@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 export default function FiveArtsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/beyond-academics" }, { name: "5 Arts Curriculum", path: PATH }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "5 Arts Curriculum", path: PATH }])} />
       <BannerAndBreadCrumb title="5 Arts Curriculum" />
       <BrandBand />
       <TopFiveArts />

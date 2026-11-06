@@ -58,7 +58,7 @@ const POSTS: BlogPost[] = [
       { type: "heading", text: "Where is it used?" },
       { type: "paragraph", text: "The curriculum is implemented across Achariya Schools, WOW Programs and Heguru Centres." },
       { type: "links", items: [
-        { label: "See the curriculum by stage", href: "/academics/curriculam" },
+        { label: "See the curriculum by stage", href: "/academics/curriculum" },
         { label: "Meet the founder", href: "/founder" },
       ] },
     ],
@@ -176,8 +176,8 @@ const POSTS: BlogPost[] = [
       { type: "heading", text: "How does this fit with academics?" },
       { type: "paragraph", text: "The 5 Arts are part of the Achariya approach, alongside academics, leadership, creativity and life skills in the Dasavadani curriculum. The aim is a child who is balanced in body and mind, not just a good exam candidate." },
       { type: "links", items: [
-        { label: "Explore the 5 Arts", href: "/beyond-academics/five-arts" },
-        { label: "Sports at Achariya", href: "/beyond-academics/sports" },
+        { label: "Explore the 5 Arts", href: "/campus-life/five-arts" },
+        { label: "Sports at Achariya", href: "/campus-life/sports" },
       ] },
     ],
     faqs: [

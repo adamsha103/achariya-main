@@ -240,7 +240,7 @@ export default function FounderProfile() {
                     outcomes, institutional growth, innovation and long-term educational impact.
                   </p>
                 </div>
-                <Link href="/academics/curriculam" className="mt-4 inline-flex items-center gap-2 font-bold text-sm text-[#f0cf7a] underline underline-offset-4 hover:gap-3 transition-all">
+                <Link href="/academics/curriculum" className="mt-4 inline-flex items-center gap-2 font-bold text-sm text-[#f0cf7a] underline underline-offset-4 hover:gap-3 transition-all">
                   Explore the Curriculum <ChevronRight size={16} />
                 </Link>
               </div>

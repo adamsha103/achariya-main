@@ -134,7 +134,7 @@ export default function AcademicsOverview() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/academics/curriculam"
+              href="/academics/curriculum"
               className="ll-cta group inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] text-white font-bold text-sm px-7 py-3.5 shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]"
             >
               Our Curriculum <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />

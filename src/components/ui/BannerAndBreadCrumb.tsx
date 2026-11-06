@@ -74,8 +74,7 @@ const BannerAndBreadCrumb = ({ title = "Page Title", img }: BannerAndBreadCrumbP
           {pathnames.map((name, index) => {
             const isLast = index === pathnames.length - 1;
             const routePath = "/" + pathnames.slice(0, index + 1).join("/");
-            // The address keeps its old spelling so existing links still work
-            const label = name === "curriculam" ? "Curriculum" : name.replace(/-/g, " ");
+            const label = name.replace(/-/g, " ");
 
             return isLast ? (
               <span key={name} className="capitalize text-brand-red font-black">

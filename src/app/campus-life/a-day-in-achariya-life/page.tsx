@@ -6,7 +6,7 @@ import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { DAY_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-const PATH = "/beyond-academics/a-day-in-achariya-life";
+const PATH = "/campus-life/a-day-in-achariya-life";
 
 export const metadata = pageMeta({
   title: "A Day in Achariya Life | School Day at Achariya",
@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 export default function DayInAchariyaPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/beyond-academics" }, { name: "A Day in Achariya Life", path: PATH }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "A Day in Achariya Life", path: PATH }])} />
       <BannerAndBreadCrumb title="A Day in Achariya Life" />
       <DayInAchariya />
       <QuickAnswers faqs={DAY_FAQS} title="School Day: Quick Answers" />

@@ -87,7 +87,7 @@ export default function SingleFestDetailsPage({ params }: PageProps) {
           {error || "Celebration not found"}
         </div>
         <Link
-          href="/beyond-academics/celebration"
+          href="/campus-life/celebration"
           className="px-6 py-3 bg-brand-red text-white hover:bg-brand-red-dark font-sans font-bold text-xs uppercase tracking-wider rounded-xl shadow transition duration-200"
         >
           Back to Celebrations
@@ -123,7 +123,7 @@ export default function SingleFestDetailsPage({ params }: PageProps) {
 
               <div className="pt-4">
                 <Link
-                  href="/beyond-academics/celebration"
+                  href="/campus-life/celebration"
                   className="inline-flex items-center justify-center bg-brand-red text-white hover:bg-brand-red-dark font-sans font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow transition duration-200"
                 >
                   Back to Celebrations

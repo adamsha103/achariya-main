@@ -58,7 +58,7 @@ export const navConfig: NavItem[] = [
     label: "Academics",
     children: [
       { label: "Methodology & Learning", href: "/academics/methods-and-learning-styles" },
-      { label: "Curriculum", href: "/academics/curriculam" },
+      { label: "Curriculum", href: "/academics/curriculum" },
       { label: "WOW Schooling", href: "/academics/wow-schooling" },
       { label: "Faculty", href: "/academics/faculty" },
       { label: "Library", href: "/academics/library" },
@@ -69,13 +69,13 @@ export const navConfig: NavItem[] = [
   {
     label: "Campus Life",
     children: [
-      { label: "A Day in Achariya Life", href: "/beyond-academics/a-day-in-achariya-life" },
-      { label: "Infrastructure", href: "/beyond-academics/infrastructure" },
-      { label: "Sports", href: "/beyond-academics/sports" },
-      { label: "5 Arts", href: "/beyond-academics/five-arts" },
-      { label: "Hostel", href: "/beyond-academics/hostel" },
-      { label: "Transport", href: "/beyond-academics/transport" },
-      { label: "Celebrations & Events", href: "/beyond-academics/celebration" },
+      { label: "A Day in Achariya Life", href: "/campus-life/a-day-in-achariya-life" },
+      { label: "Infrastructure", href: "/campus-life/infrastructure" },
+      { label: "Sports", href: "/campus-life/sports" },
+      { label: "5 Arts", href: "/campus-life/five-arts" },
+      { label: "Hostel", href: "/campus-life/hostel" },
+      { label: "Transport", href: "/campus-life/transport" },
+      { label: "Celebrations & Events", href: "/campus-life/celebration" },
     ],
   },
 

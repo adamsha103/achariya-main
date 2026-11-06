@@ -88,7 +88,7 @@ export default function AcademicsPage() {
             </p>
             <div className="pt-6">
               <Link
-                href="/academics/curriculam"
+                href="/academics/curriculum"
                 className="inline-flex items-center gap-2 px-8 py-3 bg-brand-red text-white hover:bg-brand-red-dark font-sans font-black text-xs uppercase tracking-widest rounded-xl transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
               >
                 Explore Full Curriculum

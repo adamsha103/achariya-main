@@ -6,7 +6,7 @@ import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, ArrowRight, Sunrise } from "lucide-react";
 
 export const metadata = {
-  title: "Beyond Academics | ACHARIYA World Class Education",
+  title: "Campus Life | ACHARIYA World Class Education",
   description: "Explore ACHARIYA's rich co-curricular programs: sports academies, the 5 Arts curriculum, premium hostels, safe transport, infrastructure, and community service.",
 };
 
@@ -14,56 +14,56 @@ const cards = [
   {
     title: "A Day in Achariya Life",
     desc: "Follow a typical school day, from the morning bus and meditation to classes, sports, the 5 Arts and the evening at the hostel.",
-    href: "/beyond-academics/a-day-in-achariya-life",
+    href: "/campus-life/a-day-in-achariya-life",
     icon: <Sunrise className="w-6 h-6 text-amber-500" />,
     image: "/images/blog/students-learning-together.webp",
   },
   {
     title: "Sports & Athletics",
     desc: "State-of-the-art training, professional coaching, fitness curricula, and championships in cricket, football, and track.",
-    href: "/beyond-academics/sports",
+    href: "/campus-life/sports",
     icon: <Dumbbell className="w-6 h-6 text-brand-red" />,
     image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop",
   },
   {
     title: "5 Arts Curriculum",
     desc: "Nurturing balanced hemispheres through Meditation, Malkhamb, Yoga, Silambam, and Chess as part of daily schooling.",
-    href: "/beyond-academics/five-arts",
+    href: "/campus-life/five-arts",
     icon: <Palette className="w-6 h-6 text-brand-magenta" />,
     image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",
   },
   {
     title: "School Infrastructure",
     desc: "Modern campus spaces, science & robotics labs, smart workspaces, and libraries designed to support learning stages.",
-    href: "/beyond-academics/infrastructure",
+    href: "/campus-life/infrastructure",
     icon: <School className="w-6 h-6 text-brand-gold" />,
     image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop",
   },
   {
     title: "Hostel Facilities",
     desc: "Safe, healthy, and premium student residences offering personal mentoring, healthy nutrition, and study guidance.",
-    href: "/beyond-academics/hostel",
+    href: "/campus-life/hostel",
     icon: <Bed className="w-6 h-6 text-emerald-500" />,
     image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=600&auto=format&fit=crop",
   },
   {
     title: "Transport System",
     desc: "Secure, GPS-tracked bus networks covering major regions with trained drivers and dynamic safety protocols.",
-    href: "/beyond-academics/transport",
+    href: "/campus-life/transport",
     icon: <Navigation className="w-6 h-6 text-blue-500" />,
     image: "https://images.unsplash.com/photo-1557223562-6c77ef16210f?q=80&w=600&auto=format&fit=crop",
   },
   {
     title: "Community Service",
     desc: "Instilling social leadership and empathy through community campaigns, charity collections, and nature activities.",
-    href: "/beyond-academics/community-service",
+    href: "/campus-life/community-service",
     icon: <Heart className="w-6 h-6 text-rose-500" />,
     image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=600&auto=format&fit=crop",
   },
   {
     title: "School Celebrations",
     desc: "Vibrant student life filled with Achariya Days, sports meets, cultural fests, and musical performances.",
-    href: "/beyond-academics/celebration",
+    href: "/campus-life/celebration",
     icon: <Gift className="w-6 h-6 text-indigo-500" />,
     image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=600&auto=format&fit=crop",
   },
@@ -73,7 +73,7 @@ export default function BeyondAcademicsPage() {
   return (
     <main className="flex-1 flex flex-col bg-brand-light/20 dark:bg-brand-dark/95">
       {/* Banner */}
-      <BannerAndBreadCrumb title="Beyond Academics" />
+      <BannerAndBreadCrumb title="Campus Life" />
 
       {/* Overview Intro */}
       <section className="pt-5 pb-16 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
