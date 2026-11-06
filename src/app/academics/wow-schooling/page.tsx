@@ -3,7 +3,7 @@ import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSecti
 import { WowIntro } from "@/components/academics/WowSchooling";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { SubPageCards } from "@/components/ui/SubPageShell";
 import { WOW_GROUP } from "@/data/subPages";
@@ -22,11 +22,11 @@ export default function WowSchoolingPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "WOW Schooling", path: PATH }])} />
-      <BannerAndBreadCrumb title="WOW Schooling" />
+      <PremiumHero title="WOW Schooling" subtitle="Class to World-Class Education" />
       <BrandBand />
       <WowIntro />
       <SubPageCards group={WOW_GROUP} />
-      <QuickAnswers faqs={WOW_FAQS} title="WOW Schooling: Quick Answers" />
+      <QuickAnswers faqs={WOW_FAQS} title="WOW Schooling: Quick Answers" maroon />
       <CurriculumCTA />
     </main>
   );

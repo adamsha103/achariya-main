@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 
 export default function RankingsPage() {
   return (
-    <SinglePageShell title="Rankings & Records" trail={[{"name":"Awards & Honours","path":"/awards"},{"name":"Rankings & Records","path":"/awards/rankings-and-records"}]} cta={<CurriculumCTA />}>
+    <SinglePageShell title="Rankings & Records" subtitle="Recognition for Achariya" trail={[{"name":"Awards & Honours","path":"/awards"},{"name":"Rankings & Records","path":"/awards/rankings-and-records"}]} cta={<CurriculumCTA />}>
       <RankingsAndRecords />
     </SinglePageShell>
   );

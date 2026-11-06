@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 export default function ResidentialSchoolsPage() {
   return (
-    <SinglePageShell title="Residential Schools" trail={[{ name: "Campus Life", path: "/campus-life" }, { name: "Hostel", path: "/campus-life/hostel" }, { name: "Residential Schools", path: "/campus-life/hostel/residential-schools" }]}>
+    <SinglePageShell title="Residential Schools" subtitle="A Home Away from Home" trail={[{ name: "Campus Life", path: "/campus-life" }, { name: "Hostel", path: "/campus-life/hostel" }, { name: "Residential Schools", path: "/campus-life/hostel/residential-schools" }]}>
       <ResidentialSchools />
     </SinglePageShell>
   );

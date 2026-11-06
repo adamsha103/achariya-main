@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CtaDecor } from "@/components/ui/Premium";
 import { BusFront, Cctv, ChevronRight, HeartPulse, ShieldCheck, Sparkles, Utensils } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import {
@@ -90,7 +91,7 @@ export function InfrastructureIntro() {
             ))}
           </ul>
         </div>
-        <div className="group rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
+        <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
             <Image src={introPhoto} alt="Aerial view of an Achariya campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
@@ -347,8 +348,9 @@ export function Residential() {
 
 export function InfrastructureCTA() {
   return (
-    <section className={`py-12 sm:py-16 ${MAROON}`}>
-      <div className="site-container text-center">
+    <section className={`relative overflow-hidden py-12 sm:py-16 ${MAROON}`}>
+      <CtaDecor />
+      <div className="relative site-container text-center">
         <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
           See Our Campus <span className="text-[#f2cf63]">for Yourself</span>
         </h2>

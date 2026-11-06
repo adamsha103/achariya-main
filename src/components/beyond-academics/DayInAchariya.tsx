@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { CtaDecor } from "@/components/ui/Premium";
 import { BedDouble, BookOpen, Bus, ChevronRight, Dumbbell, GraduationCap, Sparkles, Sunrise, type LucideIcon } from "lucide-react";
 import journeyPhoto from "@/assets/images/transports/Transport-2.webp";
 import meditationPhoto from "@/assets/images/art-elements/medi.webp";
@@ -96,7 +97,7 @@ function GoldRule() {
 
 function PhotoFrame({ photo, alt }: { photo: StaticImageData; alt: string }) {
   return (
-    <div className="rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
+    <div className="rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
       <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)] bg-[#14183a]">
         <Image src={photo} alt={alt} fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover" />
       </div>
@@ -193,8 +194,9 @@ export default function DayInAchariya() {
 
 export function DayCTA() {
   return (
-    <section className="bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
-      <div className="site-container text-center">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
+      <CtaDecor />
+      <div className="relative site-container text-center">
         <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
           See a Day at Achariya <span className="text-[#f2cf63]">for Yourself</span>
         </h2>

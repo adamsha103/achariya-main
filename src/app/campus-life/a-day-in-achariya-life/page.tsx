@@ -2,7 +2,8 @@ import { pageSerif } from "@/components/about/PageHero";
 import DayInAchariya, { DayCTA } from "@/components/beyond-academics/DayInAchariya";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import PremiumHero from "@/components/ui/PremiumHero";
+import BrandBand from "@/components/ui/BrandBand";
 import { DAY_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
@@ -19,9 +20,10 @@ export default function DayInAchariyaPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "A Day in Achariya Life", path: PATH }])} />
-      <BannerAndBreadCrumb title="A Day in Achariya Life" />
+      <PremiumHero title="A Day in Achariya Life" subtitle="From the Morning Bus to the Evening at the Hostel" />
+      <BrandBand />
       <DayInAchariya />
-      <QuickAnswers faqs={DAY_FAQS} title="School Day: Quick Answers" />
+      <QuickAnswers faqs={DAY_FAQS} title="School Day: Quick Answers" maroon />
       <DayCTA />
     </main>
   );

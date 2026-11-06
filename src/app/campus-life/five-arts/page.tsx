@@ -1,8 +1,8 @@
 import { pageSerif } from "@/components/about/PageHero";
-import FiveArtsDetail, { FiveArtsCTA, TopFiveArts } from "@/components/beyond-academics/FiveArtsDetail";
+import FiveArtsDetail, { FiveArtsCTA, FiveArtsScene, TopFiveArts } from "@/components/beyond-academics/FiveArtsDetail";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { FIVE_ARTS_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -19,11 +19,12 @@ export default function FiveArtsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "5 Arts Curriculum", path: PATH }])} />
-      <BannerAndBreadCrumb title="5 Arts Curriculum" />
+      <PremiumHero title="5 Arts Curriculum" subtitle="A Holistic Path to Body, Mind and Spirit" />
       <BrandBand />
       <TopFiveArts />
       <FiveArtsDetail />
-      <QuickAnswers faqs={FIVE_ARTS_FAQS} title="5 Arts: Quick Answers" />
+      <FiveArtsScene />
+      <QuickAnswers faqs={FIVE_ARTS_FAQS} title="5 Arts: Quick Answers" maroon />
       <FiveArtsCTA />
     </main>
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -72,11 +72,11 @@ function PrevNext({ group, current }: { group: SubPageGroup; current: string }) 
 }
 
 // A page of a group: banner, heading, links to the other pages, its own content, then previous and next
-export default function SubPageShell({ group, page, children, cta }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode }) {
+export default function SubPageShell({ group, page, children, cta, subtitle }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string }) {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: group.main.label, path: group.main.href }, { name: group.label, path: group.href }, { name: page.label, path: subHref(group, page) }])} />
-      <BannerAndBreadCrumb title={page.label} />
+      <PremiumHero title={page.label} subtitle={subtitle ?? group.label} />
       <BrandBand />
       <GroupLinks group={group} current={page.slug} />
       {children}
@@ -87,11 +87,11 @@ export default function SubPageShell({ group, page, children, cta }: { group: Su
 }
 
 // A single page under a main page, with no group around it
-export function SinglePageShell({ title, trail, children, cta }: { title: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode }) {
+export function SinglePageShell({ title, subtitle, trail, children, cta }: { title: string; subtitle?: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode }) {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...trail])} />
-      <BannerAndBreadCrumb title={title} />
+      <PremiumHero title={title} subtitle={subtitle} />
       <BrandBand />
       {children}
       {cta}
@@ -105,7 +105,7 @@ export function SubPageCards({ group, dark = false }: { group: SubPageGroup; dar
     <section className={`py-10 sm:py-16 ${dark ? "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]" : "bg-[#f9f1e1]"}`}>
       <div className={`site-container grid sm:grid-cols-2 gap-4 sm:gap-5 ${group.pages.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {group.pages.map((page, i) => (
-          <Link key={page.slug} href={subHref(group, page)} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_20px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
+          <Link key={page.slug} href={subHref(group, page)} className="prem-sheen group relative flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_20px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
             {page.image ? (
               <span className="relative block aspect-[3/2] overflow-hidden bg-[#14183a]">
                 <Image src={page.image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />

@@ -19,7 +19,7 @@ export default async function ArtPage({ params }: Props) {
   const index = ARTS.findIndex((art) => art.id === slug);
   if (!page || index < 0) notFound();
   return (
-    <SubPageShell group={FIVE_ARTS_GROUP} page={page} cta={<FiveArtsCTA />}>
+    <SubPageShell group={FIVE_ARTS_GROUP} page={page} subtitle={ARTS[index].subtitle} cta={<FiveArtsCTA />}>
       <ArtSection art={ARTS[index]} index={index} />
     </SubPageShell>
   );

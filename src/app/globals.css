@@ -1405,3 +1405,55 @@ h6 {
   0%, 100% { opacity: 0.6; }
   50% { opacity: 1; }
 }
+
+/* Premium pages: banner, ribbon, mandalas, sunrise scene and hover shine */
+.prem-ribbon {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+}
+.prem-rays {
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.28) 0deg 7deg, transparent 7deg 18deg);
+}
+.prem-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.prem-sheen::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset-block: 0;
+  left: -60%;
+  width: 40%;
+  pointer-events: none;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transition: left 0.9s ease;
+}
+.prem-sheen:hover::after {
+  left: 130%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prem-kenburns { animation: premZoom 22s ease-in-out infinite alternate; }
+  .prem-rise { animation: textRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .prem-ribbon { animation: textRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both; }
+  .prem-spin { animation: curOrbit 70s linear infinite; }
+  .prem-rays { animation: premRays 60s linear infinite; }
+  .prem-float { animation: premFloat 5s ease-in-out infinite; }
+  .prem-pulse { animation: premPulse 3s ease-in-out infinite; }
+  .prem-birds { animation: premFloat 6s ease-in-out infinite; }
+}
+@keyframes premZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes premRays {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes premFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes premPulse {
+  0%, 100% { box-shadow: 0 0 10px 1px var(--glow, #e8b531); }
+  50% { box-shadow: 0 0 26px 7px var(--glow, #e8b531); }
+}

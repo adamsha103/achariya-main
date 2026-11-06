@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 
 export default function InstitutionsPage() {
   return (
-    <SinglePageShell title="Our Institutions" trail={[{"name":"About Us","path":"/about"},{"name":"Our Institutions","path":"/about/our-institutions"}]} cta={<CurriculumCTA />}>
+    <SinglePageShell title="Our Institutions" subtitle="I Am Proud to Be an Achariyan" trail={[{"name":"About Us","path":"/about"},{"name":"Our Institutions","path":"/about/our-institutions"}]} cta={<CurriculumCTA />}>
       <OurInstitutions />
     </SinglePageShell>
   );

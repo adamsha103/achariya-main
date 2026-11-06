@@ -3,7 +3,7 @@ import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSecti
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { SubPageCards } from "@/components/ui/SubPageShell";
 import { INFLUENTIAL_FAQS } from "@/data/pageFaqs";
@@ -20,7 +20,7 @@ export default function InfluentialFactorsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: GROUP.label, path: GROUP.href }])} />
-      <BannerAndBreadCrumb title="Influential Factors" />
+      <PremiumHero title="Influential Factors" subtitle="Proactive Support, Constant Progression" />
       <BrandBand />
       <section className="pt-8 sm:pt-12 pb-2 bg-[radial-gradient(ellipse_at_top,#fdf8ef_0%,#f9f1e1_100%)]">
         <div className="site-container">
@@ -30,7 +30,7 @@ export default function InfluentialFactorsPage() {
         </div>
       </section>
       <SubPageCards group={GROUP} />
-      <QuickAnswers faqs={INFLUENTIAL_FAQS} title="Influential Factors: Quick Answers" />
+      <QuickAnswers faqs={INFLUENTIAL_FAQS} title="Influential Factors: Quick Answers" maroon />
       <CurriculumCTA />
     </main>
   );

@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 
 export default function ShambalaPage() {
   return (
-    <SinglePageShell title="Shambala" trail={[{"name":"Campus Life","path":"/campus-life"},{"name":"Shambala","path":"/campus-life/shambala"}]} cta={<CurriculumCTA />}>
+    <SinglePageShell title="Shambala" subtitle="Oneness Meditation" trail={[{"name":"Campus Life","path":"/campus-life"},{"name":"Shambala","path":"/campus-life/shambala"}]} cta={<CurriculumCTA />}>
       <Shambala />
     </SinglePageShell>
   );

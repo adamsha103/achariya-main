@@ -49,7 +49,7 @@ export default function StageTabs() {
               className={active === stage.id ? (changed ? "cur-panel" : "") : "hidden"}
             >
               <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-                <div className="lg:col-span-5 group rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
+                <div className="lg:col-span-5 group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(1.5rem-5px)] bg-[#14183a]">
                     <Image src={stage.photo} alt={stage.alt} fill sizes="(min-width: 1024px) 40vw, 92vw" className={`object-cover ${stage.position} transition-transform duration-700 group-hover:scale-105`} />
                   </div>
