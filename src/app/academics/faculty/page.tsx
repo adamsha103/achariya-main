@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { Award, BookOpenCheck, Brain, HeartHandshake, Layers, Lightbulb, Mail, MonitorPlay, Phone, Sparkles, Users } from "lucide-react";
+import { Award, BookOpenCheck, Brain, HeartHandshake, Layers, Lightbulb, MonitorPlay, Sparkles, Users } from "lucide-react";
 import AdmissionForm from "@/components/home/AdmissionForm";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
-import FacultySlider from "@/components/academics/FacultySlider";
+import AcademicsSidebar from "@/components/academics/AcademicsSidebar";
+import PhotoSlider from "@/components/academics/PhotoSlider";
 import PageHero, { pageSerif } from "@/components/about/PageHero";
 
 export const metadata = {
@@ -11,15 +11,14 @@ export const metadata = {
     "Achariya's teachers are lifelong mentors, value carriers and torchbearers of transformation, supported by continuous upskilling in classroom innovation, emotional intelligence and blended learning.",
 };
 
-// The Academics pages that exist on this site
-const ACADEMICS_LINKS = [
-  { label: "Overview", href: "/academics" },
-  { label: "Methodology & Learning Styles", href: "/academics/methods-and-learning-styles" },
-  { label: "Curriculum", href: "/academics/curriculam" },
-  { label: "Higher Education", href: "/academics/higher-education" },
-  { label: "Faculty", href: "/academics/faculty" },
-  { label: "Advanced Laboratories", href: "/academics/advanced-laboratories" },
-  { label: "Academic Initiatives", href: "/academics/academic-initiatives" },
+// Photos showing teachers come first, then the laboratories
+const SLIDES = [
+  { src: "/images/faculty/lean-canvas-session.webp", alt: "Faculty member working through a Lean Canvas on an interactive board" },
+  { src: "/images/faculty/computer-lab-mentoring.webp", alt: "Faculty guiding learners in a computer lab" },
+  { src: "/images/faculty/computer-lab-class.webp", alt: "Teacher supervising students working on computers" },
+  { src: "/images/faculty/biology-lab.webp", alt: "Biology laboratory with microscopes and specimens" },
+  { src: "/images/faculty/science-lab.webp", alt: "Science laboratory with glassware on the benches" },
+  { src: "/images/faculty/physics-lab.webp", alt: "Physics laboratory with apparatus and a green board" },
 ];
 
 const QUALITIES = [
@@ -52,52 +51,10 @@ export default function FacultyPage() {
       {/* Academics menu and contact card beside the photos and story */}
       <section className="pt-8 pb-12 sm:pt-10 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <div className="site-container grid gap-8 lg:grid-cols-[300px_1fr] items-start">
-          <div className="order-2 lg:order-1 space-y-5 lg:sticky lg:top-[150px]">
-            <nav aria-label="Academics" className="overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_70%)] ring-1 ring-[#e3b64a]/60 p-3 shadow-[0_22px_40px_-24px_rgba(20,24,58,0.9)]">
-              <ul className="space-y-1">
-                {ACADEMICS_LINKS.map((l) => {
-                  const current = l.href === "/academics/faculty";
-                  return (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        aria-current={current ? "page" : undefined}
-                        className={`block rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors duration-200 ${
-                          current
-                            ? "bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a]"
-                            : "text-white/90 hover:bg-white/10 hover:text-[#f0cf7a]"
-                        }`}
-                      >
-                        {l.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            <div className="rounded-2xl bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] ring-1 ring-[#e3b64a]/70 p-5 text-center text-white shadow-[0_22px_40px_-24px_rgba(120,0,8,0.9)]">
-              <h2 className="font-bold text-lg leading-snug">Achariya World Class Education</h2>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#f0cf7a]">Empowering Minds. Enriching Lives.</p>
-              <div className="mt-4 space-y-2 text-sm font-medium">
-                <a href="mailto:hello@achariya.org" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
-                  <Mail size={15} className="shrink-0" /> hello@achariya.org
-                </a>
-                <a href="tel:18008901969" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
-                  <Phone size={15} className="shrink-0" /> 1800 890 1969
-                </a>
-                <a href="tel:+916232396232" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">
-                  <Phone size={15} className="shrink-0" /> +91 62323 96232
-                </a>
-              </div>
-              <a href="#enquiry" className="mt-4 block rounded-full bg-brand-gold py-2.5 text-sm font-bold text-[#14183a] transition-colors hover:bg-[#ffe135]">
-                Apply Now
-              </a>
-            </div>
-          </div>
+          <AcademicsSidebar current="/academics/faculty" />
 
           <div className="order-1 lg:order-2 min-w-0">
-            <FacultySlider />
+            <PhotoSlider slides={SLIDES} />
             <div className="mt-7 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
                 At Achariya, our teachers are more than educators — they are <strong className="font-bold text-[#98141a]">lifelong mentors, value carriers, and torchbearers of transformation</strong>. With a strong foundation built on academic integrity, human values, and cultural alignment, our faculty forms the heartbeat of the institution. What makes them exceptional is not just their subject mastery, but their unwavering dedication to evolve continuously, both as professionals and as compassionate role models. Many of our teachers have been with us for over two decades, and yet, they remain at the forefront of modern pedagogy, technological integration, and industry-aligned practices — proving that true educators never stop learning.
