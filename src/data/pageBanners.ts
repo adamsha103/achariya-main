@@ -14,9 +14,9 @@ import biologyLab from "@/assets/images/labs/Lab-7.webp";
 import computerLabMentoring from "@/assets/images/labs/Lab-3.webp";
 import leanCanvas from "@/assets/images/labs/Lab-4.webp";
 import libraryReading from "@/assets/images/library/library-1.webp";
-import libraryShelves from "@/assets/images/library/library-Banner.webp";
 import methodology from "@/assets/images/methodolgy/Methodology-Learning-Styles-2.webp";
 import ssvCampus from "@/assets/images/campus/ssv-build.webp";
+import studentsStudying from "@/assets/images/students/Hero-career-guide-1.webp";
 import silambam from "@/assets/images/sports/art-4.webp";
 import sportsDay from "@/assets/images/sports/sports-1.webp";
 import sportsBanner from "@/assets/images/sports/Sports.webp";
@@ -56,7 +56,7 @@ export const PAGE_BANNERS = {
   "/beyond-academics/sports": { photo: sportsBanner },
   "/beyond-academics/transport": { photo: transportFleet },
 
-  "/blogs": { photo: libraryShelves },
+  "/blogs": { photo: studentsStudying, photoPosition: "object-[50%_30%]" },
   "/contact": { photo: campusGate, photoPosition: "object-[50%_60%]" },
   "/help-desk": { photo: counselling },
   "/study-materials": { photo: libraryReading, photoPosition: "object-[50%_55%]" },
