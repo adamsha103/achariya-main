@@ -17,7 +17,7 @@ const TIMELINE = [
   { when: "2010", icon: Landmark, text: "Achariya grows as a network of schools and institutions." },
   { when: "2015", icon: HandHeart, text: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },
   { when: "2020", icon: Users, text: "A continued focus on multiple intelligences, well-being and joyful learning." },
-  { when: "Today", icon: Sparkles, text: "43 institutions and over 12,000 students, supported by more than 1,000 educators and professionals." },
+  { when: "Today", icon: Sparkles, text: "51 schools and colleges and over 14,000 students, supported by more than 1,000 educators and professionals." },
 ];
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;

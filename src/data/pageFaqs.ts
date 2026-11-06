@@ -6,7 +6,7 @@ import type { Faq } from "@/lib/seo";
 export const HOME_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",
-    answer: "Achariya World Class Education is an education group that began in 1998. It runs CBSE, ICSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry, Chennai and Tamil Nadu.",
+    answer: "Achariya World Class Education is an education group. Its college education began in 1998 and its schools started in 2000. It has 51 schools and colleges across South India, and runs CBSE, ICSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry, Chennai and Tamil Nadu.",
   },
   {
     question: "Where are Achariya schools and colleges located?",
@@ -37,7 +37,7 @@ export const HOME_FAQS: Faq[] = [
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",
-    answer: "Achariya World Class Education is an education group that began in 1998. It runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry, Chennai and Tamil Nadu.",
+    answer: "Achariya World Class Education is an education group. Its college education began in 1998 and its schools started in 2000. It has 51 schools and colleges across South India, and runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry, Chennai and Tamil Nadu.",
   },
   {
     question: "What does the name Achariya mean?",
@@ -45,7 +45,7 @@ export const ABOUT_FAQS: Faq[] = [
   },
   {
     question: "How many students and educators does Achariya have?",
-    answer: "Achariya has over 12,000 students, supported by more than 1,000 educators and professionals.",
+    answer: "Achariya has over 14,000 students, supported by more than 1,000 educators and professionals.",
   },
   {
     question: "What makes Achariya different from other schools?",

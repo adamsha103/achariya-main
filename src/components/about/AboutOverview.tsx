@@ -92,13 +92,13 @@ const TOPICS = [
 
 const AT_A_GLANCE = [
   { icon: Building2, value: "25+", label: "Years of Excellence" },
-  { icon: Layers, value: "43", label: "Institutions" },
-  { icon: UserRound, value: "12,000+", label: "Students" },
+  { icon: Layers, value: "51", label: "Institutions" },
+  { icon: UserRound, value: "14,000+", label: "Students" },
   { icon: Users, value: "1,000+", label: "Educators & Professionals" },
 ];
 
 const JOURNEY = [
-  { when: "1998", icon: Flag, desc: "The Achariya journey begins with a vision to reimagine education." },
+  { when: "1998", icon: Flag, desc: "The Achariya journey begins with college education, and our schools follow in 2000." },
   { when: "2010", icon: Landmark, desc: "Expansion into multiple institutions, reaching more learners across regions." },
   { when: "2015", icon: Users, desc: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },
   { when: "2020", icon: Trophy, desc: "Landmark achievements with world records, national and state-level titles." },

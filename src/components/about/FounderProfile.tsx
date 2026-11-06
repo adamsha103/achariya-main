@@ -155,7 +155,7 @@ export default function FounderProfile() {
               <span className="mt-4 block h-[3px] w-16 rounded-full bg-[#e3b64a]" aria-hidden="true" />
             </div>
             <p className="text-sm sm:text-base text-white/90 leading-relaxed lg:pl-12 lg:border-l lg:border-[#e3b64a]/70">
-              Under his strategic direction, Achariya has grown into a network of 43 institutions. Achariya Schools have
+              Under his strategic direction, Achariya has grown into a network of 51 schools and colleges. Achariya Schools have
               transformed tens of thousands of students through a structured blend of academics, skills and holistic
               development.
             </p>

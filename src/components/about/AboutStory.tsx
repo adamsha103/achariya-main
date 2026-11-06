@@ -13,7 +13,7 @@ const KEY = "font-bold text-[#98141a]";
 
 const STATS = [
   { icon: GraduationCap, value: "25+ Years", label: "of Educational Excellence" },
-  { icon: Users, value: "12,000+", label: "Students" },
+  { icon: Users, value: "14,000+", label: "Students" },
   { icon: Presentation, value: "1,000+", label: "Educators & Professionals" },
 ];
 
@@ -46,11 +46,11 @@ export default function AboutStory() {
               <p>
                 Achariya World Class Education <strong className={KEY}>began in 1998</strong> with one conviction: every child carries a <strong className={KEY}>unique kingdom of
                 intelligences</strong>, and school should help each child discover, express and master it. That belief started with
-                a single step in Puducherry and has guided every decision we have made since.
+                a single step in Puducherry and has guided every decision we have made since. Our college education began in 1998, and our schools started in 2000.
               </p>
               <p>
                 Today, this thinking has grown into a family of colleges, schools, companies and initiatives. More than{" "}
-                <strong className={KEY}>12,000 students</strong> learn with us, supported by over <strong className={KEY}>1,000 educators and professionals</strong> who share the same
+                <strong className={KEY}>14,000 students</strong> learn with us, supported by over <strong className={KEY}>1,000 educators and professionals</strong> who share the same
                 purpose.
               </p>
             </div>

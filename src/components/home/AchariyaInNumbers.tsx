@@ -10,9 +10,9 @@ import campusPhoto from "@/assets/images/campus/ASM-VL1.webp";
 // TODO: confirm the student–teacher ratio and alumni count with Achariya before launch.
 const NUMBERS = [
   { icon: Scale, prefix: "", end: 20, suffix: ":1", label: "20 Students to 1 Teacher", note: "Personal attention in every class" },
-  { icon: School, prefix: "", end: 43, suffix: "", label: "Schools", note: "Plus 3 college streams" },
+  { icon: School, prefix: "", end: 51, suffix: "", label: "Schools & Colleges", note: "Across South India" },
   { icon: Presentation, prefix: "", end: 1000, suffix: "+", label: "Faculty", note: "Trained, dedicated educators" },
-  { icon: Users, prefix: "", end: 12000, suffix: "+", label: "Students", note: "Pre-Mont to college" },
+  { icon: Users, prefix: "", end: 14000, suffix: "+", label: "Students", note: "Pre-Mont to college" },
   { icon: GraduationCap, prefix: "", end: 50000, suffix: "+", label: "Alumni", note: "Excelling across the world" },
 ];
 
@@ -115,7 +115,7 @@ export default function AchariyaInNumbers() {
             <span className="h-[2px] w-14 sm:w-28 bg-gradient-to-l from-transparent to-[#c9971c]" />
           </div>
           <p className="mt-2 text-sm sm:text-base font-semibold text-[#14183a] max-w-2xl mx-auto">
-            One group, 43 schools and 3 college streams across Puducherry, Chennai and Tamil Nadu.
+            One group, 51 schools and colleges across South India.
           </p>
         </div>
 

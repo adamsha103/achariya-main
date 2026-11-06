@@ -27,7 +27,7 @@ const REASONS = [
     band: "from-[#8f3fc4] to-[#4f1d86]",
     ink: "text-[#6d28a8]",
     glow: "shadow-[0_20px_38px_-20px_rgba(79,29,134,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(79,29,134,0.85)]",
-    title: "43 Schools, 3 College Streams",
+    title: "51 Schools & Colleges",
     desc: "CBSE, ICSE and State Board schools, plus Arts & Science, Engineering and Hotel Management.",
     mark: "CBSE, ICSE and State Board",
   },

@@ -44,7 +44,7 @@ const SLIDES = [
 
 const STATS = [
   { icon: Award, value: "25+", label: "Years in Education", tone: "bg-rose-100 text-brand-red" },
-  { icon: School, value: "43", label: "Schools", tone: "bg-blue-100 text-blue-600" },
+  { icon: School, value: "51", label: "Institutions", tone: "bg-blue-100 text-blue-600" },
   { icon: GraduationCap, value: "3", label: "College Streams", tone: "bg-amber-100 text-amber-600" },
 ];
 

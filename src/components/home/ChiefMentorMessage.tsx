@@ -3,15 +3,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, ArrowRight, GraduationCap, Quote } from "lucide-react";
-import { Alex_Brush } from "next/font/google";
+import { Play, ArrowRight } from "lucide-react";
 import thumbnail from "@/assets/images/md/Founder-4.webp";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
-
-const alexBrush = Alex_Brush({
-  subsets: ["latin"],
-  weight: "400",
-});
 
 // premium: the serif, maroon and gold look used on the Founder page
 const ChiefMentorMessage = ({
@@ -51,23 +45,23 @@ const ChiefMentorMessage = ({
           <div className="flex items-center gap-3">
             <span className={`h-[3px] w-10 rounded-full ${premium ? "bg-[#98141a]" : "bg-brand-red"}`} />
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">
-              Chief Mentor&apos;s Message
+              Welcome to ACHARIYA
             </span>
           </div>
           {premium ? (
             <h2 className="mt-3 font-bold uppercase text-[1.4rem] sm:text-[2.35rem] leading-[1.15] tracking-wide text-[#14183a]">
-              A Heartfelt Message
+              Celebrating TWO Decades
               <br />
-              from Our <span className="text-[#98141a]">Chief Mentor</span>
+              <span className="text-[#98141a]">of Excellence in Education</span>
             </h2>
           ) : (
-  <h2 className="mt-3 font-heading font-black text-3xl sm:text-5xl leading-[1.1] tracking-tight text-[#14183a]">
-            A Heartfelt Message from
+  <h2 className="mt-3 font-heading font-black text-3xl sm:text-[2.6rem] leading-[1.1] tracking-tight text-[#14183a]">
+            Celebrating TWO Decades
             <br />
             <span className="text-brand-red">
-              Our Chief{" "}
+              of Excellence in{" "}
               <span className="relative inline-block">
-                Mentor
+                Education
                 <svg className="absolute left-0 -bottom-[0.18em] w-full h-[0.2em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
                   <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
                 </svg>
@@ -76,10 +70,7 @@ const ChiefMentorMessage = ({
           </h2>
           )}
 
-          <div className="relative mt-8 pl-10 sm:pl-12 pr-6">
-            <Quote className={`absolute left-0 top-0 w-8 h-8 rotate-180 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
-            <div className="space-y-4 italic text-[#14183a]/85 leading-relaxed text-sm md:text-[15px]">
-              <p className="font-bold text-base md:text-lg text-[#14183a]">Celebrating TWO decades of excellence in education</p>
+          <div className="mt-8 space-y-4 text-[#14183a]/85 leading-relaxed text-sm md:text-[15px]">
               <p>
                 We at <strong>ACHARIYA WORLD CLASS EDUCATION</strong> made our beginnings at the dawn of the millennium,
                 humble in origins, lofty in aspirations. Two decades on, we take great pride in having revolutionized
@@ -99,36 +90,18 @@ const ChiefMentorMessage = ({
               </p>
               <p>
                 Managed by the ACHARIYA Educational Public Trust, the Group now constitutes 51 schools and Colleges
-                across South India, with over 14000 happy students.
+                across South India, with over 14,000 happy students.
               </p>
               <p>
                 As the ACHARIYA Family grows in leaps and bounds every year, our gratitude to the growing community of
                 new age parents who chose ACHARIYA’S new age schooling for their children.
               </p>
             </div>
-            <Quote className={`absolute right-0 bottom-0 w-8 h-8 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
-          </div>
 
-          {/* Signature */}
-          <div className={`mt-6 flex items-center gap-4 ${premium ? "pl-10 sm:pl-12" : "pt-6 border-t border-slate-200 mt-8"}`}>
-            {!premium && (
-              <span className="w-14 h-14 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center">
-                <GraduationCap size={26} />
-              </span>
-            )}
-            <div>
-              <span className={`${alexBrush.className} block text-[#14183a] text-4xl md:text-5xl leading-tight`}>
-                Dr. J. Arawindhan
-              </span>
-              <span className={`block mt-1 font-bold text-xs md:text-sm uppercase tracking-wider ${premium ? "text-[#98141a]" : "text-brand-red"}`}>
-                {premium ? "Founder, Chief Mentor & Managing Director" : "Founder & Chief Mentor, ACHARIYA Group"}
-              </span>
-            </div>
-          </div>
 
           {showReadMore && (
             <Link
-              href="/founder"
+              href="/about"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
             >
               Read More <ArrowRight size={16} />

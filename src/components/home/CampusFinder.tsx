@@ -36,9 +36,9 @@ const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
 
 // Quick stats shown under the finder
 const QUICK_STATS = [
-  { icon: School, value: "43", label: "Schools", tone: "bg-rose-100 text-brand-red" },
+  { icon: School, value: "51", label: "Schools & Colleges", tone: "bg-rose-100 text-brand-red" },
   { icon: GraduationCap, value: "3", label: "College Streams", tone: "bg-amber-100 text-amber-600" },
-  { icon: Users, value: "12,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
+  { icon: Users, value: "14,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
   { icon: UserRound, value: "1,000+", label: "Faculty", tone: "bg-emerald-100 text-emerald-600" },
   { icon: Trophy, value: "50,000+", label: "Alumni", tone: "bg-purple-100 text-purple-600" },
 ];
@@ -193,7 +193,7 @@ export default function CampusFinder() {
           <div className="flex items-center justify-center gap-2.5">
             <span className="w-2.5 h-5 rounded-l-full border-l-[3px] border-brand-gold" aria-hidden="true" />
             <GraduationCap size={18} className="text-brand-red" aria-hidden="true" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#14183a]">43 Schools • 3 College Streams</span>
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#14183a]">51 Schools & Colleges</span>
             <span className="w-2.5 h-5 rounded-r-full border-r-[3px] border-brand-gold" aria-hidden="true" />
           </div>
           <h2 className="mt-3 font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
