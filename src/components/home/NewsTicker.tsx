@@ -1,20 +1,13 @@
 "use client";
 
-import blogsData from "@/data/blogsData.json";
+import { BLOG_POSTS, formatDate } from "@/data/blogs";
 import Link from "next/link";
 import { Megaphone } from "lucide-react";
-
-interface NewsItem {
-  slug: string;
-  title: string;
-  category: string;
-  date: string;
-}
 
 // One-line scrolling strip of the latest articles. Each item links to its article,
 // and the strip pauses while hovered or focused.
 export default function NewsTicker() {
-  const items = ([...blogsData].reverse() as NewsItem[]).slice(0, 8);
+  const items = BLOG_POSTS.slice(0, 8);
 
   // Two copies back to back so the loop is seamless
   const loop = [...items, ...items];
@@ -45,7 +38,7 @@ export default function NewsTicker() {
                     <span className="font-medium text-white/90 group-hover:text-brand-gold group-hover:underline underline-offset-4 transition-colors">
                       {item.title}
                     </span>
-                    <span className="hidden md:inline text-[11px] text-white/45">{item.date}</span>
+                    <span className="hidden md:inline text-[11px] text-white/45">{formatDate(item.date)}</span>
                   </Link>
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                 </li>

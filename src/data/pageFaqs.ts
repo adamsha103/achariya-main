@@ -1,0 +1,108 @@
+import type { Faq } from "@/lib/seo";
+
+// Questions and answers shown on the main pages, and sent to search engines as FAQ data.
+// Every fact here comes from the site's own content. Keep the answers short and self-contained.
+
+export const HOME_FAQS: Faq[] = [
+  {
+    question: "What is Achariya World Class Education?",
+    answer: "Achariya World Class Education is an education group that began in 1998. It runs CBSE, ICSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry, Chennai and Tamil Nadu.",
+  },
+  {
+    question: "Where are Achariya schools and colleges located?",
+    answer: "Achariya has campuses in Puducherry, Karaikal, Chennai, Villupuram, Tindivanam, Trichy, Erode and Coimbatore. The colleges are in the Villianur and Ousteri areas of Puducherry. You can find every campus, with its address and phone number, in the campus finder and on the map on this page.",
+  },
+  {
+    question: "What is the admission procedure at ACHARIYA?",
+    answer: "Admissions can be initiated by filling out the online enquiry form on our website or by visiting the respective campus office directly. Once the enquiry is received, our admissions team will guide you through the stage-specific interaction and documentation process.",
+  },
+  {
+    question: "What curriculum does ACHARIYA offer?",
+    answer: "ACHARIYA schools follow the CBSE, ICSE and State Board curriculums, depending on the campus. Teaching is shaped by the Dasavadani curriculum, which brings together academics, leadership, creativity, physical development and life skills.",
+  },
+  {
+    question: "What makes ACHARIYA's Montessori model unique?",
+    answer: "Our pre-primary education is built on the scientific Montessori model. It emphasizes self-directed activity, hands-on learning, and collaborative play, enabling toddlers to build self-help skills and organic confidence.",
+  },
+  {
+    question: "Does the campus provide secure transport facilities?",
+    answer: "Yes, we operate a fleet of GPS-tracked school buses covering key residential areas. Every bus is operated by verified drivers and accompanied by a chaperone to ensure child safety during pick-ups and drops.",
+  },
+  {
+    question: "How does ACHARIYA integrate co-curricular activities?",
+    answer: "We feature various clubs and sports academies including classical/western music, dance, coding, robotics, martial arts, track athletics, and weekly yoga sessions to foster well-rounded student development.",
+  },
+];
+
+export const ABOUT_FAQS: Faq[] = [
+  {
+    question: "What is Achariya World Class Education?",
+    answer: "Achariya World Class Education is an education group that began in 1998. It runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry, Chennai and Tamil Nadu.",
+  },
+  {
+    question: "What does the name Achariya mean?",
+    answer: "The name Achariya means “Guru”.",
+  },
+  {
+    question: "How many students and educators does Achariya have?",
+    answer: "Achariya has over 12,000 students, supported by more than 1,000 educators and professionals.",
+  },
+  {
+    question: "What makes Achariya different from other schools?",
+    answer: "Achariya teaches through the Dasavadani curriculum, which is based on multiple intelligences. It also works with families through the WOW Parenting Program, focuses on well-being and joyful learning through WOW Schooling, and offers Heguru early learning.",
+  },
+  {
+    question: "What have Achariya students achieved?",
+    answer: "Achariya students have earned 600+ world records, 300+ national championships and 1,000+ state-level titles.",
+  },
+  {
+    question: "Does Achariya have international collaborations?",
+    answer: "Yes. Achariya has global collaborations with Finland, the UK, Japan and France, including an Indo-French exchange.",
+  },
+  {
+    question: "What is Future Ready 2035?",
+    answer: "Future Ready 2035 is Achariya’s commitment to build real-life learning simulators for every class, from Pre-KG to Grade 12.",
+  },
+];
+
+export const FOUNDER_FAQS: Faq[] = [
+  {
+    question: "Who is the founder of Achariya?",
+    answer: "Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of Achariya World Class Education. He has built the Achariya education ecosystem since 1998.",
+  },
+  {
+    question: "What is Dr. J. Arawindhan’s background?",
+    answer: "Dr. J. Arawindhan is a Mechanical Engineer by training with 25 years of leadership in the education sector. He brings a structured, systems-oriented approach to institutional leadership and educational innovation.",
+  },
+  {
+    question: "What is the Dasavadani curriculum?",
+    answer: "The Dasavadani curriculum is a proprietary, multiple-intelligence-based curriculum designed by Dr. J. Arawindhan. It brings together academics, leadership, creativity, physical development and life skills, and is used across Achariya Schools, WOW Programs and Heguru Centres.",
+  },
+  {
+    question: "What awards has Dr. J. Arawindhan received?",
+    answer: "His honours include the Holistic Education Award (News7), the Trendsetter Award (Times Interact), the Edu Icon Award (The Times of India), the Rashtriya Ratna Award and the Indira Gandhi Sadbhavana Award (Global Economic Council), the Best Educator Award (Youth Peace Centre, Puducherry), the Outstanding Youth Award in Academics & Leadership (JCI India), the Swachh Puraskar Award and the Alumnus of the Decade Award (Infinite Thoughts Journal).",
+  },
+  {
+    question: "What impact has his work had on parents and professionals?",
+    answer: "The WOW Parenting Program has directly engaged and empowered 10,000+ parents. He has also trained 500+ doctors and 10,000+ engineers and teachers.",
+  },
+];
+
+export const VISION_FAQS: Faq[] = [
+  {
+    question: "What is the vision of Achariya?",
+    answer: "Achariya’s vision is to be a world-class educational institution that develops the physical, mental, intellectual, emotional and spiritual personality of every individual, by empowering minds, enriching lives and enlivening each person to celebrate life and to be a cause for celebration.",
+  },
+  {
+    question: "What is the mission of Achariya?",
+    answer: "Achariya’s mission is to empower minds and enrich lives by providing the best of world-class infrastructure, with opportunities for educational, vocational, social, cultural and leadership development.",
+  },
+  {
+    question: "What is the motto of Achariya?",
+    answer: "Achariya’s motto is “Change : Evolve : Transcend”. It means making the right changes in every child’s personality, helping each child grow and excel in their own nature, and raising every child to a higher life.",
+  },
+  {
+    question: "What does Achariya focus on?",
+    answer: "Achariya focuses on seven things: overall development, a love of learning, five strengths (physical, mental, social, emotional and spiritual), team spirit and excellence, world-class facilities, multiple intelligences, and human values.",
+  },
+];

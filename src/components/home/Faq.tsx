@@ -5,6 +5,7 @@ import Image from "next/image";
 import { GraduationCap, BookOpen, Sprout, Bus, Users, Building2, Trophy, Plus, Minus } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
+import { HOME_FAQS } from "@/data/pageFaqs";
 import faqImage from "@/assets/images/campus/ASM-VL1.webp";
 
 const ICONS = [GraduationCap, BookOpen, Sprout, Bus, Users];
@@ -24,32 +25,9 @@ interface FaqProps {
   faqData?: FaqItem[];
 }
 
-const defaultFaqData = [
-  {
-    question: "What is the admission procedure at ACHARIYA?",
-    answer: "Admissions can be initiated by filling out the online enquiry form on our website or by visiting the respective campus office directly. Once the enquiry is received, our admissions team will guide you through the stage-specific interaction and documentation process.",
-  },
-  {
-    question: "What curriculum does ACHARIYA offer?",
-    answer: "ACHARIYA offers world-class academic paths, including CBSE (Central Board of Secondary Education) and state board curriculums, designed to provide both local relevance and global standard competencies.",
-  },
-  {
-    question: "What makes ACHARIYA's Montessori model unique?",
-    answer: "Our pre-primary education is built on the scientific Montessori model. It emphasizes self-directed activity, hands-on learning, and collaborative play, enabling toddlers to build self-help skills and organic confidence.",
-  },
-  {
-    question: "Does the campus provide secure transport facilities?",
-    answer: "Yes, we operate a fleet of GPS-tracked school buses covering key residential areas. Every bus is operated by verified drivers and accompanied by a chaperone to ensure child safety during pick-ups and drops.",
-  },
-  {
-    question: "How does ACHARIYA integrate co-curricular activities?",
-    answer: "We feature various clubs and sports academies including classical/western music, dance, coding, robotics, martial arts, track athletics, and weekly yoga sessions to foster well-rounded student development.",
-  },
-];
-
 const Faq: React.FC<FaqProps> = ({ faqData }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const displayFaqs = faqData && faqData.length > 0 ? faqData : defaultFaqData;
+  const displayFaqs = faqData && faqData.length > 0 ? faqData : HOME_FAQS;
 
   return (
     <section id="faqs" className="relative overflow-hidden pt-8 sm:pt-10 pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-20">

@@ -1,0 +1,42 @@
+import { Plus } from "lucide-react";
+import { pageSerif } from "@/components/about/PageHero";
+import JsonLd from "@/components/seo/JsonLd";
+import { faqSchema, type Faq } from "@/lib/seo";
+
+// Visible questions and answers, plus the matching FAQ data for search engines and AI answer tools.
+// Answers stay in the page even when closed, so they can always be read by crawlers.
+export default function QuickAnswers({ faqs, title = "Quick Answers", intro }: { faqs: Faq[]; title?: string; intro?: string }) {
+  return (
+    <section aria-label={title} className="py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+      <JsonLd data={faqSchema(faqs)} />
+      <div className="site-container max-w-4xl">
+        <div className="text-center">
+          <div className="flex items-center justify-center gap-3" aria-hidden="true">
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
+            <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />
+            <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
+          </div>
+          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]`}>{title}</h2>
+          {intro && <p className="mt-3 text-sm sm:text-base text-slate-700">{intro}</p>}
+        </div>
+        <div className="mt-7 space-y-3">
+          {faqs.map((f, i) => (
+            <details
+              key={f.question}
+              open={i === 0}
+              className="qa-item group rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)]"
+            >
+              <summary className="flex items-center gap-3 sm:gap-4 cursor-pointer list-none rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] group-open:rounded-b-none group-open:bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_65%,#0e1130_100%)] px-4 sm:px-5 py-3.5 transition-colors">
+                <h3 className={`${pageSerif.className} flex-1 font-bold text-base sm:text-lg leading-snug text-[#14183a] group-open:text-[#f0cf7a]`}>{f.question}</h3>
+                <span className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-[#fbeed3] text-[#98141a] group-open:bg-[#f0cf7a] group-open:text-[#14183a] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
+                  <Plus size={17} strokeWidth={2.5} />
+                </span>
+              </summary>
+              <p className="rounded-b-[calc(1rem-1.5px)] bg-[#14183a] px-4 sm:px-5 pb-4 pt-1 text-sm sm:text-[15px] text-white/90 leading-relaxed">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -22,14 +22,18 @@ import {
   Users,
 } from "lucide-react";
 import PageHero, { pageSerif } from "@/components/about/PageHero";
-import { PAGE_BANNERS } from "@/data/pageBanners";
 import { SideSparks } from "@/components/about/SideAnimation";
+import JsonLd from "@/components/seo/JsonLd";
+import QuickAnswers from "@/components/seo/QuickAnswers";
+import { VISION_FAQS } from "@/data/pageFaqs";
+import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import ctaPhoto from "@/assets/images/campus/ASM-VL1.webp";
 
-export const metadata = {
-  title: "Vision & Mission | ACHARIYA World Class Education",
-  description: "Why Achariya exists, and who we help every child become.",
-};
+const pageTitle = "Vision & Mission | Achariya World Class Education";
+const pageDescription =
+  "Achariya's vision is to develop every child's physical, mental, intellectual, emotional and spiritual personality. Read our mission and motto.";
+
+export const metadata = pageMeta({ title: pageTitle, description: pageDescription, path: "/visionmission" });
 
 const MAROON = "text-[#98141a]";
 
@@ -162,8 +166,9 @@ function GoldRibbon({ flip }: { flip?: boolean }) {
 export default function VisionMissionPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: pageTitle, description: pageDescription, url: absoluteUrl("/visionmission"), about: { "@id": ORG_ID } }} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision & Mission", path: "/visionmission" }])} />
       <PageHero
-        {...PAGE_BANNERS["/visionmission"]}
         label="Purpose • Promise • Possibility"
         title="Vision & Mission"
         subtitle="Why Achariya exists, and who we help every child become."
@@ -422,6 +427,8 @@ export default function VisionMissionPage() {
           </ol>
         </div>
       </section>
+
+      <QuickAnswers faqs={VISION_FAQS} title="Vision & Mission: Quick Answers" />
 
       {/* Call to action: text on maroon, campus photo behind a slanted edge */}
       <section className="relative overflow-hidden bg-[linear-gradient(110deg,#7a0f14,#98141a)] text-white">

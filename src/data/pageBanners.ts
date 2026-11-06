@@ -8,7 +8,6 @@ import campusGate from "@/assets/images/bg/thumbnail.webp";
 import college from "@/assets/images/campus/Achariya-College.webp";
 import asmCampus from "@/assets/images/campus/ASM-VL1.webp";
 import auditorium from "@/assets/images/campus/maxresdefault-3.webp";
-import founder from "@/assets/images/md/Founder-4.webp";
 import hostelDorm from "@/assets/images/hostel/Hostel-5.webp";
 import robotics from "@/assets/images/labs/Lab-2.webp";
 import biologyLab from "@/assets/images/labs/Lab-7.webp";
@@ -32,8 +31,6 @@ type Banner = { photo: StaticImageData | string; photoPosition?: string };
 // One banner photo per page. A page's sub-pages share it unless they have their own entry.
 export const PAGE_BANNERS = {
   // Shifted right so his face clears the centred title; PageHero has a matching dark background
-  "/founder": { photo: founder, photoPosition: "object-[50%_20%] translate-x-[27%]" },
-  "/visionmission": { photo: "/images/hero/achariya-hero-soccer.webp", photoPosition: "object-[50%_18%]" },
   "/why-achariya": { photo: "/images/hero/achariya-hero-collab.webp", photoPosition: "object-[50%_35%]" },
 
   "/academics": { photo: academicsOverview },
