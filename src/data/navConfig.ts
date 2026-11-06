@@ -59,7 +59,7 @@ export const navConfig: NavItem[] = [
     children: [
       { label: "Methodology & Learning", href: "/academics/methods-and-learning-styles" },
       { label: "Curriculum", href: "/academics/curriculam" },
-      { label: "Faculty", href: "/academics#faculty" },
+      { label: "Faculty", href: "/academics/faculty" },
       // No dedicated library page yet; infrastructure covers the campus facilities
       { label: "Library", href: "/beyond-academics/infrastructure" },
     ],
