@@ -68,6 +68,7 @@ export const navConfig: NavItem[] = [
   {
     label: "Campus Life",
     children: [
+      { label: "A Day in Achariya Life", href: "/beyond-academics/a-day-in-achariya-life" },
       { label: "Infrastructure", href: "/beyond-academics/infrastructure" },
       { label: "Sports", href: "/beyond-academics/sports" },
       { label: "Hostel", href: "/beyond-academics/hostel" },

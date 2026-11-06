@@ -48,6 +48,7 @@ export const PAGE_BANNERS = {
   "/awards": { photo: citations },
 
   "/beyond-academics": { photo: beyondAcademics },
+  "/beyond-academics/a-day-in-achariya-life": { photo: "/images/blog/students-learning-together.webp", photoPosition: "object-[50%_35%]" },
   "/beyond-academics/celebration": { photo: auditorium, photoPosition: "object-[50%_45%]" },
   "/beyond-academics/community-service": { photo: communityMeeting, photoPosition: "object-[50%_30%]" },
   "/beyond-academics/five-arts": { photo: silambam, photoPosition: "object-[50%_40%]" },

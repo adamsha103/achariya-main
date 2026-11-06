@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, ArrowRight } from "lucide-react";
+import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, ArrowRight, Sunrise } from "lucide-react";
 
 export const metadata = {
   title: "Beyond Academics | ACHARIYA World Class Education",
@@ -11,6 +11,13 @@ export const metadata = {
 };
 
 const cards = [
+  {
+    title: "A Day in Achariya Life",
+    desc: "Follow a typical school day, from the morning bus and meditation to classes, sports, the 5 Arts and the evening at the hostel.",
+    href: "/beyond-academics/a-day-in-achariya-life",
+    icon: <Sunrise className="w-6 h-6 text-amber-500" />,
+    image: "/images/blog/students-learning-together.webp",
+  },
   {
     title: "Sports & Athletics",
     desc: "State-of-the-art training, professional coaching, fitness curricula, and championships in cricket, football, and track.",

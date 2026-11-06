@@ -26,6 +26,21 @@ export const HOME_FAQS: Faq[] = [
   },
 ];
 
+export const DAY_FAQS: Faq[] = [
+  {
+    question: "What does a typical day at an Achariya school look like?",
+    answer: "A typical day includes the bus journey to campus, daily rituals like Golden Smile Meditation, classes based on the Dasavadani curriculum, time in the labs and library, and sports and the 5 Arts. Timings and activities vary by campus and grade.",
+  },
+  {
+    question: "Do Achariya students meditate every day?",
+    answer: "Yes. Golden Smile Meditation is a daily ritual at Achariya. It sets a reflective tone that builds focus and emotional well-being.",
+  },
+  {
+    question: "What do hostel students do after school?",
+    answer: "Hostel students follow a planned routine of physical fitness, meditation, skill-building workshops, group games and evening reflections, with home-style meals curated by nutritionists and caring wardens close by.",
+  },
+];
+
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",

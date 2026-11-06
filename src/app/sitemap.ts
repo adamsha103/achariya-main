@@ -21,6 +21,7 @@ const OTHER_PAGES = [
   "/academics/academic-initiatives/miway",
   "/academics/academic-initiatives/wow-in-me",
   "/beyond-academics",
+  "/beyond-academics/a-day-in-achariya-life",
   "/beyond-academics/five-arts",
   "/beyond-academics/sports",
   "/beyond-academics/hostel",
