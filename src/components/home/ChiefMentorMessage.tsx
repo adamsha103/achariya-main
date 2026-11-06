@@ -79,21 +79,31 @@ const ChiefMentorMessage = ({
           <div className="relative mt-8 pl-10 sm:pl-12 pr-6">
             <Quote className={`absolute left-0 top-0 w-8 h-8 rotate-180 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
             <div className="space-y-4 italic text-[#14183a]/85 leading-relaxed text-sm md:text-[15px]">
+              <p className="font-bold text-base md:text-lg text-[#14183a]">Celebrating TWO decades of excellence in education</p>
               <p>
-                At ACHARIYA, our educational design, methodology, infrastructure, and systems are focused entirely
-                on the holistic development of the child. Having researched various global models, our vision is to
-                establish a next-generation educational system that nurtures both intellectual capacity and human
-                values.
+                We at <strong>ACHARIYA WORLD CLASS EDUCATION</strong> made our beginnings at the dawn of the millennium,
+                humble in origins, lofty in aspirations. Two decades on, we take great pride in having revolutionized
+                the space of education, staying away from the outdated 20th century - INFORMATION based - schooling
+                and embracing the updated, 21st Century, INTELLIGENCE based schooling.
               </p>
               <p>
-                We believe in transitioning from traditional, information-based schooling to 21st-century
-                intelligence-based learning. By combining a highly motivated faculty with a serene and
-                state-of-the-art environment, we ensure that every student is empowered with the confidence and
-                skills to thrive globally.
+                At the centre of ACHARIYA’s phenomenal success story lies the Multiple Intelligence (MI) based
+                schooling. Our teachers see every child as a future Icon and using advanced tools like BMIT (Brain
+                Mapping Intelligence Tests) map a child’s interests to their inherent abilities and guide them to
+                their destination of glory.
               </p>
               <p>
-                We invite you to join the ACHARIYA family as partners in nurturing character, leadership, and
-                critical thinking, preparing our children to meet future challenges with choice and abundance.
+                Standing tall as testimony to our approach are thousands of our alumni, excelling in their own ways
+                across fields like academics, sports, fine arts, law, Business, science &amp; technology, medicine and
+                research.
+              </p>
+              <p>
+                Managed by the ACHARIYA Educational Public Trust, the Group now constitutes 51 schools and Colleges
+                across South India, with over 14000 happy students.
+              </p>
+              <p>
+                As the ACHARIYA Family grows in leaps and bounds every year, our gratitude to the growing community of
+                new age parents who chose ACHARIYA’S new age schooling for their children.
               </p>
             </div>
             <Quote className={`absolute right-0 bottom-0 w-8 h-8 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
