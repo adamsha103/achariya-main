@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+// Photos showing teachers come first, then the laboratories
 const SLIDES = [
-  { src: "/images/faculty/biology-lab.webp", alt: "Biology laboratory with microscopes and specimens" },
-  { src: "/images/faculty/computer-lab-mentoring.webp", alt: "Faculty guiding learners in a computer lab" },
   { src: "/images/faculty/lean-canvas-session.webp", alt: "Faculty member working through a Lean Canvas on an interactive board" },
+  { src: "/images/faculty/computer-lab-mentoring.webp", alt: "Faculty guiding learners in a computer lab" },
+  { src: "/images/faculty/computer-lab-class.webp", alt: "Teacher supervising students working on computers" },
+  { src: "/images/faculty/biology-lab.webp", alt: "Biology laboratory with microscopes and specimens" },
   { src: "/images/faculty/science-lab.webp", alt: "Science laboratory with glassware on the benches" },
   { src: "/images/faculty/physics-lab.webp", alt: "Physics laboratory with apparatus and a green board" },
-  { src: "/images/faculty/computer-lab-class.webp", alt: "Teacher supervising students working on computers" },
 ];
 
 const INTERVAL_MS = 5000;
