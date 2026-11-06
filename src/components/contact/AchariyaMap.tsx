@@ -16,8 +16,8 @@ const CAMPUSES = allSchoolsData;
 
 // ─── Map auto-fit component ───────────────────────────────────────────────────
 const ALL_CAMPUSES = L.latLngBounds(CAMPUSES.map((c) => [c.lat, c.lng]));
-// Room for the pins, the legend and the zoom buttons
-const FIT_OPTIONS: L.FitBoundsOptions = { paddingTopLeft: [50, 70], paddingBottomRight: [40, 60] };
+// Room for the pins, the legend, the zoom buttons and two rows of location buttons
+const FIT_OPTIONS: L.FitBoundsOptions = { paddingTopLeft: [50, 70], paddingBottomRight: [40, 100] };
 
 function FitBounds() {
   const map = useMap();
@@ -29,14 +29,15 @@ function FitBounds() {
 
 // ─── Filters: campus type (legend) and region (buttons), which combine ─────────
 type CampusType = "school" | "college" | null;
-type Region = "Puducherry" | "Chennai" | null;
+type Region = string | null;
 
-const REGIONS: Exclude<Region, null>[] = ["Puducherry", "Chennai"];
+// One button per district, in the order of the branch list
+const REGIONS = Array.from(new Set(CAMPUSES.map((c) => c.district)));
 
 const matches = (type: CampusType, region: Region) =>
   CAMPUSES.filter((c) => (!type || c.type === type) && (!region || c.district === region));
 
-const CHIP = "pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-lg ring-1 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+const CHIP = "pointer-events-auto shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-lg ring-1 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const CHIP_ON = "bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] ring-[#c9962c]";
 const CHIP_OFF = "bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] text-[#f0cf7a] ring-[#e3b64a] enabled:hover:-translate-y-0.5";
 
@@ -102,7 +103,8 @@ function MapFilters({
       </div>
 
       {/* All Campuses clears both filters */}
-      <div className="absolute bottom-6 left-3 right-3 flex flex-wrap gap-1.5" role="group" aria-label="Filter by region">
+      {/* Wraps on larger screens; a single row to swipe on phones, so the map stays visible */}
+      <div className="absolute bottom-6 left-3 right-3 flex flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pointer-events-auto max-sm:[scrollbar-width:none]" role="group" aria-label="Filter by location">
         <button
           type="button"
           aria-pressed={!type && !region}
