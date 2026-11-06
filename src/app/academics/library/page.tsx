@@ -4,6 +4,7 @@ import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 import AcademicsSidebar from "@/components/academics/AcademicsSidebar";
 import PhotoSlider from "@/components/academics/PhotoSlider";
 import PageHero, { pageSerif } from "@/components/about/PageHero";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 
 export const metadata = {
   title: "Library | ACHARIYA World Class Education",
@@ -34,6 +35,7 @@ export default function LibraryPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <PageHero
+        {...PAGE_BANNERS["/academics/library"]}
         label="Read • Reflect • Relate"
         title="Library"
         subtitle="At Achariya, reading isn’t just a subject — it’s a way of life."

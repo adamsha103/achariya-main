@@ -4,7 +4,9 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import defaultBanner from "@/assets/images/campus/AASC-Build.webp";
+import defaultBanner from "@/assets/images/campus/TT-Building.webp";
+import { pageSerif } from "@/components/about/PageHero";
+import { bannerFor } from "@/data/pageBanners";
 
 interface BannerAndBreadCrumbProps {
   title?: string;
@@ -14,8 +16,10 @@ interface BannerAndBreadCrumbProps {
 const BannerAndBreadCrumb = ({ title = "Page Title", img }: BannerAndBreadCrumbProps) => {
   const pathname = usePathname();
 
-  // Safe image handling (imported images are NOT strings)
-  const safeImage = img || defaultBanner;
+  // A photo passed in (such as a festival's own) wins, then this page's banner
+  const banner = bannerFor(pathname);
+  const safeImage = img || banner?.photo || defaultBanner;
+  const position = img ? "object-center" : banner?.photoPosition || "object-center";
 
   // Breadcrumb path segments
   const pathnames = pathname.split("/").filter(Boolean);
@@ -34,28 +38,27 @@ const BannerAndBreadCrumb = ({ title = "Page Title", img }: BannerAndBreadCrumbP
         <div className="absolute inset-0 z-0">
           <Image
             src={safeImage}
-            alt={title}
+            alt=""
             fill
-            priority
+            preload
             sizes="100vw"
-            className="object-cover object-center"
+            className={`object-cover ${position}`}
           />
         </div>
 
-        {/* Modern Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/80 via-brand-dark/45 to-brand-dark/80 z-10" />
+        {/* Navy wash, as on PageHero */}
+        <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(20,24,58,0.72)_0%,rgba(20,24,58,0.45)_60%,rgba(20,24,58,0.6)_100%)]" />
 
         {/* Title Centered */}
         <div className="relative z-20 text-center px-4 max-w-4xl">
-          <h1
-            className="
-              text-3xl md:text-5xl lg:text-6xl
-              font-heading font-black uppercase tracking-tight leading-none drop-shadow-xl
-            "
-          >
+          <h1 className={`${pageSerif.className} text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-wide leading-tight drop-shadow-lg`}>
             {title}
           </h1>
-          <div className="mt-4 mx-auto w-16 h-1 rounded-full bg-brand-red shadow" />
+          <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
+            <span className="h-px w-16 bg-[#d4a437]" />
+            <span className="w-2 h-2 rotate-45 bg-[#d4a437]" />
+            <span className="h-px w-16 bg-[#d4a437]" />
+          </span>
         </div>
       </section>
 

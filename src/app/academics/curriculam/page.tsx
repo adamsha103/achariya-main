@@ -35,7 +35,6 @@ import montessoriPoster from "@/assets/images/banners-and-poster/New-Internation
 import primaryImg from "@/assets/images/academics/Academics-front.webp";
 import middleImg from "@/assets/images/students/Middle.webp";
 import seniorImg from "@/assets/images/students/Higher.webp";
-import heroBannerBg from "@/assets/images/bg/New-banner-BG.webp";
 
 // Overlapping Pastel Border Image Frame Component
 const DecorativeImageFrame = ({ src, alt }: { src: any; alt: string }) => {
@@ -260,7 +259,7 @@ export default function CurriculamPage() {
   return (
     <main className="flex-1 bg-white dark:bg-[#0c0c0c] font-sans pb-24">
       {/* Banner */}
-      <BannerAndBreadCrumb title="Academic Curriculum" img={heroBannerBg} />
+      <BannerAndBreadCrumb title="Academic Curriculum" />
 
       <div className="container mx-auto px-6 mt-16 space-y-12 md:space-y-16">
         {/* ── SECTION 1: STAGE/HERO INTRO ── */}

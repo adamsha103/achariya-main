@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import bannerBg from "@/assets/images/bg/New-banner-BG.webp";
 import { Sparkles, Calendar, Heart, Award, Gift, Music, Flame, BookOpen, Smile, Activity, Loader2, Search, X } from "lucide-react";
 
 interface CelebrationFest {
@@ -45,7 +44,7 @@ export default function CelebrationPage() {
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95 min-h-[60vh]">
       {/* Banner */}
-      <BannerAndBreadCrumb title="School Celebrations" img={bannerBg} />
+      <BannerAndBreadCrumb title="School Celebrations" />
 
       {/* ── Section 1: Overview ───────────────────────────────────────── */}
       <section className="pt-5 pb-16 container mx-auto px-6 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">

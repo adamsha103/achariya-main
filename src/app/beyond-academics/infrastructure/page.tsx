@@ -2,7 +2,6 @@ import React from "react";
 import Infrastructure from "@/components/beyond-academics/Infrastructure";
 import InfraGallery from "@/components/beyond-academics/InfraGallery";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import bannerBg from "@/assets/images/bg/Beyond-academy-banner.webp";
 
 export const metadata = {
   title: "School Infrastructure | ACHARIYA World Class Education",
@@ -13,7 +12,7 @@ export default function InfrastructurePage() {
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
       {/* Banner */}
-      <BannerAndBreadCrumb title="School Infrastructure" img={bannerBg} />
+      <BannerAndBreadCrumb title="School Infrastructure" />
 
       {/* Content wrapper */}
       <div className="py-8 bg-white dark:bg-brand-dark space-y-12">

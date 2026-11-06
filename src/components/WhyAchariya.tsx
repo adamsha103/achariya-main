@@ -94,9 +94,9 @@ export default function WhyAchariya() {
 
   return (
     <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
+      <BannerAndBreadCrumb title="Why Achariya" />
 
-
-      {/* 2. THE STORY SECTION (Two-Column Grid) */}
+{/* 2. THE STORY SECTION (Two-Column Grid) */}
       <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Narrative Copy */}

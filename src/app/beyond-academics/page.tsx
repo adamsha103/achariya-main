@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import heroBannerBg from "@/assets/images/bg/Beyond-academy-banner.webp";
 import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, ArrowRight } from "lucide-react";
 
 export const metadata = {
@@ -67,7 +66,7 @@ export default function BeyondAcademicsPage() {
   return (
     <main className="flex-1 flex flex-col bg-brand-light/20 dark:bg-brand-dark/95">
       {/* Banner */}
-      <BannerAndBreadCrumb title="Beyond Academics" img={heroBannerBg} />
+      <BannerAndBreadCrumb title="Beyond Academics" />
 
       {/* Overview Intro */}
       <section className="pt-5 pb-16 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">

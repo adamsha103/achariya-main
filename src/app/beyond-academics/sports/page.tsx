@@ -2,7 +2,6 @@ import React from "react";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import bannerBg from "@/assets/images/sports/Sports.webp";
 import { Trophy, Star, ShieldCheck, Dumbbell, Compass, Award } from "lucide-react";
 import SportsGallery from "@/components/beyond-academics/SportsGallery";
 
@@ -42,7 +41,7 @@ export default function SportsPage() {
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
       {/* Banner */}
-      <BannerAndBreadCrumb title="Sports & Athletics" img={bannerBg} />
+      <BannerAndBreadCrumb title="Sports & Athletics" />
 
       {/* ── Section 1: Overview ───────────────────────────────────────── */}
       <section className="pt-5 pb-16 container mx-auto px-6 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">

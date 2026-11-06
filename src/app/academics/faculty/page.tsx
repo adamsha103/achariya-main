@@ -4,6 +4,7 @@ import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 import AcademicsSidebar from "@/components/academics/AcademicsSidebar";
 import PhotoSlider from "@/components/academics/PhotoSlider";
 import PageHero, { pageSerif } from "@/components/about/PageHero";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 
 export const metadata = {
   title: "Faculty | ACHARIYA World Class Education",
@@ -41,6 +42,7 @@ export default function FacultyPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <PageHero
+        {...PAGE_BANNERS["/academics/faculty"]}
         label="Mentors • Values • Transformation"
         title="Faculty"
         subtitle="More than educators: lifelong mentors and torchbearers of transformation."

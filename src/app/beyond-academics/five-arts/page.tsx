@@ -1,7 +1,6 @@
 import React from "react";
 import FiveArtsDetail from "@/components/beyond-academics/FiveArtsDetail";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import bannerBg from "@/assets/images/art-elements/five-art-elements.webp";
 
 export const metadata = {
   title: "5 Arts Curriculum | ACHARIYA World Class Education",
@@ -12,7 +11,7 @@ export default function FiveArtsPage() {
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
       {/* Banner */}
-      <BannerAndBreadCrumb title="5 Arts Curriculum" img={bannerBg} />
+      <BannerAndBreadCrumb title="5 Arts Curriculum" />
 
       {/* Content wrapper */}
       <div className="py-8 bg-white dark:bg-brand-dark">

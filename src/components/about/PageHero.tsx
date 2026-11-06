@@ -16,11 +16,11 @@ function GoldLine() {
 }
 
 // Campus photo under a navy wash, with a serif title and a breadcrumb.
-export default function PageHero({ label, title, subtitle, crumb, photo = heroPhoto, photoPosition = "object-[50%_65%]", parent = { label: "About Achariya", href: "/about" } }: { label: string; title: string; subtitle?: string; crumb: string; parent?: { label: string; href: string }; photo?: StaticImageData; photoPosition?: string }) {
+export default function PageHero({ label, title, subtitle, crumb, photo = heroPhoto, photoPosition = "object-[50%_65%]", parent = { label: "About Achariya", href: "/about" } }: { label: string; title: string; subtitle?: string; crumb: string; parent?: { label: string; href: string }; photo?: StaticImageData | string; photoPosition?: string }) {
   return (
     <>
-      <section className="relative h-[280px] sm:h-[340px] flex items-center justify-center overflow-hidden text-white">
-        <Image src={photo} alt="" fill priority sizes="100vw" className={`object-cover ${photoPosition}`} />
+      <section className="relative h-[280px] sm:h-[340px] flex items-center justify-center overflow-hidden text-white bg-[#0b0b10]">
+        <Image src={photo} alt="" fill preload sizes="100vw" className={`object-cover ${photoPosition}`} />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,24,58,0.72)_0%,rgba(20,24,58,0.45)_60%,rgba(20,24,58,0.6)_100%)]" />
         <div className="relative px-4 text-center">
           <div className="flex items-center justify-center gap-3">

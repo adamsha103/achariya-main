@@ -21,7 +21,6 @@ import {
 } from "lucide-react";
 
 // Import images
-import heroBannerBg from "@/assets/images/bg/New-banner-BG.webp";
 
 export const metadata = {
   title: "ACHARIYA Academics | Building Confident & Skilled Learners",
@@ -43,7 +42,7 @@ export default function AcademicsPage() {
   return (
     <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
       {/* 1. HERO BANNER */}
-      <BannerAndBreadCrumb title="Academics" img={heroBannerBg} />
+      <BannerAndBreadCrumb title="Academics" />
 
       {/* 2. SECTION ANCHOR NAVIBAR (Sticky Sub-nav) */}
       <div className="w-full bg-white dark:bg-brand-dark/90 border-b border-brand-dark/8 dark:border-brand-dark/5 sticky top-[72px] z-30 shadow-sm backdrop-blur-md bg-white/95 dark:bg-brand-dark/90/95">

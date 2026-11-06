@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import PageHero, { pageSerif } from "@/components/about/PageHero";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 import { SideSparks } from "@/components/about/SideAnimation";
 import ctaPhoto from "@/assets/images/campus/ASM-VL1.webp";
 
@@ -162,6 +163,7 @@ export default function VisionMissionPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <PageHero
+        {...PAGE_BANNERS["/visionmission"]}
         label="Purpose • Promise • Possibility"
         title="Vision & Mission"
         subtitle="Why Achariya exists, and who we help every child become."

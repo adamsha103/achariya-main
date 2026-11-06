@@ -17,6 +17,7 @@ import LeadershipStats from "./LeadershipStats";
 import { LeadershipPhilosophy } from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
 import PageHero from "./PageHero";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 import SideAnimation, { SideSparks } from "./SideAnimation";
 
 const MAROON = "text-[#98141a]";
@@ -50,7 +51,7 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
 export function FounderHero() {
-  return <PageHero label="Leadership • Vision • Legacy" title="Founder & Chief Mentor" crumb="Founder & Chief Mentor" />;
+  return <PageHero {...PAGE_BANNERS["/founder"]} label="Leadership • Vision • Legacy" title="Founder & Chief Mentor" crumb="Founder & Chief Mentor" />;
 }
 
 // Full profile of the Founder, from the "Founder & Chief Mentor" content document.

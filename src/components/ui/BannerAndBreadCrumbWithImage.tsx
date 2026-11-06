@@ -5,21 +5,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import textureBg from "@/assets/images/bg/texture-bg.webp";
+import { bannerFor } from "@/data/pageBanners";
 
 interface BannerAndBreadCrumbWithImageProps {
   logoSrc: any;
   bgSrc?: any;
   logoAlt?: string;
-  bannerAlt?: string;
 }
 
 const BannerAndBreadCrumbWithImage = ({
   logoSrc,
-  bgSrc = textureBg,
+  bgSrc,
   logoAlt = "Logo",
-  bannerAlt = "Banner Image",
 }: BannerAndBreadCrumbWithImageProps) => {
   const pathname = usePathname();
+  const banner = bannerFor(pathname);
   const pathnames = pathname.split("/").filter(Boolean);
 
   return (
@@ -35,22 +35,25 @@ const BannerAndBreadCrumbWithImage = ({
         {/* Background Image using Next.js Image component */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={bgSrc}
-            alt={bannerAlt}
+            src={bgSrc || banner?.photo || textureBg}
+            alt=""
             fill
-            priority
+            preload
             sizes="100vw"
-            className="object-cover object-center"
+            className={`object-cover ${bgSrc ? "object-center" : banner?.photoPosition || "object-center"}`}
           />
         </div>
 
-        {/* Center Image Logo */}
-        <div className="relative z-20 text-center px-4 flex flex-col items-center justify-center">
+        {/* Navy wash, as on PageHero */}
+        <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(20,24,58,0.72)_0%,rgba(20,24,58,0.45)_60%,rgba(20,24,58,0.6)_100%)]" />
+
+        {/* Logo on a white plaque, so it reads on any photo */}
+        <div className="relative z-20 rounded-2xl bg-white/95 ring-2 ring-[#e3b64a] px-6 py-4 flex flex-col items-center justify-center shadow-[0_22px_40px_-20px_rgba(0,0,0,0.8)]">
           <Image
             src={logoSrc}
             alt={logoAlt}
-            priority
-            className="object-contain max-h-[245px] md:max-h-[290px] w-auto drop-shadow-xl"
+            preload
+            className="object-contain max-h-[150px] md:max-h-[220px] w-auto"
           />
         </div>
       </section>

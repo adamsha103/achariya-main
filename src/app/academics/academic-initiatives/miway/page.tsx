@@ -28,7 +28,6 @@ const Page = () => {
       {/* Reusable Banner & Breadcrumb Component */}
       <BannerAndBreadCrumbWithImage
         logoSrc={miwayLogo}
-        bgSrc={technologyBanner}
         logoAlt="MIWAY Logo"
       />
 
