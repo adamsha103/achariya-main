@@ -1,24 +1,40 @@
-import React from "react";
-import Infrastructure from "@/components/beyond-academics/Infrastructure";
-import InfraGallery from "@/components/beyond-academics/InfraGallery";
+import { pageSerif } from "@/components/about/PageHero";
+import {
+  Auditorium, Campuses, CentreOfExcellence, HealthAndSafety, InfrastructureCTA, InfrastructureIntro, Labs, Residential, SchoolTransport, SportsInfrastructure, ThinkRooms,
+} from "@/components/beyond-academics/Infrastructure";
+import JsonLd from "@/components/seo/JsonLd";
+import QuickAnswers from "@/components/seo/QuickAnswers";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import BrandBand from "@/components/ui/BrandBand";
+import { INFRASTRUCTURE_FAQS } from "@/data/pageFaqs";
+import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "School Infrastructure | ACHARIYA World Class Education",
-  description: "Explore the modern design, vibrant architecture, science labs, computer rooms, and multi-purpose spaces that support learning at ACHARIYA campuses.",
-};
+const PATH = "/campus-life/infrastructure";
+
+export const metadata = pageMeta({
+  title: "Infrastructure & Facilities | Achariya Campuses",
+  description: "See Achariya's campuses, Think Rooms, Enriching and ICT Labs, auditorium, sports courts, Health Centre, cafeteria, security, buses and residential facilities.",
+  path: PATH,
+});
 
 export default function InfrastructurePage() {
   return (
-    <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
-      {/* Banner */}
-      <BannerAndBreadCrumb title="School Infrastructure" />
-
-      {/* Content wrapper */}
-      <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
-        <Infrastructure />
-        <InfraGallery />
-      </div>
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "Infrastructure & Facilities", path: PATH }])} />
+      <BannerAndBreadCrumb title="Infrastructure & Facilities" />
+      <BrandBand />
+      <InfrastructureIntro />
+      <Campuses />
+      <ThinkRooms />
+      <Labs />
+      <Auditorium />
+      <CentreOfExcellence />
+      <SportsInfrastructure />
+      <HealthAndSafety />
+      <SchoolTransport />
+      <Residential />
+      <QuickAnswers faqs={INFRASTRUCTURE_FAQS} title="Facilities: Quick Answers" />
+      <InfrastructureCTA />
     </main>
   );
 }

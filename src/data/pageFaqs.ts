@@ -94,6 +94,25 @@ export const WOW_FAQS: Faq[] = [
   },
 ];
 
+export const INFRASTRUCTURE_FAQS: Faq[] = [
+  {
+    question: "What facilities do Achariya campuses have?",
+    answer: "Achariya's facilities include Think Rooms, Enriching and ICT Labs, an auditorium, a Centre of Excellence, sports courts and fields, a Health Centre, a school cafeteria, security guards and CCTV, school buses and residential facilities.",
+  },
+  {
+    question: "Which sports facilities are available?",
+    answer: "Sports infrastructure includes hockey, football, tennis, kabaddi, kho-kho, basketball, volleyball and badminton courts and fields.",
+  },
+  {
+    question: "How does Achariya keep students safe on the school bus?",
+    answer: "Buses have a GPS system, a speed governor set at 40 km/hr, a First-Aid Kit, a fire extinguisher and two emergency exits, with trained drivers and bus attendants.",
+  },
+  {
+    question: "Is medical care available on campus?",
+    answer: "Yes. Achariya has a dedicated Health Centre run by healthcare professionals, with equipment including oxygen concentrators, an ECG, a multi-parameter monitor and automated external defibrillators.",
+  },
+];
+
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is Achariya World Class Education?",

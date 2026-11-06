@@ -105,7 +105,21 @@ export const navConfig: NavItem[] = [
     href: "/campus-life",
     children: [
       { label: "A Day in Achariya Life", href: "/campus-life/a-day-in-achariya-life" },
-      { label: "Infrastructure", href: "/campus-life/infrastructure" },
+      {
+        label: "Infrastructure & Facilities",
+        href: "/campus-life/infrastructure",
+        children: [
+          { label: "Our Campuses", href: "/campus-life/infrastructure#campuses" },
+          { label: "Think Rooms", href: "/campus-life/infrastructure#think-rooms" },
+          { label: "Enriching & ICT Labs", href: "/campus-life/infrastructure#labs" },
+          { label: "Auditorium", href: "/campus-life/infrastructure#auditorium" },
+          { label: "Centre of Excellence", href: "/campus-life/infrastructure#centre-of-excellence" },
+          { label: "Sports Infrastructure", href: "/campus-life/infrastructure#sports-infrastructure" },
+          { label: "Health, Food & Safety", href: "/campus-life/infrastructure#health-safety" },
+          { label: "School Transport", href: "/campus-life/infrastructure#school-transport" },
+          { label: "Residential Facilities", href: "/campus-life/infrastructure#residential" },
+        ],
+      },
       { label: "Sports", href: "/campus-life/sports" },
       {
         label: "5 Arts",
