@@ -176,11 +176,8 @@ function DesktopNavItem({ item }: { item: NavItem }) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      <button
-        className={`${labelCls} group`}
-        aria-haspopup="true"
-        aria-expanded={open}
-      >
+      {/* The main link opens its own page; hovering shows its sub pages */}
+      <Link href={item.href ?? "/"} className={`${labelCls} group`} aria-haspopup="true" aria-expanded={open}>
         <span>{item.label}</span>
         <ChevronDown
           size={14}
@@ -189,7 +186,7 @@ function DesktopNavItem({ item }: { item: NavItem }) {
           }`}
         />
         {underline}
-      </button>
+      </Link>
 
       {/* L1 Dropdown */}
       <div
@@ -242,30 +239,46 @@ function MobileAccordionItem({
 
   return (
     <div>
-      <button
-        onClick={() => setOpen((p) => !p)}
-        style={{ paddingLeft: `${indent + 4}px` }}
-        className={`
-          w-full flex justify-between items-center ${depth === 0 ? "py-3.5" : "py-2"} text-left transition-colors duration-200 focus:outline-none cursor-pointer
-          ${
-            depth === 0
-              ? "font-sans font-semibold text-[15px] text-white hover:text-brand-gold"
-              : "text-sm font-medium text-white/80 hover:text-brand-gold"
-          }
-        `}
-      >
-        <span>{item.label}</span>
-        <ChevronRight
-          size={depth === 0 ? 16 : 14}
-          className={`flex-shrink-0 transition-transform duration-250 mr-1 ${
-            open ? "rotate-90 text-brand-gold" : "text-white/50"
-          }`}
-        />
-      </button>
+      {/* Tapping the name opens the page; the arrow opens the sub pages */}
+      <div className={`flex items-center justify-between ${
+        depth === 0 ? "font-sans font-semibold text-[15px] text-white" : "text-sm font-medium text-white/80"
+      }`}>
+        {item.href ? (
+          <Link
+            href={item.href}
+            onClick={onClose}
+            style={{ paddingLeft: `${indent + 4}px` }}
+            className={`flex-1 ${depth === 0 ? "py-3.5" : "py-2"} hover:text-brand-gold transition-colors duration-200`}
+          >
+            {item.label}
+          </Link>
+        ) : (
+          <button
+            onClick={() => setOpen((p) => !p)}
+            style={{ paddingLeft: `${indent + 4}px` }}
+            className={`flex-1 text-left ${depth === 0 ? "py-3.5" : "py-2"} hover:text-brand-gold transition-colors duration-200 cursor-pointer`}
+          >
+            {item.label}
+          </button>
+        )}
+        <button
+          onClick={() => setOpen((p) => !p)}
+          aria-label={`${open ? "Close" : "Open"} ${item.label} sub pages`}
+          aria-expanded={open}
+          className="w-11 h-11 shrink-0 flex items-center justify-center cursor-pointer"
+        >
+          <ChevronRight
+            size={depth === 0 ? 18 : 16}
+            className={`transition-transform duration-250 ${
+              open ? "rotate-90 text-brand-gold" : "text-white/70"
+            }`}
+          />
+        </button>
+      </div>
 
       <div
         className={`overflow-hidden transition-all duration-300 ${
-          open ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[1500px] opacity-100" : "max-h-0 opacity-0"
         }`}
         style={{
           borderLeft:
