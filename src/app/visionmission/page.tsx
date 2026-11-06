@@ -144,19 +144,22 @@ function GoldRibbon({ flip }: { flip?: boolean }) {
       {/* Fine fanned lines */}
       {Array.from({ length: 34 }, (_, i) => {
         const t = i / 33;
+        const d = `M0 ${6 + t * 190}C${90 + t * 40} ${30 + t * 150} ${190 - t * 30} ${130 + t * 70} 300 276`;
         return (
-          <path
-            key={i}
-            d={`M0 ${6 + t * 190}C${90 + t * 40} ${30 + t * 150} ${190 - t * 30} ${130 + t * 70} 300 276`}
-            stroke={`url(#${id})`}
-            strokeOpacity={0.25 + 0.45 * Math.sin(t * Math.PI)}
-            strokeWidth="0.7"
-            vectorEffect="non-scaling-stroke"
-          />
+          // Each line swings a little behind the one before it, so the fan moves like a wave
+          <g key={i} className="vm-ribbon-line" style={{ animationDelay: `${i * -0.2}s` }}>
+            <path
+              d={d}
+              stroke={`url(#${id})`}
+              strokeOpacity={0.25 + 0.45 * Math.sin(t * Math.PI)}
+              strokeWidth="0.7"
+              vectorEffect="non-scaling-stroke"
+            />
+          </g>
         );
       })}
-      {/* Bright core of the ribbon */}
-      <path d="M0 100C84 106 170 164 300 276C176 184 88 128 0 114Z" fill={`url(#${id})`} />
+      {/* Bright core of the ribbon, swinging from where it meets the cards */}
+      <path className="vm-ribbon-core" d="M-70 94L0 100C84 106 170 164 300 276C176 184 88 128 0 114L-70 108Z" fill={`url(#${id})`} />
     </svg>
   );
 }

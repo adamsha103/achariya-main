@@ -781,14 +781,31 @@ h6 {
 
 /* Vision & Mission: gold ribbons drift gently */
 .vm-ribbon {
-  animation: vmRibbon 7s ease-in-out infinite;
+  animation: vmRibbon 6s ease-in-out infinite;
 }
 @keyframes vmRibbon {
-  0%, 100% { translate: 0 0; opacity: 0.85; }
-  50% { translate: 0 8px; opacity: 1; }
+  0%, 100% { translate: 0 -8px; opacity: 0.85; }
+  50% { translate: 0 10px; opacity: 1; }
+}
+.vm-ribbon-line {
+  animation: vmRibbonLine 5s ease-in-out infinite;
+}
+@keyframes vmRibbonLine {
+  0%, 100% { transform: translateY(-12px); }
+  50% { transform: translateY(12px); }
+}
+/* Pivots on the end that meets the cards, so the outer end swings */
+.vm-ribbon-core {
+  transform-box: view-box;
+  transform-origin: 300px 276px;
+  animation: vmRibbonCore 6s ease-in-out infinite;
+}
+@keyframes vmRibbonCore {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vm-ribbon { animation: none; }
+  .vm-ribbon, .vm-ribbon-line, .vm-ribbon-core { animation: none; }
 }
 
 /* Mouse pointer glow: gentle bulb-like breathing */
