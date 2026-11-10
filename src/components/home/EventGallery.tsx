@@ -18,7 +18,6 @@ import g9 from "@/assets/images/sports/sports-10.webp";
 import g10 from "@/assets/images/sports/sports-11.webp";
 import g11 from "@/assets/images/sports/sports-12.webp";
 import g12 from "@/assets/images/sports/sports-13.webp";
-import g13 from "@/assets/images/sports/Sports.webp";
 import g14 from "@/assets/images/sports/art-2.webp";
 import g15 from "@/assets/images/sports/art-3.webp";
 import g16 from "@/assets/images/sports/art-4.webp";
@@ -39,18 +38,17 @@ const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [
   { img: g10, title: "Boxing Practice", tag: "Martial Arts" },
   { img: g11, title: "Archery", tag: "Sports" },
   { img: g12, title: "Table Tennis", tag: "Sports" },
-  { img: g13, title: "Hockey on the Field", tag: "Sports" },
   { img: g14, title: "Malkhamb", tag: "5 Arts" },
   { img: g15, title: "Yoga Session", tag: "5 Arts" },
   { img: g16, title: "Silambam", tag: "5 Arts" },
   { img: g17, title: "Inter-School Basketball", tag: "Sports" },
 ];
 
-// Photo indexes for each scrolling row (6 per row).
+// Every photo appears once: two long rows (wider than any screen), so the
+// looping copy never shows the same photo twice on screen.
 const ROWS = [
-  [0, 1, 2, 3, 4, 5],
-  [6, 7, 8, 9, 10, 11],
-  [12, 13, 14, 15, 16, 17],
+  [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  [9, 10, 11, 12, 13, 14, 15, 16],
 ];
 
 export default function EventGallery() {

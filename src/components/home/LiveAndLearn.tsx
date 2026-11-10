@@ -7,7 +7,7 @@ import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 // the last stage to the colleges page ("The College").
 const STAGES = [
   {
-    img: "/images/live-learn/pre-primary.webp",
+    img: "/images/live-learn/pre-primary-2.webp",
     stepIcon: Sprout,
     titleIcon: Baby,
     stage: "Pre-Primary",
@@ -17,7 +17,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/primary.webp",
+    img: "/images/live-learn/primary-2.webp",
     stepIcon: BookOpen,
     titleIcon: BookOpen,
     stage: "Primary",
@@ -27,7 +27,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/middle.webp",
+    img: "/images/live-learn/middle-2.webp",
     stepIcon: Atom,
     titleIcon: Atom,
     stage: "Middle School",
@@ -37,7 +37,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/secondary.webp",
+    img: "/images/live-learn/secondary-2.webp",
     stepIcon: GraduationCap,
     titleIcon: GraduationCap,
     stage: "Secondary & Higher Secondary",
@@ -47,7 +47,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/higher.webp",
+    img: "/images/live-learn/higher-college.webp",
     stepIcon: Building2,
     titleIcon: Building2,
     stage: "Higher Education",
@@ -140,21 +140,22 @@ export default function LiveAndLearn() {
         </div>
 
         {/* Stage cards */}
-        <ol className="mt-6 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <ol className="mt-6 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 max-sm:max-w-md max-sm:mx-auto">
           {STAGES.map((s, i) => (
-            <li key={s.stage} className={i === STAGES.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}>
+            <li key={s.stage} className={i === STAGES.length - 1 ? "sm:col-span-2 sm:justify-self-center sm:w-[calc(50%-10px)] lg:col-span-1 lg:w-auto lg:justify-self-stretch" : ""}>
               <Link
                 href={s.href}
                 className={`ll-card group flex h-full rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
                 <span className={`flex w-full flex-col overflow-hidden rounded-[calc(1rem-1.5px)] ${IVORY}`}>
-                  <span className="ll-photo relative block aspect-[194/124] overflow-hidden">
+                  {/* Same photo frame on every card and screen size */}
+                  <span className="ll-photo relative block aspect-[4/3] overflow-hidden bg-[#14183a]">
                     <Image
                       src={s.img}
                       alt={s.stage}
                       fill
                       sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
+                      className="object-cover object-[50%_25%]"
                     />
                     <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#14183a]/35 to-transparent" aria-hidden="true" />
                     <span className="ll-tint absolute inset-0 bg-gradient-to-t from-[#14183a]/45 via-transparent to-transparent" aria-hidden="true" />

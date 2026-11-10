@@ -28,10 +28,10 @@ const MAROON_BAND = "from-[#98141a]/95 to-[#6d0d12]/95";
 const NAVY_BAND = "from-[#27306f]/95 to-[#14183a]/95";
 
 const BEYOND = [
-  { img: "/images/beyond/sports.webp", icon: Footprints, label: "Sports", href: "/campus-life/sports", band: MAROON_BAND },
-  { img: "/images/beyond/arts.webp", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
-  { img: "/images/beyond/clubs.webp", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: NAVY_BAND },
-  { img: "/images/beyond/events.webp", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
+  { img: "/images/beyond/sports-2.webp", pos: "object-[50%_40%]", icon: Footprints, label: "Sports", href: "/campus-life/sports", band: MAROON_BAND },
+  { img: "/images/beyond/arts-2.webp", pos: "object-[62%_40%]", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
+  { img: "/images/beyond/clubs-2.webp", pos: "object-[48%_40%]", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: NAVY_BAND },
+  { img: "/images/beyond/events.webp", pos: "object-top", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
 ];
 
 const GOLD_ARROW = "shrink-0 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:translate-x-1";
@@ -118,7 +118,7 @@ export default function HolisticAndBeyond() {
                       alt={b.label}
                       fill
                       sizes="(min-width: 1280px) 22vw, 50vw"
-                      className="object-cover object-top"
+                      className={`object-cover ${b.pos}`}
                     />
                     <span
                       className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"

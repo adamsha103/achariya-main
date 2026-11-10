@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Smartphone, Mail, MapPin, MessageCircle, ChevronRight } from "lucide-react";
+import { Phone, Smartphone, Mail, MapPin, ChevronRight } from "lucide-react";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
 
 const LINK_COLUMNS = [
@@ -189,11 +189,6 @@ export default function Footer() {
                     <span className="block text-xs text-white/55">Corporate Headquarters</span>
                     <span className="block font-semibold leading-snug">Achariyapuram, Villianur, Puducherry – 605 110, India</span>
                   </span>
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.me/916232396232" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-600 ring-2 ring-emerald-300/50 text-white font-bold text-xs px-5 py-2.5 shadow-lg shadow-emerald-900/30 transition-colors">
-                  <MessageCircle size={15} /> Chat on WhatsApp <ChevronRight size={14} />
                 </a>
               </li>
             </ul>

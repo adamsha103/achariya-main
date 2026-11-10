@@ -60,10 +60,10 @@ export function RankingsAndRecords() {
           </div>
         </div>
       </section>
-      <section className={`py-12 sm:py-16 ${MAROON}`}>
+      <section className={`py-12 sm:py-16 bg-[#f9f1e1]`}>
         <div className="site-container">
-          <SectionHeading label="Moments of Pride" dark>
-            Awards <span className="text-[#f2cf63]">&amp; Blindfolded Records</span>
+          <SectionHeading label="Moments of Pride">
+            Awards <span className="text-[#98141a]">&amp; Blindfolded Records</span>
           </SectionHeading>
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             <Photo src={img("award-stage")} alt="An Achariya student receiving a world record certificate on stage" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />

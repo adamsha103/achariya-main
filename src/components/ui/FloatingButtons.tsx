@@ -71,8 +71,8 @@ export default function FloatingButtons() {
           href={whatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Contact MIWAY on WhatsApp"
-          className="flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white shadow-lg hover:shadow-green-500/30 transition-all duration-300 border-2 border-white/20 hover:scale-110 active:scale-95 cursor-pointer relative"
+          aria-label="Chat with Achariya on WhatsApp"
+          className="wa-glow flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] to-[#25D366] text-white shadow-lg hover:shadow-green-500/30 transition-all duration-300 border-2 border-white/20 hover:scale-110 active:scale-95 cursor-pointer relative"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 20 }}

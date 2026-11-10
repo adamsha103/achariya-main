@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Scale, School, Presentation, GraduationCap, Users } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
-import campusPhoto from "@/assets/images/campus/ASM-VL1.webp";
+import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
 
 // Edit the figures here. `end` is the number that counts up; prefix/suffix wrap it.
 // TODO: confirm the student–teacher ratio and alumni count with Achariya before launch.
@@ -17,6 +17,10 @@ const NUMBERS = [
 ];
 
 const DURATION = 1800;
+
+// The photo fades softly into the white page at its top edge
+const EDGE_MASK_IMAGE = "linear-gradient(180deg, transparent 0%, #000 14%)";
+const EDGE_MASK = { maskImage: EDGE_MASK_IMAGE, WebkitMaskImage: EDGE_MASK_IMAGE };
 
 export function CountUp({ end, start }: { end: number; start: boolean }) {
   const [value, setValue] = useState(0);
@@ -79,15 +83,15 @@ export default function AchariyaInNumbers() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden pt-5 sm:pt-6 pb-20 sm:pb-28 bg-white">
-      {/* Campus photo behind the heading and the top of the cards, fading to white at both ends */}
-      <div className="absolute inset-x-0 top-0 h-[340px] sm:h-[420px] lg:h-[72%]" aria-hidden="true">
-        <Image src={campusPhoto} alt="" fill sizes="100vw" className="object-cover object-[50%_42%]" />
-        <span className="absolute inset-0 bg-[radial-gradient(ellipse_100%_62%_at_50%_26%,rgba(255,255,255,0.94)_0%,rgba(255,255,255,0.86)_60%,rgba(255,255,255,0)_100%),linear-gradient(180deg,rgba(255,255,255,0)_72%,#ffffff_100%)] lg:bg-[radial-gradient(ellipse_62%_46%_at_50%_16%,rgba(255,255,255,0.86)_0%,rgba(255,255,255,0.72)_55%,rgba(255,255,255,0)_100%),linear-gradient(180deg,rgba(255,255,255,0)_72%,#ffffff_100%)]" />
+    <section className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-white">
+      {/* Campus photo below the heading, fading softly into the white page at the top and bottom */}
+      <div className="absolute inset-x-0 top-[150px] sm:top-[170px] lg:top-[170px] h-[280px] sm:h-[400px] lg:h-[480px]" style={EDGE_MASK} aria-hidden="true">
+        <Image src={campusPhoto} alt="" fill sizes="100vw" className="object-cover object-[50%_30%] lg:object-[50%_50%]" />
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_80%,#ffffff_100%)]" />
       </div>
 
       {/* Gold ribbons sweeping behind the cards */}
-      <svg className="hidden xl:block pointer-events-none absolute inset-x-0 bottom-[10%] w-full h-[42%]" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="hidden xl:block pointer-events-none absolute inset-x-0 bottom-[8%] w-full h-[38%]" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="numbers-ribbon" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="#f4c430" stopOpacity="0.95" />
@@ -120,7 +124,7 @@ export default function AchariyaInNumbers() {
         </div>
 
         {/* Stat cards: the icon tile sits on the top edge of each card */}
-        <div ref={ref} data-no-reveal className="mt-14 lg:mt-72 grid grid-cols-2 md:grid-cols-6 xl:grid-cols-5 gap-x-3 sm:gap-x-5 gap-y-12">
+        <div ref={ref} data-no-reveal className="mt-[190px] sm:mt-[290px] lg:mt-[300px] grid grid-cols-2 md:grid-cols-6 xl:grid-cols-5 gap-x-3 sm:gap-x-5 gap-y-12">
           {NUMBERS.map((n, i) => (
             <div
               key={n.label}
