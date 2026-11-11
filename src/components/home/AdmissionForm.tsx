@@ -36,12 +36,12 @@ export default function AdmissionForm({
     ? "block text-xs font-bold text-[#14183a] mb-1"
     : "block text-xs font-bold text-brand-dark/60 dark:text-brand-light/60 uppercase tracking-wider mb-1";
   const fieldCls = compact
-    ? "w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-[#14183a] focus:outline-none focus:ring-2 focus:ring-brand-red/40 focus:border-brand-red transition-all"
-    : "w-full px-4 py-2.5 bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all";
+    ? "w-full pl-[30px] min-[360px]:pl-9 sm:pl-10 pr-1 min-[360px]:pr-3 sm:pr-4 py-2 text-[11.5px] min-[360px]:text-[13px] sm:text-sm bg-white border border-slate-200 rounded-xl text-[#14183a] focus:outline-none focus:ring-2 focus:ring-brand-red/40 focus:border-brand-red transition-all"
+    : "w-full px-3 sm:px-4 py-2.5 text-[11.5px] min-[360px]:text-[13px] sm:text-sm bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all";
   const fieldIcon = (name: string) => {
     if (!compact) return null;
     const Icon = FIELD_ICONS[name];
-    return <Icon size={16} className={`absolute left-3.5 ${name === "message" ? "top-3" : "top-1/2 -translate-y-1/2"} text-brand-red pointer-events-none`} />;
+    return <Icon size={16} className={`absolute left-2 min-[360px]:left-3 sm:left-3.5 ${name === "message" ? "top-3" : "top-1/2 -translate-y-1/2"} text-brand-red pointer-events-none`} />;
   };
 
   // Get unique districts from allSchoolsData for the dropdown
@@ -197,7 +197,7 @@ export default function AdmissionForm({
             <h3 className="font-heading font-black text-xl leading-tight text-[#14183a]">
               Admission <span className="text-brand-red">Enquiry</span>
             </h3>
-            <p className="text-xs text-slate-600 font-medium">Fill out this form to request admission details.</p>
+            <p className="text-xs text-slate-600 font-medium">Share your details below &ndash; your child&apos;s ACHARIYA journey begins here.</p>
           </div>
         </div>
       ) : (
@@ -206,7 +206,7 @@ export default function AdmissionForm({
             Admission Enquiry
           </h3>
           <p className="text-xs text-brand-dark/50 dark:text-brand-light/60 font-medium mb-6">
-            Fill out this form to request admission details.
+            Share your details below &ndash; your child&apos;s ACHARIYA journey begins here.
           </p>
         </>
       )}
@@ -219,7 +219,7 @@ export default function AdmissionForm({
 
       <form onSubmit={handleSubmit} className={`font-sans text-sm ${compact ? "space-y-2.5" : "space-y-4"}`}>
         {/* Names: side by side in compact mode */}
-        <div className={compact ? "grid grid-cols-1 md:grid-cols-2 gap-3" : "space-y-4"}>
+        <div className={compact ? "grid grid-cols-1 gap-2.5" : "space-y-4"}>
         {/* Student Name */}
         <div>
           <label className={labelCls}>
@@ -252,7 +252,7 @@ export default function AdmissionForm({
             value={formData.parentName}
             onChange={handleChange}
             required
-            placeholder="Enter parent's full name"
+            placeholder="Enter parent's / guardian's full name"
             className={`${fieldCls} font-medium`}
           />
           </div>
@@ -274,7 +274,7 @@ export default function AdmissionForm({
               value={formData.phone}
               onChange={handleChange}
               required
-              placeholder="e.g. 9876543210"
+              placeholder="Enter your phone number"
               className={`${fieldCls} font-medium`}
             />
             </div>
@@ -292,7 +292,7 @@ export default function AdmissionForm({
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="parent@example.com"
+              placeholder="Enter your email address"
               className={`${fieldCls} font-medium`}
             />
             </div>
@@ -312,7 +312,7 @@ export default function AdmissionForm({
                 value={formData.region}
                 onChange={handleChange}
                 required
-                className={`${fieldCls} appearance-none font-semibold cursor-pointer`}
+                className={`${fieldCls} appearance-none font-medium sm:font-semibold cursor-pointer`}
               >
                 <option value="">Select Region</option>
                 {uniqueDistricts.map((d) => (
@@ -342,7 +342,7 @@ export default function AdmissionForm({
                 onChange={handleChange}
                 required
                 disabled={!formData.region}
-                className={`${fieldCls} appearance-none font-semibold cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed`}
+                className={`${fieldCls} appearance-none font-medium sm:font-semibold cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed`}
               >
                 <option value="">Select Campus</option>
                 {filteredCampuses.map((s) => (
@@ -372,7 +372,7 @@ export default function AdmissionForm({
               value={formData.grade}
               onChange={handleChange}
               required
-              className={`${fieldCls} appearance-none font-semibold cursor-pointer`}
+              className={`${fieldCls} appearance-none font-medium sm:font-semibold cursor-pointer`}
             >
               <option value="">Select Grade</option>
               <option value="Pre-Montessori">Pre-Montessori / Play Group</option>
@@ -403,7 +403,7 @@ export default function AdmissionForm({
             value={formData.message}
             onChange={handleChange}
             rows={compact ? 2 : 3}
-            placeholder="Tell us about your child's interests or ask any specific questions"
+            placeholder="Tell us about your child's interests, or ask us anything"
             className={`${fieldCls} font-medium`}
           />
           </div>

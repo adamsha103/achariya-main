@@ -29,7 +29,7 @@ const STEPS: Step[] = [
     text: "The day begins on a GPS-enabled school bus, with a trained driver and a caring attendant on board. Each route has fixed timings and real-time tracking, so the ride to school is calm, secure and parent-friendly.",
     icon: Bus,
     photo: journeyPhoto,
-    alt: "Yellow Achariya school buses lined up on a tree-lined campus road",
+    alt: "Yellow ACHARIYA school buses lined up on a tree-lined campus road",
     link: { label: "About our transport", href: "/campus-life/transport" },
   },
   {
@@ -38,7 +38,7 @@ const STEPS: Step[] = [
     text: "Daily rituals like Golden Smile Meditation and WOW Practices set a reflective tone that builds focus and emotional well-being. Rhythmic chants and gratitude practices help children feel settled and ready to learn.",
     icon: Sunrise,
     photo: meditationPhoto,
-    alt: "Golden Smile Meditation at Achariya",
+    alt: "Golden Smile Meditation at ACHARIYA",
     link: { label: "Our methodology", href: "/academics/methods-and-learning-styles" },
   },
   {
@@ -47,7 +47,7 @@ const STEPS: Step[] = [
     text: "Lessons follow the Dasavadani curriculum, which is based on multiple intelligences. Teaching mixes visual, auditory, kinesthetic and experiential learning, so every child has a way in. Circle time gives students room to share and be heard.",
     icon: GraduationCap,
     photo: classroomPhoto,
-    alt: "A teacher writing on a smart board in an Achariya classroom",
+    alt: "A teacher writing on a smart board in an ACHARIYA classroom",
     link: { label: "Our curriculum", href: "/academics/curriculum" },
   },
   {
@@ -62,7 +62,7 @@ const STEPS: Step[] = [
   {
     time: "Active Hours",
     title: "Sports and the 5 Arts",
-    text: "Meditation, Malkhamb, Yoga, Silambam and Chess are part of daily schooling, practised from pre-primary to Grade 12. Together with sports coaching, they build a strong body, a sharp mind and a steady spirit.",
+    text: "Meditation, Mallakhamb, Yoga, Silambam and Chess are part of daily schooling, practised from pre-primary to Grade 12. Together with sports coaching, they build a strong body, a sharp mind and a steady spirit.",
     icon: Dumbbell,
     photo: artsPhoto,
     alt: "Two students practising Silambam with long sticks on the school lawn",
@@ -74,7 +74,7 @@ const STEPS: Step[] = [
     text: "Day scholars travel home on the same safe, fixed routes, with an attendant still on board. Hostel students head back to their second home, and their evening begins.",
     icon: Bus,
     photo: homewardPhoto,
-    alt: "An Achariya school bus waiting on campus with its door open",
+    alt: "An ACHARIYA school bus waiting on campus with its door open",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function DayInAchariya() {
               A Typical <span className="text-[#98141a]">School Day</span>
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
-              Here is how a day at Achariya usually unfolds, from the morning bus ride to the evening at the hostel.
+              Here is how a day at ACHARIYA usually unfolds, from the morning bus ride to the evening at the hostel.
               Timings and activities vary by campus and grade.
             </p>
           </div>
@@ -185,7 +185,7 @@ export default function DayInAchariya() {
               About hostel life <ChevronRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <PhotoFrame photo={hostelPhoto} alt="Achariya hostel building around a central courtyard" />
+          <PhotoFrame photo={hostelPhoto} alt="ACHARIYA hostel building around a central courtyard" />
         </div>
       </section>
     </>
@@ -198,7 +198,7 @@ export function DayCTA() {
       <CtaDecor />
       <div className="relative site-container text-center">
         <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
-          See a Day at Achariya <span className="text-[#f2cf63]">for Yourself</span>
+          See a Day at ACHARIYA <span className="text-[#f2cf63]">for Yourself</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">
           Visit your nearest campus, meet the team and ask us anything about school life.

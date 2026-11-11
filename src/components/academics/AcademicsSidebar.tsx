@@ -43,7 +43,7 @@ export default function AcademicsSidebar({ current }: { current: string }) {
       </nav>
 
       <div className="rounded-2xl bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] ring-1 ring-[#e3b64a]/70 p-5 text-center text-white shadow-[0_22px_40px_-24px_rgba(120,0,8,0.9)]">
-        <h2 className="font-bold text-lg leading-snug">Achariya World Class Education</h2>
+        <h2 className="font-bold text-lg leading-snug">ACHARIYA World Class Education</h2>
         <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#f0cf7a]">Empowering Minds. Enriching Lives.</p>
         <div className="mt-4 space-y-2 text-sm font-medium">
           <a href="mailto:hello@achariya.org" className="flex items-center justify-center gap-2 hover:text-[#f0cf7a]">

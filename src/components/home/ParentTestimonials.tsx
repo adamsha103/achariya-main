@@ -16,17 +16,17 @@ interface ParentTestimonialsProps {
 export const defaultTestimonials: TestimonialItem[] = [
   {
     name: "Meera R.",
-    role: "Parent of Mont 2 Student",
+    role: "Parent of a Montessori 2 student",
     text: "Selecting ACHARIYA's Montessori model has been the best decision for my toddler. The development of self-help skills and confidence is truly visible."
   },
   {
     name: "Vijay Kumar",
-    role: "Parent of Grade X Student",
+    role: "Parent of a Grade 10 student",
     text: "The teachers pay personal attention to each student. The integration of technology inside classrooms has helped my child stay highly engaged."
   },
   {
     name: "Anitha Selvam",
-    role: "Parent of Grade V Student",
+    role: "Parent of a Grade 5 student",
     text: "ACHARIYA goes beyond textbook study. The values they inculcate, along with extra-curricular options like yoga and dance, provide perfect balance."
   }
 ];

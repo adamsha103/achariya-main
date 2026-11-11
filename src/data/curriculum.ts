@@ -8,7 +8,7 @@ import primaryPhoto from "@/assets/images/students/Primary.webp";
 import upperPrimaryPhoto from "@/assets/images/labs/Lab-2.webp";
 import higherSecondaryPhoto from "@/assets/images/academics/Academis-Overview.webp";
 
-// Content for the Curriculum page. The 5 H, CBSE, ICSE / ISC, sports and arts wording comes from the Achariya prospectus.
+// Content for the Curriculum page. The 5 H, CBSE, ICSE / ISC, sports and arts wording comes from the ACHARIYA prospectus.
 
 export const FIVE_H: { title: string; domain: string; text: string; icon: LucideIcon }[] = [
   { title: "Head", domain: "Knowing Domain", text: "Pure joy of Knowledge, Understanding and Clarity.", icon: Brain },
@@ -32,7 +32,7 @@ const SENIOR_DOMAINS: Domain[] = [
   { title: "Innovation & Enterprise", text: "Internships in software and real-world projects.", icon: Briefcase },
   { title: "Research & Citation", text: "Science, Commerce, Arts with specialized streams.", icon: BarChart },
   { title: "EQ Balance & Mindfulness", text: "Value education, ethics and leadership development.", icon: Heart },
-  { title: "Emotional & Social Development", text: "Counseling, stress management and wellbeing programs.", icon: Activity },
+  { title: "Emotional & Social Development", text: "Counseling, stress management and wellbeing programmes.", icon: Activity },
 ];
 
 export type Stage = {
@@ -56,10 +56,10 @@ export const STAGES: Stage[] = [
     id: "montessori",
     tab: "Montessori",
     classes: "Preschool",
-    title: "Achariya Montessori Program",
+    title: "ACHARIYA Montessori Programme",
     tagline: "A foundation for lifelong success",
     paragraphs: [
-      "At Achariya, we believe that the early years are not just the beginning of learning, they are the foundation of life. The Montessori program is a beautifully curated early childhood education model, grounded in the timeless Montessori philosophy and integrated with Achariya's core spiritual and futuristic values.",
+      "At ACHARIYA, we believe that the early years are not just the beginning of learning, they are the foundation of life. The Montessori programme is a beautifully curated early childhood education model, grounded in the timeless Montessori philosophy and integrated with ACHARIYA's core spiritual and futuristic values.",
       "It is the first touchpoint for nurturing confident, compassionate and curious learners.",
     ],
     domainsTitle: "Areas of Development",
@@ -72,7 +72,7 @@ export const STAGES: Stage[] = [
       { title: "Environmental & Cultural", text: "Builds awareness of nature, diversity and sustainable living.", icon: Trees },
     ],
     photo: montessoriPhoto,
-    alt: "Four young Achariya Montessori children sitting together outdoors",
+    alt: "Four young ACHARIYA Montessori children sitting together outdoors",
     position: "object-[30%_50%]",
   },
   {
@@ -95,7 +95,7 @@ export const STAGES: Stage[] = [
       { title: "Environment & Expression", text: "Language enrichment, discussion, debate and public speaking.", icon: Compass },
     ],
     photo: primaryPhoto,
-    alt: "A smiling Achariya primary student in a classroom",
+    alt: "A smiling ACHARIYA primary student in a classroom",
     position: "object-[50%_18%]",
   },
   {
@@ -116,7 +116,7 @@ export const STAGES: Stage[] = [
       { title: "Holistic Growth & Wellness", text: "Physical fitness, mental well-being and emotional balance.", icon: Activity },
     ],
     photo: upperPrimaryPhoto,
-    alt: "Achariya students standing with the robot they built in the lab",
+    alt: "ACHARIYA students standing with the robot they built in the lab",
     position: "object-[50%_30%]",
   },
   {
@@ -134,7 +134,7 @@ export const STAGES: Stage[] = [
     domainsTitle: "Beyond the Syllabus",
     domains: SENIOR_DOMAINS,
     photo: "/images/curriculum/cbse-students.webp",
-    alt: "Achariya secondary students walking together beside a school bus",
+    alt: "ACHARIYA secondary students walking together beside a school bus",
     position: "object-center",
   },
   {
@@ -151,7 +151,7 @@ export const STAGES: Stage[] = [
     domainsTitle: "Beyond the Syllabus",
     domains: SENIOR_DOMAINS,
     photo: higherSecondaryPhoto,
-    alt: "Achariya higher secondary students studying together with a laptop",
+    alt: "ACHARIYA higher secondary students studying together with a laptop",
     position: "object-center",
   },
 ];

@@ -9,7 +9,7 @@ import { PAGE_BANNERS } from "@/data/pageBanners";
 export const metadata = {
   title: "Faculty | ACHARIYA World Class Education",
   description:
-    "Achariya's teachers are lifelong mentors, value carriers and torchbearers of transformation, supported by continuous upskilling in classroom innovation, emotional intelligence and blended learning.",
+    "ACHARIYA's teachers are lifelong mentors, value carriers and torchbearers of transformation, supported by continuous upskilling in classroom innovation, emotional intelligence and blended learning.",
 };
 
 // Photos showing teachers come first, then the laboratories
@@ -59,10 +59,10 @@ export default function FacultyPage() {
             <PhotoSlider slides={SLIDES} />
             <div className="mt-7 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
-                At Achariya, our teachers are more than educators — they are <strong className="font-bold text-[#98141a]">lifelong mentors, value carriers, and torchbearers of transformation</strong>. With a strong foundation built on academic integrity, human values, and cultural alignment, our faculty forms the heartbeat of the institution. What makes them exceptional is not just their subject mastery, but their unwavering dedication to evolve continuously, both as professionals and as compassionate role models. Many of our teachers have been with us for over two decades, and yet, they remain at the forefront of modern pedagogy, technological integration, and industry-aligned practices — proving that true educators never stop learning.
+                At ACHARIYA, our teachers are more than educators — they are <strong className="font-bold text-[#98141a]">lifelong mentors, value carriers, and torchbearers of transformation</strong>. With a strong foundation built on academic integrity, human values, and cultural alignment, our faculty forms the heartbeat of the institution. What makes them exceptional is not just their subject mastery, but their unwavering dedication to evolve continuously, both as professionals and as compassionate role models. Many of our teachers have been with us for over two decades, and yet, they remain at the forefront of modern pedagogy, technological integration, and industry-aligned practices — proving that true educators never stop learning.
               </p>
               <p>
-                Achariya invests heavily in <strong className="font-bold text-[#98141a]">teacher upskilling programs</strong>, from national workshops and certifications to life skill enhancement and value-based training, ensuring every teacher is empowered to deliver not just knowledge, but inspiration and life lessons. Through structured programs in classroom innovation, emotional intelligence, student psychology, and blended learning, our teachers internalize the vision of nurturing confident, curious, and value-driven learners. They embrace change, embody empathy, and deliver excellence daily — making them not just facilitators of curriculum, but sculptors of character and capability.
+                ACHARIYA invests heavily in <strong className="font-bold text-[#98141a]">teacher upskilling programmes</strong>, from national workshops and certifications to life skill enhancement and value-based training, ensuring every teacher is empowered to deliver not just knowledge, but inspiration and life lessons. Through structured programmes in classroom innovation, emotional intelligence, student psychology, and blended learning, our teachers internalize the vision of nurturing confident, curious, and value-driven learners. They embrace change, embody empathy, and deliver excellence daily — making them not just facilitators of curriculum, but sculptors of character and capability.
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function FacultyPage() {
       <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-white">
         <div className="site-container">
           <h2 className="text-center font-bold uppercase text-3xl sm:text-5xl tracking-wide text-[#14183a]">
-            The Heartbeat of <span className="text-[#98141a]">Achariya</span>
+            The Heartbeat of <span className="text-[#98141a]">ACHARIYA</span>
           </h2>
           <ul className="mt-8 grid md:grid-cols-3 gap-5">
             {QUALITIES.map((q, i) => (

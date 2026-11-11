@@ -7,13 +7,13 @@ import { pageSerif } from "@/components/about/PageHero";
 import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
 
 // Edit the figures here. `end` is the number that counts up; prefix/suffix wrap it.
-// TODO: confirm the student–teacher ratio and alumni count with Achariya before launch.
+// TODO: confirm the student–teacher ratio and alumni count with ACHARIYA before launch.
 const NUMBERS = [
-  { icon: Scale, prefix: "", end: 20, suffix: ":1", label: "20 Students to 1 Teacher", note: "Personal attention in every class" },
-  { icon: School, prefix: "", end: 51, suffix: "", label: "Schools & Colleges", note: "Across South India" },
-  { icon: Presentation, prefix: "", end: 1000, suffix: "+", label: "Faculty", note: "Trained, dedicated educators" },
-  { icon: Users, prefix: "", end: 14000, suffix: "+", label: "Students", note: "Pre-Mont to college" },
-  { icon: GraduationCap, prefix: "", end: 50000, suffix: "+", label: "Alumni", note: "Excelling across the world" },
+  { icon: Scale, prefix: "", end: 20, suffix: ":1", label: "20 Students to 1 Teacher", note: "Intention and attention for every child" },
+  { icon: School, prefix: "", end: 43, suffix: "", label: "Schools", note: "Across South India" },
+  { icon: Presentation, prefix: "", end: 1000, suffix: "+", label: "Faculty", note: "Mentors who empower, enliven and enrich" },
+  { icon: Users, prefix: "", end: 12000, suffix: "+", label: "Students", note: "From Montessori to college" },
+  { icon: GraduationCap, prefix: "", end: 50000, suffix: "+", label: "Alumni", note: "ICONs excelling across the world" },
 ];
 
 const DURATION = 1800;
@@ -85,7 +85,7 @@ export default function AchariyaInNumbers() {
   return (
     <section className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-white">
       {/* Campus photo below the heading, fading softly into the white page at the top and bottom */}
-      <div className="absolute inset-x-0 top-[150px] sm:top-[170px] lg:top-[170px] h-[280px] sm:h-[400px] lg:h-[480px]" style={EDGE_MASK} aria-hidden="true">
+      <div className="absolute inset-x-0 top-[245px] sm:top-[220px] lg:top-[226px] h-[280px] sm:h-[400px] lg:h-[480px]" style={EDGE_MASK} aria-hidden="true">
         <Image src={campusPhoto} alt="" fill sizes="100vw" className="object-cover object-[50%_30%] lg:object-[50%_50%]" />
         <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_80%,#ffffff_100%)]" />
       </div>
@@ -107,11 +107,11 @@ export default function AchariyaInNumbers() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-2.5 text-[#c9971c]">
             <LaurelBranch className="w-5 h-7 sm:w-6 sm:h-8" />
-            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.18em] text-[#14183a]">25+ Years in Education</span>
+            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.18em] text-[#14183a]">25+ Years of World Class Education</span>
             <LaurelBranch className="w-5 h-7 sm:w-6 sm:h-8 -scale-x-100" />
           </div>
           <h2 className={`${pageSerif.className} mt-2 font-bold uppercase text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-[#14183a]`}>
-            Achariya <span className={`${pageSerif.className} text-brand-red`}>in Numbers</span>
+            ACHARIYA <span className={`${pageSerif.className} text-brand-red`}>in Numbers</span>
           </h2>
           <div className="mt-2 flex items-center justify-center gap-2 text-[#c9971c]" aria-hidden="true">
             <span className="h-[2px] w-14 sm:w-28 bg-gradient-to-r from-transparent to-[#c9971c]" />
@@ -119,46 +119,44 @@ export default function AchariyaInNumbers() {
             <span className="h-[2px] w-14 sm:w-28 bg-gradient-to-l from-transparent to-[#c9971c]" />
           </div>
           <p className="mt-2 text-sm sm:text-base font-semibold text-[#14183a] max-w-2xl mx-auto">
-            One group, 51 schools and colleges across South India.
+            One vision. 43 schools. 3 college streams. One ACHARIYA family across Puducherry and Tamil Nadu.
           </p>
         </div>
 
         {/* Stat cards: the icon tile sits on the top edge of each card */}
-        <div ref={ref} data-no-reveal className="mt-[190px] sm:mt-[290px] lg:mt-[300px] grid grid-cols-2 md:grid-cols-6 xl:grid-cols-5 gap-x-3 sm:gap-x-5 gap-y-12">
+        <div ref={ref} data-no-reveal className="mt-[285px] sm:mt-[340px] lg:mt-[356px] flex flex-wrap justify-center gap-x-3 sm:gap-x-5 gap-y-9 sm:gap-y-12">
           {NUMBERS.map((n, i) => (
             <div
               key={n.label}
               style={{ transitionDelay: `${i * 90}ms` }}
-              className={`transition-all duration-700 ease-out ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${
-                i < 3 ? "md:col-span-2" : "md:col-span-3"
-              } xl:col-span-1 ${i === NUMBERS.length - 1 ? "max-md:col-span-2" : ""}`}
+              className={`transition-all duration-700 ease-out ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} w-[calc(50%-6px)] sm:w-[calc(50%-10px)] md:w-[calc((100%-40px)/3)] xl:w-[calc((100%-80px)/5)]`}
             >
-            <div className="group relative h-full flex flex-col items-center text-center rounded-3xl bg-white ring-2 ring-[#ecc873] px-3 sm:px-5 pt-11 pb-4 shadow-[0_22px_44px_-22px_rgba(122,15,20,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold hover:shadow-[0_30px_54px_-22px_rgba(122,15,20,0.65)]">
+            <div className="group relative h-full flex flex-col items-center text-center rounded-2xl sm:rounded-3xl bg-white ring-2 ring-[#ecc873] px-2.5 sm:px-5 pt-8 sm:pt-10 pb-3 sm:pb-4 shadow-[0_22px_44px_-22px_rgba(122,15,20,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold hover:shadow-[0_30px_54px_-22px_rgba(122,15,20,0.65)]">
               {/* Band of light once the number has finished counting */}
               {inView && (
-                <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+                <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl sm:rounded-3xl" aria-hidden="true">
                   <span className="num-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#ffe28a]/80 to-transparent" style={{ animationDelay: `${DURATION + i * 220}ms` }} />
                 </span>
               )}
               {/* Icon tile */}
-              <span className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-2xl bg-[linear-gradient(140deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] ring-[3px] ring-[#ecc873] text-white flex items-center justify-center shadow-lg shadow-red-900/40 transition-transform duration-500 group-hover:scale-110">
-                <n.icon size={30} strokeWidth={1.8} />
+              <span className="absolute -top-6 sm:-top-7 left-1/2 -translate-x-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[linear-gradient(140deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] ring-[3px] ring-[#ecc873] text-white flex items-center justify-center shadow-lg shadow-red-900/40 transition-transform duration-500 group-hover:scale-110">
+                <n.icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={1.8} />
               </span>
 
               {/* Number */}
-              <div className={`${pageSerif.className} lining-nums mt-1 font-bold text-[2rem] sm:text-[2.7rem] leading-none tabular-nums text-brand-red`}>
+              <div className={`${pageSerif.className} lining-nums mt-1 font-bold text-[1.6rem] sm:text-[2.4rem] leading-none tabular-nums text-brand-red`}>
                 {n.prefix}
                 <CountUp end={n.end} start={inView} />
                 {n.suffix}
               </div>
-              <span className="mt-2.5 h-[3px] w-8 rounded-full bg-brand-gold transition-all duration-500 group-hover:w-14" />
+              <span className="mt-2 h-[3px] w-7 sm:w-8 rounded-full bg-brand-gold transition-all duration-500 group-hover:w-14" />
 
-              <div className="mt-3 font-heading font-black text-[#14183a] text-sm sm:text-base leading-snug">{n.label}</div>
-              <div className="mt-1 text-[11px] sm:text-xs text-slate-600 leading-snug">{n.note}</div>
+              <div className="mt-2 sm:mt-3 font-heading font-black text-[#14183a] text-[13px] sm:text-base leading-snug">{n.label}</div>
+              <div className="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-slate-600 leading-snug">{n.note}</div>
 
-              <span className="mt-2.5 flex items-center gap-1 text-[#d9ae4a]" aria-hidden="true">
-                <LaurelBranch className="w-3.5 h-5 rotate-[55deg]" />
-                <LaurelBranch className="w-3.5 h-5 -scale-x-100 -rotate-[55deg]" />
+              <span className="mt-2 sm:mt-2.5 flex items-center gap-1 text-[#d9ae4a]" aria-hidden="true">
+                <LaurelBranch className="w-3 h-4 sm:w-3.5 sm:h-5 rotate-[55deg]" />
+                <LaurelBranch className="w-3 h-4 sm:w-3.5 sm:h-5 -scale-x-100 -rotate-[55deg]" />
               </span>
             </div>
             </div>

@@ -10,17 +10,17 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 const PATH = "/campus-life/a-day-in-achariya-life";
 
 export const metadata = pageMeta({
-  title: "A Day in Achariya Life | School Day at Achariya",
+  title: "A Day in ACHARIYA Life | School Day at ACHARIYA",
   description:
-    "Follow a typical day at Achariya, from the morning bus and Golden Smile Meditation to classes, labs, sports, the 5 Arts and the evening at the hostel.",
+    "Follow a typical day at ACHARIYA, from the morning bus and Golden Smile Meditation to classes, labs, sports, the 5 Arts and the evening at the hostel.",
   path: PATH,
 });
 
 export default function DayInAchariyaPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "A Day in Achariya Life", path: PATH }])} />
-      <PremiumHero title="A Day in Achariya Life" subtitle="From the Morning Bus to the Evening at the Hostel" />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "A Day in ACHARIYA Life", path: PATH }])} />
+      <PremiumHero title="A Day in ACHARIYA Life" subtitle="From the Morning Bus to the Evening at the Hostel" />
       <BrandBand />
       <DayInAchariya />
       <QuickAnswers faqs={DAY_FAQS} title="School Day: Quick Answers" maroon />

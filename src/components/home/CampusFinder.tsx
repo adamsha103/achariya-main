@@ -36,9 +36,9 @@ const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
 
 // Quick stats shown under the finder
 const QUICK_STATS = [
-  { icon: School, value: "51", label: "Schools & Colleges", tone: "bg-rose-100 text-brand-red" },
+  { icon: School, value: "43", label: "Schools", tone: "bg-rose-100 text-brand-red" },
   { icon: GraduationCap, value: "3", label: "College Streams", tone: "bg-amber-100 text-amber-600" },
-  { icon: Users, value: "14,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
+  { icon: Users, value: "12,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
   { icon: UserRound, value: "1,000+", label: "Faculty", tone: "bg-emerald-100 text-emerald-600" },
   { icon: Trophy, value: "50,000+", label: "Alumni", tone: "bg-purple-100 text-purple-600" },
 ];
@@ -48,7 +48,7 @@ const QUICK_STATS = [
 const REGIONS = [
   { name: "Puducherry", img: "/images/campus-finder/puducherry.webp", state: "Puducherry", city: "" },
   { name: "Chennai", img: "/images/campus-finder/chennai.webp", state: "Tamil Nadu", city: "Chennai" },
-  { name: "Tamil Nadu", img: "/images/campus-finder/tamil-nadu.webp", state: "Tamil Nadu", city: "" },
+  { name: "Rest of Tamil Nadu", img: "/images/campus-finder/tamil-nadu.webp", state: "Tamil Nadu", city: "" },
 ];
 
 const uniqueSorted = (values: (string | undefined)[]) =>
@@ -206,7 +206,7 @@ export default function CampusFinder() {
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base font-medium text-slate-700">
-            Choose schools or colleges, narrow it down, and see every matching Achariya campus.
+            Choose school or college, select your location and board, and find the ACHARIYA campus closest to your child.
           </p>
         </div>
 
@@ -264,13 +264,11 @@ export default function CampusFinder() {
         </div>
 
         {/* Quick stats */}
-        <div className="relative mt-5 max-w-[880px] min-[1600px]:max-w-[1000px] mx-auto grid grid-cols-[auto_auto] sm:grid-cols-[auto_auto_auto] lg:grid-cols-5 justify-around lg:justify-normal gap-y-4 rounded-3xl lg:rounded-full bg-white ring-1 ring-[#f3e6cc] shadow-[0_16px_34px_-22px_rgba(120,0,8,0.45)] px-3 py-3">
+        <div className="relative mt-5 max-w-[880px] min-[1600px]:max-w-[1000px] mx-auto grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-px overflow-hidden rounded-3xl lg:rounded-full bg-[#f0dfb8] ring-1 ring-[#f3e6cc] shadow-[0_16px_34px_-22px_rgba(120,0,8,0.45)]">
           {QUICK_STATS.map((s, i) => (
             <div
               key={s.label}
-              className={`flex items-center lg:justify-center gap-2.5 px-2 ${i > 0 ? "lg:border-l border-slate-200" : ""} ${
-                i === QUICK_STATS.length - 1 ? "col-span-2 sm:col-span-1 max-sm:justify-center" : ""
-              }`}
+              className={`flex items-center justify-center gap-2.5 bg-white px-2 py-3.5 lg:py-3 ${i < 3 ? "sm:col-span-2" : "sm:col-span-3"} lg:col-span-1 ${i === QUICK_STATS.length - 1 ? "max-sm:col-span-2" : ""}`}
             >
               <span className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center ${s.tone}`}>
                 <s.icon size={21} />
@@ -305,7 +303,7 @@ export default function CampusFinder() {
               className="group text-left rounded-2xl bg-white overflow-hidden ring-1 ring-slate-100 shadow-[0_18px_36px_-20px_rgba(120,0,8,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold cursor-pointer"
             >
               <span className="relative block aspect-[328/99] overflow-hidden">
-                <Image src={r.img} alt={`Achariya campus, ${r.name}`} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Image src={r.img} alt={`ACHARIYA campus, ${r.name}`} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               </span>
               {/* Stacked while the three cards are narrow, one row from 1024px */}
               <span className="flex items-center justify-between gap-2 px-4 py-3 sm:max-lg:flex-col sm:max-lg:items-start">

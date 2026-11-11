@@ -119,7 +119,7 @@ export default function SportsPage() {
                   Our sports curriculum is designed by certified physical education experts. We prioritize clean sportsmanship, fitness tracking, and individual strength assessments to make sure every child stays fit and active.
                 </p>
                 <p>
-                  Over the years, Achariya sports teams have brought home numerous regional and state-level trophies in cricket, athletics, and martial arts, paving pathways for sports scholarships and university admissions.
+                  Over the years, ACHARIYA sports teams have brought home numerous regional and state-level trophies in cricket, athletics, and martial arts, paving pathways for sports scholarships and university admissions.
                 </p>
               </div>
             </div>

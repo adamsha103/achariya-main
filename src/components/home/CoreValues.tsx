@@ -20,7 +20,7 @@ import CoreValuesWheel from "../ui/CoreValuesWheel";
 const TEXT_TONE: Record<string, string> = {
   Accountability: "#1E5FB8",
   Responsibility: "#1E5FB8",
-  Skillfulness: "#D4A100",
+  Skilfulness: "#D4A100",
   Commitment: "#3E9B2E",
   Individuality: "#3E9B2E",
 };
@@ -58,7 +58,7 @@ const valuesList = [
   },
   {
     title: "Energy",
-    description: "Bringing passion and enthusiasm to every endeavor.",
+    description: "Bringing passion and enthusiasm to every endeavour.",
     color: "#F58220",
     Icon: Zap,
   },
@@ -82,12 +82,12 @@ const valuesList = [
   },
   {
     title: "Spirituality",
-    description: "Developing inner peace, mindfulness, and higher purpose.",
+    description: "Developing inner peace, mindfulness and a higher purpose.",
     color: "#EC267C",
     Icon: Flower2,
   },
   {
-    title: "Skillfulness",
+    title: "Skilfulness",
     description: "Continuously honing practical talents and expertise.",
     color: "#F6E600",
     Icon: Brain,
@@ -107,24 +107,24 @@ export default function CoreValuesSection() {
   return (
     <section className="relative w-full overflow-hidden pt-5 pb-10 lg:pt-6 lg:pb-8 bg-[linear-gradient(180deg,#ffffff_0%,#fff7f8_100%)]">
       <div className="site-container">
-        <div className="grid gap-8 xl:grid-cols-2 items-center">
+        <div className="grid gap-6 sm:gap-8 xl:grid-cols-2 items-center">
           {/* Left Grid */}
           <div className="flex flex-col justify-center h-full">
             {/* Left aligned heading section */}
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-10 rounded-full bg-brand-red" />
-              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#14183a]">Core Philosophy</span>
+              <span className="text-[11px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#14183a]">WOW Schooling</span>
               <span className="h-[2px] w-10 rounded-full bg-brand-red" />
             </div>
-            <h2 className="mt-1.5 font-heading font-black uppercase text-3xl sm:text-[2.6rem] tracking-tight text-[#14183a]">
-              <span className="text-brand-red">Achariya</span> Core Values
+            <h2 className="mt-1.5 font-heading font-black uppercase text-[1.5rem] min-[400px]:text-[1.75rem] sm:text-[2.6rem] leading-tight tracking-tight text-[#14183a]">
+              <span className="text-brand-red">ACHARIYA</span> Core Values
             </h2>
             <div className="mt-1.5 flex items-center gap-1" aria-hidden="true">
               <span className="w-3.5 h-3.5 rounded-full border-2 border-[#14183a]" />
-              <span className="h-[2px] w-48 bg-gradient-to-r from-brand-red to-transparent" />
+              <span className="h-[2px] w-32 sm:w-48 bg-gradient-to-r from-brand-red to-transparent" />
             </div>
-            <p className="mt-2 mb-2 max-w-xl text-sm text-slate-700 leading-snug">
-              Our core values guide every learner, educator and stakeholder at ACHARIYA, shaping a brighter and more compassionate tomorrow.
+            <p className="mt-2 mb-2 max-w-xl text-[13px] sm:text-sm text-slate-700 leading-snug">
+              Twelve core values guide every learner, educator and stakeholder at ACHARIYA &ndash; shaping a brighter, more compassionate tomorrow.
             </p>
             {/* List of 12 values matching the wheel */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
@@ -136,19 +136,19 @@ export default function CoreValuesSection() {
                     key={item.title}
                     onMouseEnter={() => setActive(item.title)}
                     onMouseLeave={() => setActive(null)}
-                    className="group flex gap-3 items-center py-2 border-b border-slate-100"
+                    className="group flex gap-2.5 sm:gap-3 items-center py-1.5 sm:py-2 border-b border-slate-100"
                   >
                     <div
-                      className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                      className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                       style={{ backgroundColor: `color-mix(in srgb, ${item.color} 13%, transparent)` }}
                     >
-                      <IconComp className="w-5 h-5" style={{ color: TEXT_TONE[item.title] ?? item.color }} strokeWidth={2.2} />
+                      <IconComp className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: TEXT_TONE[item.title] ?? item.color }} strokeWidth={2.2} />
                     </div>
                     <div>
-                      <h4 className="font-heading font-black uppercase text-[13px] tracking-wide" style={{ color: TEXT_TONE[item.title] ?? item.color }}>
+                      <h4 className="font-heading font-black uppercase text-[12px] sm:text-[13px] tracking-wide" style={{ color: TEXT_TONE[item.title] ?? item.color }}>
                         {item.title}
                       </h4>
-                      <p className="text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
+                      <p className="text-[11.5px] sm:text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
                     </div>
                   </div>
                 );

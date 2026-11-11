@@ -59,7 +59,7 @@ export default function BreadcrumbBanner({
           >
             <span className="w-8 h-[2px] bg-brand-yellow rounded-full" />
             <span className="text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase text-brand-yellow font-sans">
-              Achariya Initiatives
+              ACHARIYA Initiatives
             </span>
           </motion.div>
 

@@ -22,7 +22,7 @@ export default function Hostel() {
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
                 src={hostelImg}
-                alt="Achariya Premium Hostels"
+                alt="ACHARIYA Premium Hostels"
                 className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />
@@ -51,7 +51,7 @@ export default function Hostel() {
 
           <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
             <p>
-              Achariya offers <strong>premium hostel facilities</strong> for both school and college students, 
+              ACHARIYA offers <strong>premium hostel facilities</strong> for both school and college students, 
               with options for AC and Non-AC accommodations, designed to provide a safe, clean, and nurturing 
               environment that feels like a second home. Our hostels are spacious, well-ventilated, and closely 
               monitored by caring wardens and staff who ensure every child’s comfort and well-being.

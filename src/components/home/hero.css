@@ -344,3 +344,85 @@
     animation: none;
   }
 }
+
+/* Location pin on the campus sign: bounces, with ripples and a flowing dotted route */
+.hero-pin {
+  transform-origin: 50% 100%;
+  animation: heroPinBounce 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.hero-pin-ripple {
+  opacity: 0;
+  animation: heroPinRipple 2.2s ease-out infinite;
+}
+.hero-route-dash {
+  animation: heroRouteFlow 1.2s linear infinite;
+}
+@keyframes heroPinBounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  12% { transform: translateY(0) scale(1.08, 0.92); }
+  40% { transform: translateY(-14px) scale(0.96, 1.04); }
+  62% { transform: translateY(0) scale(1.05, 0.95); }
+  75% { transform: translateY(-4px) scale(1); }
+}
+@keyframes heroPinRipple {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+@keyframes heroRouteFlow {
+  to { stroke-dashoffset: -24; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pin,
+  .hero-pin-ripple,
+  .hero-route-dash {
+    animation: none;
+  }
+}
+
+/* Glass bubbles with icons and a glowing globe over the hero photos */
+.hero-bubble {
+  animation: heroBubbleFloat 6s ease-in-out infinite;
+}
+.hero-bubble-glass {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.16) 30%, rgba(255, 255, 255, 0.05) 58%, rgba(255, 255, 255, 0.22) 84%, rgba(255, 255, 255, 0.55) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.45), inset -6px -8px 18px rgba(150, 190, 255, 0.28), 0 10px 26px -8px rgba(20, 24, 58, 0.35);
+  backdrop-filter: blur(1.5px);
+}
+.hero-bubble-rim {
+  background: conic-gradient(from 210deg, rgba(255, 140, 210, 0.45), rgba(130, 210, 255, 0.45), rgba(255, 240, 150, 0.5), rgba(170, 255, 200, 0.35), rgba(255, 140, 210, 0.45));
+  -webkit-mask-image: radial-gradient(circle, transparent 64%, #000 74%, #000 100%);
+  mask-image: radial-gradient(circle, transparent 64%, #000 74%, #000 100%);
+  opacity: 0.8;
+}
+.hero-globe {
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0.9px, transparent 1.5px) 0 0 / 8px 8px,
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.4) 0%, rgba(140, 180, 255, 0.14) 45%, rgba(20, 40, 100, 0.28) 78%, rgba(255, 236, 180, 0.55) 100%);
+  -webkit-mask-image: radial-gradient(circle, #000 66%, rgba(0, 0, 0, 0.75) 100%);
+  mask-image: radial-gradient(circle, #000 66%, rgba(0, 0, 0, 0.75) 100%);
+  box-shadow: 0 0 46px 10px rgba(255, 210, 110, 0.7), inset 0 0 44px rgba(255, 255, 255, 0.6), inset -20px -24px 50px rgba(255, 190, 80, 0.35);
+  border: 1px solid rgba(255, 240, 200, 0.75);
+  animation: heroGlobeSpin 40s linear infinite;
+}
+.hero-ring-comet {
+  animation: heroRingComet 4.5s linear infinite;
+  filter: drop-shadow(0 0 4px #ffe27a);
+}
+@keyframes heroBubbleFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+@keyframes heroGlobeSpin {
+  to { background-position: 160px 0, 0 0; }
+}
+@keyframes heroRingComet {
+  to { stroke-dashoffset: -400; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubble,
+  .hero-globe,
+  .hero-ring-comet {
+    animation: none;
+  }
+}

@@ -9,35 +9,35 @@ import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 
 // A few campus photos; the full list is in the campus finder.
 const CAMPUSES = [
-  { img: asmImg, icon: Landmark, name: "Achariya Siksha Mandir (ASM)", city: "Villianur, Puducherry" },
-  { img: ssvImg, icon: BookOpen, name: "SSV School", city: "Villianur, Puducherry" },
-  { img: aascImg, icon: FlaskConical, name: "Achariya Arts and Science College", city: "Villianur, Puducherry" },
-  { img: acetImg, icon: Settings, name: "Achariya College of Engineering & Technology", city: "Villianur, Puducherry" },
+  { img: asmImg, icon: Landmark, name: "ACHARIYA Siksha Mandir (ASM)", city: "Villianur, Puducherry" },
+  { img: ssvImg, icon: BookOpen, name: "ACHARIYA Sri Sampourna Vidyalayam (SSV)", city: "Villianur, Puducherry" },
+  { img: aascImg, icon: FlaskConical, name: "ACHARIYA Arts and Science College", city: "Villianur, Puducherry" },
+  { img: acetImg, icon: Settings, name: "ACHARIYA College of Engineering and Technology", city: "Villianur, Puducherry" },
 ];
 
 export default function OurCampuses() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
       <div className="relative site-container">
         {/* Heading */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#14183a]">Green, Safe &amp; World-Class</span>
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#14183a]">Green, Serene &amp; World Class</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
-          <h2 className="mt-3 font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
+          <h2 className="mt-2.5 sm:mt-3 font-heading font-black text-[1.9rem] min-[400px]:text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
             <span>
               Our <span className="text-brand-red">Campuses</span>
             </span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-700">
-            A glimpse of Achariya campuses across Puducherry, Chennai and Tamil Nadu.
+          <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-slate-700 max-w-2xl mx-auto">
+            A glimpse of ACHARIYA campuses across Puducherry and Tamil Nadu &ndash; spaces designed for learning, living and leading.
           </p>
         </div>
 
         {/* Campus cards */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
+        <div className="mt-6 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 max-sm:max-w-sm max-sm:mx-auto">
           {CAMPUSES.map((c, i) => (
             <div
               key={c.name}
@@ -45,7 +45,7 @@ export default function OurCampuses() {
             >
               <div className="flex w-full flex-col overflow-hidden rounded-[calc(1.5rem-1.5px)]">
                 {/* Photo with a gold curved bottom edge */}
-                <div className="ll-photo relative aspect-[4/3] overflow-hidden">
+                <div className="ll-photo relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden">
                   <Image
                     src={c.img}
                     alt={c.name}
@@ -72,12 +72,12 @@ export default function OurCampuses() {
                 </div>
 
                 {/* Body */}
-                <div className={`relative -mt-0.5 flex-1 flex flex-col items-center text-center px-5 pb-6 pt-10 ${IVORY}`}>
-                  <Medal icon={c.icon} className="oc-medal absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 ring-4 ring-white" iconSize={24} />
+                <div className={`relative -mt-0.5 flex-1 flex flex-col items-center text-center px-4 sm:px-5 pb-4 sm:pb-6 pt-8 sm:pt-10 ${IVORY}`}>
+                  <Medal icon={c.icon} className="oc-medal absolute -top-6 sm:-top-7 left-1/2 -translate-x-1/2 w-12 h-12 sm:w-14 sm:h-14 ring-4 ring-white" iconSize={21} />
                   {/* Room for two lines, so the location and button line up on every card */}
-                  <h3 className="font-heading font-black text-[#14183a] text-lg leading-snug sm:min-h-[2.75em] flex items-center">{c.name}</h3>
+                  <h3 className="font-heading font-black text-[#14183a] text-base sm:text-lg leading-snug sm:min-h-[2.75em] flex items-center">{c.name}</h3>
                   <span className="mt-2 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
-                  <p className="mt-2.5 mb-5 flex items-center gap-1.5 text-sm text-slate-600">
+                  <p className="mt-2 mb-4 sm:mt-2.5 sm:mb-5 flex items-center gap-1.5 text-[13px] sm:text-sm text-slate-600">
                     <MapPin size={15} className="text-brand-red shrink-0" /> {c.city}
                   </p>
                   <Link

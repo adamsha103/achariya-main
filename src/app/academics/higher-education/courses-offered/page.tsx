@@ -4,8 +4,8 @@ import { SinglePageShell } from "@/components/ui/SubPageShell";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Courses Offered | Achariya Colleges",
-  description: "UG, PG, diploma and craft courses at Achariya's Arts and Science, Catering and Hotel Management, and Engineering colleges in Puducherry.",
+  title: "Courses Offered | ACHARIYA Colleges",
+  description: "UG, PG, diploma and craft courses at ACHARIYA's Arts and Science, Catering and Hotel Management, and Engineering colleges in Puducherry.",
   path: "/academics/higher-education/courses-offered",
 });
 

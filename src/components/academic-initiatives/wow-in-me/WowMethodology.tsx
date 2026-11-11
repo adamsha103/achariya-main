@@ -39,7 +39,7 @@ const WowMethodology = () => {
           />
 
           <p className="text-base md:text-lg text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
-            The WOW in Me program is grounded in scientific research. By utilizing psychological profiling tools and dedicated mentors, we ensure that character development is personalized, measurable, and continuous.
+            The WOW in Me programme is grounded in scientific research. By utilizing psychological profiling tools and dedicated mentors, we ensure that character development is personalized, measurable, and continuous.
           </p>
           
           <div className="flex gap-4 items-center p-6 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-brand-light/30 dark:bg-brand-dark/60">

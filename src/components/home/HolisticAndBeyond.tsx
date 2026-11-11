@@ -8,19 +8,19 @@ const HOLISTIC = [
     icon: Heart,
     motion: "hol-heart",
     title: "Values",
-    desc: "Gratitude, respect and compassion, taught through daily practice and stories.",
+    desc: "Gratitude, respect and compassion – lived every day through practice and stories.",
   },
   {
     icon: Sprout,
     motion: "hol-grow",
     title: "Life Skills",
-    desc: "Leadership, teamwork and practical skills, from community service to public speaking.",
+    desc: "Leadership, teamwork and practical skills – from community service to public speaking – built on self-discipline and self-esteem.",
   },
   {
     icon: PersonStanding,
     motion: "hol-stretch",
     title: "Wellbeing",
-    desc: "Meditation, yoga and mindfulness for a calm, focused and resilient mind.",
+    desc: "Meditation, yoga and mindfulness – the inner engineering for a calm, focused and resilient mind.",
   },
 ];
 
@@ -41,9 +41,9 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
     <div>
       <div className="flex items-center gap-3">
         <span className="h-[3px] w-10 rounded-full bg-brand-red" />
-        <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">{tag}</span>
+        <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">{tag}</span>
       </div>
-      <h2 className="mt-3 font-heading font-black text-4xl sm:text-5xl tracking-tight text-[#14183a]">
+      <h2 className="mt-2.5 sm:mt-3 font-heading font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl tracking-tight text-[#14183a]">
         {plain}{" "}
         <span className="relative inline-block text-brand-red">
           {accent}
@@ -56,7 +56,7 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
           </svg>
         </span>
       </h2>
-      <p className="mt-5 text-base text-[#14183a]">{sub}</p>
+      <p className="mt-3 sm:mt-5 text-[14px] sm:text-base text-[#14183a]">{sub}</p>
     </div>
   );
 }
@@ -65,37 +65,37 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
 export default function HolisticAndBeyond() {
   return (
     <section className="relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
-      <div className="relative site-container grid gap-12 xl:gap-0 xl:grid-cols-2">
+      <div className="relative site-container grid gap-10 sm:gap-12 xl:gap-0 xl:grid-cols-2">
         {/* Holistic Education */}
         <div className="xl:pr-12">
-          <SectionHeading tag="Mind, body & character" plain="Holistic" accent="Education" sub="We grow the whole child, not just the marks." />
-          <div className="mt-7 space-y-4">
+          <SectionHeading tag="Mind, body & character" plain="Holistic" accent="Education" sub="We nurture the whole child – mind, body and character – not just the marks." />
+          <div className="mt-5 sm:mt-7 space-y-3 sm:space-y-4">
             {HOLISTIC.map((h, i) => (
               <Link
                 key={h.title}
                 href="/why-achariya"
                 className={`ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
-                <span className={`relative flex items-center gap-4 overflow-hidden rounded-[calc(1rem-1.5px)] p-4 sm:p-5 ${IVORY}`}>
+                <span className={`relative flex items-center gap-3 sm:gap-4 overflow-hidden rounded-[calc(1rem-1.5px)] p-3.5 sm:p-5 ${IVORY}`}>
                   <span
                     className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent"
                     style={{ animationDelay: `${i * 1.4}s` }}
                     aria-hidden="true"
                   />
-                  <Medal icon={h.icon} className="relative w-14 h-14 sm:w-16 sm:h-16" iconSize={26} iconClassName={h.motion} />
-                  <span className="relative flex-1">
-                    <span className="block font-heading font-black text-[#14183a] text-xl">{h.title}</span>
+                  <Medal icon={h.icon} className="relative shrink-0 w-11 h-11 sm:w-16 sm:h-16" iconSize={22} iconClassName={h.motion} />
+                  <span className="relative min-w-0 flex-1">
+                    <span className="block font-heading font-black text-[#14183a] text-[17px] sm:text-xl">{h.title}</span>
                     <span className="mt-1 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
-                    <span className="mt-1.5 block text-sm text-slate-600 leading-relaxed">{h.desc}</span>
+                    <span className="mt-1.5 block text-[13px] sm:text-sm text-slate-600 leading-relaxed">{h.desc}</span>
                   </span>
-                  <span className={`relative w-8 h-8 ${GOLD_ARROW}`}>
+                  <span className={`relative shrink-0 w-7 h-7 sm:w-8 sm:h-8 ${GOLD_ARROW}`}>
                     <ChevronRight size={18} />
                   </span>
                 </span>
               </Link>
             ))}
           </div>
-          <p className="mt-6 mx-auto w-fit flex items-center gap-2 rounded-full bg-[#fffaf1] ring-1 ring-[#e6cf9a] px-5 py-2 text-sm font-medium text-[#14183a] shadow-[0_10px_20px_-14px_rgba(120,80,0,0.7)]">
+          <p className="mt-6 mx-auto w-fit flex items-center gap-2 rounded-full bg-[#fffaf1] ring-1 ring-[#e6cf9a] px-4 sm:px-5 py-2 text-[12.5px] sm:text-sm font-medium text-[#14183a] shadow-[0_10px_20px_-14px_rgba(120,80,0,0.7)]">
             <Leaf size={18} className="text-[#b57f12]" />
             Practised daily, from pre-primary to Grade 12.
           </p>
@@ -103,8 +103,8 @@ export default function HolisticAndBeyond() {
 
         {/* Beyond Academics */}
         <div className="xl:pl-12 xl:border-l border-[#e6cf9a]">
-          <SectionHeading tag="Sports, arts, clubs & events" plain="Beyond" accent="Academics" sub="Every child finds something they love outside the classroom." />
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4">
+          <SectionHeading tag="Sports, arts, clubs & events" plain="Beyond" accent="Academics" sub="Every child discovers a passion beyond the classroom – and a stage to express it." />
+          <div className="mt-5 sm:mt-7 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-3 sm:gap-4">
             {BEYOND.map((b, i) => (
               <Link
                 key={b.label}

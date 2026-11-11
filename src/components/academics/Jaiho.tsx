@@ -22,7 +22,7 @@ export default function Jaiho() {
 
           <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
             <p>
-              <strong>JAIHO (Journey to Achieve, Inspire, Harness Opportunities)</strong> is Achariya’s visionary 
+              <strong>JAIHO (Journey to Achieve, Inspire, Harness Opportunities)</strong> is ACHARIYA’s visionary 
               initiative aimed at nurturing entrepreneurship and financial intelligence among students from a 
               young age. Rooted in real-world learning, the <strong>JAIHO Clubs</strong> are embedded within our school 
               curriculum, providing weekly assignments and challenges that develop students’ business acumen, 
@@ -34,11 +34,11 @@ export default function Jaiho() {
             <p>
               At the college level, JAIHO takes a more structured and immersive approach. Our BBA students are 
               groomed through a dedicated <strong>&ldquo;JAIHO Batch&rdquo;</strong>, where they follow a specially curated 
-              entrepreneurship curriculum combined with internship programs and startup mentoring. This curriculum 
-              is supported by Achariya’s strong industry network, with experts guiding students on ideation, 
+              entrepreneurship curriculum combined with internship programmes and startup mentoring. This curriculum 
+              is supported by ACHARIYA’s strong industry network, with experts guiding students on ideation, 
               business development, market research, and pitching. Students also get exposure through incubation 
               support, competitions, and real-time business model creation, preparing them not just for jobs but to 
-              become job creators. JAIHO is not just a program—it’s a culture that instills self-belief, courage to 
+              become job creators. JAIHO is not just a programme—it’s a culture that instills self-belief, courage to 
               innovate, and the resilience to build.
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function Jaiho() {
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
                 src={jaihoImg}
-                alt="Achariya JAIHO Club Activity"
+                alt="ACHARIYA JAIHO Club Activity"
                 className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />

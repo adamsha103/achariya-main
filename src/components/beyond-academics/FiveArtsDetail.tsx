@@ -36,17 +36,17 @@ export const ARTS: Art[] = [
     subtitle: "The Art of Harmony & Energy",
     text: "Yoga is interwoven into daily schooling through asanas, pranayama and mudras that match each age group. It promotes postural health, breathing discipline and a calm mind while instilling resilience.",
     photo: yogaPhoto,
-    alt: "Achariya students practising yoga together on mats",
+    alt: "ACHARIYA students practising yoga together on mats",
     art: yogaArt,
     color: "#c8243f",
   },
   {
     id: "malkhamb",
-    title: "Malkhamb",
+    title: "Mallakhamb",
     subtitle: "The Art of Body Balance & Discipline",
     text: "This traditional Indian gymnastic art form builds core strength, agility, flexibility and fearlessness. Students perform postures on vertical poles and ropes, developing physical excellence and mental control.",
     photo: malkhambPhoto,
-    alt: "An Achariya student holding a balance on the Malkhamb pole",
+    alt: "An ACHARIYA student holding a balance on the Mallakhamb pole",
     art: malkhambArt,
     color: "#9d2f9b",
   },
@@ -66,7 +66,7 @@ export const ARTS: Art[] = [
     subtitle: "The Art of Mind Mastery & Strategy",
     text: "A powerful tool to develop strategic thinking, patience, foresight and decision-making. Starting from early grades, children are taught opening techniques and tactical play on real and digital boards.",
     photo: chessPhoto,
-    alt: "Achariya students playing chess blindfolded at long tables",
+    alt: "ACHARIYA students playing chess blindfolded at long tables",
     art: chessArt,
     color: "#3f8a22",
   },
@@ -110,7 +110,7 @@ export function TopFiveArts() {
       <Mandala className="prem-spin hidden xl:block absolute right-[calc(50%-var(--site-width)/2-110px)] top-6 w-52 h-52 text-[#c9962c]/60" />
       <div className="relative site-container">
         <div className="relative overflow-hidden rounded-3xl p-6 sm:p-10 text-white text-center bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#8f1218_55%,#670b10_100%)] ring-2 ring-[#e8b531] shadow-[0_30px_50px_-28px_rgba(120,0,8,0.95)]">
-          <p className="relative text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#f2cf63]">Achariya&apos;s</p>
+          <p className="relative text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#f2cf63]">ACHARIYA&apos;s</p>
           <div className="relative mt-1 flex items-center justify-center gap-3 sm:gap-5">
             <span className="h-px flex-1 max-w-32 bg-gradient-to-r from-transparent to-[#f2cf63]" aria-hidden="true" />
             <h2 className="font-bold uppercase text-3xl sm:text-5xl tracking-wide">Top <span className="text-[#f2cf63]">5</span> Arts</h2>
@@ -144,7 +144,7 @@ export default function FiveArtsDetail() {
               5 Arts <span className="text-[#98141a]">Curriculum</span>
             </SectionHeading>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
-              At Achariya, education is seen as a sacred journey of activating the whole being, not just the intellect. The 5 Arts
+              At ACHARIYA, education is seen as a sacred journey of activating the whole being, not just the intellect. The 5 Arts
               Curriculum is designed to harmonize the physical, mental, emotional and spiritual faculties of every learner. Inspired
               by Indian traditions and rooted in modern pedagogy, the 5 Arts are co-curricular lifelines that awaken focus,
               discipline, coordination, confidence and clarity.
@@ -157,7 +157,7 @@ export default function FiveArtsDetail() {
           </div>
           <GoldFrame>
             <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
-              <Image src={introPhoto} alt="An Achariya student performing at a 5 Arts display" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-105" />
+              <Image src={introPhoto} alt="An ACHARIYA student performing at a 5 Arts display" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-105" />
             </div>
           </GoldFrame>
         </div>
@@ -207,10 +207,10 @@ export function FiveArtsScene() {
           </svg>
           <div className="absolute inset-x-0 bottom-0 h-[34%] z-10 flex flex-col items-center justify-center px-4 sm:px-16 text-center">
             <p className="font-bold text-xl sm:text-3xl lg:text-4xl text-[#7a0f14]" style={{ fontFamily: "var(--font-founder), serif" }}>5 Arts</p>
-            <p className="hidden sm:block mt-1 max-w-2xl italic text-sm leading-snug text-[#14183a]/80">A powerful blend of Meditation, Yoga, Malkhamb, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.</p>
+            <p className="hidden sm:block mt-1 max-w-2xl italic text-sm leading-snug text-[#14183a]/80">A powerful blend of Meditation, Mallakhamb, Yoga, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.</p>
           </div>
         </div>
-        <p className="sm:hidden mt-3 text-center italic text-sm leading-relaxed text-[#14183a]/80">A powerful blend of Meditation, Yoga, Malkhamb, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.</p>
+        <p className="sm:hidden mt-3 text-center italic text-sm leading-relaxed text-[#14183a]/80">A powerful blend of Meditation, Mallakhamb, Yoga, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.</p>
       </div>
     </section>
   );
@@ -285,13 +285,13 @@ export function FiveArtsCTA() {
         <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
           Body, Mind <span className="text-[#f2cf63]">and Spirit</span>
         </h2>
-        <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">See where the 5 Arts fit into your child&apos;s school day, and find the Achariya campus nearest to you.</p>
+        <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">See where the 5 Arts fit into your child&apos;s school day, and find the ACHARIYA campus nearest to you.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#f6dc8f] to-[#c9962c] ring-1 ring-[#fff0b8]/60 text-[#14183a] font-bold text-sm px-7 py-3.5 shadow-[0_10px_22px_-8px_rgba(60,0,0,0.7)]">
             Find Your Campus <ChevronRight size={16} aria-hidden="true" />
           </Link>
           <Link href="/campus-life/a-day-in-achariya-life" className="inline-flex items-center gap-2 rounded-lg ring-1 ring-white/85 hover:bg-white/10 text-white font-bold text-sm px-7 py-3.5 transition-colors">
-            A Day in Achariya Life <ChevronRight size={16} aria-hidden="true" />
+            A Day in ACHARIYA Life <ChevronRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

@@ -12,9 +12,9 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 const PATH = "/academics/curriculum";
 
 export const metadata = pageMeta({
-  title: "Curriculum | CBSE, ICSE, 5 H and Sports at Achariya",
+  title: "Curriculum | CBSE, ICSE, 5 H and Sports at ACHARIYA",
   description:
-    "Explore the Achariya curriculum: the 5 H model, Montessori, CBSE Primary to Higher Secondary, the ICSE / ISC campus, 17 sports, music, arts and clubs.",
+    "Explore the ACHARIYA curriculum: the 5 H model, Montessori, CBSE Primary to Higher Secondary, the ICSE / ISC campus, 17 sports, music, arts and clubs.",
   path: PATH,
 });
 

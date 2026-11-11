@@ -25,7 +25,7 @@ const faqs: FAQItem[] = [
   },
   {
     id: 3,
-    question: "Does Achariya offer transport and hostel facilities?",
+    question: "Does ACHARIYA offer transport and hostel facilities?",
     answer: "Yes, we provide safe, GPS-tracked school buses covering all major regions in Puducherry, Cuddalore, Chennai, Erode, and Coimbatore. Boarding/Hostel options are available for boys and girls on select campuses.",
   },
   {
@@ -221,7 +221,7 @@ export default function HelpDeskPage() {
                 {/* Bottom Bar actions */}
                 <div className="pt-6 border-t border-brand-dark/5 dark:border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
                   <p className="text-[11px] font-sans text-brand-dark/45 dark:text-brand-light/45 leading-relaxed text-center sm:text-left max-w-md">
-                    By submitting, you agree to Achariya's privacy notice. We only use this information to respond to your query.
+                    By submitting, you agree to ACHARIYA's privacy notice. We only use this information to respond to your query.
                   </p>
                   <div className="flex gap-3 w-full sm:w-auto">
                     <button
@@ -246,7 +246,7 @@ export default function HelpDeskPage() {
 
         </div>
       </section>
-      <MoreLink href="/help-desk/academic-rules" title="Academic Rules & Regulations" text="The rules for parents and students at Achariya schools." />
+      <MoreLink href="/help-desk/academic-rules" title="Academic Rules & Regulations" text="The rules for parents and students at ACHARIYA schools." />
     </main>
   );
 }

@@ -164,7 +164,7 @@ export default function Contact() {
       {/* Section Heading */}
       <Heading
         smallTag="Admissions 2027–28"
-        title="Connect With Achariya"
+        title="Connect With ACHARIYA"
         subtitle="Find your nearest campus and register your enquiry — our admissions team will reach out to you."
         align="center"
       />
@@ -238,7 +238,7 @@ export default function Contact() {
                     Corporate Headquarters
                   </h4>
                   <p className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light leading-relaxed">
-                    Achariyapuram, Villianur,
+                    ACHARIYAPURAM, Villianur,
                     Puducherry – 605 110, India
                   </p>
                 </div>

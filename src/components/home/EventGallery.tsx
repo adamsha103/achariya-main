@@ -24,7 +24,7 @@ import g16 from "@/assets/images/sports/art-4.webp";
 import g17 from "@/assets/images/sports/hp3.webp";
 import g18 from "@/assets/images/sports/imp3.webp";
 
-// Real photos from Achariya campuses (same set as the Hall of Champions).
+// Real photos from ACHARIYA campuses (same set as the Hall of Champions).
 const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [
   { img: g0, title: "Annual Sports Meet – Track Events", tag: "Sports" },
   { img: g1, title: "Football Practice", tag: "Sports" },
@@ -39,7 +39,7 @@ const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [
   { img: g10, title: "Boxing Practice", tag: "Martial Arts" },
   { img: g11, title: "Archery", tag: "Sports" },
   { img: g12, title: "Table Tennis", tag: "Sports" },
-  { img: g14, title: "Malkhamb", tag: "5 Arts" },
+  { img: g14, title: "Mallakhamb", tag: "5 Arts" },
   { img: g15, title: "Yoga Session", tag: "5 Arts" },
   { img: g16, title: "Silambam", tag: "5 Arts" },
   { img: g17, title: "Inter-School Basketball", tag: "Sports" },
@@ -77,7 +77,7 @@ export default function EventGallery() {
   const current = open === null ? null : events[open];
 
   return (
-    <section className="pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#ffffff_0%,#fff6f4_100%)] overflow-hidden">
+    <section className="pt-5 pb-10 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#ffffff_0%,#fff6f4_100%)] overflow-hidden">
       <div className="site-container">
         {/* Heading */}
         <div className="text-center">
@@ -86,7 +86,7 @@ export default function EventGallery() {
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#14183a]">Life on Campus</span>
             <span className="h-[2px] w-10 sm:w-20 rounded-full bg-brand-red" />
           </div>
-          <h2 className="mt-3 inline-flex items-start gap-2 font-heading font-black uppercase text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
+          <h2 className="mt-3 inline-flex items-start gap-2 font-heading font-black uppercase text-[1.9rem] min-[400px]:text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
             <span>
               Event{" "}
               <span className="relative inline-block text-brand-red">
@@ -94,17 +94,17 @@ export default function EventGallery() {
               </span>
             </span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-700">
-            Real moments from sports, martial arts and the 5 Arts across Achariya campuses.
+          <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-base text-slate-700 max-w-2xl mx-auto">
+            Real moments of energy, focus and celebration &ndash; sports, martial arts and the 5 Arts across ACHARIYA campuses.
           </p>
         </div>
       </div>
 
       {/* Three photo rows scrolling in alternate directions (pause on hover) */}
-      <div className="mt-8 sm:mt-10 space-y-3 sm:space-y-4">
+      <div className="mt-6 sm:mt-10 space-y-2.5 sm:space-y-4">
         {ROWS.map((row, r) => (
           <div key={r} className="eg-row group/row overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-            <div className={`eg-track flex w-max gap-3 sm:gap-4 ${r % 2 ? "eg-right" : "eg-left"}`}>
+            <div className={`eg-track flex w-max gap-2.5 sm:gap-4 ${r % 2 ? "eg-right" : "eg-left"}`}>
               {[...row, ...row].map((i, k) => {
                 const ev = events[i];
                 return (
@@ -115,15 +115,15 @@ export default function EventGallery() {
                     tabIndex={k >= row.length ? -1 : 0}
                     aria-hidden={k >= row.length}
                     aria-label={`Open photo: ${ev.title}`}
-                    className="group relative shrink-0 w-56 sm:w-72 lg:w-80 aspect-[4/3] overflow-hidden rounded-2xl text-left cursor-pointer shadow-[0_10px_30px_-16px_rgba(120,0,8,0.4)]"
+                    className="group relative shrink-0 w-44 min-[400px]:w-52 sm:w-72 lg:w-80 aspect-[4/3] overflow-hidden rounded-xl sm:rounded-2xl text-left cursor-pointer shadow-[0_10px_30px_-16px_rgba(120,0,8,0.4)]"
                   >
                     <Image src={ev.img} alt={ev.title} fill sizes="320px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                     <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                     <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-brand-red flex items-center justify-center opacity-0 scale-75 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100">
                       <Expand size={15} />
                     </span>
-                    <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4 text-white">
-                      <span className="block font-heading font-black leading-snug text-sm sm:text-base">{ev.title}</span>
+                    <span className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4 text-white">
+                      <span className="block font-heading font-black leading-snug text-[13px] sm:text-base">{ev.title}</span>
                       <span className="mt-0.5 block text-xs text-white/80">{ev.tag}</span>
                     </span>
                   </button>
@@ -135,10 +135,10 @@ export default function EventGallery() {
       </div>
 
       <div className="site-container">
-        <div className="mt-8 text-center">
+        <div className="mt-6 sm:mt-8 text-center">
           <Link
             href="/trending-achariya/activities"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-6 py-3 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-[13px] sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 transition-colors"
           >
             View Full Gallery <ArrowRight size={16} />
           </Link>

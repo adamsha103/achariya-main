@@ -14,12 +14,12 @@ const WowOverview = () => {
         <div className="lg:col-span-7 space-y-6">
           <Heading
             smallTag="Life Skills Curriculum"
-            title="WOW in Me Program"
+            title="WOW in Me Programme"
             align="left"
           />
 
           <p className="text-base md:text-lg text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
-            &ldquo;WOW in Me&rdquo; is Achariya&rsquo;s signature life-skills curriculum designed for students from Grades 1 to 12. Developed in collaboration with MiWay Teaching Aids, this structured program goes far beyond traditional academics to build core capabilities.
+            &ldquo;WOW in Me&rdquo; is ACHARIYA&rsquo;s signature life-skills curriculum designed for students from Grades 1 to 12. Developed in collaboration with MiWay Teaching Aids, this structured programme goes far beyond traditional academics to build core capabilities.
           </p>
 
           <p className="text-base text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">

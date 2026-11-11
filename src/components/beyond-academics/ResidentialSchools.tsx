@@ -3,16 +3,16 @@ import { MapPin } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 
-// Content from page 25 of the Achariya prospectus
+// Content from page 25 of the ACHARIYA prospectus
 const SCHOOLS = [
-  ["Achariya Siksha Mandir", "Puducherry"],
-  ["Achariya Bala Siksha Mandir", "Puducherry"],
+  ["ACHARIYA Siksha Mandir", "Puducherry"],
+  ["ACHARIYA Bala Siksha Mandir", "Puducherry"],
   ["Aklavya International School", "Puducherry"],
-  ["Achariya Sri Sampourna Vidyalayam", "Puducherry"],
-  ["Achariya Vijay Vikas", "Perundurai"],
-  ["Achariya Western Ghats", "Ettimadai"],
-  ["Achariya Indu International", "Erode"],
-  ["Achariya Indian Public School", "Dharmapuri"],
+  ["ACHARIYA Sri Sampourna Vidyalayam", "Puducherry"],
+  ["ACHARIYA Vijay Vikas", "Perundurai"],
+  ["ACHARIYA Western Ghats", "Ettimadai"],
+  ["ACHARIYA Indu International", "Erode"],
+  ["ACHARIYA Indian Public School", "Dharmapuri"],
 ];
 
 const VALUES = [
@@ -50,7 +50,7 @@ export default function ResidentialSchools() {
   return (
     <section id="residential-schools" className={`founder-page ${pageSerif.variable} py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36`}>
       <div className="site-container">
-        <SectionHeading label="Boarding at Achariya">
+        <SectionHeading label="Boarding at ACHARIYA">
           Residential <span className="text-[#98141a]">Schools</span>
         </SectionHeading>
 
@@ -70,7 +70,7 @@ export default function ResidentialSchools() {
           </ul>
           <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
             <div className="relative aspect-[618/318] overflow-hidden rounded-[calc(1.5rem-5px)]">
-              <Image src="/images/curriculum/residential-campuses.webp" alt="Achariya residential school campuses and buildings" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src="/images/curriculum/residential-campuses.webp" alt="ACHARIYA residential school campuses and buildings" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function ResidentialSchools() {
         <div className="mt-8 grid md:grid-cols-2 gap-5">
           <div className="rounded-3xl bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)] p-5 sm:p-7">
             <h3 className="font-bold text-xl text-white">Our Values</h3>
-            <p className="mt-1 mb-4 text-sm text-white/85">As a happy, purposeful community, Achariya residential schools are based on:</p>
+            <p className="mt-1 mb-4 text-sm text-white/85">As a happy, purposeful community, ACHARIYA residential schools are based on:</p>
             <Bullets items={VALUES} dark />
           </div>
           <div className="rounded-3xl bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] p-5 sm:p-7">

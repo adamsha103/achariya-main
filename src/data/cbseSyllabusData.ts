@@ -279,7 +279,7 @@ export const cbseSyllabusData: Record<string, ClassSyllabus> = {
       details: "As per the uniform assessment scheme of CBSE: 20 marks for internal tests/enrichment and 80 marks for term-end exams."
     },
     faqs: [
-      { question: "Does the science syllabus include lab work?", answer: "Yes, basic laboratory practicals and physics/chemistry demo classes are part of the learning program." }
+      { question: "Does the science syllabus include lab work?", answer: "Yes, basic laboratory practicals and physics/chemistry demo classes are part of the learning programme." }
     ]
   },
   "class-8": {
@@ -428,7 +428,7 @@ export const cbseSyllabusData: Record<string, ClassSyllabus> = {
       details: "Practicals/Project reports make up 30 marks. Written board-pattern examinations contribute 70 marks."
     },
     faqs: [
-      { question: "Does Achariya provide integrated JEE/NEET prep in Class 11?", answer: "Yes, expert coaches run integrated batches during academic hours." }
+      { question: "Does ACHARIYA provide integrated JEE/NEET prep in Class 11?", answer: "Yes, expert coaches run integrated batches during academic hours." }
     ]
   },
   "class-12": {

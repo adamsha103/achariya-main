@@ -12,7 +12,7 @@ const STAGES = [
     titleIcon: Baby,
     stage: "Pre-Primary",
     badge: "Montessori · 2.5 – 6 Years",
-    desc: "Hands-on Montessori learning that builds independence and curiosity.",
+    desc: "Hands-on Montessori learning where curiosity is kindled and independence takes root.",
     href: "/#find-campuses",
     cta: "Explore School",
   },
@@ -22,7 +22,7 @@ const STAGES = [
     titleIcon: BookOpen,
     stage: "Primary",
     badge: "Grades 1 – 5",
-    desc: "Strong foundations in language, maths and the world around us.",
+    desc: "Strong foundations in language, mathematics and the world around us – the years where I CAN begins.",
     href: "/#find-campuses",
     cta: "Explore School",
   },
@@ -32,7 +32,7 @@ const STAGES = [
     titleIcon: Atom,
     stage: "Middle School",
     badge: "Grades 6 – 8",
-    desc: "Concept-led learning, labs and the 5 Arts shape well-rounded learners.",
+    desc: "Concept-led learning, labs and the 5 Arts shape focused, well-rounded learners.",
     href: "/#find-campuses",
     cta: "Explore School",
   },
@@ -42,7 +42,7 @@ const STAGES = [
     titleIcon: GraduationCap,
     stage: "Secondary & Higher Secondary",
     badge: "Grades 9 – 12",
-    desc: "Board-exam excellence with NEET, JEE and career guidance.",
+    desc: "Board examination excellence with NEET, JEE and career guidance – choices made with clarity.",
     href: "/#find-campuses",
     cta: "Explore School",
   },
@@ -51,8 +51,8 @@ const STAGES = [
     stepIcon: Building2,
     titleIcon: Building2,
     stage: "Higher Education",
-    badge: "Arts · Science · Engineering · Hotel Management",
-    desc: "Career-ready degree programmes at Achariya's colleges.",
+    badge: "Arts & Science · Engineering · Hotel Management",
+    desc: "Career-ready degree programmes at ACHARIYA colleges – where learners become leaders.",
     href: "/academics/higher-education",
     cta: "Explore College",
   },
@@ -94,7 +94,7 @@ export default function LiveAndLearn() {
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#14183a]">From the first step to graduation</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
-          <h2 className="mt-3 font-heading font-black text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-[#14183a]">
+          <h2 className="mt-3 font-heading font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-[#14183a]">
             A Different Way to{" "}
             <span className="relative inline-block text-brand-red">
               Live &amp; Learn
@@ -104,12 +104,12 @@ export default function LiveAndLearn() {
             </span>
           </h2>
           <p className="mt-5 text-sm sm:text-base text-slate-700">
-            One Achariya journey, from pre-primary all the way to higher education.
+            One ACHARIYA journey &ndash; from I CAN in the Montessori years to ICON in higher education.
           </p>
         </div>
 
         {/* Journey (desktop): a comet runs along the gold line; each medal glows as it arrives and light drops down the stem to its card */}
-        <div className="hidden lg:grid grid-cols-5 gap-5 mt-10 relative">
+        <div className="hidden xl:grid grid-cols-5 gap-5 mt-10 relative">
           <svg data-wave className="absolute left-[10%] top-[27px] w-[80%] h-[3px]" viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="ll-road" x1="0" x2="1" y1="0" y2="0">
@@ -140,16 +140,16 @@ export default function LiveAndLearn() {
         </div>
 
         {/* Stage cards */}
-        <ol className="mt-6 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 max-sm:max-w-md max-sm:mx-auto">
+        <ol className="mt-6 xl:mt-0 flex flex-wrap justify-center gap-4 sm:gap-5 max-sm:max-w-sm max-sm:mx-auto">
           {STAGES.map((s, i) => (
-            <li key={s.stage} className={i === STAGES.length - 1 ? "sm:col-span-2 sm:justify-self-center sm:w-[calc(50%-10px)] lg:col-span-1 lg:w-auto lg:justify-self-stretch" : ""}>
+            <li key={s.stage} className="w-full sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-80px)/5)]">
               <Link
                 href={s.href}
                 className={`ll-card group flex h-full rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
                 <span className={`flex w-full flex-col overflow-hidden rounded-[calc(1rem-1.5px)] ${IVORY}`}>
                   {/* Same photo frame on every card and screen size */}
-                  <span className="ll-photo relative block aspect-[4/3] overflow-hidden bg-[#14183a]">
+                  <span className="ll-photo relative block aspect-[16/10] sm:aspect-[4/3] overflow-hidden bg-[#14183a]">
                     <Image
                       src={s.img}
                       alt={s.stage}
@@ -176,15 +176,15 @@ export default function LiveAndLearn() {
                       {s.badge}
                     </span>
                   </span>
-                  <span className="flex flex-1 flex-col p-4 sm:p-5 pt-3 sm:pt-3">
+                  <span className="flex flex-1 flex-col p-3.5 sm:p-5 pt-2.5 sm:pt-3">
                     {/* Laptops wrap the longest title to three lines, so every card keeps room for them */}
-                    <span className="flex items-center gap-2.5 lg:max-[1599px]:min-h-[62px]">
-                      <Medal icon={s.titleIcon} className="w-11 h-11" iconSize={19} />
-                      <span className="font-heading font-black text-[#14183a] text-[15px] leading-snug">{s.stage}</span>
+                    <span className="flex items-center gap-2.5 xl:max-[1599px]:min-h-[62px]">
+                      <Medal icon={s.titleIcon} className="w-9 h-9 sm:w-11 sm:h-11" iconSize={17} />
+                      <span className="font-heading font-black text-[#14183a] text-[14px] sm:text-[15px] leading-snug">{s.stage}</span>
                     </span>
-                    <span className="mt-2.5 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
-                    <span className="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">{s.desc}</span>
-                    <span className="ll-cta mt-4 self-center inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold text-white bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] shadow-[0_10px_18px_-10px_rgba(120,0,8,0.8)]">
+                    <span className="mt-2 sm:mt-2.5 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                    <span className="mt-2 sm:mt-2.5 text-[13px] sm:text-sm text-slate-600 leading-relaxed flex-1">{s.desc}</span>
+                    <span className="ll-cta mt-3 sm:mt-4 self-center inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 sm:px-5 sm:py-2.5 xl:max-[1439px]:px-3.5 text-[13px] sm:text-sm xl:max-[1439px]:text-[13px] font-bold text-white bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] shadow-[0_10px_18px_-10px_rgba(120,0,8,0.8)]">
                       {s.cta} <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
                   </span>

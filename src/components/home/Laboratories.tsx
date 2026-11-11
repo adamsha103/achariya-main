@@ -152,7 +152,7 @@ export default function Laboratories() {
       <Heading
         smallTag="State-of-the-Art Facilities"
         title="Our Laboratories"
-        subtitle="Every Achariya campus is equipped with world-class specialised laboratories, empowering students to learn through discovery, experimentation, and innovation."
+        subtitle="Every ACHARIYA campus is equipped with world class specialised laboratories, empowering students to learn through discovery, experimentation, and innovation."
         align="center"
       />
 

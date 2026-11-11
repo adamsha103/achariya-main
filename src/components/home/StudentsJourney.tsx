@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Play, Quote, X, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import voicesBg from "@/assets/images/campus/TT-Building.webp";
+import { bgImage } from "@/lib/bgImage";
 import campusThumb from "@/assets/images/campus/ASM-VL1.webp";
 import { defaultTestimonials } from "./ParentTestimonials";
 import { pageSerif } from "@/components/about/PageHero";
@@ -85,9 +86,9 @@ export default function StudentsJourney() {
   const go = (d: number) => setIndex((i) => (i + d + count) % count);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden pt-14 sm:pt-20 pb-24 sm:pb-32 bg-[#14183a] text-white">
+    <section ref={sectionRef} className="relative overflow-hidden pt-10 sm:pt-20 pb-20 sm:pb-32 bg-[#14183a] text-white">
       {/* Campus building photo under a navy tint so the cards stay readable */}
-      <div ref={photoRef} className="pointer-events-none absolute inset-x-0 -inset-y-[15%] will-change-transform bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: `url(${voicesBg.src})` }} aria-hidden="true" />
+      <div ref={photoRef} className="pointer-events-none absolute inset-x-0 -inset-y-[15%] will-change-transform bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: bgImage(voicesBg, 1600) }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(20,24,58,0.92)_0%,rgba(28,34,82,0.85)_55%,rgba(14,17,44,0.94)_100%)]" aria-hidden="true" />
       <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
       {/* Stars and sparks in the space on both sides */}
@@ -102,13 +103,13 @@ export default function StudentsJourney() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#f0cf7a]" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">Students&apos; Journey</span>
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">The ACHARIYA Family Speaks</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
-            Voices of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>Achariya</span>
+          <h2 className={`${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase text-[1.6rem] min-[400px]:text-3xl sm:text-5xl leading-tight tracking-wide`}>
+            Voices of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>ACHARIYA</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-lg text-white/90 font-medium">Stories from our students, parents and alumni.</p>
+          <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-lg text-white/90 font-medium">Stories from our students, parents and alumni.</p>
         </div>
 
         <div
@@ -129,18 +130,18 @@ export default function StudentsJourney() {
                     className={`[grid-area:1/1] grid md:grid-cols-[1fr_1.1fr] transition-opacity duration-700 ${isCurrent ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                   >
                     {/* Quote */}
-                    <div className="relative flex flex-col p-6 sm:p-9">
+                    <div className="relative flex flex-col p-4 min-[400px]:p-5 sm:p-9">
                       <div className="flex items-center gap-3">
-                        <span className="w-12 h-12 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a] flex items-center justify-center shadow-[0_10px_18px_-8px_rgba(120,75,0,0.8)]">
+                        <span className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a] flex items-center justify-center shadow-[0_10px_18px_-8px_rgba(120,75,0,0.8)]">
                           <Quote size={22} className="fill-current rotate-180" strokeWidth={0} />
                         </span>
                         <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${TYPE_TONE[s.type]}`}>
                           {s.type}
                         </span>
                       </div>
-                      <blockquote className={`${pageSerif.className} mt-5 mb-6 text-lg sm:text-2xl leading-relaxed sm:leading-relaxed font-medium italic ${inView && isCurrent ? "voice-text" : ""}`}>{s.text}</blockquote>
+                      <blockquote className={`${pageSerif.className} mt-4 mb-5 sm:mt-5 sm:mb-6 text-[15px] min-[400px]:text-base sm:text-2xl leading-relaxed sm:leading-relaxed font-medium italic ${inView && isCurrent ? "voice-text" : ""}`}>{s.text}</blockquote>
                       <figcaption className="mt-auto pt-5 border-t border-[#e6cf9a] flex items-center gap-3">
-                        <span className="w-12 h-12 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-2 ring-[#e8b531] text-[#f0cf7a] font-bold text-lg flex items-center justify-center">
+                        <span className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-2 ring-[#e8b531] text-[#f0cf7a] font-bold text-lg flex items-center justify-center">
                           {s.name.charAt(0)}
                         </span>
                         <span>
@@ -161,7 +162,7 @@ export default function StudentsJourney() {
                       <Image src={campusThumb} alt="" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,17,48,0.72)_0%,rgba(14,17,48,0.05)_38%,rgba(14,17,48,0.05)_62%,rgba(14,17,48,0.8)_100%)]" />
                       <span className="absolute top-4 left-4 right-4 text-left text-white text-xs sm:text-sm font-semibold truncate">
-                        Achariya World Class Education – {s.type} Testimonial
+                        ACHARIYA World Class Education – {s.type} Testimonial
                       </span>
                       <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[72px] h-[72px] sm:w-20 sm:h-20">
                         <span className="legacy-pulse absolute inset-0 rounded-full" aria-hidden="true" />

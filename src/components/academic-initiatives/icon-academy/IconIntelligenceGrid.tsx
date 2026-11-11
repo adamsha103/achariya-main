@@ -89,7 +89,7 @@ const IconIntelligenceGrid = () => {
           <Heading
             smallTag="Gardner's Framework"
             title="Eight Intelligences Courses"
-            subtitle="Explore our specialized programs mapped to develop each form of intelligence."
+            subtitle="Explore our specialized programmes mapped to develop each form of intelligence."
             align="center"
           />
         </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Play, ArrowRight, GraduationCap, Quote } from "lucide-react";
 import { Alex_Brush } from "next/font/google";
-import thumbnail from "@/assets/images/md/Founder-4.webp";
+import thumbnail from "@/assets/images/md/founder-message.webp";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
 
 const alexBrush = Alex_Brush({
@@ -61,9 +61,9 @@ const ChiefMentorMessage = ({
               from Our <span className="text-[#98141a]">Chief Mentor</span>
             </h2>
           ) : (
-  <h2 className="mt-3 font-heading font-black text-3xl sm:text-5xl leading-[1.1] tracking-tight text-[#14183a]">
-            A Heartfelt Message from
-            <br />
+  <h2 className="mt-3 font-heading font-black text-[1.7rem] min-[400px]:text-3xl sm:text-4xl lg:text-5xl leading-[1.12] tracking-tight text-[#14183a]">
+            A Heartfelt Message from{" "}
+            <br className="hidden sm:block" />
             <span className="text-brand-red">
               Our Chief{" "}
               <span className="relative inline-block">
@@ -76,41 +76,42 @@ const ChiefMentorMessage = ({
           </h2>
           )}
 
-          <div className="relative mt-8 pl-10 sm:pl-12 pr-6">
-            <Quote className={`absolute left-0 top-0 w-8 h-8 rotate-180 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
-            <div className="space-y-4 italic text-[#14183a]/85 leading-relaxed text-sm md:text-[15px]">
+          <div className="relative mt-5 sm:mt-8 pl-8 sm:pl-12 pr-3 sm:pr-6">
+            <Quote className={`absolute left-0 top-0 w-6 h-6 sm:w-8 sm:h-8 rotate-180 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
+            <div className="space-y-3 sm:space-y-4 italic text-[#14183a]/85 leading-relaxed text-[13.5px] sm:text-sm md:text-[15px]">
               <p>
-                At ACHARIYA, our educational design, methodology, infrastructure, and systems are focused entirely
-                on the holistic development of the child. Having researched various global models, our vision is to
-                establish a next-generation educational system that nurtures both intellectual capacity and human
-                values.
+                At ACHARIYA, everything &ndash; our educational design, methodology, infrastructure and systems &ndash;
+                begins with one intention: the holistic development of the child. Having researched educational
+                models across the world, our vision is to establish a next-generation system that nurtures both
+                intellectual capacity and human values.
               </p>
               <p>
-                We believe in transitioning from traditional, information-based schooling to 21st-century
-                intelligence-based learning. By combining a highly motivated faculty with a serene and
-                state-of-the-art environment, we ensure that every student is empowered with the confidence and
-                skills to thrive globally.
+                We are moving from traditional, information-based schooling to 21st-century, intelligence-based
+                learning. A highly motivated faculty and a serene, state-of-the-art environment bring Intention,
+                Attention and Action together &ndash; so that every student moves from a little more to lot more, from
+                I CAN to ICON.
               </p>
               <p>
-                We invite you to join the ACHARIYA family as partners in nurturing character, leadership, and
-                critical thinking, preparing our children to meet future challenges with choice and abundance.
+                We believe the Mahashakthi &ndash; Peak Possibility is within every child. We invite you to join the
+                ACHARIYA family as partners in nurturing character, leadership and critical thinking &ndash; raising
+                Change-makers, Choice-makers and Chance-makers who meet the future with choice and abundance.
               </p>
             </div>
-            <Quote className={`absolute right-0 bottom-0 w-8 h-8 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
+            <Quote className={`absolute right-0 bottom-0 w-6 h-6 sm:w-8 sm:h-8 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
           </div>
 
           {/* Signature */}
-          <div className={`mt-6 flex items-center gap-4 ${premium ? "pl-10 sm:pl-12" : "pt-6 border-t border-slate-200 mt-8"}`}>
+          <div className={`mt-6 flex items-center gap-3 sm:gap-4 ${premium ? "pl-8 sm:pl-12" : "pt-5 sm:pt-6 border-t border-slate-200 mt-6 sm:mt-8"}`}>
             {!premium && (
-              <span className="w-14 h-14 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center">
-                <GraduationCap size={26} />
+              <span className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center">
+                <GraduationCap className="w-5 h-5 sm:w-[26px] sm:h-[26px]" />
               </span>
             )}
             <div>
-              <span className={`${alexBrush.className} block text-[#14183a] text-4xl md:text-5xl leading-tight`}>
-                Dr. J. Arawindhan
+              <span className={`${alexBrush.className} block text-[#14183a] text-[1.6rem] min-[400px]:text-[1.9rem] sm:text-4xl md:text-5xl leading-tight whitespace-nowrap`}>
+                Dr. J. Arawindhan Ji
               </span>
-              <span className={`block mt-1 font-bold text-xs md:text-sm uppercase tracking-wider ${premium ? "text-[#98141a]" : "text-brand-red"}`}>
+              <span className={`block mt-1 font-bold text-[10.5px] sm:text-xs md:text-sm uppercase tracking-wider ${premium ? "text-[#98141a]" : "text-brand-red"}`}>
                 {premium ? "Founder, Chief Mentor & Managing Director" : "Founder & Chief Mentor, ACHARIYA Group"}
               </span>
             </div>
@@ -119,9 +120,9 @@ const ChiefMentorMessage = ({
           {showReadMore && (
             <Link
               href="/founder"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
+              className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-[13px] sm:text-sm px-6 py-3 sm:px-7 sm:py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
             >
-              Read More <ArrowRight size={16} />
+              Read the Full Message <ArrowRight size={16} />
             </Link>
           )}
         </div>
@@ -145,7 +146,7 @@ const ChiefMentorMessage = ({
                 <>
                   <Image
                     src={thumbnail}
-                    alt="Dr. J. Arawindhan speaking on stage"
+                    alt="Dr. J. Arawindhan Ji speaking on stage"
                     fill
                     sizes="(min-width: 1280px) 40vw, 90vw"
                     className={`object-cover ${premium ? "object-[54%_22%]" : "object-[54%_30%]"}`}
@@ -166,7 +167,7 @@ const ChiefMentorMessage = ({
             {/* Name plate */}
             <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4">
               <div>
-                <p className="font-heading font-black text-[#14183a] text-base sm:text-lg">Dr. J. Arawindhan</p>
+                <p className="font-heading font-black text-[#14183a] text-base sm:text-lg whitespace-nowrap">Dr. J. Arawindhan Ji</p>
                 <p className="text-xs sm:text-sm text-slate-600">{premium ? "Founder, Chief Mentor & Managing Director" : "Founder & Chief Mentor"}</p>
               </div>
               <span className="h-10 w-px bg-slate-200" />

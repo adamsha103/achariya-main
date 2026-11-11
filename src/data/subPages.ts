@@ -13,10 +13,10 @@ export const FIVE_ARTS_GROUP: SubPageGroup = {
   main: CAMPUS_LIFE,
   pages: [
     { slug: "meditation", label: "Meditation", text: "Golden Smile Meditation, breathing practices and silent observation build emotional regulation, inner calm and concentration in every Achariyan." },
-    { slug: "yoga", label: "Yoga", text: "Asanas, pranayama and mudras matched to each age group promote postural health, breathing discipline and a calm mind at Achariya." },
-    { slug: "malkhamb", label: "Malkhamb", text: "This traditional Indian gymnastic art builds core strength, agility, flexibility and fearlessness on vertical poles and ropes at Achariya." },
+    { slug: "malkhamb", label: "Mallakhamb", text: "This traditional Indian gymnastic art builds core strength, agility, flexibility and fearlessness on vertical poles and ropes at ACHARIYA." },
+    { slug: "yoga", label: "Yoga", text: "Asanas, pranayama and mudras matched to each age group promote postural health, breathing discipline and a calm mind at ACHARIYA." },
     { slug: "silambam", label: "Silambam", text: "An ancient Tamil martial art that develops reflexes, rhythm, coordination and cultural pride through staff movements and self-defence." },
-    { slug: "chess", label: "Chess", text: "Chess develops strategic thinking, patience, foresight and decision-making at Achariya, starting from the early grades." },
+    { slug: "chess", label: "Chess", text: "Chess develops strategic thinking, patience, foresight and decision-making at ACHARIYA, starting from the early grades." },
   ],
 };
 
@@ -25,12 +25,12 @@ export const CURRICULUM_GROUP: SubPageGroup = {
   href: "/academics/curriculum",
   main: ACADEMICS,
   pages: [
-    { slug: "5h-curriculum", label: "5 H Curriculum", text: "Achariya's 5 H Curriculum develops the Head, Heart, Happiness, Hand and Health of every child, as designed by the Chief Mentor.", image: "/images/blog/students-learning-together.webp" },
-    { slug: "every-stage", label: "Every Stage", text: "What children learn at Achariya at every stage: Montessori, CBSE Primary, Upper Primary, Secondary and Higher Secondary.", image: "/images/curriculum/cbse-students.webp" },
+    { slug: "5h-curriculum", label: "5 H Curriculum", text: "ACHARIYA's 5 H Curriculum develops the Head, Heart, Happiness, Hand and Health of every child, as designed by the Chief Mentor.", image: "/images/blog/students-learning-together.webp" },
+    { slug: "every-stage", label: "Every Stage", text: "What children learn at ACHARIYA at every stage: Montessori, CBSE Primary, Upper Primary, Secondary and Higher Secondary.", image: "/images/curriculum/cbse-students.webp" },
     { slug: "icse-isc-campus", label: "ICSE / ISC Campus", text: "Aklavya International School follows the ICSE system, with emphasis on physical and mental development and on character building.", image: "/images/curriculum/icse-students.webp" },
-    { slug: "health-physical-education", label: "Health & Physical Education", text: "The objectives, contents and learning outcomes of Health and Physical Education at Achariya.", image: "/images/influential/human-pyramid.webp" },
-    { slug: "multi-sport-activities", label: "Multi Sport Activities", text: "17 sports to choose from at Achariya, with the objectives of the sports programme and what students learn from it.", image: "/images/curriculum/sports-strip.webp" },
-    { slug: "music-arts-clubs", label: "Music, Arts & Clubs", text: "Music and dance training, arts and craft, and the club activities that cater to the varied interests of Achariya students.", image: "/images/curriculum/music-veena.webp" },
+    { slug: "health-physical-education", label: "Health & Physical Education", text: "The objectives, contents and learning outcomes of Health and Physical Education at ACHARIYA.", image: "/images/influential/human-pyramid.webp" },
+    { slug: "multi-sport-activities", label: "Multi Sport Activities", text: "17 sports to choose from at ACHARIYA, with the objectives of the sports programme and what students learn from it.", image: "/images/curriculum/sports-strip.webp" },
+    { slug: "music-arts-clubs", label: "Music, Arts & Clubs", text: "Music and dance training, arts and craft, and the club activities that cater to the varied interests of ACHARIYA students.", image: "/images/curriculum/music-veena.webp" },
   ],
 };
 
@@ -39,10 +39,10 @@ export const WOW_GROUP: SubPageGroup = {
   href: "/academics/wow-schooling",
   main: ACADEMICS,
   pages: [
-    { slug: "3c-practices", label: "3C Practices", text: "Achariya's 3C Practices are a behavioural system to understand, align and execute, across WOW Levels 1, 2 and 3." },
+    { slug: "3c-practices", label: "3C Practices", text: "ACHARIYA's 3C Practices are a behavioural system to understand, align and execute, across WOW Levels 1, 2 and 3." },
     { slug: "3d-education", label: "3D Education", text: "3D Education combines digital learning outside the classroom, direct learning inside it, and delivery of outcomes through activities." },
-    { slug: "life-blueprint", label: "Life Blueprint", text: "Career vs. Life Calling: how the Achariya Life Blueprint takes a child from ICAN to ICON. Plan your career, prepare for your calling." },
-    { slug: "energy-to-expression", label: "Energy to Expression", text: "Expression begins with energy. See how energy passes through mind and perception to become expression at Achariya." },
+    { slug: "life-blueprint", label: "Life Blueprint", text: "Career vs. Life Calling: how the ACHARIYA Life Blueprint takes a child from ICAN to ICON. Plan your career, prepare for your calling." },
+    { slug: "energy-to-expression", label: "Energy to Expression", text: "Expression begins with energy. See how energy passes through mind and perception to become expression at ACHARIYA." },
     { slug: "wow-journey", label: "The WOW Journey", text: "The road every WOW School student travels from KG to Grade 12, from Avadhany to Dasavadhany, through the Knowing, Doing and Being domains." },
   ],
 };
@@ -52,15 +52,15 @@ export const INFRASTRUCTURE_GROUP: SubPageGroup = {
   href: "/campus-life/infrastructure",
   main: CAMPUS_LIFE,
   pages: [
-    { slug: "our-campuses", label: "Our Campuses", text: "See Achariya's campuses in Puducherry and across South India, including Erode, Coimbatore, Karaikal, Trichy and Chennai.", image: "/images/infrastructure/asm-villianur.webp" },
-    { slug: "think-rooms", label: "Think Rooms", text: "Think Rooms at Achariya build creative, critical, systems, design and scientific thinking in every child.", image: "/images/infrastructure/think-3.webp" },
-    { slug: "enriching-ict-labs", label: "Enriching & ICT Labs", text: "Hands-on Enriching Labs for young learners and ICT Labs for digital learning at Achariya campuses.", image: "/images/infrastructure/ict-1.webp" },
-    { slug: "auditorium", label: "Auditorium", text: "The Achariya auditorium, where students and parents come together for celebrations, citations and world record events.", image: "/images/infrastructure/auditorium-1.webp" },
-    { slug: "centre-of-excellence", label: "Centre of Excellence", text: "The Achariya Centre of Excellence and WOW Academy, with dedicated rooms and equipment.", image: "/images/infrastructure/excellence-1.webp" },
-    { slug: "sports-infrastructure", label: "Sports Infrastructure", text: "Hockey, football, tennis, kabaddi, kho-kho, basketball, volleyball and badminton courts and fields at Achariya.", image: "/images/infrastructure/football.webp" },
-    { slug: "health-food-safety", label: "Health, Food & Safety", text: "Achariya's Health Centre, school cafeteria, security guards and CCTV surveillance keep students safe and well on campus.", image: "/images/infrastructure/health-centre.webp" },
-    { slug: "school-transport", label: "School Transport", text: "A safe bus facility with GPS, speed governors, first-aid kits, trained drivers and bus attendants at Achariya.", image: "/images/infrastructure/bus-1.webp" },
-    { slug: "residential-facilities", label: "Residential Facilities", text: "Hostel rooms, gym, indoor and outdoor activities, TV room and study hall at Achariya residential campuses.", image: "/images/infrastructure/hostel-1.webp" },
+    { slug: "our-campuses", label: "Our Campuses", text: "See ACHARIYA's campuses in Puducherry and across South India, including Erode, Coimbatore, Karaikal, Trichy and Chennai.", image: "/images/infrastructure/asm-villianur.webp" },
+    { slug: "think-rooms", label: "Think Rooms", text: "Think Rooms at ACHARIYA build creative, critical, systems, design and scientific thinking in every child.", image: "/images/infrastructure/think-3.webp" },
+    { slug: "enriching-ict-labs", label: "Enriching & ICT Labs", text: "Hands-on Enriching Labs for young learners and ICT Labs for digital learning at ACHARIYA campuses.", image: "/images/infrastructure/ict-1.webp" },
+    { slug: "auditorium", label: "Auditorium", text: "The ACHARIYA auditorium, where students and parents come together for celebrations, citations and world record events.", image: "/images/infrastructure/auditorium-1.webp" },
+    { slug: "centre-of-excellence", label: "Centre of Excellence", text: "The ACHARIYA Centre of Excellence and WOW Academy, with dedicated rooms and equipment.", image: "/images/infrastructure/excellence-1.webp" },
+    { slug: "sports-infrastructure", label: "Sports Infrastructure", text: "Hockey, football, tennis, kabaddi, kho-kho, basketball, volleyball and badminton courts and fields at ACHARIYA.", image: "/images/infrastructure/football.webp" },
+    { slug: "health-food-safety", label: "Health, Food & Safety", text: "ACHARIYA's Health Centre, school cafeteria, security guards and CCTV surveillance keep students safe and well on campus.", image: "/images/infrastructure/health-centre.webp" },
+    { slug: "school-transport", label: "School Transport", text: "A safe bus facility with GPS, speed governors, first-aid kits, trained drivers and bus attendants at ACHARIYA.", image: "/images/infrastructure/bus-1.webp" },
+    { slug: "residential-facilities", label: "Residential Facilities", text: "Hostel rooms, gym, indoor and outdoor activities, TV room and study hall at ACHARIYA residential campuses.", image: "/images/infrastructure/hostel-1.webp" },
   ],
 };
 
@@ -70,9 +70,9 @@ export const INFLUENTIAL_GROUP: SubPageGroup = {
   main: ACADEMICS,
   pages: [
     { slug: "empowering-strategies", label: "Empowering Strategies", text: "WOW @ Home activities, Six Thinking Hats and the books and charts that build proactive support for every Achariyan.", image: "/images/influential/green-book.webp" },
-    { slug: "enriching-strategies", label: "Enriching Strategies", text: "Fitness and skill assessments, sports meets, tournaments, coaching camps and sports scholarships at Achariya.", image: "/images/influential/hockey.webp" },
-    { slug: "impact-creation", label: "Impact Creation", text: "How Achariya creates impact: WOW in Me through WOW Schooling, the WOW in Me formula and the WOW T Upgrade.", image: "/images/influential/celebrate-malkhamb.webp" },
-    { slug: "why-achariya-school", label: "Why Achariya School?", text: "National achievements, world records, NEET and JEE results, the K12 road map and education supplements at Achariya.", image: "/images/influential/award-stage.webp" },
+    { slug: "enriching-strategies", label: "Enriching Strategies", text: "Fitness and skill assessments, sports meets, tournaments, coaching camps and sports scholarships at ACHARIYA.", image: "/images/influential/hockey.webp" },
+    { slug: "impact-creation", label: "Impact Creation", text: "How ACHARIYA creates impact: WOW in Me through WOW Schooling, the WOW in Me formula and the WOW T Upgrade.", image: "/images/influential/celebrate-malkhamb.webp" },
+    { slug: "why-achariya-school", label: "Why ACHARIYA School?", text: "National achievements, world records, NEET and JEE results, the K12 road map and education supplements at ACHARIYA.", image: "/images/influential/award-stage.webp" },
   ],
 };
 

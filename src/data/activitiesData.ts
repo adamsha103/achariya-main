@@ -186,7 +186,7 @@ export const activitiesData: ActivityDetail[] = [
       url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop",
       caption: "Group of boys playing football on the school field, enjoying an energetic match with teamwork."
     },
-    labSetupIntro: "Well, ACHARIYA provides all-rounded football training for kids, delivered by certified coaches who use modern training infrastructure and skill-oriented programs.",
+    labSetupIntro: "Well, ACHARIYA provides all-rounded football training for kids, delivered by certified coaches who use modern training infrastructure and skill-oriented programmes.",
     labSetupItems: [
       {
         title: "Expert Coaching & Mentorship",
@@ -205,7 +205,7 @@ export const activitiesData: ActivityDetail[] = [
         desc: "Training cultivates discipline, leadership, and teamwork, creating more developed student-athletes."
       }
     ],
-    labSetupOutro: "Football at ACHARIYA is not merely a game, it is a journey of growth, leadership, and excellence. With expert guidance in world-class facilities, we motivate young people to pursue their dreams inside and outside the field.",
+    labSetupOutro: "Football at ACHARIYA is not merely a game, it is a journey of growth, leadership, and excellence. With expert guidance in world class facilities, we motivate young people to pursue their dreams inside and outside the field.",
     gallery: [
       footballActivityImg1,
       footballActivityImg2,
@@ -432,7 +432,7 @@ export const activitiesData: ActivityDetail[] = [
     whyBeneficial: [
       {
         title: "Focus & Discipline",
-        desc: "Participating in Teacher Training programs helps students learn goal-setting, persistence and determination to excel."
+        desc: "Participating in Teacher Training programmes helps students learn goal-setting, persistence and determination to excel."
       },
       {
         title: "Cognitive Expansion",
@@ -455,7 +455,7 @@ export const activitiesData: ActivityDetail[] = [
     fundamentals: [
       {
         title: "Core Mechanics",
-        desc: "Learning the foundational positions, safety guidelines, and operations of the Teacher Training program."
+        desc: "Learning the foundational positions, safety guidelines, and operations of the Teacher Training programme."
       },
       {
         title: "Precision Control",
@@ -481,7 +481,7 @@ export const activitiesData: ActivityDetail[] = [
         desc: "Fostering standard instructional methods right from inception."
       },
       {
-        title: "Orchids Induction Program",
+        title: "Orchids Induction Programme",
         desc: "Smoothly acclimatizing in our teaching environment."
       },
       {
@@ -506,7 +506,7 @@ export const activitiesData: ActivityDetail[] = [
             desc: ""
           },
           {
-            title: "Orchids Induction Program",
+            title: "Orchids Induction Programme",
             desc: "Smoothly acclimatizing in our teaching environment."
           },
           {
@@ -580,7 +580,7 @@ remainingNames.forEach((item) => {
     whyBeneficial: [
       {
         title: "Focus & Discipline",
-        desc: `Participating in ${item.name} programs helps students learn goal setting, persistent practice, and attention to detail.`
+        desc: `Participating in ${item.name} programmes helps students learn goal setting, persistent practice, and attention to detail.`
       },
       {
         title: "Cognitive Expansion",
@@ -603,7 +603,7 @@ remainingNames.forEach((item) => {
     fundamentals: [
       {
         title: "Core Mechanics",
-        desc: `Learning the foundational positions, safety guidelines, and operations of the ${item.name} program.`
+        desc: `Learning the foundational positions, safety guidelines, and operations of the ${item.name} programme.`
       },
       {
         title: "Precision Control",
@@ -649,7 +649,7 @@ remainingNames.forEach((item) => {
           },
           {
             title: "Mentorship Leadership",
-            desc: "Enabling older students to lead group tasks, instilling responsibilities and organizational skills."
+            desc: "Enabling older students to lead group tasks, instilling responsibilities and organisational skills."
           }
         ]
       }

@@ -29,9 +29,9 @@ import { VISION_FAQS } from "@/data/pageFaqs";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import ctaPhoto from "@/assets/images/campus/ASM-VL1.webp";
 
-const pageTitle = "Vision & Mission | Achariya World Class Education";
+const pageTitle = "Vision & Mission | ACHARIYA World Class Education";
 const pageDescription =
-  "Achariya's vision is to develop every child's physical, mental, intellectual, emotional and spiritual personality. Read our mission and motto.";
+  "ACHARIYA's vision is to develop every child's physical, mental, intellectual, emotional and spiritual personality. Read our mission and motto.";
 
 export const metadata = pageMeta({ title: pageTitle, description: pageDescription, path: "/visionmission" });
 
@@ -83,7 +83,7 @@ const FOCUS = [
   { icon: BookOpen, title: "Love of Learning", text: "We encourage a lifelong love of learning.", accent: "#b45f06", mirror: true, place: "xl:col-start-1 xl:row-start-2" },
   { icon: Dumbbell, title: "Five Strengths", text: "We build physical, mental, social, emotional and spiritual strength.", accent: "#15803d", mirror: true, place: "xl:col-start-1 xl:row-start-3" },
   { icon: Users, title: "Team Spirit & Excellence", text: "We foster team spirit, and individual and group excellence.", accent: "#2743c9", place: "xl:col-start-3 xl:row-start-1" },
-  { icon: Building2, title: "World-Class Facilities", text: "We provide world-class infrastructure and faculty.", accent: "#8a14c0", place: "xl:col-start-3 xl:row-start-2" },
+  { icon: Building2, title: "World Class Facilities", text: "We provide world class infrastructure and faculty.", accent: "#8a14c0", place: "xl:col-start-3 xl:row-start-2" },
   { icon: Brain, title: "Multiple Intelligences", text: "We bring up children with a focus on Multiple Intelligences.", accent: "#c2410c", place: "xl:col-start-3 xl:row-start-3" },
   { icon: HeartHandshake, title: "Human Values", text: "We inculcate human values that help students face life’s challenges and succeed in life.", accent: "#c01048", place: "sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-3" },
 ];
@@ -172,7 +172,7 @@ export default function VisionMissionPage() {
       <PageHero
         label="Purpose • Promise • Possibility"
         title="Vision & Mission"
-        subtitle="Why Achariya exists, and who we help every child become."
+        subtitle="Why ACHARIYA exists, and who we help every child become."
         crumb="Vision & Mission"
       />
 
@@ -236,7 +236,7 @@ export default function VisionMissionPage() {
               <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_55%,#d99a1c_100%)] bg-clip-text text-transparent">Change : Evolve : Transcend</span>
             </h2>
             <p className="mt-5 max-w-3xl mx-auto text-sm sm:text-base font-medium text-white/90 leading-relaxed">
-              At Achariya, we make appropriate changes in every child’s physical, mental, intellectual, emotional and
+              At ACHARIYA, we make appropriate changes in every child’s physical, mental, intellectual, emotional and
               spiritual personality. We then develop and elevate them to lead a higher life, to excel in their own nature,
               and to become an Achariyan.
             </p>
@@ -300,7 +300,7 @@ export default function VisionMissionPage() {
               A <span className="text-[#98141a]">Complete Life Preparation</span>
             </h2>
             <p className="mt-4 max-w-3xl mx-auto text-sm sm:text-base font-medium text-[#14183a]/80 leading-relaxed">
-              At Achariya, education goes beyond academics. We nurture well-rounded individuals who are confident,
+              At ACHARIYA, education goes beyond academics. We nurture well-rounded individuals who are confident,
               compassionate, capable and ready for the opportunities of tomorrow.
             </p>
           </div>
@@ -320,7 +320,7 @@ export default function VisionMissionPage() {
           </div>
           {/* Campus illustration, blended into the page */}
           <div className="mt-8 sm:mt-10 -mx-4 sm:mx-0 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent),linear-gradient(180deg,transparent,#000_16%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
-            <Image src="/images/visionmission/campus-illustration.webp" alt="Illustration of an Achariya campus" width={2004} height={228} sizes="(min-width: 1280px) 1280px, 100vw" className="w-full h-auto mix-blend-multiply" />
+            <Image src="/images/visionmission/campus-illustration.webp" alt="Illustration of an ACHARIYA campus" width={2004} height={228} sizes="(min-width: 1280px) 1280px, 100vw" className="w-full h-auto mix-blend-multiply" />
           </div>
         </div>
       </section>
@@ -347,7 +347,7 @@ export default function VisionMissionPage() {
                 <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Focus On</span>
               </h2>
               <span className="relative mt-3 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />
-              <p className="relative mt-3 text-sm sm:text-base font-medium text-white/90">At Achariya, our focus is on seven things.</p>
+              <p className="relative mt-3 text-sm sm:text-base font-medium text-white/90">At ACHARIYA, our focus is on seven things.</p>
             </div>
           </div>
 
@@ -437,20 +437,20 @@ export default function VisionMissionPage() {
           <SideSparks rise={360} pace={1.3} />
         </div>
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[42%] [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-          <Image src={ctaPhoto} alt="Achariya Siksha Mandir campus, Villianur" fill sizes="42vw" className="object-cover" />
+          <Image src={ctaPhoto} alt="ACHARIYA Siksha Mandir campus, Villianur" fill sizes="42vw" className="object-cover" />
         </div>
         <div className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
           <h2 className="font-bold uppercase text-3xl sm:text-4xl leading-tight tracking-wide">
             Be a Part of the
             <br />
-            <span className="text-[#e3b64a]">Achariya Journey</span>
+            <span className="text-[#e3b64a]">ACHARIYA Journey</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/90 leading-relaxed">
             Experience an education that develops character, capability and a great future for every child.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href="/about" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#f0cf7a] to-[#c9962c] text-[#14183a] font-bold text-sm px-6 py-3 shadow-lg transition-transform hover:-translate-y-0.5">
-              Explore Achariya <ArrowRight size={16} />
+              Explore ACHARIYA <ArrowRight size={16} />
             </Link>
             <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/80 hover:bg-white/10 text-white font-bold text-sm px-6 py-3 transition-colors">
               Discover Our Institutions <ArrowRight size={16} />

@@ -4,8 +4,8 @@ import { SinglePageShell } from "@/components/ui/SubPageShell";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Our Institutions | Achariya World Class Education",
-  description: "The schools, colleges and academies of Achariya World Class Education, from Achariya Siksha Mandir to WOW Academy.",
+  title: "Our Institutions | ACHARIYA World Class Education",
+  description: "The schools, colleges and academies of ACHARIYA World Class Education, from ACHARIYA Siksha Mandir to WOW Academy.",
   path: "/about/our-institutions",
 });
 

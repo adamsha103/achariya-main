@@ -47,7 +47,7 @@ export function CurriculumIntro() {
             A carefully designed academic pathway from formative years to career readiness.
           </p>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
-            Achariya&apos;s academic systems focus on multiple intelligence capabilities, customized learning paths and deep domain
+            ACHARIYA&apos;s academic systems focus on multiple intelligence capabilities, customized learning paths and deep domain
             coaching to mold children into global leaders of tomorrow.
           </p>
         </div>
@@ -167,7 +167,7 @@ export function MultiSport() {
 
         <GoldFrame className="mt-8 sm:mt-10">
           <div className="relative aspect-[2/1] sm:aspect-[1391/272] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/curriculum/sports-strip.webp" alt="Achariya students climbing, hurdling, sprinting and marching at a stadium sports meet" fill sizes="(min-width: 1320px) 1280px, 94vw" className="object-cover object-[70%_50%] transition-transform duration-700 group-hover:scale-[1.03]" />
+            <Image src="/images/curriculum/sports-strip.webp" alt="ACHARIYA students climbing, hurdling, sprinting and marching at a stadium sports meet" fill sizes="(min-width: 1320px) 1280px, 94vw" className="object-cover object-[70%_50%] transition-transform duration-700 group-hover:scale-[1.03]" />
           </div>
         </GoldFrame>
 
@@ -220,7 +220,7 @@ export function ArtsAndClubs() {
         <div className="mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <GoldFrame className="lg:col-span-5">
             <div className="relative aspect-[734/690] overflow-hidden rounded-[calc(1.5rem-5px)]">
-              <Image src="/images/curriculum/music-veena.webp" alt="An Achariya student playing the veena, with students on the keyboard and guitar" fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src="/images/curriculum/music-veena.webp" alt="An ACHARIYA student playing the veena, with students on the keyboard and guitar" fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
           </GoldFrame>
           <div className="lg:col-span-7 space-y-4">
@@ -260,7 +260,7 @@ export function CurriculumCTA() {
       <div className="relative site-container text-center">
         <span className="inline-block rounded-full bg-white/10 ring-1 ring-white/25 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f2cf63]">Admissions Open 2026 - 2027</span>
         <h2 className="mt-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide">
-          Enroll Your Child <span className="text-[#f2cf63]">at Achariya</span>
+          Enroll Your Child <span className="text-[#f2cf63]">at ACHARIYA</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">
           Experience the power of multiple intelligence based learning and give your child a foundation for lifelong success.

@@ -29,7 +29,7 @@ export default function AchariyaActivitiesPage() {
             Nurturing Inherent Potentials
           </h2>
           <p className="text-sm text-brand-dark/65 dark:text-brand-light/65 font-medium leading-relaxed font-sans max-w-xl mx-auto">
-            At ACHARIYA, our extensive co-curricular programs complement core CBSE curricula to foster balanced cognitive hemispheres.
+            At ACHARIYA, our extensive co-curricular programmes complement core CBSE curricula to foster balanced cognitive hemispheres.
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function AchariyaActivitiesPage() {
                   </h3>
                   {/* Description */}
                   <p className="font-sans text-[13px] leading-relaxed text-brand-dark/70 dark:text-brand-light/75 line-clamp-3">
-                    {act.whyBeneficial[0]?.desc || "Discover ACHARIYA co-curricular activities and programs."}
+                    {act.whyBeneficial[0]?.desc || "Discover ACHARIYA co-curricular activities and programmes."}
                   </p>
                 </div>
               </div>

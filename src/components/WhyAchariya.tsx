@@ -23,7 +23,7 @@ import mdImage from "@/assets/images/md/MD-ji-2.webp";
 
 export const metadata = {
   title:
-    "Why ACHARIYA | The Choice for World-Class Education & Intelligent Schooling",
+    "Why ACHARIYA | The Choice for World Class Education & Intelligent Schooling",
   description:
     "Discover why ACHARIYA is the pioneer in 21st-century intelligence-based schooling, Multiple Intelligence (MI) methodology, and BMIT mapping in South India.",
 };
@@ -94,7 +94,7 @@ export default function WhyAchariya() {
 
   return (
     <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
-      <BannerAndBreadCrumb title="Why Achariya" />
+      <BannerAndBreadCrumb title="Why ACHARIYA" />
 
 {/* 2. THE STORY SECTION (Two-Column Grid) */}
       <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 relative">
@@ -211,7 +211,7 @@ export default function WhyAchariya() {
                 <div className="absolute right-0 bottom-0 w-32 h-full opacity-20 pointer-events-none">
                   <Image
                     src={mdImage}
-                    alt="Dr. J. Arawindhan"
+                    alt="Dr. J. Arawindhan Ji"
                     className="object-contain object-bottom w-full h-full grayscale group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -227,7 +227,7 @@ export default function WhyAchariya() {
                     guiding them to their destination of glory.&rdquo;
                   </p>
                   <p className="text-[10px] text-brand-yellow font-bold uppercase tracking-wider pt-1">
-                    — Dr. J. Arawindhan, Chief Mentor
+                    — Dr. J. Arawindhan Ji, Chief Mentor
                   </p>
                 </div>
               </div> */}

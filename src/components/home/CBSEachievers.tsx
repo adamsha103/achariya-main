@@ -10,6 +10,7 @@ import Heading from "@/components/ui/Heading";
 
 import dummyStudent from "@/assets/images/cbse-achievers/dummy-student.webp";
 import redBg from "@/assets/images/bg/New-banner-BG.webp";
+import { bgImage } from "@/lib/bgImage";
 
 // ───────────────────────────────────────────────────────────
 // Data
@@ -197,7 +198,7 @@ const CBSEachievers = () => {
   return (
     <section
       style={{
-        backgroundImage: `url(${redBg.src})`,
+        backgroundImage: bgImage(redBg, 1600),
         backgroundPosition: "center",
         backgroundSize: "cover",
       }}

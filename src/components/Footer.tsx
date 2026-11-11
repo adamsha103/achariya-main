@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import { Phone, Smartphone, Mail, MapPin, ChevronRight } from "lucide-react";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
 
@@ -82,7 +82,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_left,#22285a_0%,#14183A_55%,#0f1230_100%)] text-white/80 font-sans pt-16 pb-8">
+    <footer className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_left,#22285a_0%,#14183A_55%,#0f1230_100%)] text-white/80 font-sans pt-10 sm:pt-16 pb-6 sm:pb-8">
       {/* Gold-to-red top accent and soft glows */}
       <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#fad000,var(--home-red,#98141a),#fad000)]" aria-hidden="true" />
       <span className="pointer-events-none absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brand-red/15 blur-3xl" aria-hidden="true" />
@@ -93,9 +93,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-10">
           {/* Brand */}
           <div className="space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3 group" aria-label="Achariya home">
+            <Link href="/" className="inline-flex items-center gap-3 group" aria-label="ACHARIYA home">
               <span className="rounded-2xl bg-white p-1.5 ring-2 ring-brand-gold shadow-lg shadow-black/30 transition-transform duration-300 group-hover:scale-105">
-                <Image src={logo} alt="Achariya logo" width={56} height={56} className="h-14 w-auto object-contain" />
+                <Image src={logo} alt="ACHARIYA logo" width={56} height={56} className="h-14 w-auto object-contain" />
               </span>
               <span className="leading-tight">
                 <span className="block font-heading font-black text-2xl tracking-wide bg-[linear-gradient(90deg,#ffe98a,#fad000,#f5a300)] bg-clip-text text-transparent">
@@ -106,11 +106,11 @@ export default function Footer() {
                 </span>
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-white/70 max-w-sm">
-              Since 1998, nurturing confident, compassionate learners across 51 schools and colleges in
-              Puducherry, Chennai and Tamil Nadu.
+            <p className="text-[13px] sm:text-sm leading-relaxed text-white/70 max-w-sm">
+              Since 1998, ACHARIYA has been nurturing confident, compassionate learners &ndash; from I CAN to ICON &ndash;
+              across 43 schools and 3 college streams in Puducherry and Tamil Nadu.
             </p>
-            <p className="font-heading font-bold text-brand-gold text-sm italic">Empowering Minds… Enriching Lives.</p>
+            <p className="font-heading font-bold text-brand-gold text-sm italic">Empowering Minds. Enriching Lives.</p>
             <div className="flex gap-3">
               {socialLinks.map((social, idx) => (
                 <a
@@ -187,7 +187,7 @@ export default function Footer() {
                   <span className="w-9 h-9 shrink-0 rounded-xl bg-white/10 text-brand-gold flex items-center justify-center"><MapPin size={16} /></span>
                   <span>
                     <span className="block text-xs text-white/55">Corporate Headquarters</span>
-                    <span className="block font-semibold leading-snug">Achariyapuram, Villianur, Puducherry – 605 110, India</span>
+                    <span className="block font-semibold leading-snug">ACHARIYAPURAM, Villianur, Puducherry – 605 110, India</span>
                   </span>
                 </a>
               </li>
@@ -196,11 +196,11 @@ export default function Footer() {
         </div>
 
         {/* Row 2: copyright and legal links */}
-        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-white/70 gap-4">
+        <div className="border-t border-white/10 pt-5 sm:pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] sm:text-xs text-white/70 gap-3 sm:gap-4 max-md:pb-16">
           <p className="text-center md:text-left">
-            &copy; {new Date().getFullYear()} ACHARIYA World Class Education. All Rights Reserved. Empowering Minds... Enriching Lives.
+            &copy; {new Date().getFullYear()} ACHARIYA World Class Education. All Rights Reserved. Empowering Minds. Enriching Lives.
           </p>
-          <div className="flex items-center gap-4 font-semibold">
+          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 sm:gap-4 font-semibold">
             <a href="#privacy" className="text-white hover:text-brand-gold transition-colors duration-200">Privacy Policy</a>
             <span className="text-white/30">|</span>
             <a href="#terms" className="text-white hover:text-brand-gold transition-colors duration-200">Terms of Service</a>

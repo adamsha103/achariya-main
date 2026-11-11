@@ -11,8 +11,8 @@ import faqImage from "@/assets/images/campus/ASM-VL1.webp";
 const ICONS = [GraduationCap, BookOpen, Sprout, Bus, Users];
 
 const STATS = [
-  { icon: Building2, value: "51", label: "Institutions" },
-  { icon: Users, value: "14,000+", label: "Learners" },
+  { icon: Building2, value: "43", label: "Schools" },
+  { icon: Users, value: "12,000+", label: "Learners" },
   { icon: Trophy, value: "25+", label: "Years of Excellence" },
 ];
 
@@ -30,7 +30,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
   const displayFaqs = faqData && faqData.length > 0 ? faqData : HOME_FAQS;
 
   return (
-    <section id="faqs" className="relative overflow-hidden pt-8 sm:pt-10 pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-20">
+    <section id="faqs" className="relative overflow-hidden pt-6 sm:pt-10 pb-10 sm:pb-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-20">
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (
         <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -45,7 +45,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
           <div className="relative rounded-3xl bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-1 shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
             <div className="overflow-hidden rounded-[1.3rem] ring-4 ring-white bg-[#14183a]">
               <div className="relative aspect-[5/4] overflow-hidden">
-                <Image src={faqImage} alt="Achariya campus building" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover transition-transform duration-700 hover:scale-105" />
+                <Image src={faqImage} alt="ACHARIYA campus building" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover transition-transform duration-700 hover:scale-105" />
               </div>
               <div className="grid grid-cols-3 border-t-2 border-[#e8b531] bg-[radial-gradient(ellipse_at_50%_0%,#2a3270_0%,#14183a_65%,#0e1130_100%)] px-2 py-4">
                 {STATS.map((st, i) => (
@@ -68,10 +68,10 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Got Questions?</span>
               <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight tracking-wide text-[#14183a]`}>
+            <h2 className={`${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase text-[1.55rem] min-[400px]:text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight tracking-wide text-[#14183a]`}>
               Frequently Asked <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Questions</span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-700">
+            <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-slate-700">
               Find quick answers to common questions about admissions, curriculum, campus life and more.
             </p>
           </div>
@@ -93,12 +93,12 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
                       aria-expanded={isOpen}
                     >
                       <span className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 ${isOpen ? "bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a]" : "bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-2 ring-[#e8b531] text-[#f0cf7a]"}`}><Icon size={20} strokeWidth={1.8} /></span>
-                      <span className={`${pageSerif.className} flex-1 font-bold text-base sm:text-lg leading-snug transition-colors duration-300 ${isOpen ? "text-[#f0cf7a]" : "text-[#14183a]"}`}>{item.question}</span>
+                      <span className={`${pageSerif.className} flex-1 font-bold text-[15px] sm:text-lg leading-snug transition-colors duration-300 ${isOpen ? "text-[#f0cf7a]" : "text-[#14183a]"}`}>{item.question}</span>
                       <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center transition-colors duration-300 ${isOpen ? "bg-[#f0cf7a] text-[#14183a]" : "bg-[#fbeed3] text-[#98141a]"}`}>{isOpen ? <Minus size={17} strokeWidth={2.5} /> : <Plus size={17} strokeWidth={2.5} />}</span>
                     </button>
                     <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                       <div className="overflow-hidden">
-                        <p className="pl-4 sm:pl-[4.75rem] pr-5 pb-4 text-sm text-white/90 leading-relaxed">{item.answer}</p>
+                        <p className="pl-4 sm:pl-[4.75rem] pr-4 sm:pr-5 pb-4 text-[13px] sm:text-sm text-white/90 leading-relaxed">{item.answer}</p>
                       </div>
                     </div>
                   </div>

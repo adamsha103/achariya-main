@@ -13,10 +13,10 @@ const OurInfrastructrue = () => {
       <div className="site-container">
         <div className="text-center">
           <h2 className="font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
-            Empowering Minds… <span className="text-brand-red">Enriching Lives…</span>
+            Empowering Minds. <span className="text-brand-red">Enriching Lives.</span>
           </h2>
           <p className="mt-4 max-w-4xl mx-auto text-sm sm:text-base text-slate-700 leading-relaxed">
-            Founded in 1998, Achariya is a leading group of schools and colleges dedicated to nurturing every child’s unique potential.
+            Founded in 1998, ACHARIYA is a leading group of schools and colleges dedicated to nurturing every child’s unique potential.
             With 51 schools and colleges and 14,000+ students across South India, we combine Multiple
             Intelligence–based learning, personalized development, and holistic education to empower learners with the skills,
             confidence, and character needed to thrive in the 21st century.
@@ -30,7 +30,7 @@ const OurInfrastructrue = () => {
             {isPlayerOpen ? (
               <iframe
                 src="https://player.cloudinary.com/embed/?cloud_name=dn743e2bt&public_id=WEBSITE_FINAL_29-1-2025_kjaax0"
-                title="Achariya Digital Exam Infrastructure Walkthrough"
+                title="ACHARIYA Digital Exam Infrastructure Walkthrough"
                 className="w-full h-full border-0 absolute inset-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

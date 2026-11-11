@@ -11,7 +11,7 @@ import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const subPageMeta = (group: SubPageGroup, page: SubPage) =>
-  pageMeta({ title: `${page.label} | ${group.label} | Achariya`, description: page.text, path: subHref(group, page) });
+  pageMeta({ title: `${page.label} | ${group.label} | ACHARIYA`, description: page.text, path: subHref(group, page) });
 
 // Links to the other pages of the group
 function GroupLinks({ group, current }: { group: SubPageGroup; current: string }) {

@@ -46,7 +46,7 @@ export default function ActivityDetailPage() {
 
   // Configure breadcrumbs data
   const breadcrumbs = [
-    { label: "Trending @ Achariya", href: "/trending-achariya" },
+    { label: "Trending @ ACHARIYA", href: "/trending-achariya" },
     { label: "Activities", href: "/trending-achariya/activities" },
     { label: activity.name },
   ];

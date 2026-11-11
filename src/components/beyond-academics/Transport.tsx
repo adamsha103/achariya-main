@@ -30,14 +30,14 @@ export default function Transport() {
 
             <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
               <p>
-                Achariya provides a <strong>safe, reliable, and well-organized transport system</strong> that 
+                ACHARIYA provides a <strong>safe, reliable, and well-organized transport system</strong> that 
                 connects students from various parts of the city and nearby towns to our campuses seamlessly. 
                 Our fleet of GPS-enabled buses is operated by trained drivers and accompanied by caring attendants 
                 to ensure complete student safety and supervision throughout the journey.
               </p>
               <p>
                 Each route is carefully planned with fixed timings, real-time tracking, and emergency support protocols 
-                in place. With comfortable seating, punctual service, and strict safety checks, the Achariya transport 
+                in place. With comfortable seating, punctual service, and strict safety checks, the ACHARIYA transport 
                 facility ensures that every child’s travel to school is not just convenient, but also calm, secure, 
                 and parent-friendly.
               </p>
@@ -69,7 +69,7 @@ export default function Transport() {
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
                   src={transportImg}
-                  alt="Achariya School Buses & Transport Fleet"
+                  alt="ACHARIYA School Buses & Transport Fleet"
                   className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />

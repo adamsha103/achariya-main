@@ -24,7 +24,7 @@ export default function Methodology() {
               <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
                 <Image
                   src={methodologyImg}
-                  alt="Achariya Learning Styles & Methodology"
+                  alt="ACHARIYA Learning Styles & Methodology"
                   className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent" />
@@ -78,8 +78,8 @@ export default function Methodology() {
 
             <div className="space-y-6 text-brand-dark/70  leading-relaxed text-[16px] ">
               <p>
-                The Achariya methodology is deeply rooted in holistic and futuristic education that nurtures the 
-                body, mind, and spirit of every learner. At its core, Achariya believes in individualized learning paths, 
+                The ACHARIYA methodology is deeply rooted in holistic and futuristic education that nurtures the 
+                body, mind, and spirit of every learner. At its core, ACHARIYA believes in individualized learning paths, 
                 recognizing that each child has a unique potential and learning style. The pedagogy blends traditional 
                 Indian wisdom with modern scientific approaches, fostering a values-based environment where students 
                 not only gain knowledge but also learn to apply it with wisdom, responsibility, and creativity. 
@@ -88,7 +88,7 @@ export default function Methodology() {
               </p>
 
               <p>
-                Achariya’s learning styles framework respects the diversity of intelligences in students by incorporating 
+                ACHARIYA’s learning styles framework respects the diversity of intelligences in students by incorporating 
                 <strong> visual, auditory, kinesthetic, and experiential modalities</strong>. Students engage in 
                 <strong> ICON-based learning</strong>, where they cycle through roles like Initiator, Influencer, Innovator, 
                 Imaginator, and Impact Creator. This role-based learning approach encourages leadership, collaboration, 
@@ -101,13 +101,13 @@ export default function Methodology() {
                 <strong> Digital Learning, Direct Teaching, and Delivery with Task-Based Outcomes</strong>. Whether through 
                 interactive smartboards, immersive projects, robotics labs, or field explorations, students are always 
                 engaged in learning-by-doing. Learning tools like <em>My Habit-o-Meter</em>, <em>Smart Goal Sheets</em>, and 
-                custom ACHARIYA fonts build personal accountability and self-discipline. Simultaneously, Achariya’s 
-                commitment to 21st-century skills is reinforced through programs like SWOT Analysis, Career Prep, and ICT Integration.
+                custom ACHARIYA fonts build personal accountability and self-discipline. Simultaneously, ACHARIYA’s 
+                commitment to 21st-century skills is reinforced through programmes like SWOT Analysis, Career Prep, and ICT Integration.
               </p>
 
               <p>
-                Finally, Achariya ensures that emotional, spiritual, and social intelligences are not sidelined. 
-                Through programs like <em>Happy Parenting</em>, <em>Spiral Learning</em>, and <em>Kingdom Concepts</em>, a 
+                Finally, ACHARIYA ensures that emotional, spiritual, and social intelligences are not sidelined. 
+                Through programmes like <em>Happy Parenting</em>, <em>Spiral Learning</em>, and <em>Kingdom Concepts</em>, a 
                 nurturing ecosystem is built, encouraging both students and parents to participate in the journey of 
                 growth. The result is not just academic excellence, but a deeply rooted confidence and clarity in learners, 
                 enabling them to become life-ready citizens who can thrive in a global world while staying anchored in Indian values.

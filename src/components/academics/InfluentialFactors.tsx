@@ -4,7 +4,7 @@ import { ArrowRight, ChevronRight, Sparkles } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import CountUp from "@/components/ui/CountUp";
 
-// Content from pages 47 to 53 of the Achariya prospectus
+// Content from pages 47 to 53 of the ACHARIYA prospectus
 
 const CREAM = "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]";
 const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white";
@@ -35,7 +35,7 @@ const BOOKS = [
   { src: img("green-book"), title: "My Green Book", alt: "Cover of My Green Book, Dream to Destiny" },
 ];
 
-const HPE_LIST = ["Physical fitness assessment (Fit India & Khelo India programs)", "Gross motor skill assessment (skill test)", "Annual sports meet"];
+const HPE_LIST = ["Physical fitness assessment (Fit India & Khelo India programmes)", "Gross motor skill assessment (skill test)", "Annual sports meet"];
 const MULTI_SPORT_LIST = [
   "Sports specific fitness assessment",
   "Sports skill assessment (skill test)",
@@ -46,11 +46,11 @@ const MULTI_SPORT_LIST = [
 ];
 
 const SPORT_PHOTOS = [
-  { src: img("hockey"), alt: "Achariya students playing hockey on a green field" },
-  { src: img("football"), alt: "Achariya students playing football" },
+  { src: img("hockey"), alt: "ACHARIYA students playing hockey on a green field" },
+  { src: img("football"), alt: "ACHARIYA students playing football" },
   { src: img("sports-meet"), alt: "Young students marching in at an annual sports meet" },
   { src: img("human-pyramid"), alt: "Students forming a human pyramid at the stadium" },
-  { src: img("archery"), alt: "Three Achariya students practising archery" },
+  { src: img("archery"), alt: "Three ACHARIYA students practising archery" },
 ];
 
 const WOW_PETALS = [
@@ -313,7 +313,7 @@ export function WhyAchariyaSchool() {
       <section className={`py-10 sm:py-16 ${CREAM}`}>
         <div className="site-container">
           <SectionHeading label="As Recorded in the 2022 Prospectus">
-            Why Achariya <span className="text-[#98141a]">School?</span>
+            Why ACHARIYA <span className="text-[#98141a]">School?</span>
           </SectionHeading>
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {STATS.map((stat) => (

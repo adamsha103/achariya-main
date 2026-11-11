@@ -11,8 +11,8 @@ import { INFLUENTIAL_GROUP as GROUP } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Influential Factors | Strategies & Results | Achariya",
-  description: "To build proactive support and accelerate constant progression: Achariya's empowering and enriching strategies, impact creation and results.",
+  title: "Influential Factors | Strategies & Results | ACHARIYA",
+  description: "To build proactive support and accelerate constant progression: ACHARIYA's empowering and enriching strategies, impact creation and results.",
   path: GROUP.href,
 });
 

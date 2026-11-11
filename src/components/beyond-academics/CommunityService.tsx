@@ -21,7 +21,7 @@ export default function CommunityService() {
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
                 src={serviceImg}
-                alt="Achariya Community Service"
+                alt="ACHARIYA Community Service"
                 className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />

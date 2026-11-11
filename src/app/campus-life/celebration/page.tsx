@@ -56,7 +56,7 @@ export default function CelebrationPage() {
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <SectionHeading label="celebrating life" align="center">Spreading Joy, Leadership & Cultural Harmony</SectionHeading>
           <p className="font-sans text-brand-dark/70 dark:text-brand-light/75 leading-relaxed text-base">
-            At ACHARIYA, our mission is to develop individuals who not only excel intellectually but also learn to celebrate life. Through festivals, events, exhibitions, and performance arts, we foster creative self-expression, cultural harmony, and collaborative spirit. Every event is designed to give students ownership, building leadership, organizational skills, and confidence.
+            At ACHARIYA, our mission is to develop individuals who not only excel intellectually but also learn to celebrate life. Through festivals, events, exhibitions, and performance arts, we foster creative self-expression, cultural harmony, and collaborative spirit. Every event is designed to give students ownership, building leadership, organisational skills, and confidence.
           </p>
         </div>
       </section>

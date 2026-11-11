@@ -37,7 +37,7 @@ const REGIONS = Array.from(new Set(CAMPUSES.map((c) => c.district)));
 const matches = (type: CampusType, region: Region) =>
   CAMPUSES.filter((c) => (!type || c.type === type) && (!region || c.district === region));
 
-const CHIP = "pointer-events-auto shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-lg ring-1 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+const CHIP = "pointer-events-auto shrink-0 inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2 py-1 sm:px-3 sm:py-1.5 text-[10.5px] sm:text-xs font-bold shadow-lg ring-1 transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 const CHIP_ON = "bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] ring-[#c9962c]";
 const CHIP_OFF = "bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] text-[#f0cf7a] ring-[#e3b64a] enabled:hover:-translate-y-0.5";
 
@@ -79,7 +79,7 @@ function MapFilters({
   return (
     <div ref={panel} className="absolute inset-0 z-[1000] pointer-events-none">
       {/* Legend: also the type filter */}
-      <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-white/95 ring-1 ring-[#e6cf9a] p-1 shadow-lg" role="group" aria-label="Filter by campus type">
+      <div className="absolute top-2.5 right-2 sm:top-3 sm:right-3 flex items-center gap-0.5 sm:gap-1 rounded-full bg-white/95 ring-1 ring-[#e6cf9a] p-0.5 sm:p-1 shadow-lg" role="group" aria-label="Filter by campus type">
         {legend.map((l) => {
           const on = type === l.value;
           return (
@@ -93,9 +93,9 @@ function MapFilters({
                 // A region with none of this type would leave an empty map
                 if (next && region && matches(next, region).length === 0) onRegion(null);
               }}
-              className={`pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold transition-colors duration-200 cursor-pointer ${on ? CHIP_ON : "text-[#14183a] hover:bg-[#fdf4e1]"}`}
+              className={`pointer-events-auto inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2 py-1 sm:px-2.5 text-[10.5px] sm:text-xs font-bold transition-colors duration-200 cursor-pointer ${on ? CHIP_ON : "text-[#14183a] hover:bg-[#fdf4e1]"}`}
             >
-              <Image src={l.icon} alt="" width={15} height={20} /> {l.label}
+              <Image src={l.icon} alt="" width={15} height={20} className="w-3 h-4 sm:w-[15px] sm:h-5" /> {l.label}
               <span className="font-semibold opacity-70">{matches(l.value, region).length}</span>
             </button>
           );
@@ -103,8 +103,8 @@ function MapFilters({
       </div>
 
       {/* All Campuses clears both filters */}
-      {/* Wraps on larger screens; a single row to swipe on phones, so the map stays visible */}
-      <div className="absolute bottom-6 left-3 right-3 flex flex-wrap gap-1.5 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pointer-events-auto max-sm:[scrollbar-width:none]" role="group" aria-label="Filter by location">
+      {/* Wraps onto extra rows when there is not room for one line, so every button stays in view */}
+      <div className="absolute bottom-6 left-2 right-2 sm:left-3 sm:right-3 flex flex-wrap max-sm:justify-center gap-1 sm:gap-1.5" role="group" aria-label="Filter by location">
         <button
           type="button"
           aria-pressed={!type && !region}
@@ -117,7 +117,7 @@ function MapFilters({
           }}
           className={`${CHIP} ${!type && !region ? CHIP_ON : CHIP_OFF}`}
         >
-          <LocateFixed size={14} /> All Campuses <span className="font-semibold opacity-70">{CAMPUSES.length}</span>
+          <LocateFixed className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> All Campuses <span className="font-semibold opacity-70">{CAMPUSES.length}</span>
         </button>
         {REGIONS.map((r) => (
           <button

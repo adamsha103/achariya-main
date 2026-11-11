@@ -36,20 +36,20 @@ interface HeroProps {
 }
 
 const SLIDES = [
-  { image: "/images/hero/achariya-hero-smile.webp", title: "Hopeful smile at Achariya", glow: { x: 0.53, y: 0.04 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
-  { image: "/images/hero/achariya-hero-soccer.webp", title: "Campus soccer stars", glow: { x: 0.545, y: 0.05 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
-  { image: "/images/hero/achariya-hero-collab.webp", title: "Collaborative learning on campus", glow: { x: 0.589, y: 0.048 }, position: "object-[50%_40%] xl:object-[45%_45%]" },
-  { image: "/images/hero/achariya-hero-confident.webp", title: "Confident student at Achariya", glow: { x: 0.52, y: 0.035 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
+  { image: "/images/hero/achariya-hero-smile.webp", title: "Hopeful smile at ACHARIYA", glow: { x: 0.53, y: 0.04 }, pin: { x: 0.625, y: 0.33 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
+  { image: "/images/hero/achariya-hero-soccer.webp", title: "Campus soccer stars", glow: { x: 0.545, y: 0.05 }, pin: { x: 0.64, y: 0.3 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
+  { image: "/images/hero/achariya-hero-collab.webp", title: "Collaborative learning on campus", glow: { x: 0.589, y: 0.048 }, pin: { x: 0.705, y: 0.28 }, position: "object-[50%_40%] xl:object-[45%_45%]" },
+  { image: "/images/hero/achariya-hero-confident.webp", title: "Confident student at ACHARIYA", glow: { x: 0.52, y: 0.035 }, pin: { x: 0.625, y: 0.33 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
 ];
 
 const STATS = [
   { icon: Award, value: "25+", label: "Years in Education", tone: "bg-rose-100 text-brand-red" },
-  { icon: School, value: "51", label: "Institutions", tone: "bg-blue-100 text-blue-600" },
+  { icon: School, value: "43", label: "Schools", tone: "bg-blue-100 text-blue-600" },
   { icon: GraduationCap, value: "3", label: "College Streams", tone: "bg-amber-100 text-amber-600" },
 ];
 
 const TRUST_BADGES = [
-  { icon: Award, title: ["Award", "Winning"], subtitle: "Schools" },
+  { icon: Award, title: ["Award-", "Winning"], subtitle: "Schools" },
   { icon: GraduationCap, title: ["Academic"], subtitle: "Excellence" },
   { icon: Heart, title: ["Holistic"], subtitle: "Development" },
   { icon: Rocket, title: ["Future", "Ready"], subtitle: "Learning" },
@@ -176,7 +176,7 @@ function AnimatedBackdrop() {
 
       {/* Line icons looping in the red area either side of the badges (desktop) */}
       {LOOP_ZONES.map(({ side, icons }) => (
-        <div key={side} className={`hero-loop-zone hidden xl:block absolute bottom-1 h-[142px] w-[calc(50%-470px)] ${side}`}>
+        <div key={side} className={`hero-loop-zone hidden xl:block absolute bottom-4 h-[112px] w-[calc(50%-470px)] ${side}`}>
           {icons.map((Icon, i) => {
             const delay = (-i * LOOP_SECONDS) / icons.length;
             const size = `clamp(22px, 3vw, ${34 + (i % 3) * 3}px)`;
@@ -326,7 +326,7 @@ export default function Hero({
             <div className="flex items-center max-xl:justify-center gap-3">
               <span className="w-8 h-[2.5px] bg-brand-red rounded-full" />
               <span className="text-brand-red font-bold text-[11px] sm:text-xs uppercase tracking-[0.18em]">
-                Welcome to Achariya
+                Welcome to ACHARIYA
               </span>
             </div>
 
@@ -367,7 +367,7 @@ export default function Hero({
             </div>
 
             <p className="font-bold text-base sm:text-xl text-[#14183a]">
-              Empowering Young Minds. Enriching Lives.
+              Empowering Minds. Enriching Lives.
             </p>
           </div>
         </div>
@@ -482,9 +482,9 @@ export default function Hero({
             <OrbitBook className="hidden min-[1700px]:block absolute -left-[190px] bottom-[150px] w-[150px] pointer-events-none" />
 
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md max-xl:mx-auto">
-              CBSE, ICSE and State Board schools, plus Arts &amp; Science, Engineering and
-              Hotel Management colleges, nurturing confident, future-ready learners across
-              Puducherry, Chennai and Tamil Nadu.
+              From Montessori to graduation, ACHARIYA takes every child from I CAN to ICON &ndash; through
+              CBSE, ICSE and State Board schools and Arts &amp; Science, Engineering and Hotel Management
+              colleges across Puducherry and Tamil Nadu. Here, every day moves a child from a little more to lot more.
             </p>
 
             <div className="relative flex flex-wrap items-center max-xl:justify-center gap-3 sm:gap-4 pt-1">
@@ -505,7 +505,7 @@ export default function Hero({
                 <span className="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center">
                   <Play size={13} className="fill-white text-white translate-x-px" />
                 </span>
-                Watch Our Story
+                Watch the ACHARIYA Story
               </button>
             </div>
 

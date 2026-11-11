@@ -5,7 +5,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import CountUp from "@/components/ui/CountUp";
 
-// Content from pages 51 to 59 of the Achariya prospectus, for the pages it belongs to
+// Content from pages 51 to 59 of the ACHARIYA prospectus, for the pages it belongs to
 
 const CREAM = "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]";
 const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white";
@@ -35,8 +35,8 @@ function Chips({ items }: { items: string[] }) {
 const ACCOLADES: { title: string; note: string; icon: LucideIcon }[] = [
   { title: "Ranked No. 1 Co-Education School in Pondicherry", note: "Educationworld India School Rankings 2021-2022", icon: Trophy },
   { title: "7 Star Rated School, Ranked 1st among 250 Schools", note: "Ranking by CED, powered by MSME", icon: Medal },
-  { title: "British Council International School Award 2019-22", note: "Achariya Bala Siksha Mandir, Thengaithittu; Achariya Siksha Mandir, Villianur; and Aklavya International School, Thengaithittu, for embedding international learning into the curriculum", icon: Award },
-  { title: "Swachh Vidyalaya Puraskar Award", note: "Achariya Sri Sampourna Vidyalayam, conferred by Shri. Prakash Javadekar, the Hon'ble Minister of Human Resources Development. It came with a grant of Rs 50,000 from the Government of India and Rs 50,000 from the State Government of Puducherry.", icon: Award },
+  { title: "British Council International School Award 2019-22", note: "ACHARIYA Bala Siksha Mandir, Thengaithittu; ACHARIYA Siksha Mandir, Villianur; and Aklavya International School, Thengaithittu, for embedding international learning into the curriculum", icon: Award },
+  { title: "Swachh Vidyalaya Puraskar Award", note: "ACHARIYA Sri Sampourna Vidyalayam, conferred by Shri. Prakash Javadekar, the Hon'ble Minister of Human Resources Development. It came with a grant of Rs 50,000 from the Government of India and Rs 50,000 from the State Government of Puducherry.", icon: Award },
 ];
 
 export function RankingsAndRecords() {
@@ -66,12 +66,12 @@ export function RankingsAndRecords() {
             Awards <span className="text-[#98141a]">&amp; Blindfolded Records</span>
           </SectionHeading>
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            <Photo src={img("award-stage")} alt="An Achariya student receiving a world record certificate on stage" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
+            <Photo src={img("award-stage")} alt="An ACHARIYA student receiving a world record certificate on stage" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
             <Photo src={img("blindfold-chess")} alt="Students playing chess blindfolded" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
             <Photo src={img("blindfold-cups")} alt="A blindfolded student stacking cups" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
-            <Photo src={img("scholarship-cheque")} alt="Achariya students on stage holding a large cheque" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
-            <Photo src={img("swachh-award")} alt="An Achariya student and the Chief Mentor receiving the Swachh Vidyalaya Puraskar" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
-            <Photo src={img("british-council")} alt="Achariya staff at the British Council International School Award" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
+            <Photo src={img("scholarship-cheque")} alt="ACHARIYA students on stage holding a large cheque" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
+            <Photo src={img("swachh-award")} alt="An ACHARIYA student and the Chief Mentor receiving the Swachh Vidyalaya Puraskar" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
+            <Photo src={img("british-council")} alt="ACHARIYA staff at the British Council International School Award" className="aspect-[3/2]" sizes="(min-width: 1024px) 30vw, 47vw" />
           </div>
         </div>
       </section>
@@ -118,10 +118,10 @@ export function Shambala() {
 // ── Courses Offered ──
 const COLLEGES: { name: string; short: string; photo: string; alt: string; icon: LucideIcon; groups: { title: string; items: string[] }[] }[] = [
   {
-    name: "Achariya Arts and Science College",
+    name: "ACHARIYA Arts and Science College",
     short: "AASC",
     photo: img("aasc"),
-    alt: "Achariya Arts and Science College building",
+    alt: "ACHARIYA Arts and Science College building",
     icon: GraduationCap,
     groups: [
       { title: "UG Science", items: ["B.Sc Mathematics", "B.Sc Computer Science", "B.Sc Multimedia and Visual Communication", "B.C.A", "B.Sc Information Technology", "B.Sc Biotechnology"] },
@@ -130,7 +130,7 @@ const COLLEGES: { name: string; short: string; photo: string; alt: string; icon:
     ],
   },
   {
-    name: "Achariya College of Catering & Hotel Management",
+    name: "ACHARIYA College of Catering & Hotel Management",
     short: "ACCHM",
     photo: img("acchm-kitchen"),
     alt: "Catering students cooking with a chef in the college kitchen",
@@ -143,10 +143,10 @@ const COLLEGES: { name: string; short: string; photo: string; alt: string; icon:
     ],
   },
   {
-    name: "Achariya College of Engineering Technology",
+    name: "ACHARIYA College of Engineering Technology",
     short: "ACET",
     photo: img("acet"),
-    alt: "Achariya College of Engineering Technology building",
+    alt: "ACHARIYA College of Engineering Technology building",
     icon: Cpu,
     groups: [{ title: "Courses Offered", items: ["Civil Engineering", "Computer Science Engineering", "Electronics & Communication Engineering", "Electrical & Electronics Engineering", "Mechanical Engineering"] }],
   },
@@ -187,9 +187,9 @@ export function CoursesOffered() {
 
 // ── Our Institutions ──
 const INSTITUTIONS = [
-  { title: "Our Schools", items: ["Achariya Siksha Mandir", "Achariya Bala Siksha Mandir", "Aklavya International School", "Achariya Sri Sampourna Vidyalayam"] },
-  { title: "Our Colleges", items: ["Achariya Arts and Science College", "Achariya College of Engineering Technology", "Achariya College of Catering & Hotel Management"] },
-  { title: "Empowered By", items: ["Achariya IAS Academy", "MiWay Private Limited", "I Can Academy", "JaiHo Academy", "WOW Academy"] },
+  { title: "Our Schools", items: ["ACHARIYA Siksha Mandir", "ACHARIYA Bala Siksha Mandir", "Aklavya International School", "ACHARIYA Sri Sampourna Vidyalayam"] },
+  { title: "Our Colleges", items: ["ACHARIYA Arts and Science College", "ACHARIYA College of Engineering Technology", "ACHARIYA College of Catering & Hotel Management"] },
+  { title: "Empowered By", items: ["ACHARIYA IAS Academy", "MiWay Private Limited", "I Can Academy", "JaiHo Academy", "WOW Academy"] },
 ];
 
 export function OurInstitutions() {
@@ -197,11 +197,11 @@ export function OurInstitutions() {
     <section className={`py-10 sm:py-16 ${CREAM}`}>
       <div className="site-container grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-4 text-center">
-          <Photo src={img("proud-achariyan")} alt="A smiling Achariya student with a hand on the heart" className="aspect-[4/5] max-w-[340px] mx-auto" sizes="(min-width: 1024px) 30vw, 80vw" />
+          <Photo src={img("proud-achariyan")} alt="A smiling ACHARIYA student with a hand on the heart" className="aspect-[4/5] max-w-[340px] mx-auto" sizes="(min-width: 1024px) 30vw, 80vw" />
           <p className={`${pageSerif.className} mt-4 font-bold text-xl text-[#98141a]`}>I Am Proud to Be an Achariyan</p>
         </div>
         <div className="lg:col-span-8">
-          <SectionHeading label="Achariya World Class Education" align="left">
+          <SectionHeading label="ACHARIYA World Class Education" align="left">
             Our <span className="text-[#98141a]">Institutions</span>
           </SectionHeading>
           <div className="mt-6 grid md:grid-cols-3 gap-4">
@@ -229,12 +229,12 @@ export function OurInstitutions() {
 }
 
 const CAMPUS_PHOTOS = [
-  { src: "/images/infrastructure/asm-villianur.webp", name: "Achariya Siksha Mandir" },
-  { src: "/images/infrastructure/absm-thengaitittu.webp", name: "Achariya Bala Siksha Mandir" },
+  { src: "/images/infrastructure/asm-villianur.webp", name: "ACHARIYA Siksha Mandir" },
+  { src: "/images/infrastructure/absm-thengaitittu.webp", name: "ACHARIYA Bala Siksha Mandir" },
   { src: "/images/infrastructure/aklavya-thengaitittu.webp", name: "Aklavya International School" },
-  { src: "/images/infrastructure/sri-sampourna-villianur.webp", name: "Achariya Sri Sampourna Vidyalayam" },
-  { src: img("aasc"), name: "Achariya Arts and Science College" },
-  { src: img("acet"), name: "Achariya College of Engineering Technology" },
+  { src: "/images/infrastructure/sri-sampourna-villianur.webp", name: "ACHARIYA Sri Sampourna Vidyalayam" },
+  { src: img("aasc"), name: "ACHARIYA Arts and Science College" },
+  { src: img("acet"), name: "ACHARIYA College of Engineering Technology" },
 ];
 
 // The group in numbers, and its campuses
@@ -321,7 +321,7 @@ export function CelebrationHighlights() {
           <p className="mt-3 inline-flex items-center gap-2 font-bold text-[#f2cf63]"><Music2 size={17} aria-hidden="true" /> Hostel Day &amp; Yoga Day</p>
         </div>
         <div className="lg:col-span-7 grid grid-cols-2 gap-3">
-          <Photo src={img("celebrate-malkhamb")} alt="Students performing Malkhamb on a pole" className="aspect-[3/2]" sizes="(min-width: 1024px) 28vw, 47vw" />
+          <Photo src={img("celebrate-malkhamb")} alt="Students performing Mallakhamb on a pole" className="aspect-[3/2]" sizes="(min-width: 1024px) 28vw, 47vw" />
           <Photo src={img("celebrate-yoga")} alt="A student holding a yoga pose on stage" className="aspect-[3/2]" sizes="(min-width: 1024px) 28vw, 47vw" />
           <Photo src={img("celebrate-games")} alt="Students running a bucket relay at a sports day" className="aspect-[3/2]" sizes="(min-width: 1024px) 28vw, 47vw" />
           <Photo src={img("celebrate-fire")} alt="A blindfolded student spinning a flaming staff" className="aspect-[3/2]" sizes="(min-width: 1024px) 28vw, 47vw" />

@@ -5,8 +5,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import { BLOG_POSTS } from "@/data/blogs";
 import { ORG_ID, SITE_URL, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-const title = "Achariya Blog | Guidance for Parents & Students";
-const description = "Clear guidance from Achariya on choosing a school, CBSE, ICSE and State Board, the Dasavadani curriculum, the 5 Arts, parenting and admissions.";
+const title = "ACHARIYA Blog | Guidance for Parents & Students";
+const description = "Clear guidance from ACHARIYA on choosing a school, CBSE, ICSE and State Board, the Dasavadani curriculum, the 5 Arts, parenting and admissions.";
 
 export const metadata = pageMeta({ title, description, path: "/blogs" });
 
@@ -18,7 +18,7 @@ export default function BlogsPage() {
           "@context": "https://schema.org",
           "@type": "Blog",
           "@id": `${SITE_URL}/blogs#blog`,
-          name: "Achariya Blog",
+          name: "ACHARIYA Blog",
           description,
           url: absoluteUrl("/blogs"),
           publisher: { "@id": ORG_ID },

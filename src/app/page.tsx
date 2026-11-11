@@ -26,9 +26,9 @@ import { HOME_FAQS } from "@/data/pageFaqs";
 import { ORG_ID, faqSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Achariya | Schools & Colleges in Puducherry & Tamil Nadu",
+  title: "ACHARIYA | Schools & Colleges in Puducherry & Tamil Nadu",
   description:
-    "CBSE, ICSE and State Board schools and career-focused colleges across Puducherry, Chennai and Tamil Nadu since 1998. Admissions open for 2026-27.",
+    "CBSE, ICSE and State Board schools and career-focused colleges across Puducherry and Tamil Nadu since 1998. Admissions open for 2027–28.",
   path: "/",
 });
 
@@ -36,7 +36,7 @@ export const metadata = pageMeta({
 const campusesSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Achariya schools and colleges",
+  name: "ACHARIYA schools and colleges",
   itemListElement: allSchoolsData.map((c, i) => ({
     "@type": "ListItem",
     position: i + 1,
@@ -66,7 +66,7 @@ export default function Home() {
       <JsonLd data={campusesSchema} />
       <Hero
         title="ACHARIYA World Class Education"
-        subtitle="Admissions open for the academic year 2026-27. Empowering Minds... Enriching Lives."
+        subtitle="Admissions open for the academic year 2027–28. Empowering Minds. Enriching Lives."
         btnText="Find Campuses"
         btnLink="#find-campuses"
       />
@@ -74,13 +74,13 @@ export default function Home() {
       {/* Latest news ticker */}
       <NewsTicker />
 
-      {/* Achariya in numbers (counts up on scroll) */}
+      {/* ACHARIYA in numbers (counts up on scroll) */}
       <AchariyaInNumbers />
 
       {/* Find your campus: Schools / Colleges tabs, filters and results popup */}
       <CampusFinder />
 
-      {/* Why Achariya, journey, academics, holistic + beyond */}
+      {/* Why ACHARIYA, journey, academics, holistic + beyond */}
       <WhyAchariyaReasons />
       <ConnectSection />
       <ChiefMentorMessage />

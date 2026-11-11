@@ -28,10 +28,10 @@ const CREDENTIALS = [
 ];
 
 const IMPACT = [
-  { icon: Users, stat: "10,000+", unit: "Parents", href: "/academics/academic-initiatives/wow-in-me", title: "WOW Parenting Program", text: "Directly engaged and empowered 10,000+ parents, strengthening parent–child alignment and learning outcomes." },
+  { icon: Users, stat: "10,000+", unit: "Parents", href: "/academics/academic-initiatives/wow-in-me", title: "WOW Parenting Programme", text: "Directly engaged and empowered 10,000+ parents, strengthening parent–child alignment and learning outcomes." },
   { icon: Target, stat: "9", unit: "Centres", href: "/academics", title: "Heguru Centres", text: "9 centres are running, with expansion planned through 21 new strategic partnerships across regions." },
-  { icon: Presentation, stat: "500+", unit: "Doctors Trained", href: "/academics/higher-education", title: "Professional Development", text: "Trained 500+ doctors and 10,000+ engineers and teachers, extending Achariya’s impact across higher education, healthcare and professional sectors." },
-  { icon: Trophy, stat: "600+", unit: "World Records", href: "/awards", title: "Student Achievement", text: "600+ world records, 300+ national champions and 1,000+ state-level champions across the Achariya ecosystem." },
+  { icon: Presentation, stat: "500+", unit: "Doctors Trained", href: "/academics/higher-education", title: "Professional Development", text: "Trained 500+ doctors and 10,000+ engineers and teachers, extending ACHARIYA’s impact across higher education, healthcare and professional sectors." },
+  { icon: Trophy, stat: "600+", unit: "World Records", href: "/awards", title: "Student Achievement", text: "600+ world records, 300+ national champions and 1,000+ state-level champions across the ACHARIYA ecosystem." },
 ];
 
 
@@ -76,7 +76,7 @@ export default function FounderProfile() {
                   <div className="relative aspect-[20/21] overflow-hidden [border-radius:50%_50%_22px_22px/48%_48%_22px_22px]">
                     <Image
                       src={founderPhoto}
-                      alt="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director of Achariya World Class Education"
+                      alt="Dr. J. Arawindhan Ji, Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education"
                       fill
                       sizes="(min-width: 1024px) 40vw, 90vw"
                       className="object-cover object-[50%_30%]"
@@ -106,15 +106,15 @@ export default function FounderProfile() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Founder &amp; Chief Mentor</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem] leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan</h2>
+            <h2 className="mt-3 font-bold uppercase whitespace-nowrap text-[1.55rem] min-[400px]:text-3xl sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem] leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan Ji</h2>
             <p className="mt-2 font-bold text-[#14183a] text-base sm:text-lg">Founder, Chief Mentor &amp; Managing Director</p>
-            <p className="text-sm sm:text-base text-slate-600">Achariya World Class Education</p>
+            <p className="text-sm sm:text-base text-slate-600">ACHARIYA World Class Education</p>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
             <div className="mt-4 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
-                Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of Achariya World Class Education. He
+                Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He
                 brings <strong className={`font-bold ${MAROON}`}>25 years of leadership</strong> in the education sector, and has built a high-impact education ecosystem since
-                1998. The name Achariya means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
+                1998. The name ACHARIYA means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
               </p>
               <p>
                 A <strong className={`font-bold ${MAROON}`}>Mechanical Engineer</strong> by training, he brings a structured, systems-oriented approach to institutional
@@ -155,7 +155,7 @@ export default function FounderProfile() {
               <span className="mt-4 block h-[3px] w-16 rounded-full bg-[#e3b64a]" aria-hidden="true" />
             </div>
             <p className="text-sm sm:text-base text-white/90 leading-relaxed lg:pl-12 lg:border-l lg:border-[#e3b64a]/70">
-              Under his strategic direction, Achariya has grown into a network of 51 schools and colleges. Achariya Schools have
+              Under his strategic direction, ACHARIYA has grown into a network of 51 schools and colleges. ACHARIYA Schools have
               transformed tens of thousands of students through a structured blend of academics, skills and holistic
               development.
             </p>
@@ -230,13 +230,13 @@ export default function FounderProfile() {
                 <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">The Dasavadani Curriculum</h2>
                 <div className="mt-3 space-y-3 text-sm sm:text-base text-white/90 leading-relaxed">
                   <p>
-                    Dr. Arawindhan is the architect of the proprietary Dasavadani multiple-intelligence-based curriculum. It is
-                    implemented across Achariya Schools, WOW Programs and Heguru Centres. It brings together academics,
+                    Dr. Arawindhan Ji is the architect of the proprietary Dasavadani multiple-intelligence-based curriculum. It is
+                    implemented across ACHARIYA Schools, WOW Programmes and Heguru Centres. It brings together academics,
                     leadership, creativity, physical development and life skills, and reflects his vision of holistic education.
                   </p>
                   <p>
                     He has led international academic collaborations and pioneered initiatives such as WOW Schooling, which
-                    focuses on student well-being and joyful learning. He continues to lead Achariya with a focus on measurable
+                    focuses on student well-being and joyful learning. He continues to lead ACHARIYA with a focus on measurable
                     outcomes, institutional growth, innovation and long-term educational impact.
                   </p>
                 </div>
@@ -333,11 +333,11 @@ export function FounderCTA() {
           Inspired by a Vision. Empowered to <span className="text-[#f2cf63]">Achieve.</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">
-          Be a part of the Achariya learning ecosystem that creates confident, compassionate and future-ready global citizens.
+          Be a part of the ACHARIYA learning ecosystem that creates confident, compassionate and future-ready global citizens.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link href="/about" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#f6dc8f] to-[#c9962c] ring-1 ring-[#fff0b8]/60 text-[#14183a] font-bold text-sm px-7 py-3.5 shadow-[0_10px_22px_-8px_rgba(60,0,0,0.7)] transition-transform hover:-translate-y-0.5">
-            Explore Achariya <ChevronRight size={16} />
+            Explore ACHARIYA <ChevronRight size={16} />
           </Link>
           <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-lg ring-1 ring-white/85 hover:bg-white/10 text-white font-bold text-sm px-7 py-3.5 transition-colors">
             Discover Our Institutions <ChevronRight size={16} />

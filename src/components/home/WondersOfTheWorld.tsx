@@ -10,7 +10,8 @@ import wow3 from "@/assets/images/students/Middle.webp";
 import wow4 from "@/assets/images/students/Higher.webp";
 
 // Import Background Image
-import bgImage from "@/assets/images/bg/123755-bg.webp";
+import wondersBg from "@/assets/images/bg/123755-bg.webp";
+import { bgImage } from "@/lib/bgImage";
 
 
 export interface WondersOfTheWorldItem {
@@ -43,28 +44,28 @@ const DEFAULT_ITEMS: WondersOfTheWorldItem[] = [
     id: 1,
     title: "WOW 1",
     subtitle:"World of Wonders",
-    ageLimit: "3 years to 5 years",
+    ageLimit: "3 to 5 Years",
     image: wow1,
   },
   {
     id: 2,
     title: "WOW 2",
-    subtitle: "Working out Wonders",
-    ageLimit: "6 years to 10 years",
+    subtitle: "Working Out Wonders",
+    ageLimit: "6 to 10 Years",
     image: wow2,
   },
   {
     id: 3,
     title: "WOW 3",
     subtitle: "Worthy of Wonders",
-    ageLimit: "11 years to 13 years",
+    ageLimit: "11 to 13 Years",
     image: wow3,
   },
   {
     id: 4,
     title: "WOW 4",
     subtitle: "Wonders of the World",
-    ageLimit: "14 years to 17 years",
+    ageLimit: "14 to 17 Years",
     image: wow4,
   },
 ];
@@ -77,17 +78,16 @@ const THEMES = [
   { band: "from-[#b04ce0] to-[#6d1fb0]", title: "text-white", sub: "text-white/90", icon: GraduationCap, iconTone: "text-[#7c3ea1]", glow: "#b04ce0" },
 ];
 
-const toTitleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
 const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
   const displayItems = items || DEFAULT_ITEMS;
 
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#1f2a6e_0%,#14183a_70%)] pt-14 sm:pt-20 pb-24 sm:pb-32">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#1f2a6e_0%,#14183a_70%)] pt-10 sm:pt-20 pb-20 sm:pb-32">
       {/* Faint classroom doodles in the background */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.12] bg-cover bg-center mix-blend-luminosity"
-        style={{ backgroundImage: `url(${bgImage.src})` }}
+        style={{ backgroundImage: bgImage(wondersBg, 1600) }}
         aria-hidden="true"
       />
 
@@ -99,11 +99,11 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">Explore Our</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-white`}>
+          <h2 className={`${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase text-[1.6rem] min-[400px]:text-3xl sm:text-5xl leading-tight tracking-wide text-white`}>
             Wonders of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>the World</span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-white/85 font-medium">
-            Nurturing children through key developmental milestones from early years to secondary graduation.
+          <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-base text-white/85 font-medium max-w-2xl mx-auto">
+            Four stages, one WOW journey &ndash; nurturing every child through each developmental milestone, from the early years to higher secondary.
           </p>
         </div>
 
@@ -123,7 +123,7 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
         </div>
 
         {/* Cards */}
-        <div className="mt-10 lg:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-6 sm:mt-10 lg:mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {displayItems.map((wow, i) => {
             const t = THEMES[i % THEMES.length];
             return (
@@ -146,14 +146,14 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
                   </div>
 
                   {/* Coloured band with the stage icon overlapping the photo */}
-                  <div className={`relative flex-1 -mt-6 rounded-t-[28px] bg-gradient-to-b ${t.band} px-4 pt-11 pb-5 text-center`}>
-                    <span className={`absolute left-1/2 -top-8 -translate-x-1/2 w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg ring-4 ring-white/60 transition-transform duration-300 group-hover:scale-110 ${t.iconTone}`}>
-                      <t.icon size={28} strokeWidth={2.2} />
+                  <div className={`relative flex-1 -mt-5 sm:-mt-6 rounded-t-[22px] sm:rounded-t-[28px] bg-gradient-to-b ${t.band} px-2 sm:px-4 pt-8 sm:pt-11 pb-3.5 sm:pb-5 text-center`}>
+                    <span className={`absolute left-1/2 -top-6 sm:-top-8 -translate-x-1/2 w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white flex items-center justify-center shadow-lg ring-4 ring-white/60 transition-transform duration-300 group-hover:scale-110 ${t.iconTone}`}>
+                      <t.icon className="w-[22px] h-[22px] sm:w-7 sm:h-7" strokeWidth={2.2} />
                     </span>
-                    <h3 className={`font-heading font-black text-2xl tracking-wide ${t.title}`}>{wow.title}</h3>
-                    <p className={`mt-0.5 text-sm font-semibold ${t.sub}`}>{wow.subtitle}</p>
-                    <span className="mt-4 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 lg:px-3 xl:px-4 py-2 text-xs sm:text-sm lg:text-xs xl:text-sm font-bold text-[#14183a] shadow-sm">
-                      <Users size={15} /> {toTitleCase(wow.ageLimit)}
+                    <h3 className={`font-heading font-black text-lg sm:text-2xl tracking-wide ${t.title}`}>{wow.title}</h3>
+                    <p className={`mt-0.5 text-[11.5px] sm:text-sm font-semibold leading-tight ${t.sub}`}>{wow.subtitle}</p>
+                    <span className="mt-2.5 sm:mt-4 inline-flex items-center gap-1 sm:gap-2 whitespace-nowrap rounded-full bg-white px-2.5 sm:px-4 lg:px-3 xl:px-4 py-1.5 sm:py-2 text-[10.5px] sm:text-sm lg:text-xs xl:text-sm font-bold text-[#14183a] shadow-sm">
+                      <Users className="w-3 h-3 sm:w-[15px] sm:h-[15px]" /> {wow.ageLimit}
                     </span>
                   </div>
                   {/* Band of light crossing the cards in turn */}

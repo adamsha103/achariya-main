@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
   return pageMeta({
-    title: `${post.title} | Achariya`,
+    title: `${post.title} | ACHARIYA`,
     description: post.description,
     path: `/blogs/${post.slug}`,
     image: { url: post.image, alt: post.imageAlt },
@@ -144,7 +144,7 @@ export default async function BlogPostPage({ params }: Props) {
           </nav>
           <div className="rounded-2xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
             <div className="rounded-[calc(1rem-2px)] bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)] p-5 text-white">
-              <h2 className={`${pageSerif.className} font-bold text-xl`}>Admissions Open 2026-27</h2>
+              <h2 className={`${pageSerif.className} font-bold text-xl`}>Admissions Open 2027–28</h2>
               <p className="mt-2 text-sm text-white/90 leading-relaxed">Talk to our team about the right campus for your child.</p>
               <a href="tel:18008901969" className="mt-3 flex items-center gap-2 font-bold text-[#f0cf7a]"><Phone size={16} /> 1800 890 1969</a>
               <Link href="/contact" className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#f0cf7a] to-[#c9962c] text-[#14183a] font-bold text-sm px-5 py-2.5">

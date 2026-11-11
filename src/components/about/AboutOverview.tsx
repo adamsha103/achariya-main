@@ -59,7 +59,7 @@ const TOPICS = [
   {
     icon: Users,
     title: "Learning Together with Parents",
-    text: "WOW Parenting Program has engaged and empowered 10,000+ parents, strengthening home-school learning.",
+    text: "WOW Parenting Programme has engaged and empowered 10,000+ parents, strengthening home-school learning.",
     href: "#programmes",
     photo: togetherPhoto,
     position: "object-[50%_25%]",
@@ -98,7 +98,7 @@ const AT_A_GLANCE = [
 ];
 
 const JOURNEY = [
-  { when: "1998", icon: Flag, desc: "The Achariya journey begins with college education, and our schools follow in 2000." },
+  { when: "1998", icon: Flag, desc: "The ACHARIYA journey begins with college education, and our schools follow in 2000." },
   { when: "2010", icon: Landmark, desc: "Expansion into multiple institutions, reaching more learners across regions." },
   { when: "2015", icon: Users, desc: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },
   { when: "2020", icon: Trophy, desc: "Landmark achievements with world records, national and state-level titles." },
@@ -382,13 +382,13 @@ function ValuesCentre({ className = "" }: { className?: string }) {
   );
 }
 
-// About Us page content, following the "Achariya World Class Education Journey" design.
+// About Us page content, following the "ACHARIYA World Class Education Journey" design.
 export default function AboutOverview() {
   return (
     <>
       <AboutStory />
 
-      {/* What makes Achariya unique */}
+      {/* What makes ACHARIYA unique */}
       <section className="relative overflow-hidden pt-2 sm:pt-4 pb-12 sm:pb-16 bg-[linear-gradient(180deg,#f9f1e1_0%,#fffdf8_30%,#fdf8ef_100%)]">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -403,7 +403,7 @@ export default function AboutOverview() {
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
           <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
-            What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Achariya Unique</span>
+            What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>ACHARIYA Unique</span>
           </h2>
           <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {TOPICS.map((topic, i) => (
@@ -583,7 +583,7 @@ export default function AboutOverview() {
             <ProgrammeCard
               href="/contact"
               icon={HeartHandshake}
-              title="WOW Parenting Program"
+              title="WOW Parenting Programme"
               text="10,000+ parents empowered for better learning outcomes."
               photo={parentingPhoto}
               photoPosition="object-[60%_30%]"
@@ -604,9 +604,9 @@ export default function AboutOverview() {
       <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[radial-gradient(ellipse_at_65%_50%,#ffffff_0%,#fff8f1_70%)]">
         <div className="site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
           <div>
-            <Eyebrow>The Achariya Way</Eyebrow>
+            <Eyebrow>The ACHARIYA Way</Eyebrow>
             <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-4xl leading-tight tracking-tight text-[#14183a]">
-              Achariya <span className="block text-brand-red">Core Values</span>
+              ACHARIYA <span className="block text-brand-red">Core Values</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               The values that guide our people, programmes and every learning experience.
@@ -767,7 +767,7 @@ export function AboutCta() {
       <div className="relative site-container py-10 sm:py-14">
         <div className="lg:max-w-[56%]">
           <h2 className="font-heading font-black uppercase text-2xl sm:text-4xl tracking-tight">
-            Be a Part of the <span className="text-brand-gold">Achariya Journey</span>
+            Be a Part of the <span className="text-brand-gold">ACHARIYA Journey</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/90 leading-relaxed">
             Experience an education that develops character, capability and a great future for every child.

@@ -11,10 +11,10 @@ export default function BrandBand() {
       <Mandala className="prem-spin hidden md:block absolute -right-24 -top-24 w-72 h-72 text-[#c9962c]/25" />
       <div className="relative site-container">
         <LotusRule />
-        <p className={`${pageSerif.className} mt-2 font-bold uppercase text-xl sm:text-3xl lg:text-4xl tracking-wide leading-tight text-[#98141a]`}>Achariya World Class Education</p>
+        <p className={`${pageSerif.className} mt-2 font-bold uppercase text-xl sm:text-3xl lg:text-4xl tracking-wide leading-tight text-[#98141a]`}>ACHARIYA World Class Education</p>
         <div className="mt-2.5 flex items-center justify-center gap-3">
           <span className="hidden sm:block h-[2px] w-14 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
-          <p className="font-semibold italic text-sm sm:text-lg text-[#14183a]">Empowering Minds... Enriching Lives...</p>
+          <p className="font-semibold italic text-sm sm:text-lg text-[#14183a]">Empowering Minds. Enriching Lives.</p>
           <span className="hidden sm:block h-[2px] w-14 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
         </div>
       </div>

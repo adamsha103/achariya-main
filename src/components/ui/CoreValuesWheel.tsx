@@ -98,7 +98,7 @@ const values = [
     angle: 180,
   },
   {
-    title: "Skillfulness",
+    title: "Skilfulness",
     color: "#F6E600",
     textColor: "var(--home-red,#98141a)",
     iconColor: "var(--home-red,#98141a)",
@@ -145,7 +145,7 @@ export default function CoreValuesWheel({ active = null }: { active?: string | n
   return (
     <div
       ref={wheelRef}
-      className={`cv-wheel ${active ? "cv-wheel-paused" : ""} ${fly} relative w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] md:w-[520px] md:h-[520px] xl:w-[600px] xl:h-[600px]`}
+      className={`cv-wheel ${active ? "cv-wheel-paused" : ""} ${fly} relative w-[280px] h-[280px] min-[360px]:w-[300px] min-[360px]:h-[300px] sm:w-[420px] sm:h-[420px] md:w-[520px] md:h-[520px] xl:w-[600px] xl:h-[600px]`}
     >
       {/*
         Inner wrapper keeps everything in the 600×600 reference space,
@@ -181,7 +181,7 @@ export default function CoreValuesWheel({ active = null }: { active?: string | n
             style={{ background: "conic-gradient(var(--home-red,#98141a),#f57c20,#f6e600,#8bc53f,#4f80c7,#7c3ea1,#ec267c,var(--home-red,#98141a))" }}
           />
           <div className="absolute inset-[6px] rounded-full bg-white flex flex-col items-center justify-center text-center">
-            <span className="font-heading font-black uppercase text-brand-red leading-none" style={{ fontSize: 34 }}>Achariya</span>
+            <span className="font-heading font-black uppercase text-brand-red leading-none" style={{ fontSize: 34 }}>ACHARIYA</span>
             <span className="font-heading font-black uppercase text-[#14183a] leading-none mt-1" style={{ fontSize: 34 }}>Core Values</span>
           </div>
         </div>

@@ -31,7 +31,7 @@ export default function FiveHCurriculum() {
   return (
     <section id="five-h" className="relative overflow-hidden py-12 sm:py-20 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white scroll-mt-36">
       <div className="relative site-container">
-        <SectionHeading label="Achariya's" dark intro="Dreamed, designed and delivered by Dr. J. Arawindhan, Chief Mentor, Achariya World Class Education.">
+        <SectionHeading label="ACHARIYA's" dark intro="Dreamed, designed and delivered by Dr. J. Arawindhan Ji, Chief Mentor, ACHARIYA World Class Education.">
           The 5 H <span className="text-[#f0cf7a]">Curriculum</span>
         </SectionHeading>
 

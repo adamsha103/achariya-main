@@ -28,18 +28,18 @@ import boardImg5 from "@/assets/images/hostel/Hostel-5.webp";
 import boardImg6 from "@/assets/images/hostel/Hostel-Banner.webp";
 
 const dayImages = [
-  { src: dayImg1, alt: "Achariya Day School Campus" },
+  { src: dayImg1, alt: "ACHARIYA Day School Campus" },
   { src: dayImg2, alt: "AASC Building" },
   { src: dayImg3, alt: "ACET Campus" },
   { src: dayImg4, alt: "ASM Campus" },
   { src: dayImg5, alt: "TT Building" },
-  { src: dayImg6, alt: "Achariya Campus" },
+  { src: dayImg6, alt: "ACHARIYA Campus" },
   { src: dayImg7, alt: "SSV Campus" },
   { src: dayImg8, alt: "SSV Building" },
 ];
 
 const boardingImages = [
-  { src: boardImg1, alt: "Achariya Boarding School Hostel" },
+  { src: boardImg1, alt: "ACHARIYA Boarding School Hostel" },
   { src: boardImg2, alt: "Hostel Facilities" },
   { src: boardImg3, alt: "Boarding School Accommodation" },
   { src: boardImg4, alt: "Hostel Rooms" },
@@ -169,13 +169,13 @@ const DayAndBoardingSchools = () => {
           </h2>
           <p className="mt-4 max-w-4xl mx-auto text-sm sm:text-base text-slate-700">
             ACHARIYA offers two distinct educational environments — vibrant day schools for daily learners and fully-equipped
-            boarding schools for residential students. Both are designed to deliver world-class, holistic education.
+            boarding schools for residential students. Both are designed to deliver world class, holistic education.
           </p>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8 mt-10">
           <SchoolCard
-            titleTop="Achariya"
+            titleTop="ACHARIYA"
             titleBottom="Day Schools"
             statLabel="43 Schools"
             statIcon={GraduationCap}
@@ -190,7 +190,7 @@ const DayAndBoardingSchools = () => {
             accent="red"
           />
           <SchoolCard
-            titleTop="Achariya"
+            titleTop="ACHARIYA"
             titleBottom="Boarding School"
             statLabel="Residential Excellence"
             statIcon={BedDouble}

@@ -10,18 +10,18 @@ import Logo_AASC from "@/assets/images/brand-logos/AASC.webp";
 import Logo_ACCHM from "@/assets/images/brand-logos/ACHM.webp";
 
 const brands = [
-  { name: "Achariya Siksha Mandir", logo: Logo_ASM, href: "https://asm.edu.in/" },
-  { name: "Achariya Bala Siksha Mandir", logo: Logo_ABSM, href: "https://absm.edu.in/" },
-  { name: "Achariya SSV", logo: Logo_SSV, href: "https://ssv.edu.in/" },
+  { name: "ACHARIYA Siksha Mandir", logo: Logo_ASM, href: "https://asm.edu.in/" },
+  { name: "ACHARIYA Bala Siksha Mandir", logo: Logo_ABSM, href: "https://absm.edu.in/" },
+  { name: "ACHARIYA SSV", logo: Logo_SSV, href: "https://ssv.edu.in/" },
   { name: "Aklavya International School", logo: Logo_Aklavya, href: "https://aklavya.in/" },
-  { name: "Achariya College of Engineering Technology", logo: Logo_ACET, href: "https://acet.edu.in/" },
-  { name: "Achariya Arts and Science College", logo: Logo_AASC, href: "https://aasc.edu.in/" },
-  { name: "Achariya College of Catering and Hotel Management", logo: Logo_ACCHM, href: "https://asthm.edu.in/" },
+  { name: "ACHARIYA College of Engineering Technology", logo: Logo_ACET, href: "https://acet.edu.in/" },
+  { name: "ACHARIYA Arts and Science College", logo: Logo_AASC, href: "https://aasc.edu.in/" },
+  { name: "ACHARIYA College of Catering and Hotel Management", logo: Logo_ACCHM, href: "https://asthm.edu.in/" },
 ];
 
 export default function BrandLogos() {
   return (
-    <section aria-label="Achariya schools and colleges" className="relative bg-[#ececec] py-8 sm:py-10 overflow-hidden">
+    <section aria-label="ACHARIYA schools and colleges" className="relative bg-[#ececec] py-8 sm:py-10 overflow-hidden">
       <span className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#fad000,var(--home-red,#98141a),#fad000)]" aria-hidden="true" />
       {/* The set is repeated so the strip stays full on wide screens; pauses on hover */}
       <div className="eg-row overflow-hidden">

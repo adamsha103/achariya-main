@@ -9,7 +9,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import { bannerFor } from "@/data/pageBanners";
 
 // Photo banner with a label, a gold ribbon, a curved gold edge and the breadcrumb floating on the curve
-export default function PremiumHero({ title, subtitle, label = "Achariya" }: { title: string; subtitle?: string; label?: string }) {
+export default function PremiumHero({ title, subtitle, label = "ACHARIYA" }: { title: string; subtitle?: string; label?: string }) {
   const pathname = usePathname();
   const banner = bannerFor(pathname);
   const parts = pathname.split("/").filter(Boolean);

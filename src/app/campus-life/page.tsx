@@ -7,12 +7,12 @@ import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, Arro
 
 export const metadata = {
   title: "Campus Life | ACHARIYA World Class Education",
-  description: "Explore ACHARIYA's rich co-curricular programs: sports academies, the 5 Arts curriculum, premium hostels, safe transport, infrastructure, and community service.",
+  description: "Explore ACHARIYA's rich co-curricular programmes: sports academies, the 5 Arts curriculum, premium hostels, safe transport, infrastructure, and community service.",
 };
 
 const cards = [
   {
-    title: "A Day in Achariya Life",
+    title: "A Day in ACHARIYA Life",
     desc: "Follow a typical school day, from the morning bus and meditation to classes, sports, the 5 Arts and the evening at the hostel.",
     href: "/campus-life/a-day-in-achariya-life",
     icon: <Sunrise className="w-6 h-6 text-amber-500" />,
@@ -27,7 +27,7 @@ const cards = [
   },
   {
     title: "5 Arts Curriculum",
-    desc: "Nurturing balanced hemispheres through Meditation, Malkhamb, Yoga, Silambam, and Chess as part of daily schooling.",
+    desc: "Nurturing balanced hemispheres through Meditation, Mallakhamb, Yoga, Silambam and Chess as part of daily schooling.",
     href: "/campus-life/five-arts",
     icon: <Palette className="w-6 h-6 text-brand-magenta" />,
     image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",
@@ -62,7 +62,7 @@ const cards = [
   },
   {
     title: "School Celebrations",
-    desc: "Vibrant student life filled with Achariya Days, sports meets, cultural fests, and musical performances.",
+    desc: "Vibrant student life filled with ACHARIYA Days, sports meets, cultural fests, and musical performances.",
     href: "/campus-life/celebration",
     icon: <Gift className="w-6 h-6 text-indigo-500" />,
     image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=600&auto=format&fit=crop",
@@ -84,7 +84,7 @@ export default function BeyondAcademicsPage() {
             align="center"
           />
           <p className="font-sans text-brand-dark/70 dark:text-brand-light/75 leading-relaxed text-base">
-            Achariya education goes beyond classroom instructions. We focus on building leadership, empathy, creative skills, and competitive strength, preparing students to lead lives of choice and abundance. Explore our specialized activities and facilities below.
+            ACHARIYA education goes beyond classroom instructions. We focus on building leadership, empathy, creative skills, and competitive strength, preparing students to lead lives of choice and abundance. Explore our specialized activities and facilities below.
           </p>
         </div>
       </section>

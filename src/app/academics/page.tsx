@@ -25,7 +25,7 @@ import {
 export const metadata = {
   title: "ACHARIYA Academics | Building Confident & Skilled Learners",
   description:
-    "Explore ACHARIYA's pioneering curriculum: Montessori education, BMIT brain mapping, 3D learning, JAIHO entrepreneurship, and world-class faculty.",
+    "Explore ACHARIYA's pioneering curriculum: Montessori education, BMIT brain mapping, 3D learning, JAIHO entrepreneurship, and world class faculty.",
 };
 
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
@@ -81,7 +81,7 @@ export default function AcademicsPage() {
               align="center"
             />
             <p className="text-sm md:text-base text-brand-dark/65 dark:text-brand-light/75 leading-relaxed font-medium">
-              We offer comprehensive, stage-specific curriculum programs across
+              We offer comprehensive, stage-specific curriculum programmes across
               Preschool, Primary, Middle School, and High School levels. Our
               academic model integrates Multiple Intelligence learning to
               prepare students for logical and creative problem-solving.
@@ -111,7 +111,7 @@ export default function AcademicsPage() {
 
           <div className="space-y-6 relative z-10 flex flex-col items-center">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-yellow text-xs font-bold font-mono tracking-widest uppercase">
-              Admissions Open 2026-2027
+              Admissions Open 2027–28
             </span>
 
             <h2 className="text-3xl md:text-4xl font-heading font-black uppercase leading-tight text-white">

@@ -13,7 +13,7 @@ const NURTURES = [
 
 const LINKS = [
   { icon: Compass, label: "Vision & Mission", href: "/visionmission" },
-  { icon: BookOpenText, label: "Why Achariya", href: "/why-achariya" },
+  { icon: BookOpenText, label: "Why ACHARIYA", href: "/why-achariya" },
   { icon: Award, label: "Awards & Recognition", href: "/awards" },
 ];
 

@@ -141,23 +141,23 @@ export default function ConnectSection() {
           <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">
             <Image src="/images/awards/laurel-left.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
             <h2 className="font-heading font-black text-3xl sm:text-[2.6rem] leading-tight tracking-tight text-[#14183a]">
-              Connect with <span className="text-brand-red">Achariya</span>
+              Connect with <span className="text-brand-red">ACHARIYA</span>
             </h2>
             <Image src="/images/awards/laurel-right.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
           </div>
           <p className="mt-1 text-sm sm:text-[15px] font-medium text-slate-700">
-            Find your nearest campus and register your enquiry — our admissions team will reach out to you.
+            Find your nearest campus and register your enquiry &ndash; our admissions team will connect with you and guide you at every step.
           </p>
         </div>
 
         {/* Form + map card */}
-        <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-6 rounded-3xl bg-white p-4 sm:p-5 ring-1 ring-amber-200 shadow-[0_24px_60px_-28px_rgba(120,0,8,0.4)]">
+        <div className="mt-4 grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-5 lg:gap-6 rounded-3xl bg-white p-3 min-[360px]:p-4 sm:p-5 ring-1 ring-amber-200 shadow-[0_24px_60px_-28px_rgba(120,0,8,0.4)]">
           <div className="lg:pr-6 lg:border-r lg:border-slate-200">
             <AdmissionForm sourcePage="home" compact />
           </div>
 
           {/* The map fills the form's height on desktop rather than setting it */}
-          <div className="relative h-[340px] lg:h-auto rounded-2xl overflow-hidden ring-4 ring-white shadow-[0_14px_34px_-14px_rgba(20,24,58,0.45)] [&_.leaflet-container]:!min-h-0">
+          <div className="relative h-[430px] sm:h-[380px] lg:h-auto rounded-2xl overflow-hidden ring-4 ring-white shadow-[0_14px_34px_-14px_rgba(20,24,58,0.45)] [&_.leaflet-container]:!min-h-0">
             <div className="absolute inset-0">
               <AchariyaMap />
             </div>

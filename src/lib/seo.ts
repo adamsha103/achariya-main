@@ -6,9 +6,9 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "https://achariya.in")
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "Achariya World Class Education";
+export const SITE_NAME = "ACHARIYA World Class Education";
 export const ORG_ID = `${SITE_URL}/#organization`;
-const DEFAULT_IMAGE = { url: "/images/og-achariya.jpg", width: 1200, height: 630, alt: "Students learning together at an Achariya campus" };
+const DEFAULT_IMAGE = { url: "/images/og-achariya.jpg", width: 1200, height: 630, alt: "Students learning together at an ACHARIYA campus" };
 
 export const absoluteUrl = (path: string) => new URL(path, `${SITE_URL}/`).toString();
 
@@ -82,13 +82,13 @@ export const FOUNDER_ID = `${SITE_URL}/founder#person`;
 export const founderSchema = {
   "@type": "Person",
   "@id": FOUNDER_ID,
-  name: "Dr. J. Arawindhan",
+  name: "Dr. J. Arawindhan Ji",
   jobTitle: "Founder, Chief Mentor and Managing Director",
   url: absoluteUrl("/founder"),
   worksFor: { "@id": ORG_ID },
 };
 
-// Who Achariya is, on every page
+// Who ACHARIYA is, on every page
 export const organizationSchema = (logo: string) => ({
   "@context": "https://schema.org",
   "@graph": [
@@ -96,12 +96,12 @@ export const organizationSchema = (logo: string) => ({
       "@type": "EducationalOrganization",
       "@id": ORG_ID,
       name: SITE_NAME,
-      alternateName: ["Achariya", "Achariya Schools", "Achariya World Class Institutions"],
+      alternateName: ["ACHARIYA", "ACHARIYA Schools", "ACHARIYA World Class Institutions"],
       url: absoluteUrl("/"),
       logo: absoluteUrl(logo),
       image: absoluteUrl(DEFAULT_IMAGE.url),
       description:
-        "An education group with 51 schools and colleges across South India. Its college education began in 1998 and its schools started in 2000. It runs CBSE, ICSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry, Chennai and Tamil Nadu.",
+        "An education group with 51 schools and colleges across South India. Its college education began in 1998 and its schools started in 2000. It runs CBSE, ICSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu.",
       slogan: "Empowering Minds. Enriching Lives.",
       foundingDate: "1998",
       founder: { "@id": FOUNDER_ID },
@@ -109,7 +109,7 @@ export const organizationSchema = (logo: string) => ({
       email: "hello@achariya.org",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Achariyapuram, Villianur",
+        streetAddress: "ACHARIYAPURAM, Villianur",
         addressLocality: "Puducherry",
         addressRegion: "Puducherry",
         postalCode: "605110",

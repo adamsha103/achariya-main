@@ -12,8 +12,8 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 const PATH = "/campus-life/infrastructure";
 
 export const metadata = pageMeta({
-  title: "Infrastructure & Facilities | Achariya Campuses",
-  description: "See Achariya's campuses, Think Rooms, Enriching and ICT Labs, auditorium, sports courts, Health Centre, cafeteria, security, buses and residential facilities.",
+  title: "Infrastructure & Facilities | ACHARIYA Campuses",
+  description: "See ACHARIYA's campuses, Think Rooms, Enriching and ICT Labs, auditorium, sports courts, Health Centre, cafeteria, security, buses and residential facilities.",
   path: PATH,
 });
 

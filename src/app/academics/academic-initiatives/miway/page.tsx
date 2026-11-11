@@ -7,6 +7,7 @@ import Image from "next/image";
 import technologyBanner from "@/assets/images/bg/texture-bg.webp";
 import miwayLogo from "@/assets/images/assosiates-logo/Miway.webp";
 import redBg from "@/assets/images/bg/New-banner-BG.webp";
+import { bgImage } from "@/lib/bgImage";
 
 // Import reusable banner component
 import BannerAndBreadCrumbWithImage from "@/components/ui/BannerAndBreadCrumbWithImage";
@@ -70,7 +71,7 @@ const Page = () => {
           <div
             className="absolute inset-0 rounded-3xl overflow-hidden z-0"
             style={{
-              backgroundImage: `url(${redBg.src})`,
+              backgroundImage: bgImage(redBg, 1600),
               backgroundPosition: "center",
               backgroundSize: "cover",
             }}

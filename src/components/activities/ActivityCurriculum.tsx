@@ -35,7 +35,7 @@ export default function ActivityCurriculum({ curriculum }: ActivityCurriculumPro
     <section className="container px-4 sm:px-6 mx-auto pt-5 pb-20 relative">
       
       {/* Centered curriculum structure subtitle and title */}
-  <Heading title="Learning Program Details" smallTag="Curriculum Structure" align="left"/>
+  <Heading title="Learning Programme Details" smallTag="Curriculum Structure" align="left"/>
 
       {/* Grid container matching the template */}
       <motion.div

@@ -13,7 +13,7 @@ import { MoreLink } from "../ui/SubPageShell";
 const HigherEducation = () => {
   return (
     <div className="flex-1 bg-white dark:bg-[#0a0a0a]">
-      <BannerAndBreadCrumb title="Achariya Higher Education" />
+      <BannerAndBreadCrumb title="ACHARIYA Higher Education" />
       <MoreLink href="/academics/higher-education/courses-offered" title="Courses Offered" text="Every course at our Arts and Science, Catering and Hotel Management, and Engineering colleges." />
 
       {/* ── 3-Card Grid Row ── */}
@@ -21,7 +21,7 @@ const HigherEducation = () => {
         {/* <Heading 
           smallTag="Institutions of Excellence" 
           title="Higher Education Colleges" 
-          subtitle="Every Achariya higher education institution is built to provide global capability, cutting-edge training, and career-defining growth opportunities."
+          subtitle="Every ACHARIYA higher education institution is built to provide global capability, cutting-edge training, and career-defining growth opportunities."
           align="center"
         /> */}
 
@@ -110,7 +110,7 @@ const HigherEducation = () => {
                       <ChefHat className="w-8 h-8 bg-brand-red rounded-full p-2 text-white" />
                     )}{" "}
                     <span className="font-sans text-xs font-semibold text-brand-dark/80 dark:text-brand-light/80">
-                      Affiliated & Approved Programs
+                      Affiliated & Approved Programmes
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 py-4 bg-brand-red/10 text-center justify-center rounded-md">

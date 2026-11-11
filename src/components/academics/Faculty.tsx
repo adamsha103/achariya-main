@@ -8,7 +8,7 @@ export default function Faculty() {
   const highlights = [
     { title: "20+ Years Loyality", desc: "Many of our mentors have been with ACHARIYA for over two decades.", icon: <UserCheck className="w-5 h-5 text-brand-red" /> },
     { title: "MI Certified Educators", desc: "Every teacher is trained extensively in Multiple Intelligence frameworks.", icon: <Award className="w-5 h-5 text-brand-magenta" /> },
-    { title: "Upskilling Programs", desc: "Continuous training in emotional intelligence and student psychology.", icon: <Heart className="w-5 h-5 text-brand-gold" /> }
+    { title: "Upskilling Programmes", desc: "Continuous training in emotional intelligence and student psychology.", icon: <Heart className="w-5 h-5 text-brand-gold" /> }
   ];
 
   return (
@@ -50,7 +50,7 @@ export default function Faculty() {
             
             <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
               <p>
-                At Achariya, our teachers are more than educators — they are <strong>lifelong mentors, value carriers, 
+                At ACHARIYA, our teachers are more than educators — they are <strong>lifelong mentors, value carriers, 
                 and torchbearers of transformation</strong>. With a strong foundation built on academic integrity, 
                 human values, and cultural alignment, our faculty forms the heartbeat of the institution. What makes 
                 them exceptional is not just their subject mastery, but their unwavering dedication to evolve continuously, 
@@ -60,9 +60,9 @@ export default function Faculty() {
               </p>
               
               <p>
-                Achariya invests heavily in <strong>teacher upskilling programs</strong>, from national workshops and 
+                ACHARIYA invests heavily in <strong>teacher upskilling programmes</strong>, from national workshops and 
                 certifications to life skill enhancement and value-based training, ensuring every teacher is empowered 
-                to deliver not just knowledge, but inspiration and life lessons. Through structured programs in classroom 
+                to deliver not just knowledge, but inspiration and life lessons. Through structured programmes in classroom 
                 innovation, emotional intelligence, student psychology, and blended learning, our teachers internalize 
                 the vision of nurturing confident, curious, and value-driven learners. They embrace change, embody empathy, 
                 and deliver excellence daily — making them not just facilitators of curriculum, but sculptors of character 

@@ -5,9 +5,9 @@ import QuickAnswers from "@/components/seo/QuickAnswers";
 import { ABOUT_FAQS } from "@/data/pageFaqs";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-const title = "About Achariya World Class Education | Since 1998";
+const title = "About ACHARIYA World Class Education | Since 1998";
 const description =
-  "Since 1998, Achariya has built CBSE, ICSE and State Board schools and colleges across Puducherry, Chennai and Tamil Nadu. Read our story, programmes and results.";
+  "Since 1998, ACHARIYA has built CBSE, ICSE and State Board schools and colleges across Puducherry and Tamil Nadu. Read our story, programmes and results.";
 
 export const metadata = pageMeta({ title, description, path: "/about" });
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
         />
       </div>
       <AboutOverview />
-      <QuickAnswers faqs={ABOUT_FAQS} title="About Achariya: Quick Answers" />
+      <QuickAnswers faqs={ABOUT_FAQS} title="About ACHARIYA: Quick Answers" />
       <AboutCta />
     </main>
   );

@@ -13,12 +13,12 @@ const FOCUS = [
   "To encourage a lifelong love of learning",
   "To develop physical, mental, social, emotional, and spiritual strength",
   "To foster team spirit and individual and group excellence",
-  "To provide world-class infrastructure and faculty",
+  "To provide world class infrastructure and faculty",
   "To focus on Multiple Intelligence in the upbringing of children",
   "To inculcate human values that will help the student face life’s challenges and be successful in life",
 ];
 
-// Our Motto and the Chief Mentor's message, from the Achariya prospectus
+// Our Motto and the Chief Mentor's message, from the ACHARIYA prospectus
 export default function FounderMessage() {
   return (
     <section id="message" className="py-10 sm:py-14 bg-[#fbf7f0] scroll-mt-28">
@@ -72,12 +72,12 @@ export default function FounderMessage() {
               <p>I am happy to welcome your child to the family of ACHARIYA</p>
             </div>
             <div className="relative mt-6 pt-5 border-t border-[#e3b64a]/30 flex items-center gap-4">
-              <span className="relative w-16 h-16 shrink-0 overflow-hidden rounded-full ring-2 ring-[#e8b531]">
-                <Image src={photo} alt="Dr. J. Arawindhan" fill sizes="64px" className="object-cover object-[50%_20%]" />
+              <span className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0 overflow-hidden rounded-full ring-2 ring-[#e8b531]">
+                <Image src={photo} alt="Dr. J. Arawindhan Ji" fill sizes="64px" className="object-cover object-[50%_20%]" />
               </span>
               <div>
                 <p className="text-sm text-white/85">With All Love, Joy &amp; Happiness</p>
-                <p className={`${signature.className} text-3xl sm:text-4xl leading-tight text-[#f0cf7a]`}>Dr. J. Arawindhan</p>
+                <p className={`${signature.className} whitespace-nowrap text-[1.3rem] min-[400px]:text-[1.6rem] sm:text-4xl leading-tight text-[#f0cf7a]`}>Dr. J. Arawindhan Ji</p>
                 <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Chief Mentor</p>
               </div>
             </div>

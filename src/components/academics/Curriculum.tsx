@@ -288,7 +288,7 @@ export default function Curriculum() {
         "Golden Smile Meditation daily",
         "Circle Time & Stress Buster Sessions",
         "Kingdom Tree & Blessing Days",
-        "Happy Parenting Program connects",
+        "Happy Parenting Programme connects",
         "Leadership Roles & Student Cabinets",
         "Classroom Debriefs & Check-ins"
       ],
@@ -311,8 +311,8 @@ export default function Curriculum() {
       title: "Fitness & Wellness",
       icon: <Activity className="w-4 h-4 text-emerald-500" />,
       items: [
-        "Yoga, Silambam & Malkhamb",
-        "Weekly Sports Ladder Program",
+        "Yoga, Silambam & Mallakhamb",
+        "Weekly Sports Ladder Programme",
         "Chess, Brain Gym & Martial Arts",
         "Daily Fitness Journals & Workouts"
       ],
@@ -509,7 +509,7 @@ export default function Curriculum() {
                 <div className="space-y-2">
                   <span className="text-xs font-bold font-mono tracking-widest uppercase text-brand-magenta">Ages 2.5 to 6 Years</span>
                   <h3 className="text-2xl md:text-3xl font-heading font-black text-brand-dark dark:text-white uppercase leading-snug">
-                    Achariya Montessori Preschool Program
+                    ACHARIYA Montessori Preschool Programme
                   </h3>
                   <p className="text-sm font-semibold text-brand-dark/40 dark:text-brand-light/45 italic">
                     &ldquo;A Foundation for Lifelong Success&rdquo;
@@ -518,10 +518,10 @@ export default function Curriculum() {
                 
                 <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
                   <p>
-                    At Achariya, we believe that the early years are not just the beginning of learning — they are the 
-                    foundation of life. The <strong>MONT Program</strong> at Achariya is a beautifully 
+                    At ACHARIYA, we believe that the early years are not just the beginning of learning — they are the 
+                    foundation of life. The <strong>MONT Programme</strong> at ACHARIYA is a beautifully 
                     curated early childhood education model. Grounded in the timeless Montessori philosophy 
-                    and integrated with Achariya’s core spiritual and futuristic values, this program is the first 
+                    and integrated with ACHARIYA’s core spiritual and futuristic values, this programme is the first 
                     touchpoint for nurturing confident, compassionate, and curious learners.
                   </p>
                   
@@ -532,7 +532,7 @@ export default function Curriculum() {
                   </p>
 
                   <p>
-                    Unlike conventional preschools, Achariya’s MONT program integrates the <strong>Divya series (Divya Drishti, 
+                    Unlike conventional preschools, ACHARIYA’s MONT programme integrates the <strong>Divya series (Divya Drishti, 
                     Divya Srishti, Divya Vidya)</strong> to activate the inner potential and intuitive intelligence of young children. 
                     From an early age, our learners are exposed to Golden Smile Meditation, rhythmic chants, and gratitude practices, 
                     fostering emotional regulation, self-awareness, and inner joy.
@@ -545,7 +545,7 @@ export default function Curriculum() {
                   <div className="relative aspect-[3/4] max-h-[480px] w-full rounded-2xl overflow-hidden">
                     <Image
                       src={montessoriPoster}
-                      alt="Montessori Program Poster"
+                      alt="Montessori Programme Poster"
                       className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -592,7 +592,7 @@ export default function Curriculum() {
                 <div className="space-y-2">
                   <span className="text-xs font-bold font-mono tracking-widest uppercase text-brand-red">Grades 1 to 5</span>
                   <h3 className="text-2xl md:text-3xl font-heading font-black text-brand-dark dark:text-white uppercase leading-snug">
-                    Achariya Primary School
+                    ACHARIYA Primary School
                   </h3>
                   <p className="text-sm font-semibold text-brand-dark/40 dark:text-brand-light/45 italic">
                     &ldquo;Empowering Expression, Enriching Intelligence&rdquo;
@@ -601,7 +601,7 @@ export default function Curriculum() {
                 
                 <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
                   <p>
-                    Primary education is the foundation stone of holistic development. At Achariya, we go beyond the 
+                    Primary education is the foundation stone of holistic development. At ACHARIYA, we go beyond the 
                     blackboard and book, creating an environment where children become fluent communicators, 
                     confident presenters, and conscious learners. We believe that empowering <strong>LSRW skills 
                     (Listening, Speaking, Reading, and Writing)</strong> at this stage builds not just academic capability, 
@@ -610,7 +610,7 @@ export default function Curriculum() {
                   
                   <p>
                     In today&rsquo;s rapidly evolving world, being articulate, expressive, and mindful is more valuable 
-                    than rote memory. The Achariya Primary Program ensures that every child thinks deeply, speaks clearly, 
+                    than rote memory. The ACHARIYA Primary Programme ensures that every child thinks deeply, speaks clearly, 
                     listens intently, and writes with purpose — while also excelling in all academic areas.
                   </p>
 
@@ -628,7 +628,7 @@ export default function Curriculum() {
                   <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden">
                     <Image
                       src={primaryImg}
-                      alt="Achariya Primary School"
+                      alt="ACHARIYA Primary School"
                       className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -675,7 +675,7 @@ export default function Curriculum() {
                 <div className="space-y-2">
                   <span className="text-xs font-bold font-mono tracking-widest uppercase text-brand-gold">Grades 6 to 8</span>
                   <h3 className="text-2xl md:text-3xl font-heading font-black text-brand-dark dark:text-white uppercase leading-snug">
-                    Achariya Middle School
+                    ACHARIYA Middle School
                   </h3>
                   <p className="text-sm font-semibold text-brand-dark/40 dark:text-brand-light/45 italic">
                     &ldquo;From Strong Foundations to Soaring Aspirations&rdquo;
@@ -685,7 +685,7 @@ export default function Curriculum() {
                 <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
                   <p>
                     The middle years mark a critical phase in a child’s intellectual and emotional evolution. 
-                    At Achariya, Grades 6 to 8 are designed to be the launchpad for deeper thinking, sharper problem-solving, 
+                    At ACHARIYA, Grades 6 to 8 are designed to be the launchpad for deeper thinking, sharper problem-solving, 
                     and clearer purpose. As children begin connecting classroom knowledge to real-life scenarios, we 
                     cultivate their curiosity, critical reasoning, and career consciousness.
                   </p>
@@ -697,7 +697,7 @@ export default function Curriculum() {
                   </p>
                 </div>
 
-                {/* Key Middle School Programs Highlights */}
+                {/* Key Middle School Programmes Highlights */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   <div className="bg-white dark:bg-brand-dark/90 border border-brand-dark/8 p-4 rounded-xl space-y-2">
                     <h5 className="font-heading font-bold text-xs uppercase text-brand-red flex items-center gap-1.5">
@@ -723,7 +723,7 @@ export default function Curriculum() {
                   <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden">
                     <Image
                       src={middleImg}
-                      alt="Achariya Middle School"
+                      alt="ACHARIYA Middle School"
                       className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -770,7 +770,7 @@ export default function Curriculum() {
                 <div className="space-y-2">
                   <span className="text-xs font-bold font-mono tracking-widest uppercase text-brand-dark dark:text-brand-yellow">Grades 9 to 12</span>
                   <h3 className="text-2xl md:text-3xl font-heading font-black text-brand-dark dark:text-white uppercase leading-snug">
-                    Achariya High & Higher Secondary School
+                    ACHARIYA High & Higher Secondary School
                   </h3>
                   <p className="text-sm font-semibold text-brand-dark/40 dark:text-brand-light/45 italic">
                     &ldquo;Shaping Results. Sharpening Purpose. Securing Futures.&rdquo;
@@ -779,7 +779,7 @@ export default function Curriculum() {
                 
                 <div className="space-y-4 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
                   <p>
-                    Grades 9 to 12 are the decisive years in every student’s academic and career journey. At Achariya, 
+                    Grades 9 to 12 are the decisive years in every student’s academic and career journey. At ACHARIYA, 
                     we transform this phase into a purpose-driven pursuit of excellence, offering a perfect balance of 
                     board-focused academic preparation, competitive exam coaching, and career exploration. Here, 
                     every learner is seen as a future achiever, not just another number in a batch.
@@ -818,7 +818,7 @@ export default function Curriculum() {
                   <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden">
                     <Image
                       src={seniorImg}
-                      alt="Achariya Senior School"
+                      alt="ACHARIYA Senior School"
                       className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

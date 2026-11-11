@@ -14,13 +14,13 @@ const IconOverview = () => {
         {/* Left column: Text */}
         <div className="lg:col-span-7 space-y-6">
           <Heading
-            smallTag="Flagship Intelligence Program"
+            smallTag="Flagship Intelligence Programme"
             title="Developing Diverse Intelligences"
             align="left"
           />
 
           <p className="text-base md:text-lg text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
-            ICON Academy is Achariya&rsquo;s flagship program designed to identify, nurture, and develop diverse forms of human intelligence. Rather than relying on standard academic assessments, we base our curriculum on Howard Gardner&rsquo;s renowned Multiple Intelligences theory.
+            ICON Academy is ACHARIYA&rsquo;s flagship programme designed to identify, nurture, and develop diverse forms of human intelligence. Rather than relying on standard academic assessments, we base our curriculum on Howard Gardner&rsquo;s renowned Multiple Intelligences theory.
           </p>
 
           <p className="text-base text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">

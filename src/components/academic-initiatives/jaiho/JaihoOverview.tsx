@@ -21,7 +21,7 @@ const JaihoOverview = () => {
         <div className="lg:col-span-6 space-y-6">
           <SectionHeading label="Entrepreneurship & Financial Literacy" align="left">JAIHO Academic Initiative</SectionHeading>
           <p className="text-base md:text-lg text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
-            JAIHO (&ldquo;Journey to Achieve, Inspire, Harness Opportunities&rdquo;) is Achariya&rsquo;s premier entrepreneurship and financial-literacy initiative. The program is designed to cultivate a culture where students do not just aim to be job seekers, but become innovators, creators, and entrepreneurs of tomorrow.
+            JAIHO (&ldquo;Journey to Achieve, Inspire, Harness Opportunities&rdquo;) is ACHARIYA&rsquo;s premier entrepreneurship and financial-literacy initiative. The programme is designed to cultivate a culture where students do not just aim to be job seekers, but become innovators, creators, and entrepreneurs of tomorrow.
           </p>
           <div className="p-6 rounded-2xl bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] [&_p]:!text-white/90 [&_h4]:!text-[#f0cf7a]">
             <h4 className="text-lg font-heading font-extrabold text-brand-red dark:text-brand-yellow uppercase mb-2">

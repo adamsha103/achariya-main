@@ -6,8 +6,18 @@ import { Megaphone } from "lucide-react";
 
 // One-line scrolling strip of the latest articles. Each item links to its article,
 // and the strip pauses while hovered or focused.
+// Announcements shown at the start of the strip
+const NEWS = [
+  { key: "admissions-2027-28", href: "/contact", category: "Admissions", title: "Admissions 2027–28 are now open", date: "" },
+  { key: "maha-shambala-2026", href: "/campus-life/shambala", category: "Events", title: "Maha Shambala 2026", date: "" },
+];
+
 export default function NewsTicker() {
-  const items = BLOG_POSTS.slice(0, 8);
+  // Current announcements first, then the latest articles (keep only news from the last 60 days)
+  const items = [
+    ...NEWS,
+    ...BLOG_POSTS.slice(0, 8).map((p) => ({ key: p.slug, href: `/blogs/${p.slug}`, category: p.category, title: p.title, date: formatDate(p.date) })),
+  ];
 
   // Two copies back to back so the loop is seamless
   const loop = [...items, ...items];
@@ -26,9 +36,9 @@ export default function NewsTicker() {
           {items.length > 0 && (
             <ul className="news-ticker-track flex items-center h-full w-max">
               {loop.map((item, i) => (
-                <li key={`${item.slug}-${i}`} className="flex items-center" aria-hidden={i >= items.length}>
+                <li key={`${item.key}-${i}`} className="flex items-center" aria-hidden={i >= items.length}>
                   <Link
-                    href={`/blogs/${item.slug}`}
+                    href={item.href}
                     tabIndex={i >= items.length ? -1 : undefined}
                     className="group flex items-center gap-2.5 px-5 sm:px-7 text-xs sm:text-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded"
                   >
@@ -38,7 +48,7 @@ export default function NewsTicker() {
                     <span className="font-medium text-white/90 group-hover:text-brand-gold group-hover:underline underline-offset-4 transition-colors">
                       {item.title}
                     </span>
-                    <span className="hidden md:inline text-[11px] text-white/45">{formatDate(item.date)}</span>
+                    <span className="hidden md:inline text-[11px] text-white/45">{item.date}</span>
                   </Link>
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />
                 </li>

@@ -4,8 +4,8 @@ import { SinglePageShell } from "@/components/ui/SubPageShell";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Shambala Oneness Meditation | Achariya",
-  description: "On 12.12.12, 12,000 Achariyans came together for the first Oneness Meditation for world peace and harmony. Discover Shambala at Achariya.",
+  title: "Shambala Oneness Meditation | ACHARIYA",
+  description: "On 12.12.12, 12,000 Achariyans came together for the first Oneness Meditation for world peace and harmony. Discover Shambala at ACHARIYA.",
   path: "/campus-life/shambala",
 });
 

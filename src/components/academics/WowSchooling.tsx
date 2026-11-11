@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Brain, ChevronRight, Flag, Hand, Lightbulb, MapPin, MonitorPlay, School, Smile, ThumbsUp, Wrench, Zap, type LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 
-// Content from pages 21 to 24 of the Achariya prospectus
+// Content from pages 21 to 24 of the ACHARIYA prospectus
 
 const WOW_LEVELS = [
   { level: "WOW Level 1", meaning: "World of Wonders", steps: ["Curiosity", "Connectivity", "Creativity"] },
@@ -70,16 +70,16 @@ export function WowIntro() {
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="WOW School" align="left">
-            Class to <span className="text-[#98141a]">World-Class Education</span>
+            Class to <span className="text-[#98141a]">World Class Education</span>
           </SectionHeading>
-          <p className="mt-4 text-sm sm:text-lg font-semibold leading-relaxed text-[#14183a]">Happily join the consortium of class to world-class education.</p>
+          <p className="mt-4 text-sm sm:text-lg font-semibold leading-relaxed text-[#14183a]">Happily join the consortium of class to world class education.</p>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
             WOW Schooling is how an Achariyan grows from Avadhany to Dasavadhany, from &ldquo;ICAN&rdquo; to &ldquo;ICON&rdquo;, with a visible learning curve from KG to Grade 12.
           </p>
         </div>
         <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/blog/students-learning-together.webp" alt="Achariya students learning together around a laptop on campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="/images/blog/students-learning-together.webp" alt="ACHARIYA students learning together around a laptop on campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function ThreeCPractices() {
   return (
     <section id="three-c" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white scroll-mt-36">
       <div className="site-container">
-        <SectionHeading label="Achariya's" dark intro="A behavioural system to understand, align and execute.">
+        <SectionHeading label="ACHARIYA's" dark intro="A behavioural system to understand, align and execute.">
           3C <span className="text-[#f0cf7a]">Practices</span>
         </SectionHeading>
         <div className="mt-10 grid lg:grid-cols-12 gap-8 items-center">
@@ -128,7 +128,7 @@ export function ThreeDEducation() {
   return (
     <section id="three-d" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36">
       <div className="site-container">
-        <SectionHeading label="Achariya's">
+        <SectionHeading label="ACHARIYA's">
           3D <span className="text-[#98141a]">Education</span>
         </SectionHeading>
         <div className="mt-10 grid md:grid-cols-3 gap-5">
@@ -182,7 +182,7 @@ export function LifeBlueprint() {
             Plan your career... <span className="text-[#98141a]" style={{ fontFamily: "var(--font-founder), serif" }}>Prepare for your calling</span>
           </p>
           <div className="mt-4 inline-block rounded-2xl bg-white ring-1 ring-[#e6cf9a] px-5 py-3">
-            <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">Achariya ICON Formula</h3>
+            <h3 className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">ACHARIYA ICON Formula</h3>
             <p className="mt-1 font-bold text-sm sm:text-lg text-[#14183a]">Interests + Intelligence = I CAN (Career)</p>
           </div>
         </div>

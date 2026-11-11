@@ -10,7 +10,7 @@ const REASONS = [
     ink: "text-[#98141a]",
     glow: "shadow-[0_20px_38px_-20px_rgba(122,15,20,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(122,15,20,0.85)]",
     title: "25+ Years of Trust",
-    desc: "Since 1998, generations of families across Puducherry and Tamil Nadu have chosen Achariya.",
+    desc: "Since 1998, generations of families across Puducherry and Tamil Nadu have placed their trust in ACHARIYA – and seen it returned as transformation.",
     mark: "Since 1998",
   },
   {
@@ -19,17 +19,17 @@ const REASONS = [
     ink: "text-[#8f5a08]",
     glow: "shadow-[0_20px_38px_-20px_rgba(125,75,6,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(125,75,6,0.85)]",
     title: "Multiple Intelligence Learning",
-    desc: "Brain-map profiling (BMIT) identifies each child's strengths and shapes how they learn.",
-    mark: "Brain-map profiling (BMIT)",
+    desc: "BMIT, our fingerprint-based brain-map profiling, reveals each child's unique intelligence – so we teach the way the child learns.",
+    mark: "fingerprint-based brain-map profiling",
   },
   {
     icon: School,
     band: "from-[#8f3fc4] to-[#4f1d86]",
     ink: "text-[#6d28a8]",
     glow: "shadow-[0_20px_38px_-20px_rgba(79,29,134,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(79,29,134,0.85)]",
-    title: "51 Schools & Colleges",
-    desc: "CBSE, ICSE and State Board schools, plus Arts & Science, Engineering and Hotel Management.",
-    mark: "CBSE, ICSE and State Board",
+    title: "43 Schools, 3 College Streams",
+    desc: "ICSE, CBSE and State Board schools, with Arts & Science, Engineering and Hotel Management colleges – one unbroken journey from the first step to graduation.",
+    mark: "ICSE, CBSE and State Board",
   },
   {
     icon: Flower2,
@@ -37,7 +37,7 @@ const REASONS = [
     ink: "text-[#1a7a35]",
     glow: "shadow-[0_20px_38px_-20px_rgba(20,98,42,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(20,98,42,0.85)]",
     title: "The 5 Arts Curriculum",
-    desc: "Meditation, Yoga, Malkhamb, Silambam and more, practised from pre-primary to Grade 12.",
+    desc: "Meditation, Mallakhamb, Yoga, Silambam and Chess – practised from pre-primary to Grade 12 to awaken the Mahashakthi within every child.",
     mark: "pre-primary to Grade 12",
   },
   {
@@ -46,8 +46,8 @@ const REASONS = [
     ink: "text-[#1f5fc0]",
     glow: "shadow-[0_20px_38px_-20px_rgba(23,63,154,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(23,63,154,0.85)]",
     title: "Proven Board Results",
-    desc: "461 students scored over 90% in CBSE board exams, with strong NEET and JEE results.",
-    mark: "461 students scored over 90%",
+    desc: "461 students scored above 90% in the CBSE board examinations 2026, with strong NEET and JEE results. In a world of distraction, it is the survival of the focused.",
+    mark: "461 students scored above 90%",
   },
   {
     icon: ShieldCheck,
@@ -55,7 +55,7 @@ const REASONS = [
     ink: "text-[#0b7377]",
     glow: "shadow-[0_20px_38px_-20px_rgba(11,94,102,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(11,94,102,0.85)]",
     title: "Safe, Nurturing Campuses",
-    desc: "Green, secure day and boarding campuses with hostel and transport facilities.",
+    desc: "Green, serene and secure day and boarding campuses, with hostel and transport facilities – where every child feels at home.",
     mark: "hostel and transport",
   },
 ];
@@ -154,7 +154,7 @@ export default function WhyAchariyaReasons() {
           <h2 className={`${pageSerif.className} mt-3 font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]`}>
             Why{" "}
             <span className={`${pageSerif.className} relative inline-block text-brand-red`}>
-              Achariya?
+              ACHARIYA?
               {/* Gold cap past the last letter and a gold swoosh underneath */}
               <GraduationCap className="absolute -top-[0.42em] -right-[0.52em] w-[0.7em] h-[0.7em] text-brand-gold rotate-12" strokeWidth={2.2} aria-hidden="true" />
               <svg className="absolute left-[12%] -bottom-[0.1em] w-[76%] h-[0.16em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
@@ -163,7 +163,7 @@ export default function WhyAchariyaReasons() {
             </span>
           </h2>
           <p className="mt-5 text-sm sm:text-base font-medium text-slate-700 max-w-3xl mx-auto">
-            Six compelling reasons why thousands of parents trust Achariya with their child&apos;s education.
+            Six reasons why thousands of parents choose ACHARIYA &ndash; and why their children grow into Change-makers, Choice-makers and Chance-makers.
           </p>
         </div>
 
@@ -174,21 +174,21 @@ export default function WhyAchariyaReasons() {
             return (
               <div
                 key={r.title}
-                className={`group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-300 hover:-translate-y-2 ${r.glow}`}
+                className={`group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white transition-all duration-300 hover:-translate-y-2 ${r.glow}`}
               >
                 {/* Coloured header: icon, title, big number and a band of light */}
-                <div className={`relative overflow-hidden bg-gradient-to-br ${r.band} min-h-[88px] flex items-center gap-3 px-4 py-3`}>
+                <div className={`relative overflow-hidden bg-gradient-to-br ${r.band} min-h-[70px] sm:min-h-[88px] flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3`}>
                   <span className="why-shine absolute inset-y-0 left-0 w-1/4 bg-white/25" style={{ animationDelay: `${i * 1.5}s` }} aria-hidden="true" />
-                  <span className={`${pageSerif.className} lining-nums absolute -top-1 right-2 font-black text-6xl text-white/15 select-none`} aria-hidden="true">
+                  <span className={`${pageSerif.className} lining-nums absolute -top-1 right-2 font-black text-5xl sm:text-6xl text-white/15 select-none`} aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span className={`relative w-12 h-12 shrink-0 rounded-2xl bg-white ${r.ink} flex items-center justify-center shadow-lg shadow-black/25 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}>
-                    <r.icon size={26} strokeWidth={2} />
+                  <span className={`relative w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl sm:rounded-2xl bg-white ${r.ink} flex items-center justify-center shadow-lg shadow-black/25 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}>
+                    <r.icon className="w-[22px] h-[22px] sm:w-[26px] sm:h-[26px]" strokeWidth={2} />
                   </span>
-                  <h3 className={`${pageSerif.className} lining-nums relative font-bold text-white text-lg leading-snug`}>{r.title}</h3>
+                  <h3 className={`${pageSerif.className} lining-nums relative min-w-0 pr-7 font-bold text-white text-[1.02rem] min-[400px]:text-[1.08rem] sm:text-lg leading-snug`}>{r.title}</h3>
                 </div>
                 {/* Straight gold line; overlaps the header by a pixel so no gap shows while the card is lifted */}
-                <p className="relative -mt-px flex-1 border-t-[3px] border-[#fad000] bg-white px-4 sm:px-5 pt-3 pb-5 text-sm text-slate-700 leading-relaxed">
+                <p className="relative -mt-px flex-1 border-t-[3px] border-[#fad000] bg-white px-3.5 sm:px-5 pt-2.5 sm:pt-3 pb-4 sm:pb-5 text-[13px] sm:text-sm text-slate-700 leading-relaxed">
                   {before}
                   <strong className={`font-bold ${r.ink}`}>{r.mark}</strong>
                   {after}
@@ -204,7 +204,7 @@ export default function WhyAchariyaReasons() {
             href="/why-achariya"
             className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(140deg,#b3262c_0%,#98141a_60%,#7a0f14_100%)] text-white font-bold text-sm px-8 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
           >
-            More about Why Achariya <ArrowRight size={16} />
+            More Reasons to Choose ACHARIYA <ArrowRight size={16} />
           </Link>
           <span className="hidden sm:block h-[3px] w-24 rounded-full bg-gradient-to-l from-transparent to-brand-gold" aria-hidden="true" />
         </div>

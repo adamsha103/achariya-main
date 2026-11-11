@@ -3,8 +3,8 @@ import { SinglePageShell } from "@/components/ui/SubPageShell";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Academic Rules & Regulations | Achariya",
-  description: "The academic rules and regulations for parents and students at Achariya schools, including visits, uniforms, phones and fees.",
+  title: "Academic Rules & Regulations | ACHARIYA",
+  description: "The academic rules and regulations for parents and students at ACHARIYA schools, including visits, uniforms, phones and fees.",
   path: "/help-desk/academic-rules",
 });
 

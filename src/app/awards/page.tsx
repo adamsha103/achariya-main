@@ -4,7 +4,7 @@ import { MoreLink } from "@/components/ui/SubPageShell";
 
 export const metadata = {
   title: "Awards & Honours | ACHARIYA World Class Education",
-  description: "Awards and honours received by Achariya schools and colleges.",
+  description: "Awards and honours received by ACHARIYA schools and colleges.",
 };
 
 export default function AwardsPage() {

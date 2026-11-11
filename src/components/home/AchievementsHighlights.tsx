@@ -48,7 +48,7 @@ export default function AchievementsHighlights() {
   }, [paused, count]);
 
   return (
-    <section className="relative overflow-hidden pt-8 sm:pt-12 pb-28 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
+    <section className="relative overflow-hidden pt-6 sm:pt-12 pb-24 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
       {/* Warm light from the corners */}
       <span className="pointer-events-none absolute -left-40 top-1/3 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.16),transparent)]" aria-hidden="true" />
       <span className="pointer-events-none absolute -right-40 top-1/4 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.14),transparent)]" aria-hidden="true" />
@@ -68,20 +68,20 @@ export default function AchievementsHighlights() {
             <span className="h-[2px] w-8 sm:w-14 rounded-full bg-brand-red" />
           </div>
           <div className="mt-3 flex items-center justify-center gap-3 sm:gap-7">
-            <Laurel side="left" className="w-8 sm:w-14 lg:w-[68px] drop-shadow-[0_3px_4px_rgba(180,120,0,0.3)]" />
-            <h2 className={`${pageSerif.className} font-bold text-[1.9rem] sm:text-5xl lg:text-[3.6rem] leading-tight text-[#14183a]`}>
+            <Laurel side="left" className="w-6 min-[400px]:w-8 sm:w-14 lg:w-[68px] drop-shadow-[0_3px_4px_rgba(180,120,0,0.3)]" />
+            <h2 className={`${pageSerif.className} font-bold text-[1.6rem] min-[400px]:text-[1.9rem] sm:text-5xl lg:text-[3.6rem] leading-tight text-[#14183a]`}>
               Achievements &amp; <span className={`${pageSerif.className} text-brand-red`}>Awards</span>
             </h2>
-            <Laurel side="right" className="w-8 sm:w-14 lg:w-[68px] drop-shadow-[0_3px_4px_rgba(180,120,0,0.3)]" />
+            <Laurel side="right" className="w-6 min-[400px]:w-8 sm:w-14 lg:w-[68px] drop-shadow-[0_3px_4px_rgba(180,120,0,0.3)]" />
           </div>
-          <p className="mt-3 text-sm sm:text-base text-slate-700">
-            Celebrating our milestones, leadership and outstanding accomplishments in education.
+          <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-slate-700 max-w-2xl mx-auto">
+            Every recognition is a milestone in our journey from a little more to lot more &ndash; celebrating leadership and excellence in education.
           </p>
         </div>
 
         {/* Awards on the stage */}
         <div
-          className="relative mt-8 sm:mt-10 max-w-6xl mx-auto [--w:190px] [--near:118px] [--far:118px] [--far-o:0] sm:[--w:230px] sm:[--near:205px] sm:[--far:205px] lg:[--w:250px] lg:[--near:232px] lg:[--far:405px] lg:[--far-o:1] xl:[--w:290px] xl:[--near:268px] xl:[--far:465px]"
+          className="relative mt-6 sm:mt-10 max-w-6xl mx-auto [--w:170px] min-[400px]:[--w:190px] [--near:100px] min-[400px]:[--near:118px] [--far:100px] min-[400px]:[--far:118px] [--far-o:0] sm:[--w:230px] sm:[--near:205px] sm:[--far:205px] lg:[--w:250px] lg:[--near:232px] lg:[--far:405px] lg:[--far-o:1] xl:[--w:290px] xl:[--near:268px] xl:[--far:465px]"
           style={{ height: "calc(var(--w) * 1.58)" }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -168,17 +168,17 @@ export default function AchievementsHighlights() {
           })}
 
           {/* Arrows */}
-          <button type="button" onClick={() => go(-1)} aria-label="Previous award" className="absolute left-0 xl:-left-5 top-[38%] -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg text-brand-red flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors cursor-pointer z-40">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous award" className="absolute left-0 xl:-left-5 top-[38%] -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg text-brand-red flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors cursor-pointer z-40">
             <ChevronLeft size={24} strokeWidth={2.75} />
           </button>
-          <button type="button" onClick={() => go(1)} aria-label="Next award" className="absolute right-0 xl:-right-5 top-[38%] -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg text-brand-red flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors cursor-pointer z-40">
+          <button type="button" onClick={() => go(1)} aria-label="Next award" className="absolute right-0 xl:-right-5 top-[38%] -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg text-brand-red flex items-center justify-center hover:bg-brand-red hover:text-white transition-colors cursor-pointer z-40">
             <ChevronRight size={24} strokeWidth={2.75} />
           </button>
         </div>
 
         {/* Dots + pause */}
-        <div className="mt-6 flex items-center justify-center gap-4">
-          <div className="flex items-center gap-2">
+        <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {HIGHLIGHTS.map((a, i) => (
               <button
                 key={a.id}
@@ -202,9 +202,9 @@ export default function AchievementsHighlights() {
         <div className="relative z-10 mt-6 text-center">
           <Link
             href="/awards"
-            className="inline-flex items-center gap-3 rounded-full bg-[linear-gradient(180deg,var(--color-brand-red)_0%,var(--color-brand-red-dark)_100%)] text-white font-bold text-sm sm:text-base px-7 sm:px-9 py-3 sm:py-3.5 ring-2 ring-[#e3b64a] shadow-[0_4px_0_#c9962c,0_16px_26px_-10px_rgba(90,10,10,0.6)] hover:-translate-y-0.5 transition-transform"
+            className="inline-flex items-center gap-2 sm:gap-3 rounded-full bg-[linear-gradient(180deg,var(--color-brand-red)_0%,var(--color-brand-red-dark)_100%)] whitespace-nowrap text-white font-bold text-[12px] min-[360px]:text-[13px] sm:text-base px-5 min-[360px]:px-6 sm:px-9 py-2.5 sm:py-3.5 ring-2 ring-[#e3b64a] shadow-[0_4px_0_#c9962c,0_16px_26px_-10px_rgba(90,10,10,0.6)] hover:-translate-y-0.5 transition-transform"
           >
-            <Trophy size={20} className="text-brand-gold fill-brand-gold" />
+            <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-brand-gold fill-brand-gold" />
             View All Awards &amp; Honours
             <ArrowRight size={18} />
           </Link>

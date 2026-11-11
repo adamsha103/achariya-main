@@ -53,7 +53,7 @@ const galleryData: GalleryItem[] = [
   },
   {
     id: 3,
-    name: "Local Literacy Program",
+    name: "Local Literacy Programme",
     title: "Educating underpriviliged children",
     category: "Education"
   },

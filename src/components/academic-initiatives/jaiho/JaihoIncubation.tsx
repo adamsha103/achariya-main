@@ -48,7 +48,7 @@ const JaihoIncubation = () => {
           <SectionHeading label="Incubation & Innovation" align="left">Startup Incubation Support</SectionHeading>
 
           <p className="text-sm md:text-base text-brand-dark/70 dark:text-brand-light/70 font-sans leading-relaxed">
-            We provide our students with robust workspace support, mentoring resources, and pitching programs to foster a true startup ecosystem. Here is how we guide each step:
+            We provide our students with robust workspace support, mentoring resources, and pitching programmes to foster a true startup ecosystem. Here is how we guide each step:
           </p>
 
           <div className="space-y-4">

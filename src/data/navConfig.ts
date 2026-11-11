@@ -31,9 +31,9 @@ const CBSEclassItems = (
 
 // Main menu: 6 groups, per the "Website Flow" site structure.
 export const navConfig: NavItem[] = [
-  // ── About Achariya ────────────────────────────────────────────────────────
+  // ── About ACHARIYA ────────────────────────────────────────────────────────
   {
-    label: "About Achariya",
+    label: "About ACHARIYA",
     href: "/about",
     children: [
       { label: "About Us", href: "/about" },
@@ -107,7 +107,7 @@ export const navConfig: NavItem[] = [
     label: "Campus Life",
     href: "/campus-life",
     children: [
-      { label: "A Day in Achariya Life", href: "/campus-life/a-day-in-achariya-life" },
+      { label: "A Day in ACHARIYA Life", href: "/campus-life/a-day-in-achariya-life" },
       {
         label: "Infrastructure & Facilities",
         href: "/campus-life/infrastructure",

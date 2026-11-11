@@ -10,8 +10,8 @@ import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 const PATH = "/campus-life/five-arts";
 
 export const metadata = pageMeta({
-  title: "Top 5 Arts Curriculum | Achariya World Class Education",
-  description: "Meditation, Yoga, Malkhamb, Silambam and Chess are mandatory for each Achariyan, from Pre-primary to Higher Secondary, to balance body, mind and spirit.",
+  title: "Top 5 Arts Curriculum | ACHARIYA World Class Education",
+  description: "Meditation, Mallakhamb, Yoga, Silambam and Chess are mandatory for each Achariyan, from Pre-primary to Higher Secondary, to balance body, mind and spirit.",
   path: PATH,
 });
 

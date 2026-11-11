@@ -18,16 +18,16 @@ import {
 } from "lucide-react";
 
 const valuesList = [
-  { text: "Intention, Attention and Action", icon: Target, color: "#4F80C7" },
-  { text: "Integrity, Authenticity and Responsibility", icon: Compass, color: "var(--home-red,#98141a)" },
-  { text: "Connect - Create - Co-Create - Collaborate - Celebrate", icon: Users, color: "#8BC53F" },
-  { text: "Empower - Enliven - Enrich - Ensure - Enable", icon: Sparkles, color: "#7C3EA1" },
-  { text: "Self-discipline, Self-esteem & Signature Effect", icon: Award, color: "#F58220" },
-  { text: "Positivity - Possibility - Peak Possibility", icon: TrendingUp, color: "#9CCB3B" },
-  { text: "I Can do - You Can do - We Can do", icon: ThumbsUp, color: "#EC267C" },
-  { text: "Buddham & Dhammam path", icon: BookOpen, color: "#A8D8E8" },
-  { text: "Students Anthem", icon: Music, color: "var(--home-red,#98141a)" },
-  { text: "I CAN to ICON transformation", icon: GraduationCap, color: "#F6E600" }
+  { text: "Intention – Attention – Action", icon: Target, color: "#4F80C7" },
+  { text: "Integrity – Authenticity – Responsibility", icon: Compass, color: "var(--home-red,#98141a)" },
+  { text: "Connect – Create – Co-Create – Collaborate – Celebrate", icon: Users, color: "#8BC53F" },
+  { text: "Empower – Enliven – Enrich – Ensure – Enable", icon: Sparkles, color: "#7C3EA1" },
+  { text: "Self-discipline – Self-esteem – Signature Effect", icon: Award, color: "#F58220" },
+  { text: "Positivity – Possibility – Peak Possibility", icon: TrendingUp, color: "#9CCB3B" },
+  { text: "I Can Do – You Can Do – We Can Do", icon: ThumbsUp, color: "#EC267C" },
+  { text: "The Buddham & Dhammam Path", icon: BookOpen, color: "#A8D8E8" },
+  { text: "Students’ Anthem", icon: Music, color: "var(--home-red,#98141a)" },
+  { text: "I CAN to ICON Transformation", icon: GraduationCap, color: "#F6E600" }
 ];
 
 // Seats on the giant wheel, placed on its rim
@@ -53,7 +53,7 @@ function ValueRow({ item, idx, left }: { item: (typeof valuesList)[number]; idx:
       <span className={`hidden xl:block absolute top-1/2 w-6 h-[2px] bg-[#c9962c] ${left ? "left-full" : "right-full"}`} aria-hidden="true">
         <span className={`absolute -top-[3px] w-2 h-2 rounded-full bg-[#e8b531] ${left ? "right-0" : "left-0"}`} />
       </span>
-      <div className={`h-full flex items-center gap-3 rounded-[calc(1rem-2px)] bg-white px-3 py-2.5 ${left ? "xl:flex-row-reverse xl:text-right" : ""}`}>
+      <div className={`h-full flex items-center gap-2.5 sm:gap-3 rounded-[calc(1rem-2px)] bg-white px-2.5 py-2 sm:px-3 sm:py-2.5 ${left ? "xl:flex-row-reverse xl:text-right" : ""}`}>
         <span
           className="val-icon val-icon-size flex-shrink-0 rounded-full ring-2 ring-white flex items-center justify-center shadow-[0_8px_14px_-6px_rgba(20,24,58,0.5)] transition-all duration-300 group-hover:scale-110 group-hover:rotate-12"
           style={{ backgroundColor: item.color }}
@@ -92,7 +92,7 @@ export default function StandpointsWheel() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden pt-8 pb-14 sm:pt-10 sm:pb-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <section className="relative w-full overflow-hidden pt-6 pb-10 sm:pt-10 sm:pb-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (
         <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -104,19 +104,19 @@ export default function StandpointsWheel() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Core Philosophy</span>
+            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">WOW Schooling</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
-            Achariya <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Values</span>
+          <h2 className={`${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase text-[1.6rem] min-[400px]:text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
+            ACHARIYA <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Values</span>
           </h2>
         </div>
 
         {/* Five values on each side of the picture; below 1280px the picture comes first */}
-        <div ref={listRef} className={`val-grid mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-3 items-stretch ${rows}`}>
+        <div ref={listRef} className={`val-grid mt-4 sm:mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2 sm:gap-y-3 items-stretch ${rows}`}>
           {/* WOW Schooling giant wheel: the leaves ride round the still centre circle and stay upright, so their text can always be read */}
           <div className="sm:col-span-2 xl:col-span-1 xl:order-2 self-center">
-            <div className="relative w-full max-w-[520px] lg:max-w-[400px] xl:max-w-[480px] mx-auto aspect-square">
+            <div className="relative w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[520px] lg:max-w-[400px] xl:max-w-[480px] mx-auto aspect-square">
               <span className="cv-spin pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]/70" aria-hidden="true" />
               <span className="val-shadow pointer-events-none absolute left-[26%] right-[26%] top-[82%] h-[4%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(20,24,58,0.28),transparent)]" aria-hidden="true" />
               <div className="val-float wow-spin absolute inset-[4%]">

@@ -142,7 +142,7 @@ const partners = [
 
 export default function OurPartners() {
   return (
-    <section id="our-partners" className="pt-5 pb-16 md:pt-6 md:pb-24 bg-transparent scroll-mt-20 overflow-hidden">
+    <section id="our-partners" className="pt-5 pb-10 md:pt-6 md:pb-24 bg-transparent scroll-mt-20 overflow-hidden">
       <div className="site-container">
       <div className="text-center">
         <div className="flex items-center justify-center gap-3">
@@ -150,11 +150,11 @@ export default function OurPartners() {
           <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">Global Collaborations</span>
           <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
         </div>
-        <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
+        <h2 className="mt-2.5 sm:mt-3 font-heading font-black uppercase text-[1.6rem] min-[400px]:text-3xl sm:text-5xl tracking-tight text-[#14183a]">
           Our Placement <span className="text-brand-red">Partners</span>
         </h2>
-        <p className="mt-4 max-w-3xl mx-auto text-sm sm:text-base text-slate-700">
-          ACHARIYA is proud to be associated with leading global organizations, unlocking world-class career pathways for our graduates.
+        <p className="mt-2.5 sm:mt-4 max-w-3xl mx-auto text-[13.5px] sm:text-base text-slate-700">
+          ACHARIYA is proud to be associated with leading global organisations &ndash; opening world class career pathways of choice and abundance for our graduates.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           {HIGHLIGHTS.map((h) => (

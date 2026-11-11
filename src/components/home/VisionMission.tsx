@@ -60,7 +60,7 @@ export default function VisionMission() {
             >
               <Image
                 src={mdImage}
-                alt="Dr. J. Arawindhan, Founder & Chief Mentor"
+                alt="Dr. J. Arawindhan Ji, Founder & Chief Mentor"
                 fill
                 sizes="(min-width: 1024px) 460px, 90vw"
                 className="object-contain object-bottom rotate-2 scale-105 transition-transform duration-500 hover:scale-110"

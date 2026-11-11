@@ -14,8 +14,8 @@ import "./five-arts-showcase.css";
 const ARTS_HREF = "/campus-life/five-arts";
 
 // x and y are percentages of the stage, chosen to sit on the gold arc
-const ARTS: { name: string; x: number; y: number; art?: StaticImageData; color: string; glow: string }[] = [
-  { name: "Malkhamb", x: 11, y: 61, art: artMalkhamb, color: "#9d2f9b", glow: "rgba(236,110,233,0.75)" },
+const ARTS: { name: string; slug?: string; x: number; y: number; art?: StaticImageData; color: string; glow: string }[] = [
+  { name: "Mallakhamb", slug: "malkhamb", x: 11, y: 61, art: artMalkhamb, color: "#9d2f9b", glow: "rgba(236,110,233,0.75)" },
   { name: "Yoga", x: 27, y: 26, art: artYoga, color: "#c8243f", glow: "rgba(255,120,140,0.75)" },
   { name: "Meditation", x: 50, y: 8, color: "#e8920f", glow: "rgba(255,214,90,0.9)" },
   { name: "Silambam", x: 73, y: 26, art: artSilambam, color: "#2a5fb0", glow: "rgba(120,180,255,0.75)" },
@@ -146,7 +146,7 @@ export default function FiveArtsShowcase() {
         <div className={`text-center transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}>
           <div className="flex items-center justify-center gap-3 sm:gap-4">
             <span className="h-px w-8 sm:w-24 bg-gradient-to-r from-transparent to-brand-gold" />
-            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#ffe9a8]">The Achariya Advantage</span>
+            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#ffe9a8]">The ACHARIYA Advantage</span>
             <span className="h-px w-8 sm:w-24 bg-gradient-to-l from-transparent to-brand-gold" />
           </div>
           <h2 className={`${pageSerif.className} lining-nums mt-2 font-bold text-[2rem] sm:text-5xl lg:text-6xl tracking-tight drop-shadow-[0_3px_10px_rgba(60,0,0,0.5)]`}>
@@ -159,7 +159,7 @@ export default function FiveArtsShowcase() {
             </span>
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base font-medium text-white drop-shadow-[0_1px_4px_rgba(60,0,0,0.6)]">
-            A powerful blend of Meditation, Malkhamb, Yoga, Silambam and Chess that nurtures the body, sharpens the mind and strengthens the spirit.
+            Meditation, Mallakhamb, Yoga, Silambam and Chess &ndash; five arts, one purpose: to strengthen the body, sharpen the mind and awaken the Mahashakthi within every child.
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export default function FiveArtsShowcase() {
           {ARTS.map((art, i) => (
             <Link
               key={art.name}
-              href={`${ARTS_HREF}/${art.name.toLowerCase()}`}
+              href={`${ARTS_HREF}/${art.slug ?? art.name.toLowerCase()}`}
               className="group absolute z-10 -translate-x-1/2 flex flex-col items-center"
               style={{ left: `${art.x}%`, top: `calc(${art.y}% - var(--o) / 2)` }}
             >

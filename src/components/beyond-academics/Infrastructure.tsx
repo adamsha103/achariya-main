@@ -79,7 +79,7 @@ export function InfrastructureIntro() {
             Infrastructure <span className="text-[#98141a]">&amp; Facilities</span>
           </SectionHeading>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
-            Achariya&apos;s infrastructure blends world-class facilities with Indian values, offering serene, green and secure campuses
+            ACHARIYA&apos;s infrastructure blends world class facilities with Indian values, offering serene, green and secure campuses
             designed to inspire learning and holistic growth. We believe that the environment is the third teacher.
           </p>
           <ul className="mt-5 space-y-2.5">
@@ -93,7 +93,7 @@ export function InfrastructureIntro() {
         </div>
         <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src={introPhoto} alt="Aerial view of an Achariya campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src={introPhoto} alt="Aerial view of an ACHARIYA campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </div>
@@ -217,7 +217,7 @@ export function SportsInfrastructure() {
         </div>
         <div className="mt-8 text-center">
           <Link href="/campus-life/sports" className="inline-flex items-center gap-1 text-sm font-bold text-[#f0cf7a] hover:text-white transition-colors">
-            Explore sports at Achariya <ChevronRight size={16} aria-hidden="true" />
+            Explore sports at ACHARIYA <ChevronRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -354,7 +354,7 @@ export function InfrastructureCTA() {
         <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
           See Our Campus <span className="text-[#f2cf63]">for Yourself</span>
         </h2>
-        <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">Visit your nearest Achariya campus and walk through the classrooms, labs and grounds.</p>
+        <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">Visit your nearest ACHARIYA campus and walk through the classrooms, labs and grounds.</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#f6dc8f] to-[#c9962c] ring-1 ring-[#fff0b8]/60 text-[#14183a] font-bold text-sm px-7 py-3.5 shadow-[0_10px_22px_-8px_rgba(60,0,0,0.7)]">
             Find Your Campus <ChevronRight size={16} aria-hidden="true" />
