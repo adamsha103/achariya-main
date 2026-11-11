@@ -45,6 +45,11 @@ export const metadata: Metadata = {
   title: "ACHARIYA World Class Education | Admissions Open 2027–28",
   description:
     "ACHARIYA World Class Education - Pre-Mont to Grade 12. Admissions open for the academic year 2027–28. Empowering Minds. Enriching Lives.",
+  // Logo icons (WebP), alongside app/favicon.ico for older browsers
+  icons: {
+    icon: [{ url: "/icons/icon.webp", type: "image/webp", sizes: "192x192" }],
+    apple: [{ url: "/icons/apple-icon.webp", type: "image/webp", sizes: "180x180" }],
+  },
   robots: {
     index: true,
     follow: true,
