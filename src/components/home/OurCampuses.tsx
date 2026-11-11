@@ -23,7 +23,7 @@ export default function OurCampuses() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#14183a]">Green, Serene &amp; World Class</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Green, Serene &amp; World Class</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
           <h2 className="mt-2.5 sm:mt-3 font-heading font-black text-[1.9rem] min-[400px]:text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">

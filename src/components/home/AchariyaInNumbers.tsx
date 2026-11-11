@@ -107,7 +107,7 @@ export default function AchariyaInNumbers() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-2.5 text-[#c9971c]">
             <LaurelBranch className="w-5 h-7 sm:w-6 sm:h-8" />
-            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.18em] text-[#14183a]">25+ Years of World Class Education</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">25+ Years of World Class Education</span>
             <LaurelBranch className="w-5 h-7 sm:w-6 sm:h-8 -scale-x-100" />
           </div>
           <h2 className={`${pageSerif.className} mt-2 font-bold uppercase text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-[#14183a]`}>

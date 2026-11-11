@@ -65,7 +65,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
           <div className="text-center">
             <div className="flex items-center justify-center gap-3">
               <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Got Questions?</span>
+              <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Got Questions?</span>
               <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
             <h2 className={`${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase text-[1.55rem] min-[400px]:text-3xl sm:text-4xl lg:text-[2.6rem] leading-tight tracking-wide text-[#14183a]`}>

@@ -41,7 +41,7 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
     <div>
       <div className="flex items-center gap-3">
         <span className="h-[3px] w-10 rounded-full bg-brand-red" />
-        <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">{tag}</span>
+        <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">{tag}</span>
       </div>
       <h2 className="mt-2.5 sm:mt-3 font-heading font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl tracking-tight text-[#14183a]">
         {plain}{" "}

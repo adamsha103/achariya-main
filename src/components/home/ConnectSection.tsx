@@ -135,7 +135,7 @@ export default function ConnectSection() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#14183a]">Admissions 2027–28</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Admissions 2027–28</span>
             <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
           </div>
           <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">

@@ -113,7 +113,7 @@ export default function CoreValuesSection() {
             {/* Left aligned heading section */}
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-10 rounded-full bg-brand-red" />
-              <span className="text-[11px] sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#14183a]">WOW Schooling</span>
+              <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">WOW Schooling</span>
               <span className="h-[2px] w-10 rounded-full bg-brand-red" />
             </div>
             <h2 className="mt-1.5 font-heading font-black uppercase text-[1.5rem] min-[400px]:text-[1.75rem] sm:text-[2.6rem] leading-tight tracking-tight text-[#14183a]">

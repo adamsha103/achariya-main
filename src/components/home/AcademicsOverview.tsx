@@ -106,7 +106,7 @@ export default function AcademicsOverview() {
         <div>
           <div className="flex items-center gap-3">
             <span className="h-[2px] w-10 rounded-full bg-brand-red" />
-            <span className="text-brand-red text-xs font-bold uppercase tracking-[0.25em]">Academics</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base text-brand-red font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em]">Academics</span>
           </div>
           <h2 className="mt-3 font-heading font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[#14183a]">
             Boards, Streams &amp;

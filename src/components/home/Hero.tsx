@@ -539,7 +539,7 @@ export default function Hero({
         <div className="mt-4 sm:mt-3 text-center">
           <div className="flex items-center justify-center gap-3 sm:gap-4">
             <span className="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-brand-gold" />
-            <span className="text-white text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em]">
+            <span className="text-[13px] sm:text-[15px] xl:text-base text-white font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em]">
               Trusted by Families Across Puducherry &amp; Tamil Nadu
             </span>
             <span className="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent to-brand-gold" />

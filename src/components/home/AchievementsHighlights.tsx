@@ -64,7 +64,7 @@ export default function AchievementsHighlights() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-8 sm:w-14 rounded-full bg-brand-red" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#14183a]">Recognition &amp; Glory</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Recognition &amp; Glory</span>
             <span className="h-[2px] w-8 sm:w-14 rounded-full bg-brand-red" />
           </div>
           <div className="mt-3 flex items-center justify-center gap-3 sm:gap-7">

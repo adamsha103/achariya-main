@@ -146,7 +146,7 @@ export default function FiveArtsShowcase() {
         <div className={`text-center transition-all duration-700 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}>
           <div className="flex items-center justify-center gap-3 sm:gap-4">
             <span className="h-px w-8 sm:w-24 bg-gradient-to-r from-transparent to-brand-gold" />
-            <span className="text-[11px] sm:text-sm font-bold uppercase tracking-[0.22em] text-[#ffe9a8]">The ACHARIYA Advantage</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#ffe9a8]">The ACHARIYA Advantage</span>
             <span className="h-px w-8 sm:w-24 bg-gradient-to-l from-transparent to-brand-gold" />
           </div>
           <h2 className={`${pageSerif.className} lining-nums mt-2 font-bold text-[2rem] sm:text-5xl lg:text-6xl tracking-tight drop-shadow-[0_3px_10px_rgba(60,0,0,0.5)]`}>

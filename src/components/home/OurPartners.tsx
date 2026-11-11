@@ -147,7 +147,7 @@ export default function OurPartners() {
       <div className="text-center">
         <div className="flex items-center justify-center gap-3">
           <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
-          <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">Global Collaborations</span>
+          <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Global Collaborations</span>
           <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
         </div>
         <h2 className="mt-2.5 sm:mt-3 font-heading font-black uppercase text-[1.6rem] min-[400px]:text-3xl sm:text-5xl tracking-tight text-[#14183a]">

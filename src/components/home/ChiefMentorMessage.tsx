@@ -50,7 +50,7 @@ const ChiefMentorMessage = ({
         <div>
           <div className="flex items-center gap-3">
             <span className={`h-[3px] w-10 rounded-full ${premium ? "bg-[#98141a]" : "bg-brand-red"}`} />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#14183a]">
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">
               Chief Mentor&apos;s Message
             </span>
           </div>

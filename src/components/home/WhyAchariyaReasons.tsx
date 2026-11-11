@@ -148,7 +148,7 @@ export default function WhyAchariyaReasons() {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#14183a]">Why families choose us</span>
+            <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Why families choose us</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
           <h2 className={`${pageSerif.className} mt-3 font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]`}>
