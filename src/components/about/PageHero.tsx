@@ -1,14 +1,19 @@
-import { Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import heroPhoto from "@/assets/images/campus/TT-Building.webp";
 
-// Serif headings for the premium About pages (applied through .founder-page in globals.css)
-export const pageSerif = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+// Serif headings for the premium pages (applied through .founder-page in globals.css).
+// Playfair Display is stored in the project (one variable file covering weights 600-800),
+// so the build never has to download it from Google Fonts.
+export const pageSerif = localFont({
+  src: "../../app/fonts/PlayfairDisplay-latin.woff2",
+  weight: "600 800",
+  style: "normal",
+  display: "swap",
   variable: "--font-founder",
+  fallback: ["Georgia", "serif"],
 });
 
 function GoldLine() {
