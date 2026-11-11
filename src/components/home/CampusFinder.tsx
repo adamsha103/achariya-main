@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation, Users, UserRound, Trophy } from "lucide-react";
+import { School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { higherEducationData } from "@/data/collegesData";
 
@@ -33,15 +33,6 @@ const TYPE_LABELS: Record<string, string> = {
 };
 
 const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
-
-// Quick stats shown under the finder
-const QUICK_STATS = [
-  { icon: School, value: "43", label: "Schools", tone: "bg-rose-100 text-brand-red" },
-  { icon: GraduationCap, value: "3", label: "College Streams", tone: "bg-amber-100 text-amber-600" },
-  { icon: Users, value: "12,000+", label: "Students", tone: "bg-indigo-100 text-indigo-600" },
-  { icon: UserRound, value: "1,000+", label: "Faculty", tone: "bg-emerald-100 text-emerald-600" },
-  { icon: Trophy, value: "50,000+", label: "Alumni", tone: "bg-purple-100 text-purple-600" },
-];
 
 // Region cards open the results popup pre-filtered.
 // TODO: confirm these match the state/city values stored in the school database.
@@ -193,16 +184,13 @@ export default function CampusFinder() {
           <div className="flex items-center justify-center gap-2.5">
             <span className="w-2.5 h-5 rounded-l-full border-l-[3px] border-brand-gold" aria-hidden="true" />
             <GraduationCap size={18} className="text-brand-red" aria-hidden="true" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#14183a]">51 Schools & Colleges</span>
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#14183a]">43 Schools &amp; 3 College Streams</span>
             <span className="w-2.5 h-5 rounded-r-full border-r-[3px] border-brand-gold" aria-hidden="true" />
           </div>
           <h2 className="mt-3 font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
             Find Your{" "}
             <span className="relative inline-block text-brand-red">
               Campus
-              <svg className="absolute left-0 -bottom-[0.14em] w-full h-[0.16em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 9C60 2 140 2 197 6" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
-              </svg>
             </span>
           </h2>
           <p className="mt-4 text-sm sm:text-base font-medium text-slate-700">
@@ -262,25 +250,6 @@ export default function CampusFinder() {
             </p>
           </div>
         </div>
-
-        {/* Quick stats */}
-        <div className="relative mt-5 max-w-[880px] min-[1600px]:max-w-[1000px] mx-auto grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-px overflow-hidden rounded-3xl lg:rounded-full bg-[#f0dfb8] ring-1 ring-[#f3e6cc] shadow-[0_16px_34px_-22px_rgba(120,0,8,0.45)]">
-          {QUICK_STATS.map((s, i) => (
-            <div
-              key={s.label}
-              className={`flex items-center justify-center gap-2.5 bg-white px-2 py-3.5 lg:py-3 ${i < 3 ? "sm:col-span-2" : "sm:col-span-3"} lg:col-span-1 ${i === QUICK_STATS.length - 1 ? "max-sm:col-span-2" : ""}`}
-            >
-              <span className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center ${s.tone}`}>
-                <s.icon size={21} />
-              </span>
-              <span className="leading-tight">
-                <span className="block font-heading font-black text-base text-[#14183a]">{s.value}</span>
-                <span className="block text-[11px] sm:text-xs text-slate-600">{s.label}</span>
-              </span>
-            </div>
-          ))}
-        </div>
-
         {/* Explore by region */}
         <div className="mt-9 flex items-center justify-center gap-4">
           <span className="h-[3px] w-6 sm:w-10 rounded-full bg-brand-gold" />

@@ -13,7 +13,7 @@ const KEY = "font-bold text-[#98141a]";
 
 const STATS = [
   { icon: GraduationCap, value: "25+ Years", label: "of Educational Excellence" },
-  { icon: Users, value: "14,000+", label: "Students" },
+  { icon: Users, value: "12,000+", label: "Students" },
   { icon: Presentation, value: "1,000+", label: "Educators & Professionals" },
 ];
 
@@ -58,8 +58,8 @@ export default function AboutStory() {
                 sports, fine arts, law, Business, science &amp; technology, medicine and research.
               </p>
               <p>
-                Managed by the ACHARIYA Educational Public Trust, the Group now constitutes <strong className={KEY}>51 schools and Colleges</strong> across South India,
-                with over <strong className={KEY}>14,000 happy students</strong>.
+                Managed by the ACHARIYA Educational Public Trust, the Group now constitutes <strong className={KEY}>43 schools and 3 college streams</strong> across Puducherry and Tamil Nadu,
+                with over <strong className={KEY}>12,000 happy students</strong>.
               </p>
               <p>
                 As the ACHARIYA Family grows in leaps and bounds every year, our gratitude to the growing community of new age parents who chose

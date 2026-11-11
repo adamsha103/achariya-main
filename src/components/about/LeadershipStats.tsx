@@ -5,8 +5,8 @@ import { Landmark, UserRoundCheck, UsersRound } from "lucide-react";
 import { CountUp } from "../home/AchariyaInNumbers";
 
 const STATS = [
-  { icon: Landmark, end: 51, suffix: "", label: "Schools & Colleges" },
-  { icon: UsersRound, end: 14000, suffix: "+", label: "Students" },
+  { icon: Landmark, end: 43, suffix: "", label: "Schools" },
+  { icon: UsersRound, end: 12000, suffix: "+", label: "Students" },
   { icon: UserRoundCheck, end: 1000, suffix: "+", label: "Educators & Professionals" },
 ];
 

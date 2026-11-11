@@ -53,9 +53,9 @@ export default function WhyAchariya() {
     },
     {
       icon: <School className="w-7 h-7 text-brand-gold" />,
-      title: "51 Schools & Colleges",
+      title: "43 Schools, 3 College Streams",
       subtitle: "A Growing Family",
-      desc: "Managed by the ACHARIYA Educational Public Trust. Serving over 14,000 happy students with class-leading facilities.",
+      desc: "Managed by the ACHARIYA Educational Public Trust. Serving over 12,000 happy students with class-leading facilities.",
       bgColor: "from-brand-gold/5 to-brand-gold/5",
       borderColor: "border-brand-gold/10",
     },
@@ -76,12 +76,12 @@ export default function WhyAchariya() {
       icon: <Sparkles className="w-5 h-5 text-brand-yellow" />,
     },
     {
-      value: "51",
-      label: "Schools & Colleges",
+      value: "43",
+      label: "Schools",
       icon: <School className="w-5 h-5 text-brand-red" />,
     },
     {
-      value: "14k+",
+      value: "12k+",
       label: "Happy Students",
       icon: <Heart className="w-5 h-5 text-brand-magenta" />,
     },

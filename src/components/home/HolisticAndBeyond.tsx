@@ -48,9 +48,6 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
         <span className="relative inline-block text-brand-red">
           {accent}
           {/* Gold swoosh under the word and spark lines above it */}
-          <svg className="absolute left-[8%] -bottom-[0.2em] w-[80%] h-[0.2em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
-          </svg>
           <svg className="absolute -top-[0.35em] -right-[0.45em] w-[0.5em] h-[0.5em]" viewBox="0 0 24 24" fill="none" stroke="#f5b800" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
             <path d="M4 14l5-10M11 18l9-8M14 22l8-3" />
           </svg>

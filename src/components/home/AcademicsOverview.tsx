@@ -113,9 +113,6 @@ export default function AcademicsOverview() {
             <br />
             <span className="relative inline-block text-brand-red">
               How We Teach
-              <svg className="absolute left-[30%] -bottom-[0.22em] w-[55%] h-[0.22em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
-              </svg>
             </span>
           </h2>
           <p className="mt-4 sm:mt-6 text-[14px] sm:text-base text-slate-600 leading-relaxed max-w-xl">

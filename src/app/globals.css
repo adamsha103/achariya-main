@@ -665,8 +665,7 @@ h6 {
 .eg-right {
   animation: egRight 45s linear infinite;
 }
-.eg-row:hover .eg-track,
-.eg-row:focus-within .eg-track {
+.eg-row:hover .eg-track {
   animation-play-state: paused;
 }
 @keyframes egLeft {

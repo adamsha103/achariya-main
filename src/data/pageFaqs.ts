@@ -127,7 +127,7 @@ export const INFLUENTIAL_FAQS: Faq[] = [
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is ACHARIYA World Class Education?",
-    answer: "ACHARIYA World Class Education is an education group. Its college education began in 1998 and its schools started in 2000. It has 51 schools and colleges across South India, and runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry and Tamil Nadu.",
+    answer: "ACHARIYA World Class Education is an education group. Its college education began in 1998 and its schools started in 2000. It has 43 schools and 3 college streams across Puducherry and Tamil Nadu, and runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry and Tamil Nadu.",
   },
   {
     question: "What does the name ACHARIYA mean?",
@@ -135,7 +135,7 @@ export const ABOUT_FAQS: Faq[] = [
   },
   {
     question: "How many students and educators does ACHARIYA have?",
-    answer: "ACHARIYA has over 14,000 students, supported by more than 1,000 educators and professionals.",
+    answer: "ACHARIYA has over 12,000 students, supported by more than 1,000 educators and professionals.",
   },
   {
     question: "What makes ACHARIYA different from other schools?",

@@ -44,7 +44,7 @@ const DEFAULT_ITEMS: WondersOfTheWorldItem[] = [
     id: 1,
     title: "WOW 1",
     subtitle:"World of Wonders",
-    ageLimit: "3 to 5 Years",
+    ageLimit: "2.5 to 6 Years",
     image: wow1,
   },
   {

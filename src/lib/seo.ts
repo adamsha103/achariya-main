@@ -101,7 +101,7 @@ export const organizationSchema = (logo: string) => ({
       logo: absoluteUrl(logo),
       image: absoluteUrl(DEFAULT_IMAGE.url),
       description:
-        "An education group with 51 schools and colleges across South India. Its college education began in 1998 and its schools started in 2000. It runs CBSE, ICSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu.",
+        "An education group with 43 schools and 3 college streams across Puducherry and Tamil Nadu. Its college education began in 1998 and its schools started in 2000. It runs CBSE, ICSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu.",
       slogan: "Empowering Minds. Enriching Lives.",
       foundingDate: "1998",
       founder: { "@id": FOUNDER_ID },

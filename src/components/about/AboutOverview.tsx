@@ -92,8 +92,8 @@ const TOPICS = [
 
 const AT_A_GLANCE = [
   { icon: Building2, value: "25+", label: "Years of Excellence" },
-  { icon: Layers, value: "51", label: "Institutions" },
-  { icon: UserRound, value: "14,000+", label: "Students" },
+  { icon: Layers, value: "43", label: "Schools" },
+  { icon: UserRound, value: "12,000+", label: "Students" },
   { icon: Users, value: "1,000+", label: "Educators & Professionals" },
 ];
 

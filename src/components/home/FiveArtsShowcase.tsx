@@ -153,9 +153,6 @@ export default function FiveArtsShowcase() {
             The 5 Arts{" "}
             <span className={`${pageSerif.className} relative inline-block text-brand-gold`}>
               Curriculum
-              <svg className="absolute left-[8%] -bottom-[0.14em] w-[84%] h-[0.14em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
-              </svg>
             </span>
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base font-medium text-white drop-shadow-[0_1px_4px_rgba(60,0,0,0.6)]">

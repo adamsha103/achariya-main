@@ -1,7 +1,5 @@
 // Awards shown on the home page highlights and the Awards & Honours page.
 import award1 from "@/assets/images/awards/Awards-1.webp";
-import award1_1 from "@/assets/images/awards/Awards-1-1.webp";
-import award1_2 from "@/assets/images/awards/Awards-1-2.webp";
 import award2 from "@/assets/images/awards/Awards-2.webp";
 import award3 from "@/assets/images/awards/Awards-3.webp";
 import award4 from "@/assets/images/awards/Awards-4.webp";
@@ -38,9 +36,7 @@ import awardHonours from "@/assets/images/awards/Awards-Honours.webp";
 import awardHonours1 from "@/assets/images/awards/Awards-Honours-1.webp";
 
 export const awardsList = [
-  { id: 1, img: award1, title: "Academic Excellence Award" },
-  { id: 2, img: award1_1, title: "Outstanding School Leadership" },
-  { id: 3, img: award1_2, title: "Best Infrastructure Recognition" },
+  { id: 1, img: award1, title: "Leader in Me Leadership School" },
   { id: 4, img: award2, title: "Global Education Summit Award" },
   { id: 5, img: award3, title: "Best Curricular Innovation" },
   { id: 6, img: award4, title: "National Sports Achievers Award" },

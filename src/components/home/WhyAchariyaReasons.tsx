@@ -157,9 +157,6 @@ export default function WhyAchariyaReasons() {
               ACHARIYA?
               {/* Gold cap past the last letter and a gold swoosh underneath */}
               <GraduationCap className="absolute -top-[0.42em] -right-[0.52em] w-[0.7em] h-[0.7em] text-brand-gold rotate-12" strokeWidth={2.2} aria-hidden="true" />
-              <svg className="absolute left-[12%] -bottom-[0.1em] w-[76%] h-[0.16em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
-              </svg>
             </span>
           </h2>
           <p className="mt-5 text-sm sm:text-base font-medium text-slate-700 max-w-3xl mx-auto">

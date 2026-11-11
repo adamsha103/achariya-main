@@ -68,9 +68,6 @@ const ChiefMentorMessage = ({
               Our Chief{" "}
               <span className="relative inline-block">
                 Mentor
-                <svg className="absolute left-0 -bottom-[0.18em] w-full h-[0.2em]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 9C60 2 140 2 197 7" stroke="#fad000" strokeWidth="4" strokeLinecap="round" fill="none" />
-                </svg>
               </span>
             </span>
           </h2>
