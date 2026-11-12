@@ -483,13 +483,14 @@ export default function Hero({
 
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md max-xl:mx-auto">
               From Montessori to graduation, ACHARIYA takes every child from I CAN to ICON &ndash; through
-              CBSE, ICSE and State Board schools and Arts &amp; Science, Engineering and Hotel Management
-              colleges across Puducherry and Tamil Nadu. Here, every day moves a child from a little more to lot more.
+              <strong className="font-bold text-brand-red">CBSE, ICSE and State Board schools</strong> and{" "}
+              <strong className="font-bold text-[#14183a]">Arts &amp; Science, Engineering and Hotel Management colleges</strong>{" "}
+              across Puducherry and Tamil Nadu. Here, every day moves a child from a little more to lot more.
             </p>
 
             <div className="relative flex flex-wrap items-center max-xl:justify-center gap-3 sm:gap-4 pt-1">
               {/* Award medal with book, right of the buttons (hidden on phones where the buttons fill the row) */}
-              <MedalBook className="hidden sm:block xl:max-[1439px]:hidden absolute right-0 top-1/2 -translate-y-1/2 w-[64px] xl:w-[72px] pointer-events-none" />
+              <MedalBook className="hidden sm:block xl:max-[1439px]:hidden absolute right-[30px] top-1/2 -translate-y-[72%] -mt-[60px] w-[64px] xl:w-[72px] pointer-events-none" />
               <Link
                 href={btnLink}
                 className="inline-flex items-center gap-2.5 bg-brand-red hover:bg-brand-red-dark text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"

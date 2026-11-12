@@ -60,7 +60,6 @@ export const navConfig: NavItem[] = [
       {
         label: "The College",
         href: "/academics/higher-education",
-        children: [{ label: "Courses Offered", href: "/academics/higher-education/courses-offered" }],
       },
       { label: "Branch Landing Pages", href: "/#find-campuses" },
     ],
@@ -86,6 +85,10 @@ export const navConfig: NavItem[] = [
         label: "Influential Factors",
         href: "/academics/influential-factors",
         children: navChildren(INFLUENTIAL_GROUP),
+      },
+      {
+        label: "Higher Education",
+        href: "/academics/higher-education",
       },
       { label: "Faculty", href: "/academics/faculty" },
       { label: "Library", href: "/academics/library" },

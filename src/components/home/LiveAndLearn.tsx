@@ -47,7 +47,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/higher-college.webp",
+    img: "/images/live-learn/higher-college-2.webp",
     stepIcon: Building2,
     titleIcon: Building2,
     stage: "Higher Education",

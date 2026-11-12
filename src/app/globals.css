@@ -985,8 +985,34 @@ h6 {
   0% { transform: translateX(-160%) skewX(-20deg); }
   18%, 100% { transform: translateX(420%) skewX(-20deg); }
 }
+/* Why Achariya: idea bulb above the photo. Rays pulse out, the glass glows, the bulb sways */
+.why-bulb {
+  transform-box: view-box;
+  transform-origin: 60px 104px;
+  animation: whyBulbSway 4s ease-in-out infinite;
+}
+.why-rays {
+  transform-box: view-box;
+  transform-origin: 60px 50px;
+  animation: whyRays 2.4s ease-in-out infinite;
+}
+.why-glow {
+  animation: whyGlow 2.4s ease-in-out infinite;
+}
+@keyframes whyBulbSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes whyRays {
+  0%, 100% { opacity: 0.35; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes whyGlow {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.6; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .why-cap, .why-orbit, .why-star { animation: none; }
+  .why-cap, .why-orbit, .why-star, .why-bulb, .why-rays, .why-glow { animation: none; }
   .why-shine { display: none; }
 }
 
@@ -1478,4 +1504,114 @@ h6 {
 @keyframes waGlow {
   0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 0 6px 1px rgba(37, 211, 102, 0.35); }
   50% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0), 0 0 26px 8px rgba(37, 211, 102, 0.7); }
+}
+
+/* Higher Education: posters float gently, a gold glint runs along each card's top strip,
+   and the highlight chips catch a soft gold shimmer one after another */
+.he-float { animation: heFloat 6s ease-in-out infinite; }
+@keyframes heFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.he-glint { animation: heGlint 5s ease-in-out infinite; }
+@keyframes heGlint {
+  0% { transform: translateX(-120%); }
+  40%, 100% { transform: translateX(620%); }
+}
+.he-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(240, 207, 122, 0.35), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: heChip 7s ease-in-out infinite;
+  animation-delay: inherit;
+  pointer-events: none;
+}
+@keyframes heChip {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  16%, 100% { transform: translateX(360%) skewX(-20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .he-float, .he-glint { animation: none; }
+  .he-chip::after { display: none; }
+}
+
+/* Higher Education: icons drift in the side margins, a light runs down the dotted line,
+   the cap by "Colleges" bobs, and the three college dots light up in turn */
+.he-drift { animation: heDrift 7s ease-in-out infinite; }
+@keyframes heDrift {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+.he-runner { animation: heRunner 8s linear infinite; }
+@keyframes heRunner {
+  0% { top: -2%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.he-cap { animation: heCap 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes heCap {
+  0%, 100% { transform: translateY(0) rotate(12deg); }
+  50% { transform: translateY(-6px) rotate(-4deg); }
+}
+.he-dot { animation: heDot 1.5s ease-in-out infinite; }
+@keyframes heDot {
+  0%, 100% { transform: scale(0.7); opacity: 0.45; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .he-drift, .he-runner, .he-cap, .he-dot { animation: none; }
+}
+
+/* Higher Education side emblems: college dots orbit the ring, the centre medallion bobs */
+.he-orbit { animation: heOrbit 14s linear infinite; }
+@keyframes heOrbit {
+  to { transform: rotate(360deg); }
+}
+.he-cap-soft { animation: heCapSoft 4s ease-in-out infinite; }
+@keyframes heCapSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .he-orbit, .he-cap-soft { animation: none; }
+}
+
+/* Higher Education, beside the college cards: the career ladder lights step by step,
+   and a graduation cap is tossed with confetti */
+.he-climb { animation: heClimb 4s ease-in-out infinite; }
+@keyframes heClimb {
+  0% { bottom: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { bottom: 100%; opacity: 0; }
+}
+.he-step { animation: heStep 4s ease-in-out infinite; }
+@keyframes heStep {
+  0%, 30%, 100% { background: #fff; color: #14183a; box-shadow: 0 10px 20px -12px rgba(20, 24, 58, 0.6); transform: scale(1); }
+  10%, 20% { background: #98141a; color: #fff; box-shadow: 0 0 0 6px rgba(232, 181, 49, 0.35); transform: scale(1.12); }
+}
+.he-toss { animation: heToss 3.2s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
+@keyframes heToss {
+  0%, 15%, 100% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-64px) rotate(200deg); }
+  75% { transform: translateY(0) rotate(360deg); }
+}
+.he-toss-shadow { animation: heTossShadow 3.2s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
+@keyframes heTossShadow {
+  0%, 15%, 75%, 100% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(0.5); opacity: 0.4; }
+}
+.he-confetti { opacity: 0; animation: heConfetti 3.2s ease-out infinite; }
+@keyframes heConfetti {
+  0%, 38% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  45% { opacity: 1; }
+  70% { opacity: 0; transform: translate(var(--cx), var(--cy)) rotate(220deg); }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .he-climb, .he-step, .he-toss, .he-toss-shadow, .he-confetti { animation: none; }
 }

@@ -98,7 +98,7 @@ const AT_A_GLANCE = [
 ];
 
 const JOURNEY = [
-  { when: "1998", icon: Flag, desc: "The ACHARIYA journey begins with college education, and our schools follow in 2000." },
+  { when: "2000", icon: Flag, desc: "The ACHARIYA journey begins." },
   { when: "2010", icon: Landmark, desc: "Expansion into multiple institutions, reaching more learners across regions." },
   { when: "2015", icon: Users, desc: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },
   { when: "2020", icon: Trophy, desc: "Landmark achievements with world records, national and state-level titles." },

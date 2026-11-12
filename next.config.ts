@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
       { source: "/chief-mentor", destination: "/founder", permanent: true },
       // Addresses that now follow the main menu: old links and search results keep working
       { source: "/beyond-academics/:path*", destination: "/campus-life/:path*", permanent: true },
+      { source: "/academics/higher-education/courses-offered", destination: "/academics/higher-education", permanent: true },
       { source: "/academics/curriculam", destination: "/academics/curriculum", permanent: true },
       // Breadcrumbs link to these parent addresses, which have no page of their own yet
       { source: "/academics/academic-initiatives", destination: "/academics/academic-initiatives/icon-academy", permanent: false },

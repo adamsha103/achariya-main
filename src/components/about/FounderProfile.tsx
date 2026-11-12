@@ -114,7 +114,7 @@ export default function FounderProfile() {
               <p>
                 Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He
                 brings <strong className={`font-bold ${MAROON}`}>25 years of leadership</strong> in the education sector, and has built a high-impact education ecosystem since
-                1998. The name ACHARIYA means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
+                2000. The name ACHARIYA means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
               </p>
               <p>
                 A <strong className={`font-bold ${MAROON}`}>Mechanical Engineer</strong> by training, he brings a structured, systems-oriented approach to institutional

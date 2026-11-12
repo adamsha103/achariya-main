@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, ArrowRight, Landmark, BookOpen, FlaskConical, Settings } from "lucide-react";
-import aascImg from "@/assets/images/campus/AASC-Build.webp";
-import acetImg from "@/assets/images/campus/ACET-build-2.webp";
-import ssvImg from "@/assets/images/campus/ssv-build.webp";
-import asmImg from "@/assets/images/campus/ASM-VL1.webp";
+import aascImg from "@/assets/images/campus/aasc-campus.webp";
+import acetImg from "@/assets/images/campus/acet-campus.webp";
+import ssvImg from "@/assets/images/campus/ssv-campus.webp";
+import asmImg from "@/assets/images/campus/asm-campus.webp";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
 
 // A few campus photos; the full list is in the campus finder.

@@ -28,7 +28,7 @@ import { ORG_ID, faqSchema, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "ACHARIYA | Schools & Colleges in Puducherry & Tamil Nadu",
   description:
-    "CBSE, ICSE and State Board schools and career-focused colleges across Puducherry and Tamil Nadu since 1998. Admissions open for 2027–28.",
+    "CBSE, ICSE and State Board schools and career-focused colleges across Puducherry and Tamil Nadu since 2000. Admissions open for 2027–28.",
   path: "/",
 });
 

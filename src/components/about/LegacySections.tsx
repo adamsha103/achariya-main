@@ -12,7 +12,7 @@ const PHILOSOPHY = [
 
 // TODO: replace the 2005, 2010 and 2020 text with confirmed milestones from ACHARIYA.
 const TIMELINE = [
-  { when: "1998", icon: Flag, text: "Dr. Arawindhan Ji begins building a future-ready, value-driven education ecosystem." },
+  { when: "2000", icon: Flag, text: "Dr. Arawindhan Ji begins building a future-ready, value-driven education ecosystem." },
   { when: "2005", icon: Sprout, text: "Early years spent building strong foundations in academics and values." },
   { when: "2010", icon: Landmark, text: "ACHARIYA grows as a network of schools and institutions." },
   { when: "2015", icon: HandHeart, text: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },

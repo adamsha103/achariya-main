@@ -76,22 +76,23 @@ const ChiefMentorMessage = ({
           <div className="relative mt-5 sm:mt-8 pl-8 sm:pl-12 pr-3 sm:pr-6">
             <Quote className={`absolute left-0 top-0 w-6 h-6 sm:w-8 sm:h-8 rotate-180 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />
             <div className="space-y-3 sm:space-y-4 italic text-[#14183a]/85 leading-relaxed text-[13.5px] sm:text-sm md:text-[15px]">
+              {/* Key ideas highlighted: maroon for the vision, navy for the method */}
               <p>
                 At ACHARIYA, everything &ndash; our educational design, methodology, infrastructure and systems &ndash;
-                begins with one intention: the holistic development of the child. Having researched educational
-                models across the world, our vision is to establish a next-generation system that nurtures both
-                intellectual capacity and human values.
+                begins with one intention: <strong className="font-bold text-brand-red">the holistic development of the child</strong>. Having researched educational
+                models across the world, our vision is to establish a next-generation system that nurtures both{" "}
+                <strong className="font-bold text-[#14183a]">intellectual capacity and human values</strong>.
               </p>
               <p>
-                We are moving from traditional, information-based schooling to 21st-century, intelligence-based
-                learning. A highly motivated faculty and a serene, state-of-the-art environment bring Intention,
-                Attention and Action together &ndash; so that every student moves from a little more to lot more, from
-                I CAN to ICON.
+                We are moving from traditional, information-based schooling to{" "}
+                <strong className="font-bold text-brand-red">21st-century, intelligence-based learning</strong>. A highly motivated faculty and a serene, state-of-the-art environment bring{" "}
+                <strong className="font-bold text-[#14183a]">Intention, Attention and Action</strong> together &ndash; so that every student moves from a little more to lot more,{" "}
+                <strong className="font-bold text-brand-red">from I CAN to ICON</strong>.
               </p>
               <p>
-                We believe the Mahashakthi &ndash; Peak Possibility is within every child. We invite you to join the
-                ACHARIYA family as partners in nurturing character, leadership and critical thinking &ndash; raising
-                Change-makers, Choice-makers and Chance-makers who meet the future with choice and abundance.
+                We believe the <strong className="font-bold text-brand-red">Mahashakthi &ndash; Peak Possibility</strong> is within every child. We invite you to join the
+                ACHARIYA family as partners in nurturing <strong className="font-bold text-[#14183a]">character, leadership and critical thinking</strong> &ndash; raising{" "}
+                <strong className="font-bold text-brand-red">Change-makers, Choice-makers and Chance-makers</strong> who meet the future with choice and abundance.
               </p>
             </div>
             <Quote className={`absolute right-0 bottom-0 w-6 h-6 sm:w-8 sm:h-8 ${premium ? "text-[#98141a] fill-[#98141a]" : "text-brand-red/25 fill-brand-red/25"}`} aria-hidden="true" />

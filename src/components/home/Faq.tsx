@@ -6,7 +6,7 @@ import { GraduationCap, BookOpen, Sprout, Bus, Users, Building2, Trophy, Plus, M
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import { HOME_FAQS } from "@/data/pageFaqs";
-import faqImage from "@/assets/images/campus/ASM-VL1.webp";
+import faqImage from "@/assets/images/campus/faq-campus.webp";
 
 const ICONS = [GraduationCap, BookOpen, Sprout, Bus, Users];
 
@@ -45,7 +45,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
           <div className="relative rounded-3xl bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-1 shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
             <div className="overflow-hidden rounded-[1.3rem] ring-4 ring-white bg-[#14183a]">
               <div className="relative aspect-[5/4] overflow-hidden">
-                <Image src={faqImage} alt="ACHARIYA campus building" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover transition-transform duration-700 hover:scale-105" />
+                <Image src={faqImage} alt="ACHARIYA campus building" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_45%] transition-transform duration-700 hover:scale-105" />
               </div>
               <div className="grid grid-cols-3 border-t-2 border-[#e8b531] bg-[radial-gradient(ellipse_at_50%_0%,#2a3270_0%,#14183a_65%,#0e1130_100%)] px-2 py-4">
                 {STATS.map((st, i) => (

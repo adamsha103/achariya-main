@@ -107,7 +107,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-[13px] sm:text-sm leading-relaxed text-white/70 max-w-sm">
-              Since 1998, ACHARIYA has been nurturing confident, compassionate learners &ndash; from I CAN to ICON &ndash;
+              Since 2000, ACHARIYA has been nurturing confident, compassionate learners &ndash; from I CAN to ICON &ndash;
               across 43 schools and 3 college streams in Puducherry and Tamil Nadu.
             </p>
             <p className="font-heading font-bold text-brand-gold text-sm italic">Empowering Minds. Enriching Lives.</p>

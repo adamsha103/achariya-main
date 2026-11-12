@@ -6,7 +6,7 @@ import type { Faq } from "@/lib/seo";
 export const HOME_FAQS: Faq[] = [
   {
     question: "What is ACHARIYA World Class Education?",
-    answer: "ACHARIYA World Class Education is an education group. Its college education began in 1998 and its schools started in 2000. It has 43 schools and 3 college streams, and runs CBSE, ICSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry and Tamil Nadu.",
+    answer: "ACHARIYA World Class Education is an education group. Its journey began in 2000. It has 43 schools and 3 college streams, and runs CBSE, ICSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry and Tamil Nadu.",
   },
   {
     question: "Where are ACHARIYA schools and colleges located?",
@@ -127,7 +127,7 @@ export const INFLUENTIAL_FAQS: Faq[] = [
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is ACHARIYA World Class Education?",
-    answer: "ACHARIYA World Class Education is an education group. Its college education began in 1998 and its schools started in 2000. It has 43 schools and 3 college streams across Puducherry and Tamil Nadu, and runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry and Tamil Nadu.",
+    answer: "ACHARIYA World Class Education is an education group. Its journey began in 2000. It has 43 schools and 3 college streams across Puducherry and Tamil Nadu, and runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry and Tamil Nadu.",
   },
   {
     question: "What does the name ACHARIYA mean?",
@@ -158,7 +158,7 @@ export const ABOUT_FAQS: Faq[] = [
 export const FOUNDER_FAQS: Faq[] = [
   {
     question: "Who is the founder of ACHARIYA?",
-    answer: "Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He has built the ACHARIYA education ecosystem since 1998.",
+    answer: "Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He has built the ACHARIYA education ecosystem since 2000.",
   },
   {
     question: "What is Dr. J. Arawindhan Ji’s background?",

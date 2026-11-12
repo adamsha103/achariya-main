@@ -10,8 +10,8 @@ const REASONS = [
     ink: "text-[#98141a]",
     glow: "shadow-[0_20px_38px_-20px_rgba(122,15,20,0.7)] hover:shadow-[0_30px_50px_-20px_rgba(122,15,20,0.85)]",
     title: "25+ Years of Trust",
-    desc: "Since 1998, generations of families across Puducherry and Tamil Nadu have placed their trust in ACHARIYA – and seen it returned as transformation.",
-    mark: "Since 1998",
+    desc: "Since 2000, generations of families across Puducherry and Tamil Nadu have placed their trust in ACHARIYA – and seen it returned as transformation.",
+    mark: "Since 2000",
   },
   {
     icon: Brain,
@@ -76,15 +76,15 @@ export default function WhyAchariyaReasons() {
       {/* Round photo bleeding off the left edge (desktop), beside the 880px, then 1000px, card grid */}
       <div className="hidden xl:block pointer-events-none absolute left-0 top-[12%] w-[min(calc(50%-430px),440px)] min-[1600px]:w-[min(calc(50%-490px),440px)]" aria-hidden="true">
         <Image
-          src="/images/why-achariya/students-round.webp"
+          src="/images/why-achariya/students-round-2.webp"
           alt=""
-          width={300}
-          height={420}
+          width={460}
+          height={660}
           sizes="(min-width: 1280px) 440px, 0px"
-          className="w-full h-auto [clip-path:ellipse(84%_52%_at_13%_53%)]"
+          className="w-full h-auto"
         />
         {/* Gold ring along the photo, and the gold sweep under it */}
-        <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 300 420" fill="none">
+        <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 460 660" fill="none">
           <defs>
             <linearGradient id="why-sweep" x1="0" x2="1" y1="1" y2="0">
               <stop offset="0" stopColor="#c9971c" />
@@ -92,8 +92,8 @@ export default function WhyAchariyaReasons() {
               <stop offset="1" stopColor="#fff3b0" />
             </linearGradient>
           </defs>
-          <path d="M40 4.500A252 218 0 0 1 291 222" stroke="#fad000" strokeWidth="3" />
-          <path d="M0 402C90 412 190 390 262 322C226 410 170 438 0 438Z" fill="url(#why-sweep)" />
+          <path d="M55 19A328 328 0 0 1 457 421" stroke="#fad000" strokeWidth="4" strokeLinecap="round" />
+          <path d="M0 626A322 322 0 0 0 419 497Q360 692 0 698Z" fill="url(#why-sweep)" />
         </svg>
       </div>
 
@@ -144,6 +144,45 @@ export default function WhyAchariyaReasons() {
       </div>
 
       <div className="relative site-container">
+        {/* Idea bulb in the space above the photo, left of the heading (wide desktop only) */}
+        <div className="hidden min-[1700px]:block pointer-events-none absolute top-1 left-[calc(50%-500px)] w-[112px]" aria-hidden="true">
+          <svg className="w-full h-auto overflow-visible" viewBox="0 0 120 130" fill="none">
+            {/* Soft glow behind the glass */}
+            <circle className="why-glow" cx="60" cy="50" r="40" fill="#fad000" />
+            {/* Rays */}
+            <g className="why-rays" stroke="#e3a91f" strokeWidth="4" strokeLinecap="round">
+              <path d="M60 0V10" />
+              <path d="M17 18L24 25" />
+              <path d="M103 18L96 25" />
+              <path d="M2 52H12" />
+              <path d="M108 52H118" />
+            </g>
+            <g className="why-bulb">
+              {/* Glass */}
+              <path d="M60 22C43 22 31 35 31 51C31 62 37 70 44 76C47 79 48 82 48 86H72C72 82 73 79 76 76C83 70 89 62 89 51C89 35 77 22 60 22Z" fill="#fad000" stroke="#c9971c" strokeWidth="2.5" strokeLinejoin="round" />
+              {/* Shine on the glass */}
+              <path d="M44 46C45 39 50 34 56 32" stroke="#fff8d6" strokeWidth="4" strokeLinecap="round" />
+              {/* Filament */}
+              <path d="M52 86V66L56 60 60 66 64 60 68 66V86" stroke="var(--color-brand-red)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Screw base */}
+              <rect x="47" y="86" width="26" height="7" rx="2" fill="#14183a" />
+              <rect x="49" y="94" width="22" height="6" rx="2" fill="#232a5c" />
+              <path d="M54 101H66L63 106H57Z" fill="#14183a" />
+            </g>
+            {/* Twinkling sparks */}
+            {[
+              { x: 12, y: 90, delay: "0.4s" },
+              { x: 108, y: 84, delay: "1.2s" },
+              { x: 96, y: 118, delay: "2s" },
+            ].map((s) => (
+              <g key={s.x} transform={`translate(${s.x} ${s.y})`}>
+                <path className="why-star" style={{ animationDelay: s.delay }} d="M0-7Q0 0 7 0 0 0 0 7 0 0-7 0 0 0 0-7Z" fill="#fad000" />
+              </g>
+            ))}
+            <circle cx="24" cy="118" r="4" fill="var(--color-brand-red)" />
+          </svg>
+        </div>
+
         {/* Heading */}
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">

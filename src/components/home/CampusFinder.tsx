@@ -37,9 +37,9 @@ const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
 // Region cards open the results popup pre-filtered.
 // TODO: confirm these match the state/city values stored in the school database.
 const REGIONS = [
-  { name: "Puducherry", img: "/images/campus-finder/puducherry.webp", state: "Puducherry", city: "" },
-  { name: "Chennai", img: "/images/campus-finder/chennai.webp", state: "Tamil Nadu", city: "Chennai" },
-  { name: "Rest of Tamil Nadu", img: "/images/campus-finder/tamil-nadu.webp", state: "Tamil Nadu", city: "" },
+  { name: "Puducherry", img: "/images/campus-finder/puducherry-2.webp", state: "Puducherry", city: "" },
+  { name: "Chennai", img: "/images/campus-finder/tamil-nadu-2.webp", state: "Tamil Nadu", city: "Chennai" },
+  { name: "Rest of Tamil Nadu", img: "/images/campus-finder/chennai-2.webp", state: "Tamil Nadu", city: "" },
 ];
 
 const uniqueSorted = (values: (string | undefined)[]) =>
@@ -159,23 +159,13 @@ export default function CampusFinder() {
         </g>
       </svg>
 
-      {/* Side images (desktop): they tuck slightly behind the finder card, which is 880px wide, then 1000px */}
-      <div className="hidden xl:block pointer-events-none absolute top-20 right-[calc(50%+400px)] w-[min(calc(50%-400px),380px)] min-[1600px]:right-[calc(50%+460px)] min-[1600px]:w-[min(calc(50%-460px),380px)]" aria-hidden="true">
-        <Image src="/images/campus-finder/students.webp" alt="" width={292} height={262} className="relative w-full h-auto [clip-path:ellipse(66%_70%_at_38%_30%)] [mask-image:linear-gradient(90deg,transparent_0%,#000_16%)] mix-blend-multiply brightness-[1.08] contrast-[1.08] saturate-[1.1]" />
-        {/* Gold crescent following the lower edge of the photo */}
-        <svg className="absolute inset-0 w-full h-full overflow-visible [mask-image:linear-gradient(90deg,transparent_0%,#000_16%)]" viewBox="0 0 292 262" fill="none">
-          <defs>
-            <linearGradient id="finder-crescent" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#c9971c" />
-              <stop offset="0.55" stopColor="#fad000" />
-              <stop offset="1" stopColor="#fff3b0" />
-            </linearGradient>
-          </defs>
-          <path d="M0 229A193 183 0 0 0 292 142Q250 282 0 268Z" fill="url(#finder-crescent)" />
-        </svg>
+      {/* Side images (desktop): each one's bottom inner corner meets a bottom corner of the finder card (880px wide, then 1000px).
+          The students tuck 12px behind the card's left border; a rounded cut on their bottom-right corner follows the card's rounded corner. */}
+      <div className="hidden xl:block pointer-events-none absolute top-[390px] -translate-y-full right-[calc(50%+428px)] w-[min(calc(50%-438px),380px)] min-[1600px]:right-[calc(50%+488px)] min-[1600px]:w-[min(calc(50%-498px),380px)]" aria-hidden="true">
+        <Image src="/images/campus-finder/students-3.webp" alt="" width={760} height={740} className="w-full h-auto [mask-image:linear-gradient(90deg,transparent_0%,#000_14%),linear-gradient(180deg,#000_96%,transparent_100%),radial-gradient(circle_at_100%_100%,transparent_30px,#000_33px)] [mask-composite:intersect]" />
       </div>
-      <div className="hidden xl:block pointer-events-none absolute top-20 left-[calc(50%+400px)] w-[min(calc(50%-400px),360px)] min-[1600px]:left-[calc(50%+460px)] min-[1600px]:w-[min(calc(50%-460px),360px)]" aria-hidden="true">
-        <Image src="/images/campus-finder/building.webp" alt="" width={280} height={245} className="w-full h-auto [mask-image:radial-gradient(ellipse_50%_54%_at_50%_50%,#000_74%,transparent_100%)] mix-blend-multiply brightness-[1.08] contrast-[1.08] saturate-[1.1]" />
+      <div className="hidden xl:block pointer-events-none absolute top-[390px] -translate-y-full left-[calc(50%+440px)] w-[min(calc(50%-450px),360px)] min-[1600px]:left-[calc(50%+500px)] min-[1600px]:w-[min(calc(50%-510px),360px)]" aria-hidden="true">
+        <Image src="/images/campus-finder/building-3.webp" alt="" width={820} height={544} className="w-full h-auto [mask-image:linear-gradient(180deg,#000_90%,transparent_100%)]" />
       </div>
 
       <div className="relative site-container">

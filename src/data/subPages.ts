@@ -82,7 +82,6 @@ export const ALL_GROUPS = [FIVE_ARTS_GROUP, CURRICULUM_GROUP, WOW_GROUP, INFRAST
 export const SINGLE_SUB_PAGES = [
   "/about/our-institutions",
   "/awards/rankings-and-records",
-  "/academics/higher-education/courses-offered",
   "/campus-life/hostel/residential-schools",
   "/campus-life/shambala",
   "/help-desk/academic-rules",

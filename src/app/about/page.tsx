@@ -5,9 +5,9 @@ import QuickAnswers from "@/components/seo/QuickAnswers";
 import { ABOUT_FAQS } from "@/data/pageFaqs";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 
-const title = "About ACHARIYA World Class Education | Since 1998";
+const title = "About ACHARIYA World Class Education | Since 2000";
 const description =
-  "Since 1998, ACHARIYA has built CBSE, ICSE and State Board schools and colleges across Puducherry and Tamil Nadu. Read our story, programmes and results.";
+  "Since 2000, ACHARIYA has built CBSE, ICSE and State Board schools and colleges across Puducherry and Tamil Nadu. Read our story, programmes and results.";
 
 export const metadata = pageMeta({ title, description, path: "/about" });
 

@@ -16,7 +16,7 @@ const OurInfrastructrue = () => {
             Empowering Minds. <span className="text-brand-red">Enriching Lives.</span>
           </h2>
           <p className="mt-4 max-w-4xl mx-auto text-sm sm:text-base text-slate-700 leading-relaxed">
-            Founded in 1998, ACHARIYA is a leading group of schools and colleges dedicated to nurturing every child’s unique potential.
+            Founded in 2000, ACHARIYA is a leading group of schools and colleges dedicated to nurturing every child’s unique potential.
             With 43 schools, 3 college streams and 12,000+ students across Puducherry and Tamil Nadu, we combine Multiple
             Intelligence–based learning, personalized development, and holistic education to empower learners with the skills,
             confidence, and character needed to thrive in the 21st century.

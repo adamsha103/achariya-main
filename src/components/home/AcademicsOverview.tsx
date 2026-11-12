@@ -206,29 +206,15 @@ export default function AcademicsOverview() {
                 </span>
               </Link>
             </div>
-            {/* Student on the right (tablet and up), framed by a curved edge and a gold ribbon */}
+            {/* Photo on the right (tablet and up). The image carries its own curved edge and gold line */}
             <div className="hidden md:block absolute inset-y-0 right-0 w-[37%]" aria-hidden="true">
-              <div className="absolute inset-0 [clip-path:ellipse(70%_62%_at_72%_50%)]">
-                <Image
-                  src="/images/academics/college-student.webp"
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 20vw, 34vw"
-                  className="object-cover object-[50%_15%]"
-                />
-              </div>
-              {/* Gold ring on the photo's curved edge, so it never crosses the face */}
-              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 280 300" preserveAspectRatio="none" fill="none">
-                <defs>
-                  <linearGradient id="college-ribbon" x1="0" x2="1" y1="1" y2="0">
-                    <stop offset="0" stopColor="#c9971c" />
-                    <stop offset="0.45" stopColor="#fbe36a" />
-                    <stop offset="1" stopColor="#e0b02c" />
-                  </linearGradient>
-                </defs>
-                <ellipse cx="202" cy="150" rx="196" ry="186" stroke="url(#college-ribbon)" strokeWidth="6" vectorEffect="non-scaling-stroke" />
-                <ellipse cx="202" cy="150" rx="206" ry="196" stroke="#fbe36a" strokeOpacity="0.5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-              </svg>
+              <Image
+                src="/images/academics/college-streams-student.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 20vw, 34vw"
+                className="object-cover object-right"
+              />
             </div>
           </div>
         </div>

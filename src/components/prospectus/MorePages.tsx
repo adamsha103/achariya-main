@@ -243,9 +243,9 @@ export function InstitutionsShowcase() {
     <>
       <section className={`py-10 sm:py-14 ${NAVY}`}>
         <div className="site-container grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {[{ v: "43", t: "Schools" }, { v: "12,000+", t: "Students" }, { v: "1,000+", t: "Educators and Professionals" }, { v: "1998", t: "Our College Education Began" }].map((s) => (
+          {[{ v: "43", t: "Schools" }, { v: "12,000+", t: "Students" }, { v: "1,000+", t: "Educators and Professionals" }, { v: "2000", t: "Our Journey Began" }].map((s) => (
             <div key={s.t} className="rounded-2xl bg-white/[0.07] ring-1 ring-[#e8b531]/60 px-3 py-5 text-center">
-              <span className={`${pageSerif.className} block font-bold text-3xl sm:text-5xl text-[#f0cf7a]`}>{s.v === "1998" ? s.v : <CountUp value={s.v} />}</span>
+              <span className={`${pageSerif.className} block font-bold text-3xl sm:text-5xl text-[#f0cf7a]`}>{s.v === "2000" ? s.v : <CountUp value={s.v} />}</span>
               <span className="mt-1 block text-xs sm:text-sm font-semibold text-white/90">{s.t}</span>
             </div>
           ))}

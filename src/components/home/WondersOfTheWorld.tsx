@@ -6,8 +6,8 @@ import { pageSerif } from "@/components/about/PageHero";
 // Import Student Images
 import wow1 from "@/assets/images/students/Mont-2.webp";
 import wow2 from "@/assets/images/students/primarygirl.webp";
-import wow3 from "@/assets/images/students/Middle.webp";
-import wow4 from "@/assets/images/students/Higher.webp";
+import wow3 from "@/assets/images/students/wow3-girl.webp";
+import wow4 from "@/assets/images/students/wow4-pair.webp";
 
 // Import Background Image
 import wondersBg from "@/assets/images/bg/123755-bg.webp";
