@@ -116,7 +116,8 @@ export default function StandpointsWheel() {
         <div ref={listRef} className={`val-grid mt-4 sm:mt-6 grid sm:grid-cols-2 gap-x-6 gap-y-2 sm:gap-y-3 items-stretch ${rows}`}>
           {/* WOW Schooling giant wheel: the leaves ride round the still centre circle and stay upright, so their text can always be read */}
           <div className="sm:col-span-2 xl:col-span-1 xl:order-2 self-center">
-            <div className="relative w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[520px] lg:max-w-[400px] xl:max-w-[480px] mx-auto aspect-square">
+            {/* The inline cap keeps the wheel within the screen on every device, even if a size class is missing */}
+            <div className="relative w-full max-w-[300px] min-[400px]:max-w-[340px] sm:max-w-[520px] lg:max-w-[400px] xl:max-w-[480px] mx-auto aspect-square" style={{ maxWidth: "min(480px, 88vw)" }}>
               <span className="cv-spin pointer-events-none absolute inset-0 rounded-full border-2 border-dashed border-[#c9962c]/70" aria-hidden="true" />
               <span className="val-shadow pointer-events-none absolute left-[26%] right-[26%] top-[82%] h-[4%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(20,24,58,0.28),transparent)]" aria-hidden="true" />
               <div className="val-float wow-spin absolute inset-[4%]">

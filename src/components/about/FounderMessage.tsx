@@ -21,7 +21,7 @@ const FOCUS = [
 // Our Motto and the Chief Mentor's message, from the ACHARIYA prospectus
 export default function FounderMessage() {
   return (
-    <section id="message" className="py-10 sm:py-14 bg-[#fbf7f0] scroll-mt-28">
+    <section id="message" className="py-10 sm:py-14 scroll-mt-28">
       <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
         <div className={GOLD_FRAME}>
           <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] p-7 sm:p-10 text-white">

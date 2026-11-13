@@ -64,14 +64,14 @@ const POSTS: BlogPost[] = [
     ],
     faqs: [
       { question: "Who created the Dasavadani curriculum?", answer: "Dr. J. Arawindhan Ji, the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education, is the architect of the Dasavadani curriculum." },
-      { question: "Does Dasavadani replace CBSE, ICSE or State Board?", answer: "No. ACHARIYA schools follow CBSE, ICSE or State Board depending on the campus. Dasavadani integrates academics with leadership, creativity, physical development and life skills." },
+      { question: "Does Dasavadani replace ICSE, CBSE or State Board?", answer: "No. ACHARIYA schools follow ICSE, CBSE or State Board depending on the campus. Dasavadani integrates academics with leadership, creativity, physical development and life skills." },
     ],
     tags: ["Dasavadani", "Multiple Intelligences", "Curriculum"],
   },
   {
     slug: "cbse-icse-or-state-board-how-to-choose",
-    title: "CBSE, ICSE or State Board: How to Choose for Your Child",
-    description: "Comparing CBSE, ICSE and State Board? Here is how the three boards differ, and the questions that help parents decide.",
+    title: "ICSE, CBSE or State Board: How to Choose for Your Child",
+    description: "Comparing ICSE, CBSE and State Board? Here is how the three boards differ, and the questions that help parents decide.",
     category: "Parent Guide",
     image: "/images/blog/school-library-board-choice.webp",
     imageAlt: "Students reading in an ACHARIYA school library",
@@ -96,7 +96,7 @@ const POSTS: BlogPost[] = [
       { type: "heading", text: "The school matters as much as the board" },
       { type: "paragraph", text: "A board sets the syllabus, but the school shapes the experience. Visit the campus, meet the teachers, and ask how the school supports a child's strengths beyond the exam." },
       { type: "heading", text: "Which boards does ACHARIYA offer?" },
-      { type: "paragraph", text: "ACHARIYA has CBSE, ICSE and State Board schools. The board varies by campus, so check with the campus you are interested in." },
+      { type: "paragraph", text: "ACHARIYA has ICSE, CBSE and State Board schools. The board varies by campus, so check with the campus you are interested in." },
       { type: "links", items: [
         { label: "Find a campus near you", href: "/#find-campuses" },
         { label: "Talk to our admissions team", href: "/contact" },
@@ -104,9 +104,9 @@ const POSTS: BlogPost[] = [
     ],
     faqs: [
       { question: "Which board is best for JEE and NEET?", answer: "Students from any board can prepare for JEE and NEET. CBSE is a common choice because these exams draw heavily on the same subjects, but a student's preparation matters more than the board alone." },
-      { question: "Does ACHARIYA offer all three boards?", answer: "Yes. ACHARIYA has CBSE, ICSE and State Board schools. The board varies by campus." },
+      { question: "Does ACHARIYA offer all three boards?", answer: "Yes. ACHARIYA has ICSE, CBSE and State Board schools. The board varies by campus." },
     ],
-    tags: ["CBSE", "ICSE", "State Board", "Choosing a School"],
+    tags: ["ICSE", "CBSE", "State Board", "Choosing a School"],
   },
   {
     slug: "how-to-choose-a-school-in-puducherry",
@@ -134,7 +134,7 @@ const POSTS: BlogPost[] = [
       { type: "paragraph", text: "Look beyond the buildings. Notice how teachers talk to children, whether students seem comfortable, and whether classrooms show the children's own work. Bring your child along if you can, and ask how they felt afterwards." },
       { type: "heading", text: "How ACHARIYA answers these questions" },
       { type: "list", items: [
-        "Boards: CBSE, ICSE and State Board schools, depending on the campus.",
+        "Boards: ICSE, CBSE and State Board schools, depending on the campus.",
         "Teaching: the Dasavadani curriculum, based on multiple intelligences.",
         "Beyond the classroom: Meditation, Mallakhamb, Yoga, Silambam and Chess through the 5 Arts.",
         "Facilities: green, secure day and boarding campuses with hostel and transport facilities.",

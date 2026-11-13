@@ -1,6 +1,7 @@
 "use client";
 
-import { MotionConfig, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { MotionConfig, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { BookOpenText, Flag, HandHeart, Landmark, Rocket, Sparkles, Sprout, Users } from "lucide-react";
 import SideAnimation from "./SideAnimation";
 
@@ -21,8 +22,6 @@ const TIMELINE = [
 ];
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
-const LINE_SECONDS = 1.6;
-const ROAD = "M100 60Q200 -20 300 60T500 60T700 60T900 60T1100 60";
 
 function Heading({ first, accent, sub, dark = false }: { first: string; accent: string; sub: string; dark?: boolean }) {
   return (
@@ -46,7 +45,7 @@ export function LeadershipPhilosophy() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Leadership philosophy */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[linear-gradient(180deg,#fbf7f0_0%,#fdf9f2_100%)]">
+      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
         <div className="site-container">
           <Heading first="Leadership" accent="Philosophy" sub="A people-centric, future-focused approach to education, rooted in timeless values." />
           <div className="mt-9 grid md:grid-cols-3 gap-5">
@@ -81,85 +80,136 @@ export function LeadershipPhilosophy() {
   );
 }
 
+// Gold decoration down both sides of the tall timeline: turning rings with a glowing core, twinkling star
+// clusters, floating orbs and shooting stars. Mirrored on the right; only where there is room beside the cards.
+const SIDE_ITEMS = [
+  { y: 8, kind: "ring" },
+  { y: 22, kind: "stars" },
+  { y: 36, kind: "orb" },
+  { y: 50, kind: "ring" },
+  { y: 64, kind: "stars" },
+  { y: 78, kind: "orb" },
+  { y: 92, kind: "ring" },
+] as const;
+
+function TimelineSideDecor() {
+  return (
+    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+      {[false, true].map((right) =>
+        SIDE_ITEMS.map((s, i) => {
+          const x = 3 + ((i * 37) % 9);
+          const pos = right ? { right: `${x}%`, top: `${s.y + 3}%` } : { left: `${x}%`, top: `${s.y}%` };
+          const delay = `${(i + (right ? 3 : 0)) * -0.9}s`;
+          if (s.kind === "ring")
+            return (
+              <span key={`${right}${i}`} className="legacy-float absolute w-24 h-24 xl:w-28 xl:h-28" style={{ ...pos, animationDelay: delay, animationDuration: "6s" }}>
+                <span className="cv-spin absolute inset-0 rounded-full border border-dashed border-[#e3b64a]/60" style={{ animationDuration: `${24 + i * 4}s` }} />
+                <span className="cv-spin absolute inset-3 rounded-full border border-[#e3b64a]/30 border-t-[#f0cf7a]" style={{ animationDuration: "9s", animationDirection: "reverse" }} />
+                <span className="rr-halo absolute inset-[38%] rounded-full bg-[#f0cf7a] shadow-[0_0_24px_8px_rgba(240,207,122,0.55)]" style={{ animationDelay: delay }} />
+              </span>
+            );
+          if (s.kind === "stars")
+            return (
+              <svg key={`${right}${i}`} viewBox="-30 -30 60 60" className="absolute w-20 h-20" style={pos}>
+                {[[0, 0, 11, 0], [-17, 13, 6, 0.7], [16, -14, 7, 1.4], [14, 16, 4, 2.1]].map(([cx, cy, r, d]) => (
+                  <path key={`${cx}${cy}`} className="why-star" style={{ animationDelay: `${d}s` }} transform={`translate(${cx} ${cy})`} d={`M0-${r}Q0 0 ${r} 0 0 0 0 ${r} 0 0-${r} 0 0 0 0-${r}Z`} fill="#f0cf7a" />
+                ))}
+              </svg>
+            );
+          return (
+            <span key={`${right}${i}`} className="legacy-float absolute" style={{ ...pos, animationDelay: delay, animationDuration: "7s" }}>
+              <span className="rr-halo block w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(240,207,122,0.55)_0%,rgba(240,207,122,0.12)_45%,transparent_70%)]" style={{ animationDelay: delay }} />
+            </span>
+          );
+        })
+      )}
+      {/* Shooting stars crossing each side */}
+      {[[6, 14, 0], [10, 46, -3.5], [4, 74, -7], [88, 28, -1.8], [84, 60, -5.2], [90, 86, -8.4]].map(([x, y, d]) => (
+        <span key={`${x}${y}`} className="lt-shoot absolute h-[2px] w-24 rounded-full bg-gradient-to-r from-transparent via-[#fff0a8] to-[#ffffff]" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />
+      ))}
+    </div>
+  );
+}
+
 // About page. Needs .founder-page and pageSerif.variable around it for the serif headings and years.
+// A gold trunk grows down the page as you scroll; when it reaches a milestone, a branch grows out to the side
+// and that milestone's card opens at the end of it. Milestones further down stay closed until you get there.
 export function LegacyTimeline() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 70%", "end 45%"] });
+  const [reached, setReached] = useState(0);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    setReached(TIMELINE.filter((_, i) => v >= (i + 0.15) / TIMELINE.length).length);
+  });
+
   return (
     <MotionConfig reducedMotion="user">
-      {/* Vertical on phones and tablets; from 1280px a winding gold road with cards alternating above and below it */}
-      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-20 bg-[#2a0f6b] bg-[url(/images/legacy-violet-bg.webp)] bg-cover bg-center lg:bg-fixed">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
-        {/* Fills the space either side of the cards, so only where that space is wide enough */}
-        <SideAnimation className="hidden min-[1400px]:block w-[calc((100%-var(--site-width))/2)]" sparkRise={700} sparkPace={1.6} />
+        <TimelineSideDecor />
+        <SideAnimation tall className="hidden min-[1400px]:block w-[calc((100%-var(--site-width))/2)]" sparkRise={1800} sparkPace={2.6} />
         <div className="relative site-container">
           <Heading dark first="A Legacy" accent="in Action" sub="Key milestones in the ACHARIYA journey of growth, impact and transformation." />
 
-          <ol className="relative mt-10 grid gap-6 xl:grid-cols-6 xl:grid-rows-[auto_120px_auto] xl:gap-0">
-            {/* Faint track, then the gold line that draws down when scrolled into view */}
-            <span className="absolute left-[31px] top-4 bottom-16 w-[3px] bg-white/15 xl:hidden" aria-hidden="true" />
+          <ol ref={listRef} className="relative mt-10 sm:mt-14 max-w-5xl mx-auto">
+            {/* Trunk: faint track, and the gold trunk growing with the scroll */}
+            <span className="absolute left-[31px] md:left-1/2 md:-ml-[2px] top-0 bottom-0 w-1 rounded-full bg-white/10" aria-hidden="true" />
             <motion.span
-              className="absolute left-[31px] top-4 bottom-16 w-[3px] origin-top bg-gradient-to-b from-[#f0cf7a] via-[#d4a437] to-[#b57f12] xl:hidden"
+              className="absolute left-[31px] md:left-1/2 md:-ml-[2px] top-0 bottom-0 w-1 rounded-full origin-top bg-gradient-to-b from-[#f0cf7a] via-[#d4a437] to-[#b57f12] shadow-[0_0_14px_rgba(240,207,122,0.65)]"
+              style={{ scaleY: scrollYProgress }}
               aria-hidden="true"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: LINE_SECONDS, ease: "easeInOut" }}
             />
-            {/* The road fills the middle row and passes through the centre of every column */}
-            <svg className="hidden xl:block absolute inset-0 w-full h-full xl:[grid-area:2/1/3/-1]" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
-              <path d={ROAD} stroke="#e3b64a" strokeOpacity="0.16" strokeWidth="16" strokeLinecap="round" />
-              <motion.path
-                d={ROAD}
-                stroke="#e3b64a"
-                strokeWidth="3"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: LINE_SECONDS, ease: "easeInOut" }}
-              />
-            </svg>
 
-            {TIMELINE.map((t, i) => {
-              // Each milestone appears as the road reaches it
-              const delay = (i / (TIMELINE.length - 1)) * LINE_SECONDS * 0.9;
-              const above = i % 2 === 1;
+            {TIMELINE.map((m, i) => {
+              const left = i % 2 === 0;
               const last = i === TIMELINE.length - 1;
+              const open = i < reached;
               return (
-                <motion.li
-                  key={t.when}
-                  className="group relative flex gap-4 xl:grid xl:grid-cols-1 xl:grid-rows-subgrid xl:row-span-3 xl:gap-0"
-                  initial={{ opacity: 0, y: 26 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.6, delay, ease: EASE }}
-                >
-                  <span className="relative z-10 shrink-0 xl:row-start-2 xl:flex xl:items-center xl:justify-center">
-                    {/* Stem joining the marker to its card */}
-                    <span className={`hidden xl:block absolute left-1/2 -ml-px w-[2px] h-1/2 bg-[#e3b64a]/70 ${above ? "top-0" : "bottom-0"}`} aria-hidden="true" />
-                    <span className="relative block w-16 h-16">
-                      <span className="legacy-pulse absolute inset-0 rounded-full" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
-                      <span className="relative w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-[#14183a] outline outline-1 outline-[#e3b64a] text-[#14183a] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-                        <t.icon size={26} strokeWidth={2} />
-                      </span>
-                    </span>
-                  </span>
-                  <div
-                    className={`flex-1 min-w-0 rounded-2xl border p-4 xl:w-[135%] xl:p-5 xl:text-center transition-all duration-300 group-hover:-translate-y-1 ${above ? "xl:row-start-1" : "xl:row-start-3"} ${i === 0 ? "xl:justify-self-start" : last ? "xl:justify-self-end" : "xl:justify-self-center"} ${
-                      last
-                        ? "border-[#fff0a8] bg-[linear-gradient(140deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] shadow-[0_18px_40px_-16px_rgba(232,181,49,0.6)]"
-                        : "border-[#e3b64a]/35 bg-white/[0.06] group-hover:border-[#e3b64a] group-hover:bg-white/10 group-hover:shadow-[0_18px_40px_-18px_rgba(232,181,49,0.5)]"
-                    }`}
+                <li key={m.when} className={`group relative grid grid-cols-[64px_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] items-center gap-4 md:gap-10 ${i ? "mt-14 sm:mt-20 md:mt-28" : ""}`}>
+                  {/* Knot on the trunk */}
+                  <motion.span
+                    className="relative z-10 block w-16 h-16 row-start-1 col-start-1 md:col-start-2"
+                    initial={false}
+                    animate={open ? { scale: 1, opacity: 1 } : { scale: 0.35, opacity: 0.35 }}
+                    transition={{ duration: 0.4, ease: EASE }}
                   >
-                    <span className={`block text-[10px] font-bold uppercase tracking-[0.2em] ${last ? "text-[#14183a]/70" : "text-white/55"}`}>
-                      Milestone {String(i + 1).padStart(2, "0")}
+                    {open && <span className="legacy-pulse absolute inset-0 rounded-full" aria-hidden="true" />}
+                    <span className="relative w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-[#14183a] outline outline-1 outline-[#e3b64a] text-[#14183a] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.8)] flex items-center justify-center">
+                      <m.icon size={26} strokeWidth={2} />
                     </span>
-                    <span className={`mt-0.5 block font-bold text-3xl sm:text-[2rem] leading-tight lining-nums ${last ? "text-[#14183a]" : "text-[#f0cf7a]"}`} style={{ fontFamily: "var(--font-founder), serif" }}>
-                      {t.when}
-                    </span>
-                    <p className={`mt-1.5 text-sm leading-relaxed ${last ? "font-medium text-[#14183a]" : "text-white/80"}`}>{t.text}</p>
+                  </motion.span>
+
+                  <div className={`relative row-start-1 col-start-2 ${left ? "md:col-start-1" : "md:col-start-3"}`}>
+                    {/* Branch growing out from the trunk to the card, with a bud at its end */}
+                    <motion.span
+                      className={`absolute top-1/2 -mt-px h-[3px] rounded-full bg-gradient-to-r from-[#b57f12] via-[#f0cf7a] to-[#b57f12] -left-4 w-4 origin-left ${left ? "md:left-auto md:-right-10 md:w-10 md:origin-right" : "md:-left-10 md:w-10"}`}
+                      initial={false}
+                      animate={{ scaleX: open ? 1 : 0 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                      aria-hidden="true"
+                    />
+                    {/* The card opens from the branch side */}
+                    <motion.div
+                      className={`rounded-2xl border p-4 sm:p-5 ${left ? "md:text-right md:origin-right" : "md:origin-left"} origin-left ${
+                        last
+                          ? "border-[#fff0a8] bg-[linear-gradient(140deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] shadow-[0_18px_40px_-16px_rgba(232,181,49,0.6)]"
+                          : "border-[#e3b64a]/40 bg-white/[0.07] shadow-[0_18px_40px_-22px_rgba(0,0,0,0.8)] transition-colors duration-300 group-hover:border-[#e3b64a] group-hover:bg-white/10"
+                      }`}
+                      initial={false}
+                      animate={open ? { opacity: 1, scaleX: 1, scaleY: 1 } : { opacity: 0, scaleX: 0.2, scaleY: 0.6 }}
+                      transition={{ duration: 0.5, delay: open ? 0.25 : 0, ease: EASE }}
+                    >
+                      <span className={`block text-[10px] font-bold uppercase tracking-[0.2em] ${last ? "text-[#14183a]/70" : "text-white/55"}`}>
+                        Milestone {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className={`mt-0.5 block font-bold text-3xl sm:text-[2rem] leading-tight lining-nums ${last ? "text-[#14183a]" : "text-[#f0cf7a]"}`} style={{ fontFamily: "var(--font-founder), serif" }}>
+                        {m.when}
+                      </span>
+                      <p className={`mt-1.5 text-sm sm:text-[15px] leading-relaxed ${last ? "font-medium text-[#14183a]" : "text-white/80"}`}>{m.text}</p>
+                    </motion.div>
                   </div>
-                </motion.li>
+                </li>
               );
             })}
           </ol>

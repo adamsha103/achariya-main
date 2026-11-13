@@ -43,7 +43,7 @@ const TOPICS = [
   {
     icon: BookOpen,
     title: "Learning for Every Stage",
-    text: "State Board, CBSE and ICSE schools and career-focused colleges in Arts & Science, Engineering and Hotel Management.",
+    text: "ICSE, CBSE and State Board schools and career-focused colleges in Arts & Science, Engineering and Hotel Management.",
     href: "/#find-campuses",
     photo: stagePhoto,
     position: "object-[50%_30%]",
@@ -389,7 +389,7 @@ export default function AboutOverview() {
       <AboutStory />
 
       {/* What makes ACHARIYA unique */}
-      <section className="relative overflow-hidden pt-2 sm:pt-4 pb-12 sm:pb-16 bg-[linear-gradient(180deg,#f9f1e1_0%,#fffdf8_30%,#fdf8ef_100%)]">
+      <section className="relative overflow-hidden pt-2 sm:pt-4 pb-12 sm:pb-16">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -497,7 +497,7 @@ export default function AboutOverview() {
       </section>
 
       {/* 25-year journey */}
-      <section id="journey" className="relative overflow-hidden pt-8 pb-12 sm:pt-10 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+      <section id="journey" className="relative overflow-hidden pt-8 pb-12 sm:pt-10 sm:pb-16 scroll-mt-28">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -601,7 +601,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Core values */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[radial-gradient(ellipse_at_65%_50%,#ffffff_0%,#fff8f1_70%)]">
+      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16">
         <div className="site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
           <div>
             <Eyebrow>The ACHARIYA Way</Eyebrow>
@@ -687,7 +687,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Global ecosystem */}
-      <section id="global" className="pt-8 sm:pt-10 pb-8 sm:pb-10 bg-white scroll-mt-28">
+      <section id="global" className="pt-8 sm:pt-10 pb-8 sm:pb-10 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-[1fr_2.2fr] gap-8 items-center">
           <div>
             <h2 className="font-heading font-black uppercase text-2xl sm:text-4xl lg:text-2xl xl:text-[1.75rem] leading-tight tracking-tight text-[#14183a]">
@@ -710,7 +710,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Future Ready and Shambala */}
-      <section id="future-ready" className="pb-12 sm:pb-16 bg-white scroll-mt-28">
+      <section id="future-ready" className="pb-12 sm:pb-16 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-2 gap-5">
           <Link
             href="/academics/methods-and-learning-styles"

@@ -4,7 +4,7 @@ import { ChevronRight, Music, Paintbrush, Trophy, UsersRound, type LucideIcon } 
 import montessoriPoster from "@/assets/images/banners-and-poster/New-International-Montessori-Poster-08-02.webp";
 import { CLUBS, HPE_HUB, HPE_OBJECTIVES, HPE_OUTCOMES, ICSE_STATS, MUSIC_DANCE, SPORTS, SPORTS_LEARNING, SPORTS_OBJECTIVES } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";
-import { CtaDecor } from "@/components/ui/Premium";
+import EnrolCTA from "@/components/awards/EnrolCTA";
 
 function GoldFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)] ${className}`}>{children}</div>;
@@ -254,26 +254,5 @@ export function ArtsAndClubs() {
 }
 
 export function CurriculumCTA() {
-  return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
-      <CtaDecor />
-      <div className="relative site-container text-center">
-        <span className="inline-block rounded-full bg-white/10 ring-1 ring-white/25 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f2cf63]">Admissions Open 2026 - 2027</span>
-        <h2 className="mt-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide">
-          Enroll Your Child <span className="text-[#f2cf63]">at ACHARIYA</span>
-        </h2>
-        <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">
-          Experience the power of multiple intelligence based learning and give your child a foundation for lifelong success.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#f6dc8f] to-[#c9962c] ring-1 ring-[#fff0b8]/60 text-[#14183a] font-bold text-sm px-7 py-3.5 shadow-[0_10px_22px_-8px_rgba(60,0,0,0.7)]">
-            Book a Campus Tour <ChevronRight size={16} aria-hidden="true" />
-          </Link>
-          <Link href="/contact" className="inline-flex items-center gap-2 rounded-lg ring-1 ring-white/85 hover:bg-white/10 text-white font-bold text-sm px-7 py-3.5 transition-colors">
-            Enquire Now <ChevronRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
+  return <EnrolCTA />;
 }

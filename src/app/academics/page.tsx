@@ -7,7 +7,7 @@ import Faculty from "@/components/academics/Faculty";
 import Jaiho from "@/components/academics/Jaiho";
 
 // Import UI elements
-import Button from "@/components/ui/Button";
+import EnrolCTA from "@/components/awards/EnrolCTA";
 import Heading from "@/components/ui/Heading";
 
 // Import icons
@@ -103,37 +103,7 @@ export default function AcademicsPage() {
       </div>
 
       {/* 4. CALL TO ACTION FOR ADMISSIONS */}
-      <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 text-center">
-        <div className="max-w-4xl mx-auto bg-gradient-to-br from-brand-red to-brand-red-dark text-white rounded-3xl shadow-xl p-8 md:p-16 relative overflow-hidden group">
-          {/* Subtle decorations */}
-          <div className="absolute -left-12 -top-12 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
-          <div className="absolute -right-12 -bottom-12 w-24 h-24 bg-brand-yellow/10 rounded-full blur-xl pointer-events-none" />
-
-          <div className="space-y-6 relative z-10 flex flex-col items-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-yellow text-xs font-bold font-mono tracking-widest uppercase">
-              Admissions Open 2027–28
-            </span>
-
-            <h2 className="text-3xl md:text-4xl font-heading font-black uppercase leading-tight text-white">
-              Enroll Your Child at ACHARIYA
-            </h2>
-
-            <p className="text-white/80 font-medium max-w-xl mx-auto leading-relaxed text-sm md:text-base">
-              Experience the power of Multiple Intelligence based learning and
-              give your child a foundation for lifelong success.
-            </p>
-
-            <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button btnText="Select a Campus" link="/#find-campuses" />
-              <Button
-                btnText="Enquire Now"
-                link="/#contact"
-                variant="secondary"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <EnrolCTA />
     </main>
   );
 }

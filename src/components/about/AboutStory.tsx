@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Play, Presentation, Users, X } from "lucide-react";
@@ -19,7 +19,13 @@ const STATS = [
 
 // Our Story block: copy, campus photo that plays the story video, and three headline figures.
 export default function AboutStory() {
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  // The story video plays inside the photo frame, not in a popup
+  const [isPlaying, setIsPlaying] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const play = () => {
+    setIsPlaying(true);
+    frameRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   return (
     <section id="who-we-are" className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
@@ -30,19 +36,19 @@ export default function AboutStory() {
         </div>
       ))}
       <div className="relative site-container">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
           <div>
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" />
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Story</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-2xl sm:text-[2.2rem] leading-[1.15] tracking-wide text-[#14183a]`}>
+            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-2xl sm:text-[2rem] leading-[1.15] tracking-wide text-[#14183a]`}>
               Celebrating TWO Decades
               <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>of Excellence in Education</span>
             </h2>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
-            <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <div className="mt-4 space-y-3 text-sm sm:text-[15px] text-slate-700 leading-[1.7]">
               <p>
                 We at <strong className={KEY}>ACHARIYA WORLD CLASS EDUCATION</strong> made our beginnings at the dawn of the millennium, humble in origins,
                 lofty in aspirations. Two decades on, we take great pride in having revolutionized the space of education, staying away from the
@@ -66,7 +72,7 @@ export default function AboutStory() {
                 ACHARIYA’S new age schooling for their children.
               </p>
             </div>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 href="#journey"
                 className="inline-flex items-center gap-2 rounded-full border-2 border-[#e8b531] bg-[linear-gradient(140deg,#b3262c_0%,#98141a_60%,#7a0f14_100%)] text-white font-bold text-sm px-7 py-3 shadow-[0_14px_26px_-12px_rgba(120,0,8,0.8)] transition-all hover:-translate-y-0.5 hover:gap-3"
@@ -75,7 +81,7 @@ export default function AboutStory() {
               </Link>
               <button
                 type="button"
-                onClick={() => setIsVideoOpen(true)}
+                onClick={play}
                 className="group inline-flex items-center gap-2.5 font-bold text-sm text-[#14183a] hover:text-[#98141a] transition-colors cursor-pointer"
               >
                 <span className="w-11 h-11 rounded-full p-[2px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-[0_10px_18px_-8px_rgba(120,75,0,0.8)] transition-transform group-hover:scale-110">
@@ -88,29 +94,40 @@ export default function AboutStory() {
             </div>
           </div>
 
-          <div className="relative p-3 sm:p-4">
+          <div className="relative p-3 sm:p-4 lg:self-stretch lg:flex lg:flex-col">
             <span className="absolute left-0 top-0 w-2/5 h-3/5 rounded-3xl bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" aria-hidden="true" />
             <span className="absolute right-0 bottom-0 w-2/5 h-3/5 rounded-3xl bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" aria-hidden="true" />
-            <div className="relative rounded-3xl bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-1 shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
-              <button
-                type="button"
-                onClick={() => setIsVideoOpen(true)}
-                aria-label="Play our story video"
-                className="group relative block w-full aspect-[16/10] rounded-[1.3rem] overflow-hidden ring-4 ring-white cursor-pointer"
-              >
-                <Image
-                  src={campusImg}
-                  alt="ACHARIYA campus building and gardens"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="legacy-pulse absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full p-[3px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-2xl transition-transform duration-300 group-hover:scale-110">
-                  <span className="w-full h-full rounded-full bg-white flex items-center justify-center">
-                    <Play size={24} className="fill-[#98141a] text-[#98141a] translate-x-0.5" />
-                  </span>
-                </span>
-              </button>
+            <div className="relative lg:flex-1 rounded-3xl bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-1 shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
+              <div ref={frameRef} className="relative w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[420px] rounded-[1.3rem] overflow-hidden ring-4 ring-white bg-black">
+                {isPlaying ? (
+                  <>
+                    <video src={VIDEO_SRC} autoPlay controls playsInline className="absolute inset-0 w-full h-full object-contain bg-black" />
+                    <button
+                      type="button"
+                      onClick={() => setIsPlaying(false)}
+                      aria-label="Close video"
+                      className="absolute top-3 left-3 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-brand-red text-white flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <X size={20} />
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" onClick={play} aria-label="Play our story video" className="group absolute inset-0 block w-full h-full cursor-pointer">
+                    <Image
+                      src={campusImg}
+                      alt="ACHARIYA campus building and gardens"
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover object-[50%_70%] transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="legacy-pulse absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full p-[3px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-2xl transition-transform duration-300 group-hover:scale-110">
+                      <span className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                        <Play size={24} className="fill-[#98141a] text-[#98141a] translate-x-0.5" />
+                      </span>
+                    </span>
+                  </button>
+                )}
+              </div>
             </div>
             {/* Since 2000 seal */}
             <span className="legacy-float absolute -top-1 right-0 sm:-right-2 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
@@ -144,23 +161,6 @@ export default function AboutStory() {
         </div>
       </div>
 
-      {isVideoOpen && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="absolute inset-0" onClick={() => setIsVideoOpen(false)} />
-          <div className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/20">
-            <button
-              onClick={() => setIsVideoOpen(false)}
-              aria-label="Close video"
-              className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-brand-red text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <X size={20} />
-            </button>
-            <div className="w-full aspect-video bg-black flex items-center justify-center">
-              <video src={VIDEO_SRC} autoPlay controls playsInline className="w-full h-full object-contain" />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

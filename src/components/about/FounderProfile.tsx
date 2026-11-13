@@ -16,7 +16,7 @@ import founderPhoto from "@/assets/images/md/MD.webp";
 import LeadershipStats from "./LeadershipStats";
 import { LeadershipPhilosophy } from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
-import PageHero from "./PageHero";
+import AboutHero from "./AboutHero";
 import SideAnimation, { SideSparks } from "./SideAnimation";
 
 const MAROON = "text-[#98141a]";
@@ -50,7 +50,7 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
 export function FounderHero() {
-  return <PageHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" crumb="Founder & Chief Mentor" />;
+  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan Ji, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" />;
 }
 
 // Full profile of the Founder, from the "Founder & Chief Mentor" content document.
@@ -58,7 +58,7 @@ export default function FounderProfile() {
   return (
     <>
       {/* Founder profile */}
-      <section id="profile" className="relative overflow-hidden pt-6 pb-14 sm:pt-8 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+      <section id="profile" className="relative overflow-hidden pt-6 pb-14 sm:pt-8 sm:pb-16 scroll-mt-28">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -165,7 +165,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Beyond the classroom */}
-      <section className="relative overflow-hidden pt-6 pb-12 sm:pt-8 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fbf7f0_70%)]">
+      <section className="relative overflow-hidden pt-6 pb-12 sm:pt-8 sm:pb-16 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -218,7 +218,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Dasavadani curriculum */}
-      <section className="pb-12 sm:pb-16 bg-[#fbf7f0]">
+      <section className="pb-12 sm:pb-16">
         <div className="site-container">
           <div className="relative overflow-hidden rounded-3xl lg:pr-[37%] xl:pr-[35%] bg-[linear-gradient(110deg,#7a0f14_0%,#98141a_55%,#7a0f14_100%)] text-white p-6 sm:p-10 shadow-[0_24px_50px_-24px_rgba(120,0,8,0.7)]">
             <span className="pointer-events-none absolute right-40 -top-10 w-72 h-72 rounded-full bg-[#e3b64a]/20 blur-3xl" aria-hidden="true" />

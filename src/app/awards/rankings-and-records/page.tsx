@@ -1,18 +1,23 @@
-import { RankingsAndRecords } from "@/components/prospectus/MorePages";
-import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
-import { SinglePageShell } from "@/components/ui/SubPageShell";
-import { pageMeta } from "@/lib/seo";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import RankingsRecords from "@/components/awards/RankingsRecords";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+
+const PATH = "/awards/rankings-and-records";
 
 export const metadata = pageMeta({
   title: "Rankings & Records | ACHARIYA Awards",
   description: "ACHARIYA's school rankings, the British Council International School Award and the Swachh Vidyalaya Puraskar Award.",
-  path: "/awards/rankings-and-records",
+  path: PATH,
 });
 
 export default function RankingsPage() {
   return (
-    <SinglePageShell title="Rankings & Records" subtitle="Recognition for ACHARIYA" trail={[{"name":"Awards & Honours","path":"/awards"},{"name":"Rankings & Records","path":"/awards/rankings-and-records"}]} cta={<CurriculumCTA />}>
-      <RankingsAndRecords />
-    </SinglePageShell>
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Awards & Honours", path: "/awards" }, { name: "Rankings & Records", path: PATH }])} />
+      <RankingsRecords />
+      <EnrolCTA />
+    </main>
   );
 }

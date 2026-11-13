@@ -164,7 +164,7 @@ export default function CampusFinder() {
       <div className="hidden xl:block pointer-events-none absolute top-[390px] -translate-y-full right-[calc(50%+428px)] w-[min(calc(50%-438px),380px)] min-[1600px]:right-[calc(50%+488px)] min-[1600px]:w-[min(calc(50%-498px),380px)]" aria-hidden="true">
         <Image src="/images/campus-finder/students-3.webp" alt="" width={760} height={740} className="w-full h-auto [mask-image:linear-gradient(90deg,transparent_0%,#000_14%),linear-gradient(180deg,#000_96%,transparent_100%),radial-gradient(circle_at_100%_100%,transparent_30px,#000_33px)] [mask-composite:intersect]" />
       </div>
-      <div className="hidden xl:block pointer-events-none absolute top-[390px] -translate-y-full left-[calc(50%+440px)] w-[min(calc(50%-450px),360px)] min-[1600px]:left-[calc(50%+500px)] min-[1600px]:w-[min(calc(50%-510px),360px)]" aria-hidden="true">
+      <div className="hidden xl:block pointer-events-none absolute top-[412px] -translate-y-full left-[calc(50%+440px)] w-[min(calc(50%-450px),360px)] min-[1600px]:left-[calc(50%+500px)] min-[1600px]:w-[min(calc(50%-510px),360px)]" aria-hidden="true">
         <Image src="/images/campus-finder/building-3.webp" alt="" width={820} height={544} className="w-full h-auto [mask-image:linear-gradient(180deg,#000_90%,transparent_100%)]" />
       </div>
 

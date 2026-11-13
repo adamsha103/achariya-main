@@ -132,11 +132,12 @@ export default function SubPageShell({ group, page, children, cta, subtitle }: {
 }
 
 // A single page under a main page, with no group around it
-export function SinglePageShell({ title, subtitle, trail, children, cta }: { title: string; subtitle?: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode }) {
+// hero: an optional banner that replaces the standard one
+export function SinglePageShell({ title, subtitle, trail, children, cta, hero }: { title: string; subtitle?: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode; hero?: ReactNode }) {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...trail])} />
-      <PremiumHero title={title} subtitle={subtitle} />
+      {hero ?? <PremiumHero title={title} subtitle={subtitle} />}
       <BrandBand />
       {children}
       {cta}

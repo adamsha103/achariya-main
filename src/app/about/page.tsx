@@ -1,13 +1,12 @@
 import AboutOverview, { AboutCta } from "@/components/about/AboutOverview";
-import PageHero, { pageSerif } from "@/components/about/PageHero";
+import { GraduationCap, Users } from "lucide-react";
+import AboutHero from "@/components/about/AboutHero";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
-import { ABOUT_FAQS } from "@/data/pageFaqs";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 const title = "About ACHARIYA World Class Education | Since 2000";
 const description =
-  "Since 2000, ACHARIYA has built CBSE, ICSE and State Board schools and colleges across Puducherry and Tamil Nadu. Read our story, programmes and results.";
+  "Since 2000, ACHARIYA has built ICSE, CBSE and State Board schools and colleges across Puducherry and Tamil Nadu. Read our story, programmes and results.";
 
 export const metadata = pageMeta({ title, description, path: "/about" });
 
@@ -16,17 +15,18 @@ export default function AboutPage() {
     <main className="flex-1 bg-white">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: title, description, url: absoluteUrl("/about"), about: { "@id": ORG_ID } }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
-      {/* Same hero as the Vision & Mission page; the serif font applies to the hero only */}
-      <div className={`founder-page ${pageSerif.variable}`}>
-        <PageHero
-          label="Story • Schools • Journey"
-          title="About Us"
-          subtitle="Every child carries a unique kingdom of intelligences."
-          crumb="About Us"
-        />
+      <AboutHero
+        label="Discover"
+        subtitle="A Legacy of Excellence in Education for Holistic Growth"
+        features={[
+          { icon: GraduationCap, label: "Quality Education" },
+          { icon: Users, label: "Holistic Development" },
+        ]}
+      />
+      {/* Page body on a plain cream background */}
+      <div className="relative bg-[#fdf8ef]">
+        <AboutOverview />
       </div>
-      <AboutOverview />
-      <QuickAnswers faqs={ABOUT_FAQS} title="About ACHARIYA: Quick Answers" />
       <AboutCta />
     </main>
   );

@@ -1580,20 +1580,7 @@ h6 {
   .he-orbit, .he-cap-soft { animation: none; }
 }
 
-/* Higher Education, beside the college cards: the career ladder lights step by step,
-   and a graduation cap is tossed with confetti */
-.he-climb { animation: heClimb 4s ease-in-out infinite; }
-@keyframes heClimb {
-  0% { bottom: 0; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { bottom: 100%; opacity: 0; }
-}
-.he-step { animation: heStep 4s ease-in-out infinite; }
-@keyframes heStep {
-  0%, 30%, 100% { background: #fff; color: #14183a; box-shadow: 0 10px 20px -12px rgba(20, 24, 58, 0.6); transform: scale(1); }
-  10%, 20% { background: #98141a; color: #fff; box-shadow: 0 0 0 6px rgba(232, 181, 49, 0.35); transform: scale(1.12); }
-}
+/* Higher Education, beside the college cards: a graduation cap is tossed with confetti */
 .he-toss { animation: heToss 3.2s cubic-bezier(0.35, 0, 0.25, 1) infinite; }
 @keyframes heToss {
   0%, 15%, 100% { transform: translateY(0) rotate(0deg); }
@@ -1613,5 +1600,167 @@ h6 {
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .he-climb, .he-step, .he-toss, .he-toss-shadow, .he-confetti { animation: none; }
+  .he-toss, .he-toss-shadow, .he-confetti { animation: none; }
+}
+
+/* Enrol banner: waves sway with lights running along them, sparks rise, glows breathe,
+   "at ACHARIYA" shimmers, the book stack bobs and the tour arrow nudges */
+.cta-sway { animation: ctaSway 9s ease-in-out infinite; transform-origin: center bottom; }
+@keyframes ctaSway {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(6px) scaleY(0.94); }
+}
+.cta-spark { opacity: 0; animation: ctaSpark 8s linear infinite; }
+@keyframes ctaSpark {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-260px); opacity: 0; }
+}
+.cta-glow { animation: ctaGlow 6s ease-in-out infinite; }
+@keyframes ctaGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+.cta-shimmer { animation: ctaShimmer 4s ease-in-out infinite; }
+@keyframes ctaShimmer {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: -50% 0; }
+}
+.cta-nudge { animation: ctaNudge 1.6s ease-in-out infinite; }
+@keyframes ctaNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-sway, .cta-glow, .cta-shimmer, .cta-nudge { animation: none; }
+  .cta-spark { display: none; }
+}
+
+/* Enrol banner sides: the admission form fills in and gets a tick */
+.cta-paper { animation: ctaPaper 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ctaPaper {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(-2deg) translateY(-6px); }
+}
+.cta-line { transform-box: fill-box; transform-origin: left center; animation: ctaLine1 6s linear infinite; }
+.cta-line-2 { animation-name: ctaLine2; }
+.cta-line-3 { animation-name: ctaLine3; }
+@keyframes ctaLine1 { 0% { transform: scaleX(0); } 14%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes ctaLine2 { 0%, 16% { transform: scaleX(0); } 30%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes ctaLine3 { 0%, 32% { transform: scaleX(0); } 46%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.cta-stamp { transform-box: fill-box; transform-origin: center; animation: ctaStamp 6s ease-out infinite; }
+@keyframes ctaStamp {
+  0%, 50% { transform: scale(0); }
+  56% { transform: scale(1.25); }
+  62%, 92% { transform: scale(1); }
+  100% { transform: scale(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-paper, .cta-line, .cta-stamp { animation: none; }
+}
+
+/* Rankings enrol banner: small rocket gliding in a loop with a flickering flame, puffs of exhaust drifting behind it */
+.cta-puff { transform-box: fill-box; transform-origin: center; opacity: 0; animation: ctaPuff 1.2s ease-out infinite; }
+@keyframes ctaPuff {
+  0% { transform: translateY(0) scale(0.6); opacity: 0.9; }
+  100% { transform: translateY(22px) scale(1.8); opacity: 0; }
+}
+.cta-plane { transform-box: fill-box; transform-origin: center; animation: ctaPlane 5s ease-in-out infinite; }
+@keyframes ctaPlane {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(6px, -6px) rotate(-6deg); }
+  50% { transform: translate(10px, 2px) rotate(4deg); }
+  75% { transform: translate(3px, 6px) rotate(-2deg); }
+}
+.cta-flame { transform-box: fill-box; transform-origin: top center; animation: ctaFlame 0.35s ease-in-out infinite alternate; }
+@keyframes ctaFlame { from { transform: scaleY(0.75); opacity: 0.8; } to { transform: scaleY(1.15); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .cta-plane, .cta-flame { animation: none; }
+  .cta-puff { display: none; }
+}
+
+
+/* Rankings hero title: text rises in, a gold shine sweeps the title, laurels sway, gem and halo glow */
+.rr-rise { animation: rrRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes rrRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rr-title { animation: rrRise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both, rrShine 6s ease-in-out 1s infinite; }
+@keyframes rrShine { 0% { background-position: 100% 0; } 45%, 100% { background-position: -50% 0; } }
+.rr-laurel-l, .rr-laurel-r { animation: rrSway 5s ease-in-out infinite; }
+.rr-laurel-l { transform-origin: bottom right; }
+.rr-laurel-r { transform-origin: bottom left; animation-direction: reverse; }
+@keyframes rrSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.rr-gem { animation: rrGem 2.4s ease-in-out infinite; }
+@keyframes rrGem { 0%, 100% { transform: rotate(45deg) scale(1); } 50% { transform: rotate(225deg) scale(1.25); } }
+.rr-line { animation: rrLine 2.4s ease-in-out infinite; }
+@keyframes rrLine { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.rr-halo { animation: rrHalo 5s ease-in-out infinite; }
+@keyframes rrHalo { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rr-rise, .rr-title, .rr-laurel-l, .rr-laurel-r, .rr-gem, .rr-line, .rr-halo { animation: none; }
+}
+
+/* Rankings brand band: side art floats, leaf glow breathes, brand line shimmers, value tiles float */
+.rr-side-l, .rr-side-r { animation: rrSide 9s ease-in-out infinite; }
+.rr-side-r { animation-delay: -4.5s; }
+@keyframes rrSide { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.rr-leaf-glow { animation: rrLeafGlow 4s ease-in-out infinite; }
+@keyframes rrLeafGlow { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.85; } }
+.rr-brand { animation: rrShine 7s ease-in-out infinite; }
+.rr-float { animation: rrFloat 4s ease-in-out infinite; }
+@keyframes rrFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .rr-side-l, .rr-side-r, .rr-leaf-glow, .rr-brand, .rr-float { animation: none; }
+}
+
+/* Rankings medal panel: gold frame flows, medals swing and glow, stat numbers pop in */
+.rr-frame { animation: rrFrame 8s ease-in-out infinite; }
+@keyframes rrFrame { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.rr-medal { transform-origin: 50% 0%; animation: rrMedal 4s ease-in-out infinite; }
+@keyframes rrMedal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.rr-medal-glow { animation: rrMedalGlow 3s ease-in-out infinite; }
+@keyframes rrMedalGlow { 0%, 100% { opacity: 0.35; transform: scale(0.9); } 50% { opacity: 0.9; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) {
+  .rr-frame, .rr-medal, .rr-medal-glow { animation: none; }
+}
+
+/* Rankings medallions: the gold ring turns slowly */
+.rr-ring { animation: llSpin 9s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rr-ring { animation: none; }
+}
+
+/* Rankings navy panel: soft light rays breathe */
+.rr-rays { animation: rrRays 6s ease-in-out infinite; }
+@keyframes rrRays { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .rr-rays { animation: none; }
+}
+
+/* About banner: the campus photo zooms in slowly and drifts a little to the right */
+.ah-zoom { transform-origin: 30% 60%; animation: ahZoom 18s ease-in-out infinite alternate; }
+@keyframes ahZoom {
+  from { transform: scale(1) translateX(0); }
+  to { transform: scale(1.08) translateX(1.5%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-zoom { animation: none; }
+}
+
+/* Rankings banner: on opening the page the trophy picture glides in from the left and settles on the right */
+.rr-slide-in { animation: rrSlideIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes rrSlideIn { from { transform: translateX(-45%); opacity: 0; } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rr-slide-in { animation: none; }
+}
+
+/* About timeline: shooting stars down the sides */
+.lt-shoot { opacity: 0; transform: rotate(-28deg); animation: ltShoot 10.5s ease-in infinite; }
+@keyframes ltShoot {
+  0%, 70% { opacity: 0; transform: rotate(-28deg) translateX(-60px); }
+  74% { opacity: 1; }
+  86%, 100% { opacity: 0; transform: rotate(-28deg) translateX(180px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-shoot { animation: none; display: none; }
 }

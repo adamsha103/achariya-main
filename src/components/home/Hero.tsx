@@ -482,8 +482,8 @@ export default function Hero({
             <OrbitBook className="hidden min-[1700px]:block absolute -left-[190px] bottom-[150px] w-[150px] pointer-events-none" />
 
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-md max-xl:mx-auto">
-              From Montessori to graduation, ACHARIYA takes every child from I CAN to ICON &ndash; through
-              <strong className="font-bold text-brand-red">CBSE, ICSE and State Board schools</strong> and{" "}
+              From Montessori to graduation, ACHARIYA takes every child from I CAN to ICON &ndash; through{" "}
+              <strong className="font-bold text-brand-red">ICSE, CBSE and State Board schools</strong> and{" "}
               <strong className="font-bold text-[#14183a]">Arts &amp; Science, Engineering and Hotel Management colleges</strong>{" "}
               across Puducherry and Tamil Nadu. Here, every day moves a child from a little more to lot more.
             </p>

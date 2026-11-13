@@ -13,14 +13,27 @@ export default function HeroBulbGlow({ alt, x, y, visible }: { alt: string; x: n
     const img = box?.querySelector<HTMLImageElement>(`img[alt="${alt}"]`);
     if (!box || !img) return;
 
+    // object-position can come back as words ("center", "top") or be missing a value, so read it safely
+    const KEYWORDS: Record<string, number> = { left: 0, top: 0, center: 0.5, right: 1, bottom: 1 };
+    const fraction = (v: string | undefined) => {
+      if (!v) return 0.5;
+      if (v in KEYWORDS) return KEYWORDS[v];
+      const n = parseFloat(v) / 100;
+      return Number.isFinite(n) ? n : 0.5;
+    };
+
     const place = () => {
-      if (!img.naturalWidth) return;
+      if (!img.naturalWidth || !img.naturalHeight) return;
       const { width: bw, height: bh } = box.getBoundingClientRect();
+      if (!bw || !bh) return;
       const scale = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
       const w = img.naturalWidth * scale;
       const h = img.naturalHeight * scale;
-      const [px, py] = getComputedStyle(img).objectPosition.split(" ").map((v) => parseFloat(v) / 100);
-      setPos({ left: (bw - w) * px + w * x, top: (bh - h) * py + h * y });
+      const [vx, vy] = getComputedStyle(img).objectPosition.trim().split(/\s+/);
+      const left = (bw - w) * fraction(vx) + w * x;
+      const top = (bh - h) * fraction(vy) + h * y;
+      // Never hand the browser NaN; keep the last good position instead
+      if (Number.isFinite(left) && Number.isFinite(top)) setPos({ left, top });
     };
 
     place();

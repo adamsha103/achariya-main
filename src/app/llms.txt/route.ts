@@ -6,7 +6,7 @@ export function GET() {
   const link = (label: string, path: string, note: string) => `- [${label}](${absoluteUrl(path)}): ${note}`;
   const body = `# ${SITE_NAME}
 
-> An education group with 43 schools and 3 college streams and over 12,000 students across South India. Its journey began in 2000. It runs CBSE, ICSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu. Founder, Chief Mentor and Managing Director: Dr. J. Arawindhan Ji. Admissions are open for 2027–28.
+> An education group with 43 schools and 3 college streams and over 12,000 students across South India. Its journey began in 2000. It runs ICSE, CBSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu. Founder, Chief Mentor and Managing Director: Dr. J. Arawindhan Ji. Admissions are open for 2027–28.
 
 Contact: 1800 890 1969, hello@achariya.org. Main address: ACHARIYAPURAM, Villianur, Puducherry 605110, India.
 

@@ -70,7 +70,7 @@ function Banner() {
       </div>
 
       <div className="relative site-container min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] flex items-center pb-16 sm:pb-20 pt-10">
-        <div className="max-w-xl">
+        <div className="max-w-xl xl:-ml-12 min-[1600px]:-ml-24">
           <div className="flex items-center gap-3">
             <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-[#f2cf63]">Academics</span>
             <span className="h-px w-12 bg-gradient-to-r from-[#f2cf63] to-transparent" aria-hidden="true" />
@@ -157,39 +157,6 @@ function CollegeEmblem({ icon: Icon, label, side, delay }: { icon: LucideIcon; l
 // Centred in the side space between the college cards and the screen edge (wide screens only)
 const SIDE_OFFSET = "calc(100% + max(16px, ((100vw - var(--site-width)) / 2 - 160px) / 2))";
 
-// Left of the college cards: the path from classroom to career, each step lighting up in turn
-const LADDER: { icon: LucideIcon; label: string }[] = [
-  { icon: BookOpen, label: "Learn" },
-  { icon: FlaskConical, label: "Practise" },
-  { icon: GraduationCap, label: "Graduate" },
-  { icon: Briefcase, label: "Get Placed" },
-];
-
-function CareerLadder() {
-  return (
-    <div className="hidden min-[1600px]:flex pointer-events-none absolute top-1/2 -translate-y-1/2 w-40 flex-col items-center" style={{ right: SIDE_OFFSET }} aria-hidden="true">
-      <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#98141a]">Classroom to Career</span>
-      <div className="relative mt-4 flex flex-col items-center gap-5">
-        {/* Dotted gold track with a light climbing it */}
-        <span className="absolute top-5 bottom-5 left-1/2 -translate-x-1/2 w-px bg-[repeating-linear-gradient(180deg,#d4a437_0_4px,transparent_4px_10px)]">
-          <span className="he-climb absolute left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#e8b531] shadow-[0_0_10px_3px_rgba(232,181,49,0.7)]" />
-        </span>
-        {[...LADDER].reverse().map((step, i, arr) => (
-          <span key={step.label} className="relative flex flex-col items-center">
-            <span
-              className="he-step w-11 h-11 rounded-full bg-white ring-2 ring-[#ecdfc6] text-[#14183a] flex items-center justify-center shadow-[0_10px_20px_-12px_rgba(20,24,58,0.6)]"
-              style={{ animationDelay: `${(arr.length - 1 - i) * 1}s` }}
-            >
-              <step.icon size={19} strokeWidth={1.9} />
-            </span>
-            <span className="mt-1 rounded-full bg-[#fdf8ef] px-2 text-[11px] font-bold text-[#14183a]">{step.label}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // Right of the college cards: a graduation cap tossed in the air with gold confetti
 const CONFETTI = [
   { x: -46, y: -30, c: "#98141a" },
@@ -247,7 +214,8 @@ export default function HigherEducation() {
       <Banner />
       <Breadcrumb />
 
-      <div className="relative overflow-hidden bg-[#fdf8ef] pb-14 sm:pb-20">
+      {/* Page body on the maroon and navy wave background; it stays still while scrolling on desktop */}
+      <div className="relative overflow-hidden bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed pb-14 sm:pb-20">
         <SideDecor />
         <div className="relative site-container">
           {/* ── The three colleges at a glance ── */}
@@ -274,14 +242,16 @@ export default function HigherEducation() {
           </div>
 
           <div className="relative mt-8 sm:mt-10 grid grid-cols-1 max-lg:max-w-xl max-lg:mx-auto lg:grid-cols-3 gap-6">
-            <CareerLadder />
             <CapToss />
             {higherEducationData.map((college, i) => {
               const theme = THEME[college.stream];
               return (
                 <a
                   key={college.id}
-                  href={`#${college.href}`}
+                  href={college.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${college.name} – visit the college website (opens in a new tab)`}
                   className={`group relative flex flex-col rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_22px_40px_-28px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-2 ${theme.glow}`}
                 >
                   <span className="relative flex flex-1 flex-col overflow-hidden rounded-[calc(1.5rem-2px)] bg-[linear-gradient(180deg,#ffffff_0%,#fdf8ef_100%)]">

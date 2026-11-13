@@ -21,11 +21,10 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import PageHero, { pageSerif } from "@/components/about/PageHero";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
-import { VISION_FAQS } from "@/data/pageFaqs";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
 import ctaPhoto from "@/assets/images/campus/ASM-VL1.webp";
 
@@ -169,15 +168,19 @@ export default function VisionMissionPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: pageTitle, description: pageDescription, url: absoluteUrl("/visionmission"), about: { "@id": ORG_ID } }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision & Mission", path: "/visionmission" }])} />
-      <PageHero
+      <AboutHero
         label="Purpose • Promise • Possibility"
         title="Vision & Mission"
         subtitle="Why ACHARIYA exists, and who we help every child become."
-        crumb="Vision & Mission"
+        trail={[{ label: "About Us", href: "/about" }]}
+        current="Vision & Mission"
       />
 
       {/* Vision and Mission */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fbf7f0]">
+      {/* Page body on the same academic certificate background as Rankings & Records; it stays still while scrolling on desktop */}
+      <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
+      {/* Vision and Mission cards on plain cream, without the wave background */}
+      <section className="relative pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fbf7f0]">
         <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
           {STATEMENTS.map((s) => (
             // Gold frame around a rich colour card
@@ -264,7 +267,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* Educational promise */}
-      <section className="relative overflow-hidden pt-5 sm:pt-6 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+      <section className="relative overflow-hidden pt-5 sm:pt-6">
         {/* Both sides: rising gold sparks, and swaying gold lines with light running along them */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden md:block pointer-events-none absolute inset-y-0 w-1/4 ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -326,7 +329,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* What we focus on */}
-      <section className="pt-8 pb-12 sm:pt-10 sm:pb-16 bg-[linear-gradient(180deg,#f9f1e1_0%,#fffdf8_22%,#fffdf8_78%,#fbf7f0_100%)]">
+      <section className="pt-8 pb-12 sm:pt-10 sm:pb-16">
         {/* Centre panel with the seven cards around it: three each side and the last one underneath */}
         <div className="site-container grid sm:grid-cols-2 xl:grid-cols-3 xl:auto-rows-fr gap-4 sm:gap-5">
           <div className="relative overflow-hidden rounded-3xl p-[2px] sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:row-span-2 bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
@@ -377,7 +380,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* How we bring the vision to life */}
-      <section className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_65%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16">
         {/* Fine gold contour lines in the upper corners */}
         {[false, true].map((flip) => (
           <svg
@@ -428,7 +431,8 @@ export default function VisionMissionPage() {
         </div>
       </section>
 
-      <QuickAnswers faqs={VISION_FAQS} title="Vision & Mission: Quick Answers" />
+      </div>
+
 
       {/* Call to action: text on maroon, campus photo behind a slanted edge */}
       <section className="relative overflow-hidden bg-[linear-gradient(110deg,#7a0f14,#98141a)] text-white">

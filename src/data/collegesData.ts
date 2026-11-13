@@ -43,7 +43,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     phones: ["+91 94422 44168", "+91 94422 55861"],
     landline: "0413-2358009",
     email: "info@achariya.ac.in",
-    website: "https://achariya.in",
+    website: "https://www.aasc.edu.in/",
   },
   {
     id: "acet",
@@ -61,7 +61,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     location: "ACHARIYAPURAM, Villianur, Puducherry – 605110",
     phones: ["+91 94422 44168", "+91 94422 55861"],
     email: "acethead@achariya.org",
-    website: "https://achariya.in",
+    website: "https://www.acet.edu.in/",
   },
   {
     id: "asthm",

@@ -6,7 +6,7 @@ import type { Faq } from "@/lib/seo";
 export const HOME_FAQS: Faq[] = [
   {
     question: "What is ACHARIYA World Class Education?",
-    answer: "ACHARIYA World Class Education is an education group. Its journey began in 2000. It has 43 schools and 3 college streams, and runs CBSE, ICSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry and Tamil Nadu.",
+    answer: "ACHARIYA World Class Education is an education group. Its journey began in 2000. It has 43 schools and 3 college streams, and runs ICSE, CBSE and State Board schools, along with Arts & Science, Engineering and Hotel Management colleges, across Puducherry and Tamil Nadu.",
   },
   {
     question: "Where are ACHARIYA schools and colleges located?",
@@ -18,7 +18,7 @@ export const HOME_FAQS: Faq[] = [
   },
   {
     question: "Which curricula does ACHARIYA offer?",
-    answer: "ACHARIYA schools follow the CBSE, ICSE and State Board curriculums, depending on the campus. Teaching is shaped by the Dasavadani curriculum, which brings together academics, leadership, creativity, physical development and life skills.",
+    answer: "ACHARIYA schools follow the ICSE, CBSE and State Board curriculums, depending on the campus. Teaching is shaped by the Dasavadani curriculum, which brings together academics, leadership, creativity, physical development and life skills.",
   },
   {
     question: "Do ACHARIYA campuses provide safe transport facilities?",
@@ -127,7 +127,7 @@ export const INFLUENTIAL_FAQS: Faq[] = [
 export const ABOUT_FAQS: Faq[] = [
   {
     question: "What is ACHARIYA World Class Education?",
-    answer: "ACHARIYA World Class Education is an education group. Its journey began in 2000. It has 43 schools and 3 college streams across Puducherry and Tamil Nadu, and runs State Board, CBSE and ICSE schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry and Tamil Nadu.",
+    answer: "ACHARIYA World Class Education is an education group. Its journey began in 2000. It has 43 schools and 3 college streams across Puducherry and Tamil Nadu, and runs ICSE, CBSE and State Board schools, and career-focused colleges in Arts & Science, Engineering and Hotel Management, across Puducherry and Tamil Nadu.",
   },
   {
     question: "What does the name ACHARIYA mean?",

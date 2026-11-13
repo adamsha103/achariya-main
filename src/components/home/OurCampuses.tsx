@@ -45,13 +45,13 @@ export default function OurCampuses() {
             >
               <div className="flex w-full flex-col overflow-hidden rounded-[calc(1.5rem-1.5px)]">
                 {/* Photo with a gold curved bottom edge */}
-                <div className="ll-photo relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden">
+                <div className="ll-photo relative aspect-[6/5] sm:aspect-[4/3] overflow-hidden">
                   <Image
                     src={c.img}
                     alt={c.name}
                     fill
                     sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
+                    className="object-cover object-top sm:object-center"
                   />
                   <span
                     className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"

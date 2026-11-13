@@ -50,12 +50,32 @@ export default function SideAnimation({
   zoneClassName = "w-full",
   sparkRise = 300,
   sparkPace = 1,
+  tall = false,
 }: {
   className: string;
   zoneClassName?: string;
   sparkRise?: number;
   sparkPace?: number;
+  // For tall sections: gold waves at the top as well as the bottom, and a second glow higher up
+  tall?: boolean;
 }) {
+  const waves = (top: boolean) => (
+    <svg
+      className={`absolute left-0 w-full h-32 lg:h-40 overflow-visible [mask-image:linear-gradient(90deg,#000_35%,transparent_95%)] ${top ? "top-0 -scale-y-100" : "bottom-0"}`}
+      viewBox="0 0 400 160"
+      preserveAspectRatio="none"
+      fill="none"
+    >
+      {WAVES.map((d, i) => (
+        <g key={d} className="growth-wave" style={{ animationDelay: `${i * -0.45 + (top ? -1.5 : 0)}s` }}>
+          <path d={d} stroke="#d4a437" strokeOpacity={0.75 - i * 0.05} strokeWidth="0.9" vectorEffect="non-scaling-stroke" />
+          {i % 2 === 0 && (
+            <path d={d} pathLength={100} className="growth-light" stroke="#fff0a8" strokeOpacity="0.85" strokeWidth="1.2" strokeLinecap="round" style={{ animationDelay: `${i * -0.9 + (top ? -2 : 0)}s` }} />
+          )}
+        </g>
+      ))}
+    </svg>
+  );
   return (
     <>
       {[false, true].map((flip) => (
@@ -64,21 +84,9 @@ export default function SideAnimation({
           <div className={`absolute inset-y-0 left-0 overflow-hidden ${zoneClassName}`}>
             <SideSparks rise={sparkRise} pace={sparkPace} />
           </div>
-          <svg
-            className="absolute bottom-0 left-0 w-full h-32 lg:h-40 overflow-visible [mask-image:linear-gradient(90deg,#000_35%,transparent_95%)]"
-            viewBox="0 0 400 160"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            {WAVES.map((d, i) => (
-              <g key={d} className="growth-wave" style={{ animationDelay: `${i * -0.45}s` }}>
-                <path d={d} stroke="#d4a437" strokeOpacity={0.75 - i * 0.05} strokeWidth="0.9" vectorEffect="non-scaling-stroke" />
-                {i % 2 === 0 && (
-                  <path d={d} pathLength={100} className="growth-light" stroke="#fff0a8" strokeOpacity="0.85" strokeWidth="1.2" strokeLinecap="round" style={{ animationDelay: `${i * -0.9}s` }} />
-                )}
-              </g>
-            ))}
-          </svg>
+          {waves(false)}
+          {tall && waves(true)}
+          {tall && <span className="growth-glow absolute -left-24 top-[30%] w-[70%] aspect-square rounded-full bg-[radial-gradient(circle,rgba(227,182,74,0.22)_0%,transparent_68%)]" style={{ animationDelay: "-3s" }} />}
         </div>
       ))}
     </>

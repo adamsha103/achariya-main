@@ -3,8 +3,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import FounderProfile, { FounderCTA, FounderHero } from "@/components/about/FounderProfile";
 import FounderMessage from "@/components/about/FounderMessage";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
-import { FOUNDER_FAQS } from "@/data/pageFaqs";
 import { FOUNDER_ID, absoluteUrl, breadcrumbSchema, founderSchema, pageMeta } from "@/lib/seo";
 import founderPhoto from "@/assets/images/md/MD.webp";
 
@@ -53,13 +51,15 @@ export default function FounderPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Founder & Chief Mentor", path: "/founder" }])} />
       <FounderHero />
 
-      {/* Full profile: journey, growth, impact, curriculum, awards, philosophy */}
-      <FounderProfile />
+      {/* Page body on a plain cream background */}
+      <div className="relative bg-[#fdf8ef]">
+        {/* Full profile: journey, growth, impact, curriculum, awards, philosophy */}
+        <FounderProfile />
 
-      {/* Our Motto and the Chief Mentor's message */}
-      <FounderMessage />
+        {/* Our Motto and the Chief Mentor's message */}
+        <FounderMessage />
+      </div>
 
-      <QuickAnswers faqs={FOUNDER_FAQS} title="About the Founder: Quick Answers" />
 
       {/* Final call to action */}
       <FounderCTA />
