@@ -215,11 +215,6 @@ export function SportsInfrastructure() {
             <PhotoBox key={photo.src} photo={photo} className="aspect-[3/2]" />
           ))}
         </div>
-        <div className="mt-8 text-center">
-          <Link href="/campus-life/sports" className="inline-flex items-center gap-1 text-sm font-bold text-[#f0cf7a] hover:text-white transition-colors">
-            Explore sports at ACHARIYA <ChevronRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );
@@ -306,9 +301,6 @@ export function SchoolTransport() {
             </span>
             <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-white/90">{TRANSPORT_TEXT}</p>
             <div className="mt-5"><Bullets items={TRANSPORT_POINTS} dark /></div>
-            <Link href="/campus-life/transport" className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-[#f2cf63] hover:text-white transition-colors">
-              More about transport <ChevronRight size={16} aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </div>

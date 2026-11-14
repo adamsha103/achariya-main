@@ -13,7 +13,8 @@ const LAUREL = Array.from({ length: 7 }, (_, k) => {
   const dy = 2 * (1 - u) * (96 - 146) + 2 * u * (6 - 96);
   const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
   const s = 1.55 - k * 0.09;
-  return [{ x, y, r: ang - 38, s }, { x, y, r: ang + 38, s: s * 0.92 }];
+  const r = (n: number) => Math.round(n * 100) / 100; // identical on server and browser
+  return [{ x: r(x), y: r(y), r: r(ang - 38), s: r(s) }, { x: r(x), y: r(y), r: r(ang + 38), s: r(s * 0.92) }];
 }).flat().concat({ x: 34, y: 6, r: -80, s: 0.75 });
 
 // Banner for the About section pages: navy on the left half with the title, the ACHARIYA campus at golden hour on the right half,

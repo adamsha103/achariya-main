@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import {
   Auditorium, Campuses, CentreOfExcellence, HealthAndSafety, InfrastructureCTA, Labs, Residential, SchoolTransport, SportsInfrastructure, ThinkRooms,
 } from "@/components/beyond-academics/Infrastructure";
+import SportsDetails from "@/components/beyond-academics/SportsDetails";
+import Transport from "@/components/beyond-academics/Transport";
 import SubPageShell, { subPageMeta } from "@/components/ui/SubPageShell";
 import { INFRASTRUCTURE_GROUP as GROUP, findSubPage } from "@/data/subPages";
 
@@ -12,9 +14,23 @@ const SECTIONS: Record<string, ComponentType> = {
   "enriching-ict-labs": Labs,
   auditorium: Auditorium,
   "centre-of-excellence": CentreOfExcellence,
-  "sports-infrastructure": SportsInfrastructure,
+  // Courts and fields, then the full sports details (this replaces the old /campus-life/sports page)
+  "sports-infrastructure": () => (
+    <>
+      <SportsInfrastructure />
+      <SportsDetails />
+    </>
+  ),
   "health-food-safety": HealthAndSafety,
-  "school-transport": SchoolTransport,
+  // The fleet section followed by the full transport details (this replaces the old /campus-life/transport page)
+  "school-transport": () => (
+    <>
+      <SchoolTransport />
+      <div className="py-8 bg-white">
+        <Transport />
+      </div>
+    </>
+  ),
   "residential-facilities": Residential,
 };
 

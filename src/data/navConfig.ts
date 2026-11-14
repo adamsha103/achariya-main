@@ -39,29 +39,21 @@ export const navConfig: NavItem[] = [
       { label: "About Us", href: "/about" },
       { label: "Founder & Chief Mentor", href: "/founder" },
       { label: "Vision & Mission", href: "/visionmission" },
-      { label: "Our Institutions", href: "/about/our-institutions" },
-      {
-        label: "Awards & Honours",
-        href: "/awards",
-        children: [{ label: "Rankings & Records", href: "/awards/rankings-and-records" }],
-      },
+      { label: "The 25-Year Journey", href: "/about/25-year-journey" },
+      { label: "Awards & Honours", href: "/awards" },
     ],
   },
 
-  // ── Our Institutions ("The School" children are replaced with the live school list in Navbar) ──
+  // ── Our Institutions  ──
   {
     label: "Our Institutions",
     href: "/#find-campuses",
     children: [
+      { label: "Schools", href: "/schools" },
       {
-        label: "The School",
-        children: [{ label: "Find Your Nearest Campus", href: "/#find-campuses" }],
+        label: "Colleges",
+        href: "/colleges",
       },
-      {
-        label: "The College",
-        href: "/academics/higher-education",
-      },
-      { label: "Branch Landing Pages", href: "/#find-campuses" },
     ],
   },
 
@@ -86,10 +78,6 @@ export const navConfig: NavItem[] = [
         href: "/academics/influential-factors",
         children: navChildren(INFLUENTIAL_GROUP),
       },
-      {
-        label: "Higher Education",
-        href: "/academics/higher-education",
-      },
       { label: "Faculty", href: "/academics/faculty" },
       { label: "Library", href: "/academics/library" },
       { label: "Advanced Laboratories", href: "/academics/advanced-laboratories" },
@@ -102,6 +90,7 @@ export const navConfig: NavItem[] = [
           { label: "WOW in Me", href: "/academics/academic-initiatives/wow-in-me" },
         ],
       },
+      { label: "Rankings & Records", href: "/awards/rankings-and-records" },
     ],
   },
 
@@ -116,7 +105,6 @@ export const navConfig: NavItem[] = [
         href: "/campus-life/infrastructure",
         children: navChildren(INFRASTRUCTURE_GROUP),
       },
-      { label: "Sports", href: "/campus-life/sports" },
       {
         label: "5 Arts",
         href: "/campus-life/five-arts",
@@ -127,7 +115,6 @@ export const navConfig: NavItem[] = [
         href: "/campus-life/hostel",
         children: [{ label: "Residential Schools", href: "/campus-life/hostel/residential-schools" }],
       },
-      { label: "Transport", href: "/campus-life/transport" },
       { label: "Celebrations & Events", href: "/campus-life/celebration" },
       { label: "Shambala", href: "/campus-life/shambala" },
       { label: "Community Service", href: "/campus-life/community-service" },

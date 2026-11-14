@@ -30,7 +30,7 @@ const CREDENTIALS = [
 const IMPACT = [
   { icon: Users, stat: "10,000+", unit: "Parents", href: "/academics/academic-initiatives/wow-in-me", title: "WOW Parenting Programme", text: "Directly engaged and empowered 10,000+ parents, strengthening parent–child alignment and learning outcomes." },
   { icon: Target, stat: "9", unit: "Centres", href: "/academics", title: "Heguru Centres", text: "9 centres are running, with expansion planned through 21 new strategic partnerships across regions." },
-  { icon: Presentation, stat: "500+", unit: "Doctors Trained", href: "/academics/higher-education", title: "Professional Development", text: "Trained 500+ doctors and 10,000+ engineers and teachers, extending ACHARIYA’s impact across higher education, healthcare and professional sectors." },
+  { icon: Presentation, stat: "500+", unit: "Doctors Trained", href: "/colleges", title: "Professional Development", text: "Trained 500+ doctors and 10,000+ engineers and teachers, extending ACHARIYA’s impact across higher education, healthcare and professional sectors." },
   { icon: Trophy, stat: "600+", unit: "World Records", href: "/awards", title: "Student Achievement", text: "600+ world records, 300+ national champions and 1,000+ state-level champions across the ACHARIYA ecosystem." },
 ];
 

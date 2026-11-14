@@ -177,7 +177,7 @@ const POSTS: BlogPost[] = [
       { type: "paragraph", text: "The 5 Arts are part of the ACHARIYA approach, alongside academics, leadership, creativity and life skills in the Dasavadani curriculum. The aim is a child who is balanced in body and mind, not just a good exam candidate." },
       { type: "links", items: [
         { label: "Explore the 5 Arts", href: "/campus-life/five-arts" },
-        { label: "Sports at ACHARIYA", href: "/campus-life/sports" },
+        { label: "Sports at ACHARIYA", href: "/campus-life/infrastructure/sports-infrastructure" },
       ] },
     ],
     faqs: [

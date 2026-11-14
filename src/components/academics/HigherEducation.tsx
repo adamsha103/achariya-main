@@ -72,10 +72,10 @@ function Banner() {
       <div className="relative site-container min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] flex items-center pb-16 sm:pb-20 pt-10">
         <div className="max-w-xl xl:-ml-12 min-[1600px]:-ml-24">
           <div className="flex items-center gap-3">
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-[#f2cf63]">Academics</span>
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-[#f2cf63]">Our Institutions</span>
             <span className="h-px w-12 bg-gradient-to-r from-[#f2cf63] to-transparent" aria-hidden="true" />
           </div>
-          <h1 className={`${pageSerif.className} mt-3 font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight drop-shadow-lg`}>Higher Education</h1>
+          <h1 className={`${pageSerif.className} mt-3 font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight drop-shadow-lg`}>Colleges</h1>
           <p className="mt-4 text-sm sm:text-lg text-white/90 leading-relaxed">
             A range of UG &amp; PG programmes across Arts, Science, Engineering and Hospitality.
           </p>
@@ -200,9 +200,7 @@ function Breadcrumb() {
       <ol className="site-container flex flex-wrap items-center gap-1.5 pt-1 pb-3 text-xs sm:text-sm font-semibold text-[#14183a]/70">
         <li><Link href="/" className="inline-flex items-center gap-1.5 hover:text-[#98141a]"><Home size={14} aria-hidden="true" /> Home</Link></li>
         <li aria-hidden="true"><ChevronRight size={14} className="text-[#c9962c]" /></li>
-        <li><Link href="/academics" className="hover:text-[#98141a]">Academics</Link></li>
-        <li aria-hidden="true"><ChevronRight size={14} className="text-[#c9962c]" /></li>
-        <li aria-current="page" className="text-[#98141a]">Higher Education</li>
+        <li aria-current="page" className="text-[#98141a]">Colleges</li>
       </ol>
     </nav>
   );

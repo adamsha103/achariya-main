@@ -1,14 +1,7 @@
-import React from "react";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import { Trophy, Star, ShieldCheck, Dumbbell, Compass, Award } from "lucide-react";
+import { Trophy, Star, ShieldCheck, Dumbbell } from "lucide-react";
 import SportsGallery from "@/components/beyond-academics/SportsGallery";
-
-export const metadata = {
-  title: "Sports & Physical Education | ACHARIYA Sports Academies",
-  description: "Explore our state-of-the-art sports academies, professional coaching, fitness curricula, and champion student achievements in athletics.",
-};
 
 const sportsAcademies = [
   {
@@ -37,11 +30,10 @@ const sportsAcademies = [
   },
 ];
 
-export default function SportsPage() {
+// Sports overview, academies, achievements and gallery (moved here from the old /campus-life/sports page)
+export default function SportsDetails() {
   return (
-    <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
-      {/* Banner */}
-      <BannerAndBreadCrumb title="Sports & Athletics" />
+    <div className="bg-brand-light/20">
 
       {/* ── Section 1: Overview ───────────────────────────────────────── */}
       <section className="pt-5 pb-16 container mx-auto px-6 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
@@ -151,6 +143,6 @@ export default function SportsPage() {
       <section className="pt-5 pb-16 container px-4 sm:px-6 mx-auto">
         <SportsGallery/>
       </section>
-    </main>
+    </div>
   );
 }

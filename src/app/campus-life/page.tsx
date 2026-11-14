@@ -21,7 +21,7 @@ const cards = [
   {
     title: "Sports & Athletics",
     desc: "State-of-the-art training, professional coaching, fitness curricula, and championships in cricket, football, and track.",
-    href: "/campus-life/sports",
+    href: "/campus-life/infrastructure/sports-infrastructure",
     icon: <Dumbbell className="w-6 h-6 text-brand-red" />,
     image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop",
   },
@@ -49,7 +49,7 @@ const cards = [
   {
     title: "Transport System",
     desc: "Secure, GPS-tracked bus networks covering major regions with trained drivers and dynamic safety protocols.",
-    href: "/campus-life/transport",
+    href: "/campus-life/infrastructure/school-transport",
     icon: <Navigation className="w-6 h-6 text-blue-500" />,
     image: "https://images.unsplash.com/photo-1557223562-6c77ef16210f?q=80&w=600&auto=format&fit=crop",
   },

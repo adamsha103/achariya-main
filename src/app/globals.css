@@ -1764,3 +1764,10 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .lt-shoot { animation: none; display: none; }
 }
+
+/* 25-Year Journey: a short white glint gliding along each gold corner ribbon */
+.gt-glint { stroke-dasharray: 12 88; stroke-dashoffset: 100; animation: gtGlint 6s ease-in-out infinite; filter: drop-shadow(0 0 4px #fff3c4); }
+@keyframes gtGlint { 0% { stroke-dashoffset: 100; opacity: 0; } 10% { opacity: 1; } 60% { opacity: 1; } 70%, 100% { stroke-dashoffset: -10; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gt-glint { animation: none; opacity: 0; }
+}

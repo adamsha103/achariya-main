@@ -40,10 +40,8 @@ import wow16 from "@/assets/images/wow-students/Wow-16.webp";
 import lab1 from "@/assets/images/labs/Lab-1.webp";
 import lab6 from "@/assets/images/labs/Lab-6.webp";
 import sports2 from "@/assets/images/sports/sports-2.webp";
-import sports3 from "@/assets/images/sports/sports-3.webp";
 import sports8 from "@/assets/images/sports/sports-8.webp";
 import hostelBuilding from "@/assets/images/hostel/Hostel-2.webp";
-import transportBus from "@/assets/images/transports/Transport-3.webp";
 
 type Banner = { photo: StaticImageData | string; photoPosition?: string };
 
@@ -77,8 +75,8 @@ export const PAGE_BANNERS = {
   "/campus-life/infrastructure/enriching-ict-labs": { photo: computerLabMentoring, photoPosition: "object-[50%_35%]" },
   "/campus-life/infrastructure/auditorium": { photo: auditorium, photoPosition: "object-[50%_45%]" },
   "/campus-life/infrastructure/centre-of-excellence": { photo: biologyLab, photoPosition: "object-[50%_60%]" },
-  "/campus-life/infrastructure/sports-infrastructure": { photo: sports3, photoPosition: "object-[50%_40%]" },
-  "/campus-life/infrastructure/school-transport": { photo: transportBus, photoPosition: "object-[50%_45%]" },
+  "/campus-life/infrastructure/sports-infrastructure": { photo: sportsBanner },
+  "/campus-life/infrastructure/school-transport": { photo: transportFleet },
   "/campus-life/infrastructure/residential-facilities": { photo: hostelBuilding, photoPosition: "object-[50%_50%]" },
   "/academics/influential-factors/empowering-strategies": { photo: wow8, photoPosition: "object-[50%_30%]" },
   "/academics/influential-factors/enriching-strategies": { photo: sports8, photoPosition: "object-[50%_30%]" },
@@ -88,7 +86,7 @@ export const PAGE_BANNERS = {
   "/campus-life/shambala": { photo: "/images/influential/shambala-main.webp", photoPosition: "object-center" },
   "/academics/wow-schooling": { photo: groupActivity, photoPosition: "object-[50%_12%]" },
   "/academics/faculty": { photo: computerLabMentoring, photoPosition: "object-[50%_30%]" },
-  "/academics/higher-education": { photo: college },
+  "/colleges": { photo: college },
   "/academics/library": { photo: libraryReading, photoPosition: "object-[50%_55%]" },
   "/academics/methods-and-learning-styles": { photo: methodology },
 
@@ -101,8 +99,6 @@ export const PAGE_BANNERS = {
   "/campus-life/five-arts": { photo: silambam, photoPosition: "object-[50%_40%]" },
   "/campus-life/hostel": { photo: hostelDorm, photoPosition: "object-[50%_55%]" },
   "/campus-life/infrastructure": { photo: asmCampus, photoPosition: "object-[50%_55%]" },
-  "/campus-life/sports": { photo: sportsBanner },
-  "/campus-life/transport": { photo: transportFleet },
 
   "/blogs": { photo: studentsStudying, photoPosition: "object-[50%_30%]" },
   "/contact": { photo: campusGate, photoPosition: "object-[50%_60%]" },

@@ -53,7 +53,7 @@ const STAGES = [
     stage: "Higher Education",
     badge: "Arts & Science · Engineering · Hotel Management",
     desc: "Career-ready degree programmes at ACHARIYA colleges – where learners become leaders.",
-    href: "/academics/higher-education",
+    href: "/colleges",
     cta: "Explore College",
   },
 ];

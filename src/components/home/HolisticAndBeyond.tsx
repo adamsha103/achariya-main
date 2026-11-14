@@ -28,7 +28,7 @@ const MAROON_BAND = "from-[#98141a]/95 to-[#6d0d12]/95";
 const NAVY_BAND = "from-[#27306f]/95 to-[#14183a]/95";
 
 const BEYOND = [
-  { img: "/images/beyond/sports-2.webp", pos: "object-[50%_40%]", icon: Footprints, label: "Sports", href: "/campus-life/sports", band: MAROON_BAND },
+  { img: "/images/beyond/sports-2.webp", pos: "object-[50%_40%]", icon: Footprints, label: "Sports", href: "/campus-life/infrastructure/sports-infrastructure", band: MAROON_BAND },
   { img: "/images/beyond/arts-2.webp", pos: "object-[62%_40%]", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
   { img: "/images/beyond/clubs-2.webp", pos: "object-[48%_40%]", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: NAVY_BAND },
   { img: "/images/beyond/events-2.webp", pos: "object-[55%_40%]", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
@@ -138,7 +138,7 @@ export default function HolisticAndBeyond() {
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/campus-life/sports"
+              href="/campus-life/infrastructure/sports-infrastructure"
               className="ll-cta group inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-1 ring-[#e3b64a] text-white font-bold text-sm px-7 py-3.5 shadow-[0_12px_22px_-10px_rgba(120,0,8,0.8)]"
             >
               Explore Sports <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />

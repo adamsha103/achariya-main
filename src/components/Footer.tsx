@@ -21,8 +21,8 @@ const LINK_COLUMNS = [
     title: "Campus Life",
     links: [
       { label: "Curriculum", href: "/academics/curriculum" },
-      { label: "Higher Education", href: "/academics/higher-education" },
-      { label: "Sports", href: "/campus-life/sports" },
+      { label: "Colleges", href: "/colleges" },
+      { label: "Sports", href: "/campus-life/infrastructure/sports-infrastructure" },
       { label: "5 Arts", href: "/campus-life/five-arts" },
       { label: "Blog", href: "/blogs" },
     ],

@@ -1,0 +1,113 @@
+import Image from "next/image";
+import { BookOpen, GraduationCap, MapPin, School } from "lucide-react";
+import { allSchoolsData } from "@/data/allSchoolsData";
+
+const SERIF = { fontFamily: "var(--font-founder), serif" };
+
+// Number of campuses in the campus list whose code starts with one of these prefixes
+const count = (...prefixes: string[]) => allSchoolsData.filter((s) => prefixes.some((p) => s.schoolCode.startsWith(p))).length;
+
+const BRANDS = [
+  { name: "ACHARIYA Siksha Mandir", short: "ASM", photo: "/images/infrastructure/asm-villianur.webp", campuses: count("ASM"), text: "The flagship ACHARIYA schools, from Montessori to Class 12, including the residential campus at ACHARIYAPURAM, Villianur." },
+  { name: "ACHARIYA Bala Siksha Mandir", short: "ABSM", photo: "/images/infrastructure/absm-thengaitittu.webp", campuses: count("ABSM"), text: "Neighbourhood schools that bring multiple-intelligence learning close to home across Puducherry and Tamil Nadu." },
+  { name: "Aklavya International School", short: "Aklavya", photo: "/images/infrastructure/aklavya-thengaitittu.webp", campuses: count("AKLAVYA"), text: "International learning in Puducherry, recognised with the British Council International School Award." },
+  { name: "ACHARIYA Sri Sampourna Vidyalayam", short: "SSV", photo: "/images/infrastructure/sri-sampourna-villianur.webp", campuses: count("SSV"), text: "Pre-Montessori to Class 10 at Villianur, winner of the Swachh Vidyalaya Puraskar Award." },
+];
+
+const STAGES = [
+  { title: "Pre-Primary", grades: "Pre-Montessori & Montessori", photo: "/images/03A Pre Primary 01.webp", text: "Joyful, hands-on early years where curiosity, language and confidence take root." },
+  { title: "Primary", grades: "Classes 1 – 5", photo: "/images/03B Primary 01.webp", text: "Strong foundations in literacy and numeracy, taught to each child's multiple intelligences." },
+  { title: "Middle School", grades: "Classes 6 – 8", photo: "/images/03C Middle school.webp", text: "Labs, clubs and projects that turn subjects into skills, with the 5 Arts woven in." },
+  { title: "Secondary & Higher Secondary", grades: "Classes 9 – 12", photo: "/images/03D Secondary & Higher secondary 01.webp", text: "Board-exam excellence alongside career guidance, leadership and competitive-exam readiness." },
+];
+
+function Heading({ kicker, first, accent, sub }: { kicker: string; first: string; accent: string; sub?: string }) {
+  return (
+    <div className="text-center max-w-3xl mx-auto">
+      <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">
+        <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
+        {kicker}
+        <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
+      </span>
+      <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]">
+        {first} <span className="text-[#98141a]">{accent}</span>
+      </h2>
+      {sub && <p className="mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">{sub}</p>}
+    </div>
+  );
+}
+
+export default function SchoolsOverview() {
+  return (
+    <>
+      {/* Numbers */}
+      <section className="bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] pt-12 sm:pt-16">
+        <div className="site-container">
+          <Heading kicker="Since 2000" first="Schools That Grow" accent="Every Child" sub="ACHARIYA schools see every child as a future icon. Each campus teaches to a child's multiple intelligences, from the first Montessori day to the Class 12 board exams." />
+          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { v: "43", l: "Schools", icon: School },
+              { v: "12,000+", l: "Students", icon: GraduationCap },
+              { v: "3", l: "Boards: ICSE, CBSE, State", icon: BookOpen },
+              { v: "2", l: "States: Puducherry & Tamil Nadu", icon: MapPin },
+            ].map((s) => (
+              <div key={s.l} className="rounded-2xl bg-white ring-1 ring-[#ecdcb4] px-4 py-6 text-center shadow-[0_16px_30px_-24px_rgba(120,80,0,0.8)]">
+                <s.icon className="mx-auto text-[#c9962c]" size={26} aria-hidden="true" />
+                <span className="mt-2 block text-3xl sm:text-4xl font-bold text-[#98141a] lining-nums" style={SERIF}>{s.v}</span>
+                <span className="mt-1 block text-xs sm:text-sm font-semibold text-slate-600">{s.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* School families */}
+      <section className="bg-[#f9f1e1] py-12 sm:py-16">
+        <div className="site-container">
+          <Heading kicker="Our School Family" first="Four Names," accent="One Promise" />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {BRANDS.map((b) => (
+              <article key={b.name} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_22px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
+                <span className="relative block aspect-[4/3] overflow-hidden bg-[#14183a]">
+                  <Image src={b.photo} alt={`${b.name} campus`} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#14183a]/85 px-3 py-1 text-xs font-extrabold tracking-wider text-[#f0cf7a] ring-1 ring-[#e8b531]">{b.short}</span>
+                  {b.campuses > 0 && <span className="absolute right-3 bottom-3 rounded-full bg-[#98141a] px-3 py-1 text-xs font-bold text-white">{b.campuses} {b.campuses === 1 ? "campus" : "campuses"}</span>}
+                </span>
+                <span className="flex-1 p-5">
+                  <h3 className="font-bold text-lg leading-snug text-[#14183a]" style={SERIF}>{b.name}</h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{b.text}</p>
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stages */}
+      <section className="bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-12 sm:py-16 text-white">
+        <div className="site-container">
+          <div className="text-center max-w-3xl mx-auto">
+            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#f0cf7a]">From I CAN to ICON</span>
+            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight">Every Stage of <span className="text-[#f0cf7a]">School Life</span></h2>
+          </div>
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {STAGES.map((s, i) => (
+              <article key={s.title} className="group overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#e3b64a]">
+                <span className="relative block aspect-[4/3] overflow-hidden">
+                  <Image src={encodeURI(s.photo)} alt={`ACHARIYA ${s.title} students`} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 flex items-center justify-center w-10 h-10 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] font-bold text-[#14183a]" style={SERIF}>{i + 1}</span>
+                </span>
+                <span className="block p-5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#f0cf7a]">{s.grades}</span>
+                  <h3 className="mt-1 font-bold text-xl" style={SERIF}>{s.title}</h3>
+                  <p className="mt-2 text-sm text-white/75 leading-relaxed">{s.text}</p>
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+    </>
+  );
+}

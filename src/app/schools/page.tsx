@@ -1,0 +1,38 @@
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import BoardsDetail from "@/components/schools/BoardsDetail";
+import CampusFinder from "@/components/home/CampusFinder";
+import SchoolsOverview from "@/components/schools/SchoolsOverview";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import schoolPhoto from "@/assets/images/campus/ASM-VL1.webp";
+
+const PATH = "/schools";
+
+export const metadata = pageMeta({
+  title: "Schools | ACHARIYA ICSE, CBSE and State Board Schools in Puducherry & Tamil Nadu",
+  description:
+    "43 ACHARIYA schools across Puducherry and Tamil Nadu: ACHARIYA Siksha Mandir, Bala Siksha Mandir, Aklavya International School and Sri Sampourna Vidyalayam. Find your nearest campus.",
+  path: PATH,
+});
+
+export default function SchoolsPage() {
+  return (
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Schools", path: PATH }])} />
+      <AboutHero
+        label="Our Institutions"
+        title="Schools"
+        subtitle="43 schools across Puducherry and Tamil Nadu, from Montessori to Class 12."
+        current="Schools"
+        photo={schoolPhoto}
+        photoPosition="object-center"
+      />
+      <BoardsDetail />
+      <SchoolsOverview />
+      <CampusFinder />
+      <EnrolCTA />
+    </main>
+  );
+}

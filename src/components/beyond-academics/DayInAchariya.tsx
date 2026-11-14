@@ -30,7 +30,7 @@ const STEPS: Step[] = [
     icon: Bus,
     photo: journeyPhoto,
     alt: "Yellow ACHARIYA school buses lined up on a tree-lined campus road",
-    link: { label: "About our transport", href: "/campus-life/transport" },
+    link: { label: "About our transport", href: "/campus-life/infrastructure/school-transport" },
   },
   {
     time: "Start of the Day",

@@ -197,7 +197,7 @@ export default function AcademicsOverview() {
                 ))}
               </div>
               <Link
-                href="/academics/higher-education"
+                href="/colleges"
                 className="group relative overflow-hidden mt-5 inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] font-bold text-[13px] sm:text-base px-6 py-3 sm:px-7 sm:py-3.5 shadow-lg shadow-black/30 transition-all hover:-translate-y-0.5"
               >
                 <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" aria-hidden="true" />

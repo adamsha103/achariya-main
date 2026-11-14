@@ -364,7 +364,7 @@ export default function CampusFinder() {
                       </div>
                     </div>
                     <Link
-                      href={`/academics/higher-education#${c.href}`}
+                      href={`/colleges#${c.href}`}
                       className="self-start sm:self-center shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2.5 transition-colors"
                     >
                       View College <ArrowRight size={14} />

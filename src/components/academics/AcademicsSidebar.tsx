@@ -8,7 +8,7 @@ const ACADEMICS_LINKS = [
   { label: "Curriculum", href: "/academics/curriculum" },
   { label: "WOW Schooling", href: "/academics/wow-schooling" },
   { label: "Influential Factors", href: "/academics/influential-factors" },
-  { label: "Higher Education", href: "/academics/higher-education" },
+  { label: "Colleges", href: "/colleges" },
   { label: "Faculty", href: "/academics/faculty" },
   { label: "Library", href: "/academics/library" },
   { label: "Advanced Laboratories", href: "/academics/advanced-laboratories" },
