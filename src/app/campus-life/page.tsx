@@ -42,7 +42,7 @@ const cards = [
   {
     title: "Hostel Facilities",
     desc: "Safe, healthy, and premium student residences offering personal mentoring, healthy nutrition, and study guidance.",
-    href: "/campus-life/hostel",
+    href: "/campus-life/infrastructure/residential-facilities",
     icon: <Bed className="w-6 h-6 text-emerald-500" />,
     image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=600&auto=format&fit=crop",
   },

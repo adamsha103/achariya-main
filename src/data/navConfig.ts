@@ -110,11 +110,6 @@ export const navConfig: NavItem[] = [
         href: "/campus-life/five-arts",
         children: navChildren(FIVE_ARTS_GROUP),
       },
-      {
-        label: "Hostel",
-        href: "/campus-life/hostel",
-        children: [{ label: "Residential Schools", href: "/campus-life/hostel/residential-schools" }],
-      },
       { label: "Celebrations & Events", href: "/campus-life/celebration" },
       { label: "Shambala", href: "/campus-life/shambala" },
       { label: "Community Service", href: "/campus-life/community-service" },
@@ -140,8 +135,7 @@ export const navConfig: NavItem[] = [
     href: "/contact",
     children: [
       { label: "Admission", href: "/contact" },
-      // No careers page yet
-      { label: "Careers", href: "/contact" },
+      { label: "Careers", href: "/careers" },
       { label: "Academic Rules", href: "/help-desk/academic-rules" },
       { label: "Contact Us", href: "/contact" },
     ],

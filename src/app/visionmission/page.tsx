@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
+import Reveal from "@/components/ui/Reveal";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
@@ -34,7 +35,6 @@ const pageDescription =
 
 export const metadata = pageMeta({ title: pageTitle, description: pageDescription, path: "/visionmission" });
 
-const MAROON = "text-[#98141a]";
 
 const STATEMENTS = [
   {
@@ -182,11 +182,11 @@ export default function VisionMissionPage() {
       {/* Vision and Mission cards on plain cream, without the wave background */}
       <section className="relative pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fbf7f0]">
         <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
-          {STATEMENTS.map((s) => (
+          {STATEMENTS.map((s, i) => (
             // Gold frame around a rich colour card
+            <Reveal key={s.title} delay={i * 0.15}>
             <div
-              key={s.title}
-              className="group rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_30px_55px_-28px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_38px_60px_-26px_rgba(120,80,0,0.9)]"
+              className="group h-full rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_30px_55px_-28px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_38px_60px_-26px_rgba(120,80,0,0.9)]"
             >
               <article className={`relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] ${s.bg} p-7 sm:p-10 flex flex-col text-white`}>
                 {/* Fine inner frame */}
@@ -209,6 +209,7 @@ export default function VisionMissionPage() {
                 </h2>
                 <span className="relative mt-3 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />
 
+                <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${2 + i * 1.5}s` }} aria-hidden="true" />
                 <p className="relative mt-5 mb-6 text-base sm:text-lg font-medium leading-relaxed">{s.lead}</p>
 
                 {/* Key words from the statement above */}
@@ -224,6 +225,7 @@ export default function VisionMissionPage() {
                 </div>
               </article>
             </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -233,7 +235,7 @@ export default function VisionMissionPage() {
         <GoldRibbon />
         <GoldRibbon flip />
         <div className="relative site-container">
-          <div className="text-center">
+          <Reveal className="text-center">
             <Label light>Our Motto</Label>
             <h2 className="mt-4 font-bold uppercase text-2xl sm:text-5xl tracking-wide">
               <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_55%,#d99a1c_100%)] bg-clip-text text-transparent">Change : Evolve : Transcend</span>
@@ -243,12 +245,12 @@ export default function VisionMissionPage() {
               spiritual personality. We then develop and elevate them to lead a higher life, to excel in their own nature,
               and to become an Achariyan.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-12 grid md:grid-cols-3 gap-9 md:gap-6">
             {MOTTO.map((m, i) => (
+              <Reveal key={m.word} delay={i * 0.12} className="h-full">
               <div
-                key={m.word}
-                className="group relative rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:-translate-y-1.5"
+                className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:-translate-y-1.5"
               >
                 <span className="absolute z-10 -top-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_55%,#b57f12_100%)] ring-2 ring-[#121a48] text-[#14183a] text-sm font-black flex items-center justify-center shadow-[0_6px_12px_-4px_rgba(0,0,0,0.7)]">
                   0{i + 1}
@@ -259,8 +261,10 @@ export default function VisionMissionPage() {
                   <m.icon size={46} strokeWidth={2.2} className="relative mx-auto text-[#f2c744] drop-shadow-[0_3px_8px_rgba(242,199,68,0.35)] transition-transform duration-500 group-hover:scale-110" />
                   <h3 className="relative mt-3 font-bold uppercase text-xl sm:text-2xl tracking-wide">{m.word}</h3>
                   <p className="relative mt-2 text-sm sm:text-[15px] text-white/85 leading-relaxed">{m.text}</p>
+                  <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 1.1}s` }} aria-hidden="true" />
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -295,7 +299,7 @@ export default function VisionMissionPage() {
           </div>
         ))}
         <div className="relative site-container">
-          <div className="text-center">
+          <Reveal className="text-center">
             <Label>Our Educational Promise</Label>
             <h2 className="mt-4 font-bold uppercase text-2xl sm:text-4xl lg:text-5xl leading-tight tracking-wide text-[#14183a]">
               More Than Education,
@@ -306,10 +310,10 @@ export default function VisionMissionPage() {
               At ACHARIYA, education goes beyond academics. We nurture well-rounded individuals who are confident,
               compassionate, capable and ready for the opportunities of tomorrow.
             </p>
-          </div>
+          </Reveal>
           <div className="mt-10 grid md:grid-cols-3 gap-9 md:gap-0">
             {PROMISE.map((p, i) => (
-              <div key={p.title} className="group relative text-center md:px-8">
+              <Reveal key={p.title} delay={i * 0.12} className="group relative text-center md:px-8">
                 {i > 0 && (
                   <span className="hidden md:block absolute left-0 inset-y-2 w-[2px] bg-gradient-to-b from-transparent via-[#d4a437] to-transparent" aria-hidden="true" />
                 )}
@@ -318,13 +322,13 @@ export default function VisionMissionPage() {
                 </span>
                 <h3 className="mt-4 font-bold text-xl sm:text-2xl text-[#14183a]">{p.title}</h3>
                 <p className="mt-2 max-w-xs mx-auto text-sm sm:text-[15px] text-slate-700 leading-relaxed">{p.text}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
           {/* Campus illustration, blended into the page */}
-          <div className="mt-8 sm:mt-10 -mx-4 sm:mx-0 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent),linear-gradient(180deg,transparent,#000_16%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
+          <Reveal className="mt-8 sm:mt-10 -mx-4 sm:mx-0 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent),linear-gradient(180deg,transparent,#000_16%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
             <Image src="/images/visionmission/campus-illustration.webp" alt="Illustration of an ACHARIYA campus" width={2004} height={228} sizes="(min-width: 1280px) 1280px, 100vw" className="w-full h-auto mix-blend-multiply" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -332,7 +336,7 @@ export default function VisionMissionPage() {
       <section className="pt-8 pb-12 sm:pt-10 sm:pb-16">
         {/* Centre panel with the seven cards around it: three each side and the last one underneath */}
         <div className="site-container grid sm:grid-cols-2 xl:grid-cols-3 xl:auto-rows-fr gap-4 sm:gap-5">
-          <div className="relative overflow-hidden rounded-3xl p-[2px] sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:row-span-2 bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
+          <Reveal className="relative overflow-hidden rounded-3xl p-[2px] sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:row-span-2 bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
             <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)] px-6 py-8 flex flex-col items-center justify-center text-center text-white">
               <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                 <SideSparks rise={340} stars={false} />
@@ -352,11 +356,12 @@ export default function VisionMissionPage() {
               <span className="relative mt-3 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />
               <p className="relative mt-3 text-sm sm:text-base font-medium text-white/90">At ACHARIYA, our focus is on seven things.</p>
             </div>
-          </div>
+          </Reveal>
 
-          {FOCUS.map((f) => (
-            <div
+          {FOCUS.map((f, i) => (
+            <Reveal
               key={f.title}
+              delay={0.1 + i * 0.07}
               style={{
                 ["--accent" as string]: f.accent,
                 background: `linear-gradient(135deg, color-mix(in srgb, ${f.accent} 90%, white), ${f.accent} 50%, color-mix(in srgb, ${f.accent} 70%, black))`,
@@ -374,7 +379,7 @@ export default function VisionMissionPage() {
                 <h3 className="font-bold text-lg sm:text-xl leading-snug">{f.title}</h3>
                 <p className="mt-1 text-sm font-medium text-white/90 leading-relaxed">{f.text}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -397,7 +402,7 @@ export default function VisionMissionPage() {
           </svg>
         ))}
         <div className="relative site-container">
-          <div className="text-center">
+          <Reveal className="text-center">
             <h2 className="font-bold uppercase text-2xl sm:text-4xl lg:text-5xl tracking-wide text-[#14183a]">
               How We Bring Our <span className="text-[#98141a]">Vision to Life</span>
             </h2>
@@ -405,11 +410,13 @@ export default function VisionMissionPage() {
               A structured and purposeful learning journey that transforms young learners into confident, capable and
               compassionate individuals.
             </p>
-          </div>
+          </Reveal>
           <ol className="mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-14">
             {STEPS.map((s, i) => (
-              <li
+              <Reveal
+                as="li"
                 key={s.title}
+                delay={i * 0.12}
                 className="group relative rounded-3xl bg-[linear-gradient(160deg,#ffffff_0%,#fffaf2_100%)] ring-1 ring-[#f1e6d2] px-5 pt-14 pb-7 text-center shadow-[0_22px_44px_-26px_rgba(120,80,0,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#d4a437] hover:shadow-[0_30px_54px_-26px_rgba(120,80,0,0.7)]"
               >
                 {/* Glossy gold medallion on the card's top edge */}
@@ -425,7 +432,7 @@ export default function VisionMissionPage() {
                     <ChevronRight size={16} strokeWidth={3} />
                   </span>
                 )}
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>
@@ -443,7 +450,7 @@ export default function VisionMissionPage() {
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[42%] [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
           <Image src={ctaPhoto} alt="ACHARIYA Siksha Mandir campus, Villianur" fill sizes="42vw" className="object-cover" />
         </div>
-        <div className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
+        <Reveal className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
           <h2 className="font-bold uppercase text-3xl sm:text-4xl leading-tight tracking-wide">
             Be a Part of the
             <br />
@@ -460,7 +467,7 @@ export default function VisionMissionPage() {
               Discover Our Institutions <ArrowRight size={16} />
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </main>
   );

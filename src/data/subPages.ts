@@ -12,11 +12,11 @@ export const FIVE_ARTS_GROUP: SubPageGroup = {
   href: "/campus-life/five-arts",
   main: CAMPUS_LIFE,
   pages: [
-    { slug: "meditation", label: "Meditation", text: "Golden Smile Meditation, breathing practices and silent observation build emotional regulation, inner calm and concentration in every Achariyan." },
-    { slug: "malkhamb", label: "Mallakhamb", text: "This traditional Indian gymnastic art builds core strength, agility, flexibility and fearlessness on vertical poles and ropes at ACHARIYA." },
-    { slug: "yoga", label: "Yoga", text: "Asanas, pranayama and mudras matched to each age group promote postural health, breathing discipline and a calm mind at ACHARIYA." },
-    { slug: "silambam", label: "Silambam", text: "An ancient Tamil martial art that develops reflexes, rhythm, coordination and cultural pride through staff movements and self-defence." },
-    { slug: "chess", label: "Chess", text: "Chess develops strategic thinking, patience, foresight and decision-making at ACHARIYA, starting from the early grades." },
+    { slug: "meditation", label: "Meditation", text: "Stillness that builds focus. In a distracted world, it is the survival of the focused." },
+    { slug: "malkhamb", label: "Mallakhamb", text: "Strength, balance and courage on the pole – the fearless body." },
+    { slug: "yoga", label: "Yoga", text: "Breath, flexibility and calm – the balanced body and the steady mind." },
+    { slug: "silambam", label: "Silambam", text: "Speed, rhythm and reflex from an ancient Tamil martial art – heritage in motion." },
+    { slug: "chess", label: "Chess", text: "Strategy, patience and foresight – thinking three moves ahead in life." },
   ],
 };
 
@@ -52,12 +52,12 @@ export const INFRASTRUCTURE_GROUP: SubPageGroup = {
   href: "/campus-life/infrastructure",
   main: CAMPUS_LIFE,
   pages: [
-    { slug: "our-campuses", label: "Our Campuses", text: "See ACHARIYA's campuses in Puducherry and across South India, including Erode, Coimbatore, Karaikal, Trichy and Chennai.", image: "/images/infrastructure/asm-villianur.webp" },
-    { slug: "think-rooms", label: "Think Rooms", text: "Think Rooms at ACHARIYA build creative, critical, systems, design and scientific thinking in every child.", image: "/images/infrastructure/think-3.webp" },
-    { slug: "enriching-ict-labs", label: "Enriching & ICT Labs", text: "Hands-on Enriching Labs for young learners and ICT Labs for digital learning at ACHARIYA campuses.", image: "/images/infrastructure/ict-1.webp" },
-    { slug: "auditorium", label: "Auditorium", text: "The ACHARIYA auditorium, where students and parents come together for celebrations, citations and world record events.", image: "/images/infrastructure/auditorium-1.webp" },
-    { slug: "centre-of-excellence", label: "Centre of Excellence", text: "The ACHARIYA Centre of Excellence and WOW Academy, with dedicated rooms and equipment.", image: "/images/infrastructure/excellence-1.webp" },
-    { slug: "sports-infrastructure", label: "Sports Infrastructure", text: "Hockey, football, tennis, kabaddi, kho-kho, basketball, volleyball and badminton courts and fields at ACHARIYA.", image: "/images/infrastructure/football.webp" },
+    { slug: "our-campuses", label: "Our Campuses", text: "A campus teaches even when no teacher is speaking.", image: "/images/infrastructure/asm-villianur.webp" },
+    { slug: "think-rooms", label: "Think Rooms", text: "Here, children are not taught what to think. They discover how to think.", image: "/images/infrastructure/think-3.webp" },
+    { slug: "enriching-ict-labs", label: "Enriching & ICT Labs", text: "At ACHARIYA, technology does not replace the teacher. It multiplies the teacher.", image: "/images/infrastructure/ict-1.webp" },
+    { slug: "auditorium", label: "Auditorium", text: "Confidence is not taught in a classroom. It is earned on a stage.", image: "/images/infrastructure/auditorium-1.webp" },
+    { slug: "centre-of-excellence", label: "Centre of Excellence", text: "Excellence is not an act. At ACHARIYA, it is an architecture.", image: "/images/infrastructure/excellence-1.webp" },
+    { slug: "sports-infrastructure", label: "Sports Infrastructure", text: "On the field, a child learns what no textbook can teach – to fall, to rise and to win with grace.", image: "/images/infrastructure/football.webp" },
     { slug: "health-food-safety", label: "Health, Food & Safety", text: "ACHARIYA's Health Centre, school cafeteria, security guards and CCTV surveillance keep students safe and well on campus.", image: "/images/infrastructure/health-centre.webp" },
     { slug: "school-transport", label: "School Transport", text: "A safe bus facility with GPS, speed governors, first-aid kits, trained drivers and bus attendants at ACHARIYA.", image: "/images/infrastructure/bus-1.webp" },
     { slug: "residential-facilities", label: "Residential Facilities", text: "Hostel rooms, gym, indoor and outdoor activities, TV room and study hall at ACHARIYA residential campuses.", image: "/images/infrastructure/hostel-1.webp" },
@@ -82,7 +82,6 @@ export const ALL_GROUPS = [FIVE_ARTS_GROUP, CURRICULUM_GROUP, WOW_GROUP, INFRAST
 export const SINGLE_SUB_PAGES = [
   "/about/our-institutions",
   "/awards/rankings-and-records",
-  "/campus-life/hostel/residential-schools",
   "/campus-life/shambala",
   "/help-desk/academic-rules",
 ];

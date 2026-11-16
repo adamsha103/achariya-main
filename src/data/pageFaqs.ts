@@ -101,7 +101,7 @@ export const INFRASTRUCTURE_FAQS: Faq[] = [
   },
   {
     question: "Which sports facilities are available?",
-    answer: "Sports infrastructure includes hockey, football, tennis, kabaddi, kho-kho, basketball, volleyball and badminton courts and fields.",
+    answer: "Track and field (athletics, javelin and high jump), team games (football, hockey, basketball and kho-kho), skill sports (archery, roller skating and table tennis) and martial arts (karate and boxing), alongside Silambam and Mallakhamb from the 5 Arts.",
   },
   {
     question: "How does ACHARIYA keep students safe on the school bus?",
@@ -194,5 +194,196 @@ export const VISION_FAQS: Faq[] = [
   {
     question: "What does ACHARIYA focus on?",
     answer: "ACHARIYA focuses on seven things: overall development, a love of learning, five strengths (physical, mental, social, emotional and spiritual), team spirit and excellence, world class facilities, multiple intelligences, and human values.",
+  },
+];
+
+// ── Questions for the pages built from the ACHARIYA core content (sections 1–15). Answers use only that content. ──
+
+export const DAY_STEPS_FAQS: Faq[] = [
+  {
+    question: "What are the seven steps of a school day at ACHARIYA?",
+    answer: "Arrive and Align, Assemble and Affirm, Learn with Power Teaching, Think and Thinker, Move and Master, Express and Excel, and Reflect and Record.",
+  },
+  {
+    question: "How does the ACHARIYA school day begin and end?",
+    answer: "The day opens with Golden Smile Meditation and closes with My Habit-o-Meter and the Smart Goal Sheet. Learning then continues at home, because SCHOOL + HOME = Complete CHILD Development.",
+  },
+  {
+    question: "What do hostel students do in the evening?",
+    answer: "Home-style meals curated by nutritionists, fitness and group games, meditation and skill workshops, and evening reflections with caring wardens close by.",
+  },
+];
+
+export const AWARDS_FAQS: Faq[] = [
+  {
+    question: "How many world records and awards has ACHARIYA won?",
+    answer: "ACHARIYA's story in numbers: 600+ World Records, 540+ National Awards and Accolades, 300+ National Champions and 1,000+ State-Level Champions.",
+  },
+  {
+    question: "Which awards has Dr. J. Arawindhan Ji received?",
+    answer: "The Rashtriya Ratna Award and the Indira Gandhi Sadbhavana Award (Global Economic Council), the Edu Icon Award (The Times of India), the Trendsetter Award (Times Interact), the Holistic Education Award (News7), the Best Educator Award (Youth Peace Centre, Puducherry), the Outstanding Youth Award in Academics & Leadership (JCI India) and the Alumnus of the Decade Award (Infinite Thoughts Journal).",
+  },
+  {
+    question: "Which rankings has ACHARIYA appeared in?",
+    answer: "Careers 360 India's Best Schools 2024, Education World India School Rankings 2022–23, Asian Education Best School of the Year 2022 and Education Icon Awards Best School of the Year 2022, among others.",
+  },
+];
+
+export const FACULTY_FAQS: Faq[] = [
+  {
+    question: "How many teachers does ACHARIYA have?",
+    answer: "ACHARIYA has a family of 1,000+ faculty members, many of whom have walked with ACHARIYA for two decades.",
+  },
+  {
+    question: "What is the student–teacher ratio at ACHARIYA?",
+    answer: "Every child gets attention in a class ratio of 20 students to 1 teacher.",
+  },
+  {
+    question: "How are ACHARIYA teachers trained?",
+    answer: "The ACHARIYA Centre of Excellence trains, assesses and certifies educators in classroom innovation, emotional intelligence, student psychology, blended learning and the use of AI in teaching.",
+  },
+];
+
+export const ICON_ACADEMY_FAQS: Faq[] = [
+  {
+    question: "What is ICON Academy?",
+    answer: "ICON Academy is ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, so that a child can discover a strength, develop it and display it.",
+  },
+  {
+    question: "Which intelligences does ICON Academy nurture?",
+    answer: "Linguistic, logical-mathematical, spatial, bodily-kinesthetic, musical, interpersonal, intrapersonal and naturalistic.",
+  },
+  {
+    question: "What is the Dasavadhani Club?",
+    answer: "The Dasavadhani Club adds a rare Indian art: attending to many tasks at once, which sharpens memory, concentration and mental agility.",
+  },
+];
+
+export const JAIHO_FAQS: Faq[] = [
+  {
+    question: "What does JAIHO stand for?",
+    answer: "JAIHO stands for Journey to Achieve, Inspire, Harness Opportunities.",
+  },
+  {
+    question: "What do students do in JAIHO?",
+    answer: "In school, JAIHO Clubs set weekly real-world tasks that build business sense, leadership and the courage to innovate. In college, the JAIHO Batch takes BBA students through a curated entrepreneurship curriculum, internships and start-up mentoring.",
+  },
+];
+
+export const THINK_ROOM_FAQS: Faq[] = [
+  {
+    question: "What is the Think Room at ACHARIYA?",
+    answer: "The Think Room is where a problem is looked at from every side before it is answered. Here, children are not taught what to think. They discover how to think.",
+  },
+  {
+    question: "What is the Orange Hat?",
+    answer: "Students practise the Six Thinking Hats and the Orange Hat, the seventh hat that is ACHARIYA's own addition, building higher-order thinking, clear reasoning and confident expression.",
+  },
+];
+
+export const CENTRE_OF_EXCELLENCE_FAQS: Faq[] = [
+  {
+    question: "What does the ACHARIYA Centre of Excellence do?",
+    answer: "It documents the value-based practices envisioned by Dr. J. Arawindhan Ji, trains every member of the ACHARIYA family in them, and certifies that they are lived – from the classroom to the campus gate.",
+  },
+  {
+    question: "What are the six engines of excellence?",
+    answer: "Student Success, Parent Trust, People Performance, Campus Excellence, School Growth and Leadership Growth.",
+  },
+];
+
+export const SPORTS_FAQS: Faq[] = [
+  {
+    question: "Which sports can students play at ACHARIYA?",
+    answer: "Track and field (athletics, javelin and high jump), team games (football, hockey, basketball and kho-kho), skill sports (archery, roller skating and table tennis) and martial arts (karate and boxing), alongside Silambam and Mallakhamb from the 5 Arts.",
+  },
+  {
+    question: "Why does ACHARIYA give so much time to sport?",
+    answer: "Sport at ACHARIYA is not a break from learning. It is learning – of energy, teamwork and self-discipline.",
+  },
+];
+
+export const AUDITORIUM_FAQS: Faq[] = [
+  {
+    question: "What happens in the ACHARIYA auditorium?",
+    answer: "It hosts assemblies, cultural evenings, talks by eminent guests, graduation ceremonies and celebrations through the year.",
+  },
+  {
+    question: "Why does a stage matter for a child?",
+    answer: "Confidence is not taught in a classroom. It is earned on a stage. The auditorium is where a first speech is delivered, a first applause is received and a lifelong confidence is born.",
+  },
+];
+
+export const ENRICHING_ICT_FAQS: Faq[] = [
+  {
+    question: "How does ACHARIYA use technology in teaching?",
+    answer: "Through AI-enabled classrooms and a Learning Management System with individual learning routes, live assessments and access from school and home. At ACHARIYA, technology does not replace the teacher. It multiplies the teacher.",
+  },
+  {
+    question: "What is MiWay?",
+    answer: "MiWay is ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids.",
+  },
+  {
+    question: "Do ACHARIYA schools teach coding and robotics?",
+    answer: "Yes. Atal Tinkering Labs and STEAM activities cover design thinking, coding and robotics.",
+  },
+];
+
+export const CAMPUS_FAQS: Faq[] = [
+  {
+    question: "Where are ACHARIYA campuses located?",
+    answer: "Puducherry, Chennai, Coimbatore, Karaikal, Villupuram, Tindivanam, Trichy, Erode, Perundurai, Tirupur and Dharmapuri.",
+  },
+  {
+    question: "What facilities does every ACHARIYA campus have?",
+    answer: "Smart classrooms, laboratories and libraries; Think Labs, ICON Labs, Innovation Labs and Enriching Labs; meditation halls; and safe, well-supervised premises with transport and hostel facilities.",
+  },
+];
+
+export const FIVE_ARTS_CORE_FAQS: Faq[] = [
+  {
+    question: "What are the 5 Arts at ACHARIYA?",
+    answer: "Meditation, Mallakhamb, Yoga, Silambam and Chess.",
+  },
+  {
+    question: "From which grade do children learn the 5 Arts?",
+    answer: "The 5 Arts curriculum is practised from pre-primary to Grade 12. It is ACHARIYA's inner engineering for body, mind and spirit.",
+  },
+  {
+    question: "What does each of the 5 Arts build?",
+    answer: "Meditation builds focus; Mallakhamb builds strength, balance and courage; Yoga builds breath, flexibility and calm; Silambam builds speed, rhythm and reflex; Chess builds strategy, patience and foresight.",
+  },
+];
+
+export const CELEBRATION_FAQS: Faq[] = [
+  {
+    question: "What is Maha Shambala?",
+    answer: "Maha Shambala is the flagship ACHARIYA gathering. Maha Shambala 2026 is on 21 December 2026 in Puducherry.",
+  },
+  {
+    question: "Which festivals and days does ACHARIYA celebrate?",
+    answer: "Vinayaka Chaturthi, Krishna Jayanthi, Dussehra with Vidya Arambam, Independence Day on every campus, Grandparents' Day, the Healthy Baby Contest, the Annual Sports Meet and 5 Arts showcases.",
+  },
+];
+
+export const NEWS_FAQS: Faq[] = [
+  {
+    question: "Are ACHARIYA admissions open for 2027–28?",
+    answer: "Yes. Admissions 2027–28 are open.",
+  },
+  {
+    question: "When is Maha Shambala 2026?",
+    answer: "Maha Shambala 2026 is on 21 December 2026 in Puducherry.",
+  },
+];
+
+export const CAREERS_FAQS: Faq[] = [
+  {
+    question: "What kind of jobs does ACHARIYA offer?",
+    answer: "ACHARIYA looks for people with integrity, energy and the hunger to grow – in teaching, administration and campus services.",
+  },
+  {
+    question: "How does ACHARIYA support its staff?",
+    answer: "Through structured training and certification by the ACHARIYA Centre of Excellence, a culture of Empower – Enliven – Enrich – Ensure – Enable, and growth across 43 schools and 3 college streams in Puducherry and Tamil Nadu.",
   },
 ];

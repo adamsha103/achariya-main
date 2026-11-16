@@ -72,15 +72,6 @@ export const ARTS: Art[] = [
   },
 ];
 
-// What each art builds, from its own description
-const BUILDS: Record<string, string[]> = {
-  meditation: ["Emotional Regulation", "Inner Calm", "Concentration"],
-  yoga: ["Postural Health", "Breathing Discipline", "Calm Mind", "Resilience"],
-  malkhamb: ["Core Strength", "Agility", "Flexibility", "Fearlessness"],
-  silambam: ["Reflexes", "Rhythm", "Coordination", "Cultural Pride"],
-  chess: ["Strategic Thinking", "Patience", "Foresight", "Decision-Making"],
-};
-
 const BENEFITS = ["Improve academic focus and reduce distraction","Sharpen emotional intelligence and empathy","Build muscle memory, motor skills, and brain-body coordination","Foster cultural pride, inner stability, and ethical strength","Align students with higher levels of self-discipline and self-respect"];
 const DELIVERY = ["Delivered weekly by trained masters and coaches","Performance rubrics and growth journals maintained","Participation in school festivals, interschool meets, and 5 Arts Day","Integrated into school schedule with non-academic grading","Regular orientation for parents and teachers on its impact"];
 
@@ -216,8 +207,8 @@ export function FiveArtsScene() {
   );
 }
 
-// One art's own page
-export function ArtSection({ art, index }: { art: Art; index: number }) {
+// One art's own page: its photo, then the art in a line and a closing phrase (ACHARIYA core content, "12. 5 Arts")
+export function ArtSection({ art, number, lead, tag }: { art: Art; number: number; lead: string; tag: string }) {
   return (
     <section className="py-10 sm:py-16 bg-[radial-gradient(ellipse_at_bottom,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
       <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-14 items-center">
@@ -230,19 +221,13 @@ export function ArtSection({ art, index }: { art: Art; index: number }) {
           <div className="flex items-center gap-4">
             <span className="prem-pulse rounded-full" style={{ "--glow": art.color } as React.CSSProperties}><Medallion art={art} /></span>
             <div>
-              <span className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">Art 0{index + 1} of the Top 5 Arts</span>
-              <h2 className="mt-0.5 font-bold text-3xl sm:text-4xl leading-tight text-[#14183a]">{art.title}</h2>
+              <span className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">Art {number} of the 5 Arts</span>
+              <h2 className="mt-0.5 font-bold text-3xl sm:text-5xl leading-tight text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{art.title}</h2>
             </div>
           </div>
-          <p className="mt-4 font-semibold italic text-lg text-[#98141a]">{art.subtitle}</p>
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700">{art.text}</p>
-          <h3 className="mt-5 font-bold text-xs uppercase tracking-[0.16em] text-[#8f6c22]">What It Builds</h3>
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {BUILDS[art.id].map((item, i) => (
-              <span key={item} style={{ "--i": i } as React.CSSProperties} className="cur-chip rounded-full bg-[#fbf3e2] ring-1 ring-[#e6cf9a] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#14183a]">{item}</span>
-            ))}
-          </div>
-          <p className="mt-4 inline-block rounded-full bg-[#14183a] px-4 py-2 text-xs sm:text-sm font-bold text-[#f0cf7a]">Mandatory for Each Achariyan</p>
+          <span className="mt-5 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c]" aria-hidden="true" />
+          <p className="mt-5 text-lg sm:text-2xl leading-relaxed text-[#14183a]">{lead}</p>
+          <p className="mt-3 text-xl sm:text-3xl italic leading-snug text-[#98141a]" style={{ fontFamily: "var(--font-founder), serif" }}>{tag}</p>
         </div>
       </div>
     </section>

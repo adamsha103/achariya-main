@@ -21,7 +21,7 @@ function GoldLine() {
 }
 
 // Campus photo under a navy wash, with a serif title and a breadcrumb.
-export default function PageHero({ label, title, subtitle, crumb, photo = heroPhoto, photoPosition = "object-[50%_65%]", parent = { label: "About ACHARIYA", href: "/about" } }: { label: string; title: string; subtitle?: string; crumb: string; parent?: { label: string; href: string }; photo?: StaticImageData | string; photoPosition?: string }) {
+export default function PageHero({ label, title, subtitle, crumb, photo = heroPhoto, photoPosition = "object-[50%_65%]", parent = { label: "About ACHARIYA", href: "/about" } }: { label: string; title: string; subtitle?: string; crumb: string; parent?: { label: string; href: string } | null; photo?: StaticImageData | string; photoPosition?: string }) {
   return (
     <>
       <section className="relative h-[280px] sm:h-[340px] flex items-center justify-center overflow-hidden text-white bg-[#0b0b10]">
@@ -46,8 +46,12 @@ export default function PageHero({ label, title, subtitle, crumb, photo = heroPh
         <div className="site-container flex flex-wrap items-center gap-1.5 py-3 text-xs sm:text-sm font-semibold text-[#14183a]/70">
           <Link href="/" className="hover:text-[#98141a]">Home</Link>
           <ChevronRight size={14} />
-          <Link href={parent.href} className="hover:text-[#98141a]">{parent.label}</Link>
-          <ChevronRight size={14} />
+          {parent && (
+            <>
+              <Link href={parent.href} className="hover:text-[#98141a]">{parent.label}</Link>
+              <ChevronRight size={14} />
+            </>
+          )}
           <span className="text-[#98141a]">{crumb}</span>
         </div>
       </nav>

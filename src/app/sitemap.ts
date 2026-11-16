@@ -3,7 +3,7 @@ import { BLOG_POSTS } from "@/data/blogs";
 import { allSubPageHrefs } from "@/data/subPages";
 import { absoluteUrl } from "@/lib/seo";
 
-const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/founder", "/visionmission", "/blogs"];
+const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/founder", "/visionmission", "/blogs", "/careers"];
 
 const OTHER_PAGES = [
   "/why-achariya",
@@ -26,7 +26,6 @@ const OTHER_PAGES = [
   "/campus-life",
   "/campus-life/a-day-in-achariya-life",
   "/campus-life/five-arts",
-  "/campus-life/hostel",
   "/campus-life/infrastructure",
   "/campus-life/community-service",
   "/campus-life/celebration",

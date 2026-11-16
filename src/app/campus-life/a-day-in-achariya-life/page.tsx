@@ -2,25 +2,27 @@ import { pageSerif } from "@/components/about/PageHero";
 import DayInAchariya, { DayCTA } from "@/components/beyond-academics/DayInAchariya";
 import JsonLd from "@/components/seo/JsonLd";
 import AboutHero from "@/components/about/AboutHero";
-import BrandBand from "@/components/ui/BrandBand";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import QuickAnswers from "@/components/seo/QuickAnswers";
+import { DAY_STEPS_FAQS } from "@/data/pageFaqs";
 
 const PATH = "/campus-life/a-day-in-achariya-life";
 
 export const metadata = pageMeta({
   title: "A Day in ACHARIYA Life | School Day at ACHARIYA",
   description:
-    "Follow a typical day at ACHARIYA, from the morning bus and Golden Smile Meditation to classes, labs, sports, the 5 Arts and the evening at the hostel.",
+    "A school day designed as a journey: seven steps from Golden Smile Meditation to My Habit-o-Meter, and the evening at the hostel.",
   path: PATH,
 });
 
 export default function DayInAchariyaPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={webPageSchema({ title: "A Day in ACHARIYA Life", description: "The seven steps of a school day at ACHARIYA, from Golden Smile Meditation to My Habit-o-Meter, and the evening at the hostel.", path: "/campus-life/a-day-in-achariya-life", about: ["School day","Golden Smile Meditation","Boarding school"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "A Day in ACHARIYA Life", path: PATH }])} />
-      <AboutHero label="Campus Life" title="A Day in ACHARIYA Life" subtitle="From the Morning Bus to the Evening at the Hostel" trail={[{ label: "Campus Life", href: "/campus-life" }]} current="A Day in ACHARIYA Life" />
-      <BrandBand />
+      <AboutHero label="Campus Life" title="A Day in ACHARIYA Life" subtitle="Every Day, from a Little More to Lot More" trail={[{ label: "Campus Life", href: "/campus-life" }]} current="A Day in ACHARIYA Life" />
       <DayInAchariya />
+      <QuickAnswers faqs={DAY_STEPS_FAQS} title="A Day at ACHARIYA: Quick Answers" maroon />
       <DayCTA />
     </main>
   );

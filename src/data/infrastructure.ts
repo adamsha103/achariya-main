@@ -30,18 +30,6 @@ export const OTHER_CAMPUSES: Photo[] = [
   { src: img("chakra-pyramids"), label: "Our 7 Chakra Pyramids", alt: "A row of pyramid-roofed buildings with chakra symbols, on a green lawn" },
 ];
 
-export const THINK_SKILLS = [
-  { title: "Creative Thinking", text: "To be inventive, insightful and imaginative, to create new ideas, innovations, inventions and energy." },
-  { title: "Systems Thinking", text: "To think about the wider context of a situation, to avoid unintended outcomes or consequences." },
-  { title: "Critical Thinking", text: "To think analytically, identify biases, see flaws in logic, and ask intelligent questions to seek deeper understanding." },
-  { title: "Prosocial Thinking", text: "To recognize oneself as a citizen of a larger community by considering others, developing effective communication and deep listening skills." },
-  { title: "Emotionally Intelligent", text: "To be aware of one's internal dialogue and feelings, and to have empathy and compassion for self and others." },
-  { title: "Scientific Thinking", text: "To think independently, acknowledge biases, be open minded, and seek evidence to support one's theories about reality." },
-  { title: "Design Thinking", text: "To break things or ideas down to their essential structure, attend to both form and function, and develop the simplest possible solution under existing constraints." },
-  { title: "Metacognitive", text: "To be aware of and understand one's own thinking processes." },
-  { title: "Deep Understanding", text: "To go beyond memorization and recall of information to develop complex comprehension." },
-];
-
 export const THINK_PHOTOS: Photo[] = [
   { src: img("think-3"), alt: "An ACHARIYA student thinking, in a Think Room filled with learning materials on red and yellow shelves" },
   { src: img("think-1"), alt: "Learning materials arranged on red and yellow Think Room shelves" },

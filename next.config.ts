@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
       { source: "/academics/higher-education/courses-offered", destination: "/colleges", permanent: true },
       { source: "/academics/higher-education", destination: "/colleges", permanent: true },
       { source: "/campus-life/sports", destination: "/campus-life/infrastructure/sports-infrastructure", permanent: true },
+      { source: "/campus-life/hostel", destination: "/campus-life/infrastructure/residential-facilities", permanent: true },
+      { source: "/campus-life/hostel/residential-schools", destination: "/campus-life/infrastructure/residential-facilities", permanent: true },
       { source: "/campus-life/transport", destination: "/campus-life/infrastructure/school-transport", permanent: true },
       { source: "/academics/curriculam", destination: "/academics/curriculum", permanent: true },
       // Breadcrumbs link to these parent addresses, which have no page of their own yet

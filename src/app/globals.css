@@ -1771,3 +1771,10 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .gt-glint { animation: none; opacity: 0; }
 }
+
+/* Gold burst strokes beside the Methodology video: each stroke brightens in turn */
+.legacy-pulse-line { stroke-opacity: 0.55; animation: legacyPulseLine 2.4s ease-in-out infinite; }
+@keyframes legacyPulseLine { 0%, 100% { stroke-opacity: 0.45; } 50% { stroke-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .legacy-pulse-line { animation: none; stroke-opacity: 0.9; }
+}

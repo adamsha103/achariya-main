@@ -9,7 +9,6 @@ import college from "@/assets/images/campus/Achariya-College.webp";
 import asmCampus from "@/assets/images/campus/ASM-VL1.webp";
 import auditorium from "@/assets/images/campus/maxresdefault-3.webp";
 import ttBuilding from "@/assets/images/campus/TT-Building.webp";
-import hostelDorm from "@/assets/images/hostel/Hostel-5.webp";
 import robotics from "@/assets/images/labs/Lab-2.webp";
 import biologyLab from "@/assets/images/labs/Lab-7.webp";
 import computerLabMentoring from "@/assets/images/labs/Lab-3.webp";
@@ -97,7 +96,6 @@ export const PAGE_BANNERS = {
   "/campus-life/celebration": { photo: auditorium, photoPosition: "object-[50%_45%]" },
   "/campus-life/community-service": { photo: communityMeeting, photoPosition: "object-[50%_30%]" },
   "/campus-life/five-arts": { photo: silambam, photoPosition: "object-[50%_40%]" },
-  "/campus-life/hostel": { photo: hostelDorm, photoPosition: "object-[50%_55%]" },
   "/campus-life/infrastructure": { photo: asmCampus, photoPosition: "object-[50%_55%]" },
 
   "/blogs": { photo: studentsStudying, photoPosition: "object-[50%_30%]" },

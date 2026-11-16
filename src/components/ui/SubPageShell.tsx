@@ -4,14 +4,20 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
+import QuickAnswers from "@/components/seo/QuickAnswers";
 import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { bannerFor } from "@/data/pageBanners";
 import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema, type Faq } from "@/lib/seo";
 
 export const subPageMeta = (group: SubPageGroup, page: SubPage) =>
-  pageMeta({ title: `${page.label} | ${group.label} | ACHARIYA`, description: page.text, path: subHref(group, page) });
+  pageMeta({
+    title: `${page.label} | ${group.label} | ACHARIYA`,
+    // Short lead lines get the page name and where ACHARIYA is, so search results show a full description
+    description: page.text.length < 110 ? `${page.text} ${page.label} at ACHARIYA World Class Education, Puducherry and Tamil Nadu.` : page.text,
+    path: subHref(group, page),
+  });
 
 // Links to the other pages of the group
 function GroupLinks({ group, current }: { group: SubPageGroup; current: string }) {
@@ -115,15 +121,19 @@ function PrevNext({ group, current }: { group: SubPageGroup; current: string }) 
 }
 
 // A page of a group: banner, heading, links to the other pages, its own content, then previous and next
-export default function SubPageShell({ group, page, children, cta, subtitle }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string }) {
+// hideLead: leave out the italic line under the group menu, for pages whose own content already says it
+// faqs: questions and answers shown after the page content (and sent to search engines as FAQ data)
+export default function SubPageShell({ group, page, children, cta, subtitle, hideLead = false, faqs }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string; hideLead?: boolean; faqs?: Faq[] }) {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: group.main.label, path: group.main.href }, { name: group.label, path: group.href }, { name: page.label, path: subHref(group, page) }])} />
+      <JsonLd data={webPageSchema({ title: `${page.label} | ${group.label}`, description: page.text, path: subHref(group, page), about: [page.label, group.label] })} />
       <PremiumHero title={page.label} subtitle={subtitle ?? group.label} />
       <BrandBand />
       <GroupLinks group={group} current={page.slug} />
-      <Lead page={page} />
+      {!hideLead && <Lead page={page} />}
       {children}
+      {faqs && faqs.length > 0 && <QuickAnswers faqs={faqs} title={`${page.label}: Quick Answers`} maroon />}
       <Related group={group} current={page.slug} />
       <PrevNext group={group} current={page.slug} />
       {cta}

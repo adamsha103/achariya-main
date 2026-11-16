@@ -1,22 +1,26 @@
 "use client";
 
 import { BLOG_POSTS, formatDate } from "@/data/blogs";
+import { PAST_NEWS, UPCOMING_NEWS, isRecent } from "@/data/news";
 import Link from "next/link";
 import { Megaphone } from "lucide-react";
 
-// One-line scrolling strip of the latest articles. Each item links to its article,
+// One-line scrolling strip of the latest news. Each item links to its page,
 // and the strip pauses while hovered or focused.
-// Announcements shown at the start of the strip
-const NEWS = [
-  { key: "admissions-2027-28", href: "/contact", category: "Admissions", title: "Admissions 2027–28 are now open", date: "" },
-  { key: "maha-shambala-2026", href: "/campus-life/shambala", category: "Events", title: "Maha Shambala 2026", date: "" },
-];
+// Upcoming and past news first (src/data/news.ts), then the latest articles. Past news and articles older than
+// 60 days are left out, as the core content asks.
 
 export default function NewsTicker() {
-  // Current announcements first, then the latest articles (keep only news from the last 60 days)
+  const news = [...UPCOMING_NEWS, ...PAST_NEWS.filter((n) => isRecent(n.date))].map((n) => ({
+    key: n.slug,
+    href: n.href,
+    category: n.date ? n.dateLabel : "Now",
+    title: `${n.headline} – ${n.text}`,
+    date: "",
+  }));
   const items = [
-    ...NEWS,
-    ...BLOG_POSTS.slice(0, 8).map((p) => ({ key: p.slug, href: `/blogs/${p.slug}`, category: p.category, title: p.title, date: formatDate(p.date) })),
+    ...news,
+    ...BLOG_POSTS.filter((p) => isRecent(p.date)).slice(0, 8).map((p) => ({ key: p.slug, href: `/blogs/${p.slug}`, category: p.category, title: p.title, date: formatDate(p.date) })),
   ];
 
   // Two copies back to back so the loop is seamless
