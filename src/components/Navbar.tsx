@@ -35,10 +35,30 @@ function FlyoutMenu({ items, depth = 0 }: FlyoutMenuProps) {
   const hasAnySubmenus = items.some(
     (item) => item.children && item.children.length > 0
   );
+  // Which item's sub-menu is open. Moving onto another item switches only after a short pause,
+  // so the pointer can cross other rows on its way into an open sub-menu without closing it.
+  const [active, setActive] = useState<number | null>(null);
+  const timer = useRef<number | null>(null);
+  const clear = () => {
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = null;
+  };
+  const enterItem = (idx: number) => {
+    clear();
+    if (active === null) setActive(idx);
+    else if (active !== idx) timer.current = window.setTimeout(() => setActive(idx), 350);
+  };
+  const enterSubmenu = () => clear();
+  const leaveMenu = () => {
+    clear();
+    timer.current = window.setTimeout(() => setActive(null), 350);
+  };
+  useEffect(() => clear, []);
 
   return (
     <ul
       role="menu"
+      onMouseLeave={leaveMenu}
       className={`
         w-[260px] bg-white
         border border-slate-200/90
@@ -48,32 +68,27 @@ function FlyoutMenu({ items, depth = 0 }: FlyoutMenuProps) {
       `}
     >
       {items.map((item, idx) => (
-        <FlyoutItem key={`${item.label}-${idx}`} item={item} depth={depth} />
+        <FlyoutItem key={`${item.label}-${idx}`} item={item} depth={depth} open={active === idx} onEnter={() => enterItem(idx)} onEnterSubmenu={enterSubmenu} />
       ))}
     </ul>
   );
 }
 
-function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
-  const [open, setOpen] = useState(false);
+function FlyoutItem({ item, depth, open, onEnter, onEnterSubmenu }: { item: NavItem; depth: number; open: boolean; onEnter: () => void; onEnterSubmenu: () => void }) {
   const itemRef = useRef<HTMLLIElement>(null);
   const hasChildren = !!(item.children && item.children.length > 0);
   const [flipLeft, setFlipLeft] = useState(false);
 
   const handleMouseEnter = useCallback(() => {
+    onEnter();
     if (!hasChildren) return;
-    setOpen(true);
     if (itemRef.current) {
       const rect = itemRef.current.getBoundingClientRect();
       const submenuWidth = 260;
       const wouldOverflow = rect.right + submenuWidth > window.innerWidth - 16;
       setFlipLeft(wouldOverflow);
     }
-  }, [hasChildren]);
-
-  const handleMouseLeave = useCallback(() => {
-    setOpen(false);
-  }, []);
+  }, [hasChildren, onEnter]);
 
   const baseLink =
     "flex items-center justify-between gap-2 w-full px-4 py-2 text-[13px] font-medium font-sans text-slate-700 hover:text-brand-red hover:bg-rose-50/60 transition-all duration-150 leading-tight";
@@ -93,7 +108,7 @@ function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
 
   if (!hasChildren) {
     return (
-      <li role="none">
+      <li role="none" onMouseEnter={handleMouseEnter}>
         <Link href={item.href ?? "#"} role="menuitem" className={baseLink}>
           <span className="flex-1 truncate">{item.label}</span>
         </Link>
@@ -107,7 +122,6 @@ function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
       role="none"
       className="relative"
       onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
     >
       {item.href ? (
         <Link href={item.href} role="menuitem" className={baseLink}>
@@ -134,6 +148,7 @@ function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
           ${open ? "opacity-100 visible translate-x-0" : "opacity-0 invisible"}
         `}
         style={{ pointerEvents: open ? "auto" : "none" }}
+        onMouseEnter={onEnterSubmenu}
       >
         <FlyoutMenu items={item.children!} depth={depth + 1} />
       </div>
