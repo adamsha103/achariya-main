@@ -27,7 +27,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
-import ctaPhoto from "@/assets/images/campus/ASM-VL1.webp";
 
 const pageTitle = "Vision & Mission | ACHARIYA World Class Education";
 const pageDescription =
@@ -326,8 +325,8 @@ export default function VisionMissionPage() {
             ))}
           </div>
           {/* Campus illustration, blended into the page */}
-          <Reveal className="mt-8 sm:mt-10 -mx-4 sm:mx-0 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent),linear-gradient(180deg,transparent,#000_16%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
-            <Image src="/images/visionmission/campus-illustration.webp" alt="Illustration of an ACHARIYA campus" width={2004} height={228} sizes="(min-width: 1280px) 1280px, 100vw" className="w-full h-auto mix-blend-multiply" />
+          <Reveal className="mt-8 sm:mt-10 -mx-4 sm:-mx-[9%] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent),linear-gradient(180deg,transparent,#000_16%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
+            <Image src="/images/09 More Than Education.webp" alt="Illustration of an ACHARIYA campus" width={2000} height={271} sizes="(min-width: 1280px) 1520px, 118vw" className="w-full h-auto mix-blend-multiply" />
           </Reveal>
         </div>
       </section>
@@ -448,7 +447,7 @@ export default function VisionMissionPage() {
           <SideSparks rise={360} pace={1.3} />
         </div>
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[42%] [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-          <Image src={ctaPhoto} alt="ACHARIYA Siksha Mandir campus, Villianur" fill sizes="42vw" className="object-cover" />
+          <Image src="/images/05 Be a Part of the ACHARIYA Journey.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="42vw" className="object-cover object-[50%_60%]" />
         </div>
         <Reveal className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
           <h2 className="font-bold uppercase text-3xl sm:text-4xl leading-tight tracking-wide">

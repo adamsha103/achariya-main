@@ -12,7 +12,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import founderPhoto from "@/assets/images/md/MD.webp";
+import founderPhoto from "@/assets/images/md/chief-mentor-portrait.webp";
 import LeadershipStats from "./LeadershipStats";
 import { LeadershipPhilosophy } from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
@@ -248,7 +248,7 @@ export default function FounderProfile() {
             {/* Book photo: below the text on small screens, fading into the panel on large ones */}
             <div className="relative mt-6 -mx-6 -mb-6 sm:-mx-10 sm:-mb-10 aspect-[248/228] lg:aspect-auto lg:m-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] xl:w-[34%] [mask-image:linear-gradient(180deg,transparent,#000_18%)] lg:[mask-image:linear-gradient(90deg,transparent,#000_30%)]">
               <Image
-                src="/images/founder/dasavadani-book.webp"
+                src="/images/08 The Dasavadani Curriculum Book Stack.webp"
                 alt="The Dasavadani Curriculum book"
                 fill
                 sizes="(min-width: 1024px) 34vw, 100vw"

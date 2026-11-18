@@ -10,7 +10,6 @@ import campusPhoto from "@/assets/images/campus/achariya-entrance.webp";
 import collegePhoto from "@/assets/images/campus/Achariya-College.webp";
 import schoolsCampus from "@/assets/images/campus/campus-courtyard-building.webp";
 import goldenCampus from "@/assets/images/campus/campus-golden-hour.webp";
-import nightCampus from "@/assets/images/campus/golden-campus-night.webp";
 import {
   BORDERS, CHAIN, CHILDREN, COLLEGES, COUNTRIES, ENGINES, HEADLINE, INITIATIVES, JOURNEY_STATS, PERSONAL_AWARDS,
   PHASES, PYRAMID, SCHOOL_BRANDS, SCHOOL_MODELS, SECTORS, SPOTLIGHT,
@@ -57,7 +56,7 @@ const FLAGS: Record<string, string> = {
 const BORDER_ICONS = [Globe2, ArrowLeftRight, GraduationCap, Users, Landmark];
 const CHAIN_ICONS = [CircleCheck, Layers, Settings, Rocket, Shield];
 const ENGINE_ICONS = [GraduationCap, Users, Trophy, Building2, ChartNoAxesCombined, Zap];
-const SECTOR_PHOTOS = ["food", "wellness", "recreation", "industry"];
+const SECTOR_PHOTOS = ["10A Third Child", "10C Third Child", "10D Third Child", "10B Third Child"];
 const SECTOR_ICONS = [Utensils, HeartPulse, FerrisWheel, Factory];
 const INIT_ICONS = [Dumbbell, FlaskConical, BookOpen, Star];
 const PHASE_ICONS = [Sprout, UserRound, Mountain, Lightbulb, ChartNoAxesCombined, Trophy, Flower2, Globe2, Crown, Flag];
@@ -392,8 +391,8 @@ export default function Journey25() {
         {/* Night-lit campus with a pulsing gold glow */}
         <div className="pointer-events-none relative mt-2 h-[120px] sm:h-[190px] lg:h-[220px]" aria-hidden="true">
           <span className="rr-halo absolute left-1/2 -translate-x-1/2 bottom-0 w-[80%] h-full bg-[radial-gradient(ellipse_at_50%_100%,rgba(240,191,60,0.5)_0%,rgba(240,191,60,0.12)_40%,transparent_68%)]" />
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-0 h-full aspect-[810/103] [mask-image:linear-gradient(90deg,transparent_0%,#000_14%,#000_86%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_22%)] [mask-composite:intersect]">
-            <Image src={nightCampus} alt="" fill sizes="(min-width: 1024px) 1730px, 100vw" className="object-cover" />
+          <div className="absolute left-1/2 -translate-x-1/2 bottom-0 h-full aspect-[1920/300] [mask-image:linear-gradient(90deg,transparent_0%,#000_14%,#000_86%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_22%)] [mask-composite:intersect]">
+            <Image src="/images/06 The Golden Transformation.webp" alt="" fill sizes="(min-width: 1024px) 1410px, 100vw" className="object-cover" />
           </div>
           <span className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#f6dc8f] to-transparent shadow-[0_0_14px_rgba(246,220,143,0.9)]" />
         </div>
@@ -491,7 +490,7 @@ export default function Journey25() {
                 <span className="absolute -inset-4 rounded-full border-[10px] border-transparent border-t-[#e8b531] border-l-[#f0c94a] -rotate-12 drop-shadow-[0_4px_10px_rgba(181,127,18,0.45)]" aria-hidden="true" />
                 <span className="absolute -inset-1 rounded-full bg-[linear-gradient(140deg,#fff3b0,#e8b531_45%,#a86a05)]" aria-hidden="true" />
                 <span className="relative block w-full h-full overflow-hidden rounded-full ring-[6px] ring-[#fffaf0] shadow-[0_24px_44px_-18px_rgba(120,80,0,0.7)]">
-                  <Image src="/images/Smiling Student at Achariya School.webp" alt="A smiling ACHARIYA student" fill sizes="360px" className="object-cover object-[45%_20%]" />
+                  <Image src="/images/07 First Child — 18 Colleges.webp" alt="A smiling ACHARIYA student" fill sizes="360px" className="object-cover scale-[1.05]" />
                 </span>
               </div>
             </div>
@@ -597,7 +596,7 @@ export default function Journey25() {
                         <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{s.items.join(", ")}</p>
                       </div>
                       <span className="relative mx-3 mb-3 block aspect-[4/3] overflow-hidden rounded-xl ring-2 ring-[#e8c46a] shadow-[0_10px_20px_-12px_rgba(120,80,0,0.8)]">
-                        <Image src={`/images/journey-sector-${SECTOR_PHOTOS[i]}.webp`} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <Image src={`/images/${SECTOR_PHOTOS[i]}.webp`} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                       </span>
                     </div>
                   </Reveal>
@@ -607,14 +606,11 @@ export default function Journey25() {
           </div>
         </div>
 
-        {/* Fourth child: initiatives on maroon, with gold swooshes and a faint campus on the left */}
+        {/* Fourth child: initiatives on maroon, with gold swooshes */}
         <div id="child-4" className="relative scroll-mt-32 overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_45%,#6e0c12_100%)] text-white">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10" aria-hidden="true">
             <path d="M0 40C360 0 720 70 1080 30S1380 10 1440 20" fill="none" stroke="#f6dc8f" strokeWidth="2" strokeOpacity="0.8" />
           </svg>
-          <div className="aw-float pointer-events-none absolute left-0 bottom-0 hidden xl:block w-[24%] aspect-[16/9] opacity-20 [mask-image:linear-gradient(90deg,#000_45%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_45%)] [mask-composite:intersect]" aria-hidden="true">
-            <Image src={campusPhoto} alt="" fill sizes="24vw" className="object-cover" />
-          </div>
           {/* Gold silk swooshes along the bottom */}
           <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 bottom-0 w-full h-40" fill="none" aria-hidden="true">
             <path d="M-20 200C300 60 700 230 1000 120S1300 40 1460 90" stroke="#f6dc8f" strokeOpacity="0.55" strokeWidth="3" />

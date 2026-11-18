@@ -32,15 +32,6 @@ import { SideSparks } from "@/components/about/SideAnimation";
 import CountUp from "@/components/awards/CountUp";
 import SparklesBg from "@/components/awards/Sparkles";
 import Reveal from "@/components/ui/Reveal";
-import ctaPhoto from "@/assets/images/campus/AASC-Build.webp";
-import curriculumPhoto from "@/assets/images/students/Middle.webp";
-import parentingPhoto from "@/assets/images/wow-students/Wow-12.webp";
-import schoolingPhoto from "@/assets/images/wow-students/Wow-6.webp";
-import stagePhoto from "@/assets/images/students/Higher.webp";
-import childCurriculumPhoto from "@/assets/images/wow-students/Wow-1.webp";
-import togetherPhoto from "@/assets/images/wow-students/Wow-in-me.webp";
-import earlyLearningPhoto from "@/assets/images/students/Why-achariya.webp";
-import excellencePhoto from "@/assets/images/wow-students/Wow-7.webp";
 
 const TOPICS = [
   {
@@ -48,7 +39,7 @@ const TOPICS = [
     title: "Learning for Every Stage",
     text: "ICSE, CBSE and State Board schools and career-focused colleges in Arts & Science, Engineering and Hotel Management.",
     href: "/#find-campuses",
-    photo: stagePhoto,
+    photo: "/images/02A What Makes ACHARIYA Unique.webp",
     position: "object-[50%_30%]",
   },
   {
@@ -56,7 +47,7 @@ const TOPICS = [
     title: "A Curriculum Built Around the Child",
     text: "Dasavadani curriculum that integrates academics, leadership, creativity, physical development and life skills.",
     href: "/academics/curriculum",
-    photo: childCurriculumPhoto,
+    photo: "/images/02B What Makes ACHARIYA Unique.webp",
     position: "object-top",
   },
   {
@@ -64,7 +55,7 @@ const TOPICS = [
     title: "Learning Together with Parents",
     text: "WOW Parenting Programme has engaged and empowered 10,000+ parents, strengthening home-school learning.",
     href: "#programmes",
-    photo: togetherPhoto,
+    photo: "/images/02C What Makes ACHARIYA Unique.webp",
     position: "object-[50%_25%]",
   },
   {
@@ -72,7 +63,7 @@ const TOPICS = [
     title: "Learning Beyond Borders",
     text: "Heguru early learning with 9 centres and 21 more partnerships, and global collaborations with Finland, UK, Japan and France (Indo-French exchange).",
     href: "#global",
-    photo: earlyLearningPhoto,
+    photo: "/images/02D What Makes ACHARIYA Unique.webp",
     position: "object-[50%_20%]",
   },
   {
@@ -80,7 +71,7 @@ const TOPICS = [
     title: "A Culture of Excellence",
     text: "Our students have earned 600+ world records, 300+ national championships and 1,000+ state-level titles.",
     href: "/awards",
-    photo: excellencePhoto,
+    photo: "/images/02E What Makes ACHARIYA Unique.webp",
     position: "object-[50%_20%]",
   },
   {
@@ -88,7 +79,7 @@ const TOPICS = [
     title: "The Journey Ahead",
     text: "From Shambala and Maha Shambala towards Future Ready 2035, with real-life learning simulators for every class, from Pre-KG to Grade 12.",
     href: "#future-ready",
-    photo: "/images/why-achariya/students.webp",
+    photo: "/images/02F What Makes ACHARIYA Unique.webp",
     position: "object-[50%_20%]",
   },
 ];
@@ -321,7 +312,7 @@ function ProgrammeCard({
   icon: React.ElementType;
   title: string;
   text: string;
-  photo: StaticImageData;
+  photo: StaticImageData | string;
   photoPosition?: string;
 }) {
   return (
@@ -595,7 +586,7 @@ export default function AboutOverview() {
               icon={BookOpen}
               title="Dasavadani Curriculum"
               text="Multiple-intelligence-based holistic learning."
-              photo={curriculumPhoto}
+              photo="/images/03A Our Programmes & Initiatives.webp"
               photoPosition="object-[50%_20%]"
             />
             </Reveal>
@@ -605,7 +596,7 @@ export default function AboutOverview() {
               icon={HeartHandshake}
               title="WOW Parenting Programme"
               text="10,000+ parents empowered for better learning outcomes."
-              photo={parentingPhoto}
+              photo="/images/03B Our Programmes & Initiatives.webp"
               photoPosition="object-[60%_30%]"
             />
             </Reveal>
@@ -615,7 +606,7 @@ export default function AboutOverview() {
               icon={Sparkles}
               title="WOW Schooling"
               text="Wellbeing-focused, joyful learning."
-              photo={schoolingPhoto}
+              photo="/images/03C Our Programmes & Initiatives.webp"
               photoPosition="object-[50%_25%]"
             />
             </Reveal>
@@ -792,7 +783,7 @@ export function AboutCta() {
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] text-white">
       <div className="absolute inset-y-0 right-0 w-full lg:w-[42%] opacity-25 lg:opacity-100 lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-        <Image src={ctaPhoto} alt="" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
+        <Image src="/images/04 Be a Part of the ACHARIYA Journey.webp" alt="" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[50%_60%]" />
       </div>
       <div className="relative site-container py-10 sm:py-14">
         <div className="lg:max-w-[56%]">
