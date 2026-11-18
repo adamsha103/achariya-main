@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Sparkles } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 import CountUp from "@/components/ui/CountUp";
 
 // Content from pages 47 to 53 of the ACHARIYA prospectus
 
-const CREAM = "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]";
 const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white";
-const MAROON = "bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white";
 const CARD = "rounded-3xl bg-white ring-1 ring-[#ecdfc6] p-5 sm:p-7 shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)]";
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 const img = (name: string) => `/images/influential/${name}.webp`;
@@ -142,16 +142,24 @@ function Numbered({ items, dark = false }: { items: string[]; dark?: boolean }) 
 export function EmpoweringStrategies() {
   return (
     <>
-      <section className={`py-10 sm:py-16 ${CREAM}`}>
+      <CreamSection id="inf-0" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+        <StageArt kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="book" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="shield" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="star" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="Learning Continues at Home">
             WOW @ Home <span className="text-[#98141a]">Activities</span>
           </SectionHeading>
           <div className={`mt-8 ${CARD}`}><Chips items={WOW_AT_HOME} /></div>
         </div>
-      </section>
+      </CreamSection>
 
-      <section className={`py-12 sm:py-16 ${NAVY}`}>
+      <Band id="inf-1">
+        <StageArt kind="shield" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="star" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="badge" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="checklist" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="Decision Making" dark intro="Six Thinking Hats is a powerful technique for decision-making that includes different points of view. It allows emotion and uncertainty to be brought into what might normally be a purely rational process, and it opens up the opportunity for creativity within decision making.">
             My Six <span className="text-[#f0cf7a]">Thinking Hats</span>
@@ -166,9 +174,9 @@ export function EmpoweringStrategies() {
             ))}
           </div>
         </div>
-      </section>
+      </Band>
 
-      <section className={`py-12 sm:py-16 ${CREAM}`}>
+      <CreamSection id="inf-2" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="Tools for Every Learner">
             Books <span className="text-[#98141a]">&amp; Charts</span>
@@ -189,24 +197,28 @@ export function EmpoweringStrategies() {
             </div>
           </div>
         </div>
-      </section>
+      </CreamSection>
     </>
   );
 }
 
 export function EnrichingStrategies() {
   return (
-    <section className={`py-10 sm:py-16 ${CREAM}`}>
+    <CreamSection id="inf-3" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <StageArt kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="cap" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="bulb" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="hockey" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Enriching Strategies">
           Fitness, Skills <span className="text-[#98141a]">&amp; Competition</span>
         </SectionHeading>
         <div className="mt-8 grid md:grid-cols-2 gap-5">
-          <div className={`rounded-3xl p-5 sm:p-7 ${NAVY}`}>
+          <div className={`rounded-3xl p-5 sm:p-7 ring-[1.5px] ring-[#e8b531] shadow-[0_0_24px_rgba(240,191,60,0.3)] ${NAVY}`}>
             <h3 className="font-bold text-xl sm:text-2xl text-[#f0cf7a] mb-4">Health &amp; Physical Education</h3>
             <Numbered items={HPE_LIST} dark />
           </div>
-          <div className={`rounded-3xl p-5 sm:p-7 ${MAROON}`}>
+          <div className={`rounded-3xl p-5 sm:p-7 ring-[1.5px] ring-[#e8b531] shadow-[0_0_24px_rgba(240,191,60,0.3)] ${NAVY}`}>
             <h3 className="font-bold text-xl sm:text-2xl text-[#f2cf63] mb-4">Multi-Sport Activities</h3>
             <Numbered items={MULTI_SPORT_LIST} dark />
           </div>
@@ -217,14 +229,18 @@ export function EnrichingStrategies() {
           ))}
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 
 export function ImpactCreation() {
   return (
     <>
-      <section className={`py-10 sm:py-16 ${CREAM}`}>
+      <CreamSection id="inf-4" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+        <StageArt kind="bulb" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="hockey" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="trophy" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="book" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="How We Do" intro="WOW in Me through WOW Schooling. Excellence through ELITE expressions.">
             WOW <span className="text-[#98141a]">Schooling</span>
@@ -241,9 +257,13 @@ export function ImpactCreation() {
             ))}
           </div>
         </div>
-      </section>
+      </CreamSection>
 
-      <section className={`py-12 sm:py-16 ${MAROON}`}>
+      <Band id="inf-5">
+        <StageArt kind="trophy" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="book" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="shield" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="star" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container text-center">
           <SectionHeading label="The Formula" dark>
             &ldquo;WOW in Me&rdquo; <span className="text-[#f2cf63]">Formula</span>
@@ -255,9 +275,9 @@ export function ImpactCreation() {
           </div>
           <p className="mt-7 font-bold text-lg sm:text-3xl text-[#f2cf63]" style={SERIF}>Peak Positive Energy = Peak Expression = Peak Possibility</p>
         </div>
-      </section>
+      </Band>
 
-      <section className={`py-12 sm:py-16 ${CREAM}`}>
+      <CreamSection id="inf-6" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="T: Talent, Time, Thoughts, Tool, Technique, Technology">
             WOW T <span className="text-[#98141a]">Upgrade</span>
@@ -278,7 +298,7 @@ export function ImpactCreation() {
           <p className="mt-6 text-center text-sm sm:text-base font-semibold text-[#14183a]">To strategize, stabilize and get standardized with 5M and 5P</p>
           <div className="mt-4 flex justify-center"><Chips items={STARS} /></div>
         </div>
-      </section>
+      </CreamSection>
     </>
   );
 }
@@ -286,7 +306,11 @@ export function ImpactCreation() {
 // The path from 3C to 5H, also shown on the 3D Education page
 export function GrowthStrip() {
   return (
-    <section className={`py-10 sm:py-14 ${MAROON}`}>
+    <Band id="inf-7">
+      <StageArt kind="badge" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="checklist" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="football" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="cap" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="WOW T Upgrade" dark>
           3D Growth <span className="text-[#f2cf63]">Through</span>
@@ -303,14 +327,18 @@ export function GrowthStrip() {
           ))}
         </div>
       </div>
-    </section>
+    </Band>
   );
 }
 
 export function WhyAchariyaSchool() {
   return (
     <>
-      <section className={`py-10 sm:py-16 ${CREAM}`}>
+      <CreamSection id="inf-8" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+        <StageArt kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="cap" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="bulb" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="hockey" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="As Recorded in the 2022 Prospectus">
             Why ACHARIYA <span className="text-[#98141a]">School?</span>
@@ -325,9 +353,13 @@ export function WhyAchariyaSchool() {
             ))}
           </div>
         </div>
-      </section>
+      </CreamSection>
 
-      <section className={`py-12 sm:py-16 ${NAVY}`}>
+      <Band id="inf-9">
+        <StageArt kind="bulb" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="hockey" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="trophy" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="book" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="NEET / JEE, Since 2017" dark>
             Top <span className="text-[#f0cf7a]">Results</span>
@@ -352,9 +384,9 @@ export function WhyAchariyaSchool() {
             ))}
           </div>
         </div>
-      </section>
+      </Band>
 
-      <section className={`py-12 sm:py-16 ${CREAM}`}>
+      <CreamSection id="inf-10" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="End to End Design" intro="Avadhany to Dasavadhany, with 3D growth from entry at KG to exit at Grade 12.">
             K12 Road <span className="text-[#98141a]">Map</span>
@@ -377,7 +409,7 @@ export function WhyAchariyaSchool() {
             <div className="mt-4"><Chips items={SUPPLEMENTS} /></div>
           </div>
         </div>
-      </section>
+      </CreamSection>
     </>
   );
 }

@@ -52,7 +52,7 @@ const WowColorBooks = () => {
   ];
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 bg-brand-light/30 dark:bg-brand-dark/20 w-full">
+    <section className="pt-5 pb-16 md:pt-6 md:pb-24 w-full">
       <div className="container mx-auto px-6">
         <div className="mb-12">
           <Heading

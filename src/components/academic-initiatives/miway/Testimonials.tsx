@@ -101,7 +101,7 @@ const Testimonials = ({ content = {} }: TestimonialsProps) => {
   };
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 bg-brand-light/10 dark:bg-brand-dark/10 relative overflow-hidden">
+    <section className="pt-5 pb-16 md:pt-6 md:pb-24 relative overflow-hidden">
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none">
         <div
@@ -146,7 +146,7 @@ const Testimonials = ({ content = {} }: TestimonialsProps) => {
           >
             {testimonials.map((testimonial, i) => (
               <div key={i} className="flex-shrink-0 px-4" style={{ width: `${100 / itemsVisible}%` }}>
-                <div className="relative p-8 h-full flex flex-col rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-500 group overflow-hidden">
+                <div className="relative p-8 h-full flex flex-col rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-500 group overflow-hidden">
                   {/* Quote Icon */}
                   <div className="absolute top-6 right-6 text-brand-dark/5 dark:text-brand-light/5 group-hover:text-brand-red/10 dark:group-hover:text-brand-yellow/10 transition-colors duration-500">
                     <Quote size={50} strokeWidth={1} />

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Brain, ChevronRight, Flag, Hand, Lightbulb, MapPin, MonitorPlay, School, Smile, ThumbsUp, Wrench, Zap, type LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 
 // Content from pages 21 to 24 of the ACHARIYA prospectus
 
@@ -66,7 +68,11 @@ const ROAD_PATH = Array.from({ length: 101 }, (_, i) => `${i === 0 ? "M" : "L"}$
 
 export function WowIntro() {
   return (
-    <section className="py-8 sm:py-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <CreamSection id="wow-0" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <StageArt kind="brain" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="bulb" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="star" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="puzzle" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="WOW School" align="left">
@@ -83,13 +89,17 @@ export function WowIntro() {
           </div>
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 
 export function ThreeCPractices() {
   return (
-    <section id="three-c" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white scroll-mt-36">
+    <Band id="three-c">
+      <StageArt kind="star" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="puzzle" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="compass" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="lotus" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="ACHARIYA's" dark intro="A behavioural system to understand, align and execute.">
           3C <span className="text-[#f0cf7a]">Practices</span>
@@ -120,13 +130,17 @@ export function ThreeCPractices() {
           </div>
         </div>
       </div>
-    </section>
+    </Band>
   );
 }
 
 export function ThreeDEducation() {
   return (
-    <section id="three-d" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36">
+    <CreamSection id="three-d" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <StageArt kind="compass" className="sg-swing left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="lotus" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="gear" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="book" className="sg-bob right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="ACHARIYA's">
           3D <span className="text-[#98141a]">Education</span>
@@ -146,7 +160,7 @@ export function ThreeDEducation() {
           ))}
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 
@@ -168,7 +182,11 @@ function CompareColumn({ title, items, tone }: { title: string; items: string[];
 
 export function LifeBlueprint() {
   return (
-    <section id="life-blueprint" className="py-12 sm:py-20 bg-[#fbf7f0] scroll-mt-36">
+    <CreamSection id="life-blueprint" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <StageArt kind="gear" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="book" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="cap" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="thought" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Life Blueprint" intro="ICAN to ICON: doing things out of happiness.">
           Career vs. <span className="text-[#98141a]">Life Calling</span>
@@ -187,7 +205,7 @@ export function LifeBlueprint() {
           </div>
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 
@@ -205,7 +223,11 @@ function FlowStep({ icon: Icon, title, note }: { icon: LucideIcon; title: string
 
 export function EnergyToExpression() {
   return (
-    <section id="energy" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white scroll-mt-36">
+    <Band id="energy">
+      <StageArt kind="cap" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="thought" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="brain" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="bulb" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Expression Begins with Energy" dark>
           Energy to <span className="text-[#f2cf63]">Expression</span>
@@ -235,13 +257,17 @@ export function EnergyToExpression() {
           </ol>
         </div>
       </div>
-    </section>
+    </Band>
   );
 }
 
 export function WowJourney() {
   return (
-    <section id="journey" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36">
+    <CreamSection id="journey" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <StageArt kind="brain" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt kind="bulb" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt kind="puzzle" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Avadhany to Dasavadhany" intro="The road every WOW School student travels from KG to Grade 12, showing a visible learning curve.">
           The WOW <span className="text-[#98141a]">Journey</span>
@@ -314,6 +340,6 @@ export function WowJourney() {
           </Link>
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }

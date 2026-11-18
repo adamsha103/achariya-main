@@ -74,7 +74,7 @@ const EightPillars = ({ content = {} }: EightPillarsProps) => {
   ];
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 bg-brand-light/30 dark:bg-brand-dark/20 w-full">
+    <section className="pt-5 pb-16 md:pt-6 md:pb-24 w-full">
       <div className="container mx-auto px-6">
         <div className="mb-12">
           <Heading
@@ -95,7 +95,7 @@ const EightPillars = ({ content = {} }: EightPillarsProps) => {
               transition={{ duration: 0.6, delay: i * 0.05 }}
               className="group relative h-full"
             >
-              <div className="relative p-8 h-full flex flex-col rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
+              <div className="relative p-8 h-full flex flex-col rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
                 {/* Watermark Icon */}
                 <pillar.icon
                   className="absolute -right-6 -bottom-6 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity duration-300 text-brand-dark dark:text-white"

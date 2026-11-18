@@ -1,69 +1,78 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-
-// Import custom background banner and logo image
-import technologyBanner from "@/assets/images/bg/texture-bg.webp";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import { CreamSection } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 import miwayLogo from "@/assets/images/assosiates-logo/Miway.webp";
+import Link from "next/link";
 import redBg from "@/assets/images/bg/New-banner-BG.webp";
 import { bgImage } from "@/lib/bgImage";
-
-// Import reusable banner component
-import BannerAndBreadCrumbWithImage from "@/components/ui/BannerAndBreadCrumbWithImage";
-
+import ctaImage from "@/assets/images/cbse-achievers/dummy-student.webp";
 import OurPhilosophy from "@/components/academic-initiatives/miway/OurPhilosophy";
 import EightPillars from "@/components/academic-initiatives/miway/EightPillars";
 import ParentChoose from "@/components/academic-initiatives/miway/ParentChoose";
 import TenDimensions from "@/components/academic-initiatives/miway/TenDimensions";
 import OurEnvironment from "@/components/academic-initiatives/miway/OurEnvironment";
 import Testimonials from "@/components/academic-initiatives/miway/Testimonials";
-import Link from "next/link";
-import Button from "@/components/ui/Button";
+import GroupNavBand from "@/components/ui/GroupNavBand";
+import GroupMoreBand from "@/components/ui/GroupMoreBand";
+import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 
-import ctaImage from "@/assets/images/cbse-achievers/dummy-student.webp"
+const PATH = "/academics/academic-initiatives/miway";
 
-const Page = () => {
+export default function MiwayPage() {
   return (
-    <div className="min-h-screen bg-brand-light dark:bg-brand-dark/95">
-      {/* Reusable Banner & Breadcrumb Component */}
-      <BannerAndBreadCrumbWithImage
-        logoSrc={miwayLogo}
-        logoAlt="MIWAY Logo"
-      />
-
-      {/* Philosophy Section */}
-      <div className="bg-white dark:bg-brand-dark/60">
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <AboutHero {...PAGE_BANNERS[PATH]} label="Academic Initiatives" title="MIWAY" subtitle="ACHARIYA's Own Ed-Tech Division" trail={[{ label: "Academics", href: "/academics" }]} current="MIWAY" />
+      <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "miway")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
+      <CreamSection id="miway" className="pt-14 pb-10 sm:pt-16 sm:pb-12" bottom={false}>
+        <div className="relative flex justify-center pb-2">
+          <span className="aw-float rounded-2xl bg-white px-6 py-3 ring-2 ring-[#e8b531] shadow-[0_16px_30px_-16px_rgba(120,80,0,0.8)]">
+            <Image src={miwayLogo} alt="MIWAY logo" className="h-14 sm:h-16 w-auto object-contain" />
+          </span>
+        </div>
+        <StageArt kind="laptop" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />
+        <StageArt kind="chip" className="ce-spin left-[3%] top-[70%] w-16 h-16" delay="0s" />
+        <StageArt kind="robot" className="sg-bob right-[3%] top-[30%] w-16 h-16" delay="-1.4s" />
+        <StageArt kind="bulb" className="au-glow right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <OurPhilosophy />
-      </div>
-
-      {/* Eight Pillars Section */}
-      <div>
+      </CreamSection>
+      <CreamSection id="miway-pillars" className="pt-10 pb-10 sm:pt-12 sm:pb-12" bottom={false}>
+        <StageArt kind="book" className="sg-bob left-[3%] top-[24%] w-16 h-16" delay="0s" />
+        <StageArt kind="star" className="aw-float left-[3%] top-[70%] w-16 h-16" delay="0s" />
+        <StageArt kind="cap" className="aw-float right-[3%] top-[24%] w-16 h-16" delay="-1.4s" />
+        <StageArt kind="brain" className="sg-bob right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <EightPillars />
-      </div>
-
-      {/* Why Choose MIWAY Section */}
-      <div className="bg-white dark:bg-brand-dark/60">
+      </CreamSection>
+      <CreamSection id="miway-choose" className="pt-10 pb-10 sm:pt-12 sm:pb-12" bottom={false}>
+        <StageArt kind="shield" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />
+        <StageArt kind="badge" className="aw-float left-[3%] top-[70%] w-16 h-16" delay="0s" />
+        <StageArt kind="checklist" className="sg-bob right-[3%] top-[30%] w-16 h-16" delay="-1.4s" />
+        <StageArt kind="star" className="aw-float right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <ParentChoose />
-      </div>
-
-      {/* Ten Dimensions Wheel Section */}
-      <div>
+      </CreamSection>
+      <CreamSection id="miway-dimensions" className="pt-10 pb-10 sm:pt-12 sm:pb-12" bottom={false}>
+        <StageArt kind="compass" className="ce-spin left-[3%] top-[24%] w-16 h-16" delay="0s" />
+        <StageArt kind="puzzle" className="ce-spin left-[3%] top-[70%] w-16 h-16" delay="0s" />
+        <StageArt kind="gear" className="ce-spin right-[3%] top-[24%] w-16 h-16" delay="-1.4s" />
+        <StageArt kind="lotus" className="sg-bob right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <TenDimensions />
-      </div>
-
-      {/* Environment Section */}
-      <div className="bg-white dark:bg-brand-dark/60">
+      </CreamSection>
+      <CreamSection id="miway-environment" className="pt-10 pb-10 sm:pt-12 sm:pb-12" bottom={false}>
+        <StageArt kind="school" className="sg-bob left-[3%] top-[30%] w-16 h-16" delay="0s" />
+        <StageArt kind="tree" className="sg-swing left-[3%] top-[70%] w-16 h-16" delay="0s" />
+        <StageArt kind="laptop" className="aw-float right-[3%] top-[30%] w-16 h-16" delay="-1.4s" />
+        <StageArt kind="blocks" className="aw-float right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <OurEnvironment />
-      </div>
-
-      {/* Testimonials Section */}
-      <div>
+      </CreamSection>
+      <CreamSection id="miway-voices" className="pt-10 pb-10 sm:pt-12 sm:pb-12" bottom={false}>
+        <StageArt kind="thought" className="au-note left-[3%] top-[30%] w-16 h-16" delay="0s" />
+        <StageArt kind="star" className="aw-float left-[3%] top-[70%] w-16 h-16" delay="0s" />
+        <StageArt kind="notes" className="au-note right-[3%] top-[30%] w-16 h-16" delay="-1.4s" />
+        <StageArt kind="masks" className="sg-bob right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <Testimonials />
-      </div>
-
-      <hr className="container border-gray-200 mx-auto"/>
-
+      </CreamSection>
       {/* CTA Section */}
       <section className="pt-20 pb-12 md:pt-36 md:pb-16 container mx-auto px-6 overflow-visible">
         <div className="max-w-5xl mx-auto relative border border-white/10 rounded-3xl shadow-2xl overflow-visible">
@@ -121,8 +130,7 @@ const Page = () => {
           </div>
         </div>
       </section>
-    </div>
+      <GroupMoreBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "miway")!} icons={INITIATIVE_ICONS} />
+    </main>
   );
-};
-
-export default Page;
+}

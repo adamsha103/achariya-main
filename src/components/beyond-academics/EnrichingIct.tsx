@@ -1,7 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, BrainCircuit, Clapperboard, Cpu, Heart, MonitorSmartphone, Quote, Sprout, UserCheck, type LucideIcon } from "lucide-react";
-import { Medal } from "@/components/home/PremiumParts";
+import { ArrowRight, BrainCircuit, Clapperboard, Cpu, Heart, MonitorSmartphone, Sprout, UserCheck, type LucideIcon } from "lucide-react";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import { CreamSection, GoldPhoto, KitHeading, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
+import { ENRICHING_ICT_FAQS } from "@/data/pageFaqs";
 import Reveal from "@/components/ui/Reveal";
 import introPhoto from "@/assets/images/labs/Lab-1.webp";
 import robotPhoto from "@/assets/images/labs/Lab-2.webp";
@@ -91,50 +93,57 @@ export default function EnrichingIct() {
   return (
     <>
       {/* Introduction */}
-      <section id="labs" className="pt-10 pb-12 sm:pt-12 sm:pb-16 scroll-mt-36 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+      <CreamSection id="labs">
         <div className="site-container">
-          <Reveal className="text-center max-w-4xl mx-auto">
-            <h2 className="font-bold text-3xl sm:text-5xl leading-tight text-[#14183a]" style={SERIF}>
-              <span className="text-[#98141a]">Tradition</span> in the Heart. <span className="text-[#2a3270]">Technology</span> in the Hand.
-            </h2>
-            <span className="mt-5 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
-              <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c9962c]" />
-              <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />
-              <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#c9962c]" />
-            </span>
-          </Reveal>
+          <KitHeading>
+            <span className="text-[#98141a]">Tradition</span> in the Heart.<br className="hidden sm:block" /> <em className="text-[#2a3270]" style={SERIF}>Technology</em> in the Hand.
+          </KitHeading>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <Reveal className="group rounded-3xl p-[3px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-26px_rgba(80,40,0,0.7)]">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-3px)]">
-                <Image src={introPhoto} alt="ACHARIYA students learning at computers with their teacher beside them" fill sizes="(min-width: 1024px) 560px, 92vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
-                <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
-              </div>
+          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
+            <Reveal from="left">
+              <GoldPhoto src={introPhoto} alt="ACHARIYA students learning at computers with their teacher beside them" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-                The world our children will lead is being written in{" "}
-                <strong className="font-bold text-[#98141a]">code, data and artificial intelligence</strong>. ACHARIYA prepares them
-                for it without letting go of the values that make them human.
-              </p>
-              <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
-                Technology is woven into teaching, and enrichment is woven into every day.
-              </p>
+            <Reveal from="right" delay={0.1}>
+              <Story icon={BrainCircuit}>
+                <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                  The world our children will lead is being written in{" "}
+                  <strong className="font-bold text-[#98141a]">code, data and artificial intelligence</strong>. ACHARIYA prepares them
+                  for it without letting go of the values that make them human.
+                </p>
+                <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
+                  Technology is woven into teaching, and enrichment is woven into every day.
+                </p>
+              </Story>
             </Reveal>
           </div>
         </div>
-      </section>
+      </CreamSection>
 
       {/* Tradition and technology, side by side */}
-      <section className="grid lg:grid-cols-2 text-white">
+      <section className="relative grid lg:grid-cols-2 text-white border-y-4 border-[#e8b531] shadow-[0_0_30px_rgba(240,191,60,0.35)]">
+        <span className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 z-10 w-1 -translate-x-1/2 bg-[linear-gradient(180deg,#fff0a8,#e8b531,#a86a05,#f6d77a)]" aria-hidden="true" />
         {HALVES.map((h, hi) => (
           <div key={h.title} className={`relative overflow-hidden py-12 sm:py-14 ${h.bg}`}>
             {[12, 38, 64, 88].map((x, i) => (
               <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.7 - hi}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
             ))}
-            <Reveal delay={hi * 0.12} className="relative px-5 sm:px-10 xl:px-16 max-w-[680px] mx-auto">
+            {/* Gold drawings at the sides: tradition on the red half, technology on the navy half */}
+            {hi === 0 ? (
+              <>
+                <StageArt kind="diya" className="au-glow left-[3%] top-[14%] w-16 h-16" delay="0s" />
+                <StageArt kind="lotus" className="sg-bob left-[2%] top-[62%] w-16 h-16" delay="-1.4s" />
+                <StageArt kind="blocks" className="aw-float right-[4%] top-[40%] w-14 h-14" delay="-2s" />
+              </>
+            ) : (
+              <>
+                <StageArt kind="chip" className="ce-spin left-[3%] top-[56%] w-14 h-14" delay="0s" />
+                <StageArt kind="laptop" className="aw-float right-[4%] top-[14%] w-16 h-16" delay="-1s" />
+                <StageArt kind="robot" className="sg-bob right-[3%] top-[60%] w-16 h-16" delay="-2.2s" />
+              </>
+            )}
+            <Reveal from={hi ? "right" : "left"} delay={hi * 0.12} className="relative px-5 sm:px-10 xl:px-16 max-w-[680px] mx-auto">
               <div className="flex items-center gap-4">
-                <Medal icon={h.icon} className="w-14 h-14 shrink-0" iconSize={25} />
+                <RedMedal icon={h.icon} size="w-16 h-16" iconSize={27} />
                 <div>
                   <h3 className="font-bold text-2xl sm:text-3xl leading-tight" style={SERIF}>
                     {h.title.split(" in the ")[0]} <span className={GOLD_TEXT}>in the {h.title.split(" in the ")[1]}</span>
@@ -144,7 +153,7 @@ export default function EnrichingIct() {
               </div>
               <ul className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
                 {h.photos.map((p) => (
-                  <li key={p.src} className="group relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-[#e8b531]/50 shadow-[0_18px_30px_-18px_rgba(0,0,0,0.8)]">
+                  <li key={p.src} className="group relative aspect-[4/5] overflow-hidden rounded-2xl ring-2 ring-[#e8b531]/80 shadow-[0_0_18px_rgba(240,191,60,0.3),0_18px_30px_-18px_rgba(0,0,0,0.8)]">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 200px, 30vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   </li>
                 ))}
@@ -155,8 +164,8 @@ export default function EnrichingIct() {
       </section>
 
       {/* The five ways it comes together */}
-      <section className="py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
-        <div className="site-container grid sm:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-6">
+      <CreamSection id="ict-ways" className="pt-16 pb-20 sm:pt-20 sm:pb-24" bottom={false}>
+        <div className="site-container grid sm:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={(i % 3) * 0.08} className={`group rounded-3xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_22px_40px_-24px_rgba(120,60,0,0.65)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_0_28px_rgba(240,191,60,0.45),0_28px_50px_-24px_rgba(120,60,0,0.7)] ${f.span} ${i === 4 ? "sm:col-span-2 lg:col-span-2" : ""}`}>
               <article className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#ffffff_0%,#fffaf0_100%)] flex flex-col">
@@ -168,7 +177,7 @@ export default function EnrichingIct() {
                 </div>
                 <div className="relative flex-1 px-5 sm:px-6 pt-9 pb-6">
                   <span className="absolute -top-7 left-5 sm:left-6 transition-transform duration-700 group-hover:rotate-[360deg]">
-                    <Medal icon={f.icon} className="w-14 h-14 ring-4 ring-white rounded-full" iconSize={24} />
+                    <RedMedal icon={f.icon} />
                   </span>
                   <h3 className="font-bold text-xl sm:text-2xl leading-tight text-[#14183a]" style={SERIF}>{f.title}</h3>
                   <span className="mt-2.5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
@@ -183,20 +192,14 @@ export default function EnrichingIct() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </CreamSection>
 
-      {/* Closing line */}
-      <section className="pb-14 sm:pb-16 bg-[#f9f1e1]">
-        <Reveal className="site-container">
-          <blockquote className="relative mx-auto max-w-3xl rounded-[2rem] bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_45%,#b3262c_100%)] px-8 sm:px-14 py-8 text-center text-white shadow-[0_24px_50px_-24px_rgba(122,15,20,0.9)] ring-2 ring-[#e8b531]/70">
-            <Quote className="absolute -top-5 left-8 w-10 h-10 rotate-180 text-[#e8b531] fill-[#e8b531]" aria-hidden="true" />
-            <span className="absolute inset-0 overflow-hidden rounded-[2rem] pointer-events-none" aria-hidden="true"><span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: "2s" }} /></span>
-            <p className="relative text-lg sm:text-2xl italic" style={SERIF}>
-              Digitally fluent. Emotionally grounded. <span className="font-bold text-[#fad000]">Future ready – the ACHARIYA way.</span>
-            </p>
-          </blockquote>
-        </Reveal>
-      </section>
+      <QuoteFaq
+        id="ict"
+        quote={<>Digitally fluent. Emotionally grounded.<br className="hidden sm:block" /> <span className="font-bold text-[#fad000]">Future ready – the ACHARIYA way.</span></>}
+        faqs={ENRICHING_ICT_FAQS}
+        title="Enriching & ICT Labs"
+      />
     </>
   );
 }

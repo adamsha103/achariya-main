@@ -1,12 +1,11 @@
 import AboutHero from "@/components/about/AboutHero";
 import { pageSerif } from "@/components/about/PageHero";
-import CrownOfHonours, { HonoursClosing } from "@/components/awards/CrownOfHonours";
+import CrownOfHonours from "@/components/awards/CrownOfHonours";
 import EnrolCTA from "@/components/awards/EnrolCTA";
-import AchievementsAndAwards from "@/components/home/AchievementsAndAwards";
+import CertificatesGallery from "@/components/awards/CertificatesGallery";
 import JsonLd from "@/components/seo/JsonLd";
-import { MoreLink } from "@/components/ui/SubPageShell";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
-import QuickAnswers from "@/components/seo/QuickAnswers";
+import AwardsFaq from "@/components/awards/AwardsFaq";
 import { AWARDS_FAQS } from "@/data/pageFaqs";
 
 const PATH = "/awards";
@@ -31,10 +30,8 @@ export default function AwardsPage() {
         current="Awards & Honours"
       />
       <CrownOfHonours />
-      <AchievementsAndAwards />
-      <HonoursClosing />
-      <QuickAnswers faqs={AWARDS_FAQS} title="Awards: Quick Answers" maroon />
-      <MoreLink href="/awards/rankings-and-records" title="Rankings & Records" text="School rankings, the British Council award and the Swachh Vidyalaya Puraskar." />
+      <CertificatesGallery />
+      <AwardsFaq faqs={AWARDS_FAQS} />
       <EnrolCTA />
     </main>
   );

@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
+import GroupNavBand from "@/components/ui/GroupNavBand";
+import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import QuickAnswers from "@/components/seo/QuickAnswers";
+import { QuoteFaq } from "@/components/beyond-academics/PremiumKit";
 import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { bannerFor } from "@/data/pageBanners";
@@ -123,19 +126,32 @@ function PrevNext({ group, current }: { group: SubPageGroup; current: string }) 
 // A page of a group: banner, heading, links to the other pages, its own content, then previous and next
 // hideLead: leave out the italic line under the group menu, for pages whose own content already says it
 // faqs: questions and answers shown after the page content (and sent to search engines as FAQ data)
-export default function SubPageShell({ group, page, children, cta, subtitle, hideLead = false, faqs }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string; hideLead?: boolean; faqs?: Faq[] }) {
+// navIcons and groupIcon: an icon for each page of the group, which shows the larger group band with an icon menu
+export default function SubPageShell({ group, page, children, cta, subtitle, hideLead = false, faqs, navIcons, groupIcon }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string; hideLead?: boolean; faqs?: Faq[]; navIcons?: Record<string, LucideIcon>; groupIcon?: LucideIcon }) {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: group.main.label, path: group.main.href }, { name: group.label, path: group.href }, { name: page.label, path: subHref(group, page) }])} />
       <JsonLd data={webPageSchema({ title: `${page.label} | ${group.label}`, description: page.text, path: subHref(group, page), about: [page.label, group.label] })} />
       <PremiumHero title={page.label} subtitle={subtitle ?? group.label} />
-      <BrandBand />
-      <GroupLinks group={group} current={page.slug} />
-      {!hideLead && <Lead page={page} />}
+      {navIcons && groupIcon ? (
+        <GroupNavBand group={group} page={page} icons={navIcons} groupIcon={groupIcon} />
+      ) : (
+        <>
+          <BrandBand />
+          <GroupLinks group={group} current={page.slug} />
+          {!hideLead && <Lead page={page} />}
+        </>
+      )}
       {children}
-      {faqs && faqs.length > 0 && <QuickAnswers faqs={faqs} title={`${page.label}: Quick Answers`} maroon />}
-      <Related group={group} current={page.slug} />
-      <PrevNext group={group} current={page.slug} />
+      {faqs && faqs.length > 0 && (navIcons ? <QuoteFaq id={page.slug} faqs={faqs} title={page.label} icons={["search", "award"]} /> : <QuickAnswers faqs={faqs} title={`${page.label}: Quick Answers`} maroon />)}
+      {navIcons ? (
+        <GroupMoreBand group={group} page={page} icons={navIcons} />
+      ) : (
+        <>
+          <Related group={group} current={page.slug} />
+          <PrevNext group={group} current={page.slug} />
+        </>
+      )}
       {cta}
     </main>
   );

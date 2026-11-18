@@ -16,6 +16,9 @@ import yogaPhoto from "@/assets/images/sports/art-3.webp";
 import silambamPhoto from "@/assets/images/sports/art-4.webp";
 import chessPhoto from "@/assets/images/wow-students/Wow-16.webp";
 import introPhoto from "@/assets/images/wow-students/Wow-13.webp";
+import Reveal from "@/components/ui/Reveal";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import { Band, CreamSection, Diamond, GOLD_TEXT, GoldPhoto, LAUREL, SERIF } from "@/components/beyond-academics/PremiumKit";
 
 export type Art = { id: string; title: string; subtitle: string; text: string; photo: StaticImageData; alt: string; art?: StaticImageData; color: string };
 
@@ -75,7 +78,7 @@ export const ARTS: Art[] = [
 const BENEFITS = ["Improve academic focus and reduce distraction","Sharpen emotional intelligence and empathy","Build muscle memory, motor skills, and brain-body coordination","Foster cultural pride, inner stability, and ethical strength","Align students with higher levels of self-discipline and self-respect"];
 const DELIVERY = ["Delivered weekly by trained masters and coaches","Performance rubrics and growth journals maintained","Participation in school festivals, interschool meets, and 5 Arts Day","Integrated into school schedule with non-academic grading","Regular orientation for parents and teachers on its impact"];
 
-function Medallion({ art, size = "w-20 h-20" }: { art: Art; size?: string }) {
+export function Medallion({ art, size = "w-20 h-20" }: { art: Art; size?: string }) {
   return (
     <span
       className={`${size} shrink-0 rounded-full ring-[3px] ring-[#ffe9a8] flex items-center justify-center`}
@@ -210,27 +213,59 @@ export function FiveArtsScene() {
 // One art's own page: its photo, then the art in a line and a closing phrase (ACHARIYA core content, "12. 5 Arts")
 export function ArtSection({ art, number, lead, tag }: { art: Art; number: number; lead: string; tag: string }) {
   return (
-    <section className="py-10 sm:py-16 bg-[radial-gradient(ellipse_at_bottom,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
-      <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-14 items-center">
-        <GoldFrame>
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)] bg-[#14183a]">
-            <Image src={art.photo} alt={art.alt} fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+    <>
+      <CreamSection id={`art-${art.id}`}>
+        <div className="site-container">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
+            <Reveal from="left">
+              <GoldPhoto src={art.photo} alt={art.alt} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+            </Reveal>
+            <Reveal from="right" delay={0.1}>
+              <div className="flex items-center gap-4">
+                <span className="aw-float prem-pulse rounded-full" style={{ "--glow": art.color } as React.CSSProperties}><Medallion art={art} /></span>
+                <div>
+                  <span className="flex items-center gap-3 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.25em] text-[#98141a]">
+                    <span className="h-[2px] w-8 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
+                    Art {number} of the 5 Arts
+                  </span>
+                  <h2 className="mt-1 font-bold text-4xl sm:text-5xl leading-tight text-[#14183a]" style={SERIF}>{art.title}</h2>
+                </div>
+              </div>
+              <span className="mt-5 flex items-center gap-2" aria-hidden="true">
+                <span className="h-[2px] w-16 bg-gradient-to-r from-[#c9962c] to-transparent" />
+                <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />
+              </span>
+              <p className="mt-5 text-lg sm:text-2xl leading-relaxed text-[#14183a]">{lead}</p>
+              <p className="relative mt-5 rounded-2xl border-l-4 border-[#e8b531] bg-white/70 px-5 py-4 text-xl sm:text-2xl italic leading-snug text-[#98141a] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)]" style={SERIF}>
+                {tag}
+              </p>
+            </Reveal>
           </div>
-        </GoldFrame>
-        <div>
-          <div className="flex items-center gap-4">
-            <span className="prem-pulse rounded-full" style={{ "--glow": art.color } as React.CSSProperties}><Medallion art={art} /></span>
-            <div>
-              <span className="block text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#8f6c22]">Art {number} of the 5 Arts</span>
-              <h2 className="mt-0.5 font-bold text-3xl sm:text-5xl leading-tight text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{art.title}</h2>
-            </div>
-          </div>
-          <span className="mt-5 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c]" aria-hidden="true" />
-          <p className="mt-5 text-lg sm:text-2xl leading-relaxed text-[#14183a]">{lead}</p>
-          <p className="mt-3 text-xl sm:text-3xl italic leading-snug text-[#98141a]" style={{ fontFamily: "var(--font-founder), serif" }}>{tag}</p>
         </div>
-      </div>
-    </section>
+      </CreamSection>
+
+      {/* What the art is, from the prospectus */}
+      <Band id={`art-band-${art.id}`}>
+        <StageArt kind="lotus" className="sg-bob left-[4%] top-[18%] w-20 h-20" delay="0s" />
+        <StageArt kind="star" className="aw-float left-[7%] top-[62%] w-14 h-14" delay="-1.5s" />
+        <StageArt kind="diya" className="au-glow right-[5%] top-[20%] w-16 h-16" delay="-0.8s" />
+        <StageArt kind="lotus" className="sg-bob right-[4%] top-[62%] w-16 h-16" delay="-2.2s" />
+        <div className="site-container">
+          <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
+            <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
+            <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
+            <h2 className="font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+              {art.subtitle.split(" of ")[0]} <span className={GOLD_TEXT}>of {art.subtitle.split(" of ").slice(1).join(" of ")}</span>
+            </h2>
+            <Diamond dark />
+          </Reveal>
+          <Reveal delay={0.1} className="mt-9 max-w-3xl mx-auto rounded-3xl border-[1.5px] border-[#f0c35a] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-6 sm:px-10 py-7 text-center shadow-[0_0_30px_rgba(240,191,60,0.3),inset_0_0_20px_rgba(240,191,60,0.12)]">
+            <span className="mx-auto flex justify-center prem-pulse rounded-full w-fit" style={{ "--glow": art.color } as React.CSSProperties}><Medallion art={art} size="w-16 h-16" /></span>
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-white/90">{art.text}</p>
+          </Reveal>
+        </div>
+      </Band>
+    </>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
+import { WOW_GROUP_ICON, WOW_ICONS } from "@/data/groupIcons";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
 import { GrowthStrip } from "@/components/academics/InfluentialFactors";
 import { EnergyToExpression, LifeBlueprint, ThreeCPractices, ThreeDEducation, WowJourney } from "@/components/academics/WowSchooling";
@@ -30,7 +31,7 @@ export default async function WowSectionPage({ params }: Props) {
   const Section = SECTIONS[section];
   if (!page || !Section) notFound();
   return (
-    <SubPageShell group={GROUP} page={page} cta={<CurriculumCTA />}>
+    <SubPageShell group={GROUP} page={page} cta={<CurriculumCTA />} navIcons={WOW_ICONS} groupIcon={WOW_GROUP_ICON}>
       <Section />
       {section === "3d-education" && <GrowthStrip />}
     </SubPageShell>

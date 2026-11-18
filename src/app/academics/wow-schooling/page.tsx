@@ -2,10 +2,11 @@ import { pageSerif } from "@/components/about/PageHero";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
 import { WowIntro } from "@/components/academics/WowSchooling";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
+import { QuoteFaq } from "@/components/beyond-academics/PremiumKit";
+import GroupCardsBand from "@/components/beyond-academics/GroupCardsBand";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import { WOW_ICONS } from "@/data/groupIcons";
 import PremiumHero from "@/components/ui/PremiumHero";
-import BrandBand from "@/components/ui/BrandBand";
-import { SubPageCards } from "@/components/ui/SubPageShell";
 import { WOW_GROUP } from "@/data/subPages";
 import { WOW_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -23,10 +24,24 @@ export default function WowSchoolingPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "WOW Schooling", path: PATH }])} />
       <PremiumHero title="WOW Schooling" subtitle="Class to World Class Education" />
-      <BrandBand />
       <WowIntro />
-      <SubPageCards group={WOW_GROUP} />
-      <QuickAnswers faqs={WOW_FAQS} title="WOW Schooling: Quick Answers" maroon />
+      <GroupCardsBand
+        id="wow-pages"
+        group={WOW_GROUP}
+        icons={WOW_ICONS}
+        title={<>Explore <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">WOW Schooling</span></>}
+        art={
+          <>
+            <StageArt kind="star" className="aw-float left-[3%] top-[14%] w-16 h-16" delay="0s" />
+            <StageArt kind="brain" className="sg-bob left-[5%] top-[46%] w-16 h-16" delay="-1.2s" />
+            <StageArt kind="compass" className="ce-spin left-[3%] top-[74%] w-16 h-16" delay="0s" />
+            <StageArt kind="bulb" className="au-glow right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
+            <StageArt kind="lotus" className="sg-bob right-[3%] top-[46%] w-16 h-16" delay="-1.8s" />
+            <StageArt kind="cap" className="aw-float right-[5%] top-[74%] w-16 h-16" delay="-2.4s" />
+          </>
+        }
+      />
+      <QuoteFaq id="wow" faqs={WOW_FAQS} title="WOW Schooling" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.png" />
       <CurriculumCTA />
     </main>
   );

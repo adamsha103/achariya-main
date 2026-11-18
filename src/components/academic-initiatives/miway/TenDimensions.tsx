@@ -93,7 +93,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
 
   return (
     <section
-      className="pt-5 pb-16 md:pt-6 md:pb-24 bg-white dark:bg-brand-dark/20 relative overflow-hidden"
+      className="pt-5 pb-16 md:pt-6 md:pb-24 relative overflow-hidden"
       id="intelligence"
     >
       {/* Decorative dots background */}
@@ -118,7 +118,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
           <div className="lg:col-span-3 space-y-4">
             {leftDimensions.map((dim, i) => (
               <div key={i}>
-                <div className="p-5 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-brand-light/40 dark:bg-brand-dark/60 hover:bg-white dark:hover:bg-brand-dark hover:border-brand-red/20 dark:hover:border-brand-yellow/20 hover:shadow-md transition-all duration-300 group">
+                <div className="p-5 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-brand-light/40 dark:bg-brand-dark/60 hover:bg-white dark:hover:bg-brand-dark hover:border-brand-red/20 dark:hover:border-brand-yellow/20 hover:shadow-md transition-all duration-300 group">
                   <div className="flex items-center justify-start lg:justify-end flex-row-reverse lg:flex-row gap-4 text-left lg:text-right">
                     <div>
                       <div className="text-sm font-bold uppercase tracking-wider font-heading text-brand-dark dark:text-brand-light">
@@ -258,7 +258,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
           <div className="lg:col-span-3 space-y-4">
             {rightDimensions.map((dim, i) => (
               <div key={i} >
-                <div className="p-5 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-brand-light/40 dark:bg-brand-dark/60 hover:bg-white dark:hover:bg-brand-dark hover:border-brand-red/20 dark:hover:border-brand-yellow/20 hover:shadow-md transition-all duration-300 group">
+                <div className="p-5 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-brand-light/40 dark:bg-brand-dark/60 hover:bg-white dark:hover:bg-brand-dark hover:border-brand-red/20 dark:hover:border-brand-yellow/20 hover:shadow-md transition-all duration-300 group">
                   <div className="flex items-center gap-4">
                     <div className={`w-12 h-12 rounded-full flex items-center justify-center ${dim.bgColor} text-white flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105`}>
                       {dim.icon}

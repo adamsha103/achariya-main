@@ -4,6 +4,8 @@ import { ChevronRight, Music, Paintbrush, Trophy, UsersRound, type LucideIcon } 
 import montessoriPoster from "@/assets/images/banners-and-poster/New-International-Montessori-Poster-08-02.webp";
 import { CLUBS, HPE_HUB, HPE_OBJECTIVES, HPE_OUTCOMES, ICSE_STATS, MUSIC_DANCE, SPORTS, SPORTS_LEARNING, SPORTS_OBJECTIVES } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";
+import { Band, CreamSection, RedMedal } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 import EnrolCTA from "@/components/awards/EnrolCTA";
 
 function GoldFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -37,7 +39,7 @@ function Chips({ items, dark = false }: { items: string[]; dark?: boolean }) {
 
 export function CurriculumIntro() {
   return (
-    <section className="py-10 sm:py-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <CreamSection id="cur-intro">
       <div className="site-container grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         <div className="lg:col-span-7">
           <SectionHeading label="Academic Curriculum" align="left">
@@ -57,13 +59,17 @@ export function CurriculumIntro() {
           </div>
         </GoldFrame>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 
 export function IcseCampus() {
   return (
-    <section id="icse" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white scroll-mt-36">
+    <Band id="icse" tone="maroon">
+      <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
+      <StageArt kind="cap" className="aw-float left-[4%] top-[66%] w-16 h-16" delay="-1.4s" />
+      <StageArt kind="pencil" className="sg-swing right-[4%] top-[16%] w-14 h-14" delay="-0.6s" />
+      <StageArt kind="abacus" className="sg-bob right-[3%] top-[66%] w-14 h-14" delay="-2s" />
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="Empowering Curriculum" dark align="left">
@@ -92,14 +98,14 @@ export function IcseCampus() {
           </GoldFrame>
           <div className="mt-4 grid sm:grid-cols-3 gap-3">
             {ICSE_STATS.map((stat) => (
-              <div key={stat} className="flex items-center justify-center rounded-2xl bg-white/10 ring-1 ring-[#f2cf63]/50 px-3 py-4 text-center font-bold text-sm leading-snug text-white transition-colors duration-300 hover:bg-white/20">
+              <div key={stat} className="flex items-center justify-center rounded-2xl border-[1.5px] border-[#f0c35a] bg-white/[0.08] px-3 py-4 text-center font-bold text-sm leading-snug text-white shadow-[0_0_20px_rgba(240,191,60,0.3),inset_0_0_14px_rgba(240,191,60,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.14]">
                 {stat}
               </div>
             ))}
           </div>
         </div>
       </div>
-    </section>
+    </Band>
   );
 }
 
@@ -111,7 +117,11 @@ const hubPoint = (i: number) => {
 
 export function PhysicalEducation() {
   return (
-    <section id="physical-education" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36">
+    <CreamSection id="physical-education">
+      <StageArt kind="shield" className="aw-float left-[3%] top-[30%] w-14 h-14" delay="0s" />
+      <StageArt kind="football" className="sg-roll left-[4%] top-[70%] w-14 h-14" delay="-1s" />
+      <StageArt kind="aid" className="sg-bob right-[3%] top-[30%] w-14 h-14" delay="-0.5s" />
+      <StageArt kind="trophy" className="aw-float right-[4%] top-[70%] w-14 h-14" delay="-1.8s" />
       <div className="site-container">
         <SectionHeading label="Enriching Curriculum">
           Health &amp; <span className="text-[#98141a]">Physical Education</span>
@@ -140,8 +150,8 @@ export function PhysicalEducation() {
             })}
           </div>
           <div className="lg:col-span-8 grid md:grid-cols-2 gap-4">
-            <div className="rounded-3xl bg-white ring-1 ring-[#ecdfc6] p-5 sm:p-7 shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)]">
-              <h3 className="font-bold text-xl text-[#14183a]">The Objectives</h3>
+            <div className="rounded-3xl bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)] ring-[1.5px] ring-[#e8b531] p-5 sm:p-7 shadow-[0_0_20px_rgba(240,191,60,0.25),0_20px_40px_-30px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-1">
+              <h3 className="font-bold text-xl sm:text-2xl text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>The Objectives</h3>
               <span className="mt-2 mb-4 block h-[3px] w-12 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />
               <Bullets items={HPE_OBJECTIVES} />
             </div>
@@ -153,13 +163,17 @@ export function PhysicalEducation() {
           </div>
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 
 export function MultiSport() {
   return (
-    <section id="sports" className="py-12 sm:py-20 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white scroll-mt-36">
+    <Band id="sports">
+      <StageArt kind="football" className="sg-roll left-[3%] top-[14%] w-16 h-16" delay="0s" />
+      <StageArt kind="trophy" className="aw-float left-[4%] top-[62%] w-16 h-16" delay="-1.5s" />
+      <StageArt kind="basketball" className="sg-bounce right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
+      <StageArt kind="hockey" className="sg-swing right-[4%] top-[60%] w-20 h-20" delay="-1s" />
       <div className="site-container">
         <SectionHeading label="Enriching Curriculum" dark>
           Multi Sport <span className="text-[#f0cf7a]">Activities</span>
@@ -181,28 +195,26 @@ export function MultiSport() {
         </div>
 
         <div className="mt-8 grid md:grid-cols-2 gap-4">
-          <div className="rounded-3xl bg-white/[0.06] ring-1 ring-white/15 p-5 sm:p-7">
+          <div className="rounded-3xl border-[1.5px] border-[#f0c35a] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] p-5 sm:p-7 shadow-[0_0_26px_rgba(240,191,60,0.3),inset_0_0_18px_rgba(240,191,60,0.12)] transition-all duration-300 hover:-translate-y-1">
             <h3 className="font-bold text-xl text-[#f0cf7a]">The Objectives</h3>
             <div className="mt-4"><Bullets items={SPORTS_OBJECTIVES} dark /></div>
           </div>
-          <div className="rounded-3xl bg-white/[0.06] ring-1 ring-white/15 p-5 sm:p-7">
+          <div className="rounded-3xl border-[1.5px] border-[#f0c35a] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] p-5 sm:p-7 shadow-[0_0_26px_rgba(240,191,60,0.3),inset_0_0_18px_rgba(240,191,60,0.12)] transition-all duration-300 hover:-translate-y-1">
             <h3 className="font-bold text-xl text-[#f0cf7a]">What Students Learn</h3>
             <div className="mt-4"><Bullets items={SPORTS_LEARNING} dark /></div>
           </div>
         </div>
       </div>
-    </section>
+    </Band>
   );
 }
 
 function ArtCard({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-3xl bg-white ring-1 ring-[#ecdfc6] p-5 sm:p-6 shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:ring-[#c9962c]">
+    <div className="rounded-3xl bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)] ring-[1.5px] ring-[#e8b531] p-5 sm:p-6 shadow-[0_0_20px_rgba(240,191,60,0.25),0_20px_40px_-30px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(240,191,60,0.45)]">
       <div className="flex items-center gap-3">
-        <span className="w-11 h-11 shrink-0 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a]">
-          <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-        </span>
-        <h3 className="font-bold text-xl text-[#14183a]">{title}</h3>
+        <RedMedal icon={Icon} size="w-12 h-12" iconSize={21} />
+        <h3 className="font-bold text-xl sm:text-2xl text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{title}</h3>
       </div>
       <div className="mt-3 text-sm leading-relaxed text-slate-700">{children}</div>
     </div>
@@ -211,7 +223,11 @@ function ArtCard({ icon: Icon, title, children }: { icon: LucideIcon; title: str
 
 export function ArtsAndClubs() {
   return (
-    <section id="arts" className="py-12 sm:py-20 bg-[#fbf7f0] scroll-mt-36">
+    <CreamSection id="arts">
+      <StageArt kind="notes" className="au-note left-[3%] top-[26%] w-16 h-16" delay="0s" />
+      <StageArt kind="masks" className="sg-bob left-[4%] top-[66%] w-16 h-16" delay="-1.4s" />
+      <StageArt kind="pencil" className="sg-swing right-[4%] top-[26%] w-14 h-14" delay="-0.6s" />
+      <StageArt kind="notes" className="au-note right-[3%] top-[66%] w-14 h-14" delay="-2.2s" />
       <div className="site-container">
         <SectionHeading label="Enriching Curriculum">
           Music, Arts <span className="text-[#98141a]">&amp; Clubs</span>
@@ -249,7 +265,7 @@ export function ArtsAndClubs() {
           </div>
         </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 

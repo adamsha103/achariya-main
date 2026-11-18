@@ -1,12 +1,8 @@
 import { pageSerif } from "@/components/about/PageHero";
-import { InfrastructureCTA, InfrastructureIntro } from "@/components/beyond-academics/Infrastructure";
+import { InfrastructureCTA } from "@/components/beyond-academics/Infrastructure";
+import InfrastructureOverview from "@/components/beyond-academics/InfrastructureOverview";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
 import PremiumHero from "@/components/ui/PremiumHero";
-import BrandBand from "@/components/ui/BrandBand";
-import { SubPageCards } from "@/components/ui/SubPageShell";
-import { INFRASTRUCTURE_GROUP } from "@/data/subPages";
-import { INFRASTRUCTURE_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 
 const PATH = "/campus-life/infrastructure";
@@ -22,10 +18,7 @@ export default function InfrastructurePage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "Infrastructure & Facilities", path: PATH }])} />
       <PremiumHero title="Infrastructure & Facilities" subtitle="Spaces That Inspire Learning" />
-      <BrandBand />
-      <InfrastructureIntro />
-      <SubPageCards group={INFRASTRUCTURE_GROUP} />
-      <QuickAnswers faqs={INFRASTRUCTURE_FAQS} title="Facilities: Quick Answers" maroon />
+      <InfrastructureOverview />
       <InfrastructureCTA />
     </main>
   );

@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const INTERVAL_MS = 5000;
 
 // Crossfading photos that advance on their own, and wait while hovered or focused
-export default function PhotoSlider({ slides }: { slides: { src: string; alt: string }[] }) {
+export default function PhotoSlider({ slides, tone = "navy" }: { slides: { src: string; alt: string }[]; tone?: "navy" | "red" }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -19,7 +19,9 @@ export default function PhotoSlider({ slides }: { slides: { src: string; alt: st
 
   const move = (step: number) => setActive((a) => (a + step + slides.length) % slides.length);
   const arrow =
-    "absolute top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#14183a]/80 ring-1 ring-[#f0cf7a] text-[#f0cf7a] flex items-center justify-center transition-colors duration-300 hover:bg-[#98141a] cursor-pointer";
+    tone === "red"
+      ? "absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_30%,#c7343a,#98141a_60%,#6e0b10)] ring-2 ring-white text-white shadow-[0_8px_18px_-6px_rgba(110,11,16,0.8)] flex items-center justify-center transition-transform duration-300 hover:scale-110 cursor-pointer"
+      : "absolute top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#14183a]/80 ring-1 ring-[#f0cf7a] text-[#f0cf7a] flex items-center justify-center transition-colors duration-300 hover:bg-[#98141a] cursor-pointer";
 
   return (
     <div

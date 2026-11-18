@@ -5,6 +5,8 @@ import Image from "next/image";
 import meditationPhoto from "@/assets/images/art-elements/medi.webp";
 import { FIVE_H } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";
+import { Band } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 
 // Five points evenly spaced around the circle, starting at the top
 const nodePosition = (i: number) => {
@@ -29,7 +31,13 @@ export default function FiveHCurriculum() {
   };
 
   return (
-    <section id="five-h" className="relative overflow-hidden py-12 sm:py-20 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white scroll-mt-36">
+    <Band id="five-h">
+      <StageArt kind="brain" className="aw-float left-[3%] top-[14%] w-20 h-20" delay="0s" />
+      <StageArt kind="lotus" className="sg-bob left-[4%] top-[46%] w-16 h-16" delay="-1.2s" />
+      <StageArt kind="star" className="aw-float left-[3%] top-[78%] w-14 h-14" delay="-2s" />
+      <StageArt kind="bulb" className="au-glow right-[3%] top-[22%] w-16 h-16" delay="0s" />
+      <StageArt kind="diya" className="au-glow right-[4%] top-[58%] w-16 h-16" delay="-1.4s" />
+      <StageArt kind="star" className="aw-float right-[3%] top-[86%] w-12 h-12" delay="-0.7s" />
       <div className="relative site-container">
         <SectionHeading label="ACHARIYA's" dark intro="Dreamed, designed and delivered by Dr. J. Arawindhan Ji, Chief Mentor, ACHARIYA World Class Education.">
           The 5 H <span className="text-[#f0cf7a]">Curriculum</span>
@@ -86,6 +94,6 @@ export default function FiveHCurriculum() {
           </ul>
         </div>
       </div>
-    </section>
+    </Band>
   );
 }

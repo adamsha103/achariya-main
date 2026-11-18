@@ -2,10 +2,11 @@ import { pageSerif } from "@/components/about/PageHero";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
+import { CreamSection, QuoteFaq } from "@/components/beyond-academics/PremiumKit";
+import GroupCardsBand from "@/components/beyond-academics/GroupCardsBand";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import { INFLUENTIAL_ICONS } from "@/data/groupIcons";
 import PremiumHero from "@/components/ui/PremiumHero";
-import BrandBand from "@/components/ui/BrandBand";
-import { SubPageCards } from "@/components/ui/SubPageShell";
 import { INFLUENTIAL_FAQS } from "@/data/pageFaqs";
 import { INFLUENTIAL_GROUP as GROUP } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -21,16 +22,30 @@ export default function InfluentialFactorsPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: GROUP.label, path: GROUP.href }])} />
       <PremiumHero title="Influential Factors" subtitle="Proactive Support, Constant Progression" />
-      <BrandBand />
-      <section className="pt-8 sm:pt-12 pb-2 bg-[radial-gradient(ellipse_at_top,#fdf8ef_0%,#f9f1e1_100%)]">
+      <CreamSection id="inf-intro" className="pt-14 pb-16 sm:pt-16 sm:pb-20">
         <div className="site-container">
           <SectionHeading label="Influential Factors" intro="To build proactive support and accelerate constant progression.">
             Strategies That <span className="text-[#98141a]">Create Impact</span>
           </SectionHeading>
         </div>
-      </section>
-      <SubPageCards group={GROUP} />
-      <QuickAnswers faqs={INFLUENTIAL_FAQS} title="Influential Factors: Quick Answers" maroon />
+      </CreamSection>
+      <GroupCardsBand
+        id="inf-pages"
+        group={GROUP}
+        icons={INFLUENTIAL_ICONS}
+        title={<>Explore <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Influential Factors</span></>}
+        art={
+          <>
+            <StageArt kind="trophy" className="aw-float left-[3%] top-[14%] w-16 h-16" delay="0s" />
+            <StageArt kind="book" className="sg-bob left-[5%] top-[50%] w-16 h-16" delay="-1.2s" />
+            <StageArt kind="star" className="aw-float left-[3%] top-[80%] w-14 h-14" delay="-2s" />
+            <StageArt kind="badge" className="aw-float right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
+            <StageArt kind="checklist" className="sg-bob right-[3%] top-[50%] w-16 h-16" delay="-1.8s" />
+            <StageArt kind="shield" className="aw-float right-[5%] top-[80%] w-14 h-14" delay="-2.4s" />
+          </>
+        }
+      />
+      <QuoteFaq id="influential" faqs={INFLUENTIAL_FAQS} title="Influential Factors" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.png" />
       <CurriculumCTA />
     </main>
   );

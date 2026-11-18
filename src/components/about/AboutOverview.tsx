@@ -29,6 +29,9 @@ import AchievementStats from "@/components/about/AchievementStats";
 import { LegacyTimeline } from "@/components/about/LegacySections";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
+import CountUp from "@/components/awards/CountUp";
+import SparklesBg from "@/components/awards/Sparkles";
+import Reveal from "@/components/ui/Reveal";
 import ctaPhoto from "@/assets/images/campus/AASC-Build.webp";
 import curriculumPhoto from "@/assets/images/students/Middle.webp";
 import parentingPhoto from "@/assets/images/wow-students/Wow-12.webp";
@@ -390,6 +393,7 @@ export default function AboutOverview() {
 
       {/* What makes ACHARIYA unique */}
       <section className="relative overflow-hidden pt-2 sm:pt-4 pb-12 sm:pb-16">
+        <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -397,6 +401,7 @@ export default function AboutOverview() {
           </div>
         ))}
         <div className="relative site-container">
+          <Reveal>
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Approach</span>
@@ -405,13 +410,14 @@ export default function AboutOverview() {
           <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
             What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>ACHARIYA Unique</span>
           </h2>
+          </Reveal>
           <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {TOPICS.map((topic, i) => (
               // Gold frame around a photo and a navy or maroon panel, alternating like a checkerboard
+              <Reveal key={topic.title} delay={(i % 3) * 0.1} className="h-full">
               <Link
-                key={topic.title}
                 href={topic.href}
-                className="group block rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-26px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_36px_56px_-24px_rgba(120,80,0,0.9)]"
+                className="group block h-full rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-26px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_36px_56px_-24px_rgba(120,80,0,0.9)]"
               >
                 <span className={`relative h-full flex flex-col overflow-hidden rounded-[calc(1.5rem-2px)] text-white ${i % 2 ? "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)]" : "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]"}`}>
                   <span className="relative block aspect-[16/9] overflow-hidden">
@@ -444,13 +450,16 @@ export default function AboutOverview() {
                   </span>
                 </span>
               </Link>
+              </Reveal>
             ))}
           </div>
-          <div className="mt-8 sm:mt-10 mx-auto w-fit max-w-full rounded-2xl sm:rounded-full p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_18px_32px_-18px_rgba(120,0,8,0.8)]">
+          <Reveal className="mt-8 sm:mt-10 mx-auto w-fit max-w-full">
+          <div className="mx-auto w-fit max-w-full rounded-2xl sm:rounded-full p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_18px_32px_-18px_rgba(120,0,8,0.8)]">
             <p className={`${pageSerif.className} rounded-[calc(1rem-2px)] sm:rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] px-6 sm:px-10 py-3 text-center font-bold italic text-base sm:text-2xl text-white`}>
               From a little more, to a <span className={`${pageSerif.className} text-[#f0cf7a]`}>Lot more.</span> The journey goes on.
             </p>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -465,6 +474,7 @@ export default function AboutOverview() {
           </div>
         ))}
         <div className="relative site-container">
+          <Reveal>
           <span className="mb-3 flex items-center justify-center gap-3" aria-hidden="true">
             <span className="h-[2px] w-14 bg-gradient-to-r from-transparent to-[#e3b64a]" />
             <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />
@@ -473,11 +483,12 @@ export default function AboutOverview() {
           <h2 className={`${pageSerif.className} text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
             The Group <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>at a Glance</span>
           </h2>
+          </Reveal>
           <div className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-11 sm:gap-x-5">
-            {AT_A_GLANCE.map((item) => (
+            {AT_A_GLANCE.map((item, i) => (
+              <Reveal key={item.label} delay={i * 0.1} className="h-full">
               <div
-                key={item.label}
-                className="group relative rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-20px_rgba(232,181,49,0.45)]"
+                className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-20px_rgba(232,181,49,0.45)]"
               >
                 {/* Gold medal sitting on the top edge */}
                 <span className="absolute z-10 -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-[#14183a] text-[#14183a] shadow-[0_10px_18px_-8px_rgba(0,0,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
@@ -486,11 +497,12 @@ export default function AboutOverview() {
                 <div className="relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] px-3 pt-10 pb-6 text-center">
                   {/* Band of light that crosses on hover */}
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-[400%]" aria-hidden="true" />
-                  <div className={`${pageSerif.className} relative font-bold text-3xl sm:text-[2.75rem] leading-none lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>{item.value}</div>
+                  <div className={`${pageSerif.className} relative font-bold text-3xl sm:text-[2.75rem] leading-none lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}><CountUp value={item.value} /></div>
                   <span className="relative mx-auto mt-3 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
                   <div className="relative mt-2.5 text-xs sm:text-sm font-medium text-white/90">{item.label}</div>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -498,6 +510,7 @@ export default function AboutOverview() {
 
       {/* 25-year journey */}
       <section id="journey" className="relative overflow-hidden pt-8 pb-12 sm:pt-10 sm:pb-16 scroll-mt-28">
+        <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -505,6 +518,7 @@ export default function AboutOverview() {
           </div>
         ))}
         <div className="relative site-container">
+          <Reveal>
           <div className="flex items-center justify-center gap-3">
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Legacy</span>
@@ -513,6 +527,7 @@ export default function AboutOverview() {
           <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase lining-nums text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
             Our 25-Year <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Journey</span>
           </h2>
+          </Reveal>
           {/* Vertical on phones and tablets, horizontal from 1024px */}
           <ol className="relative mt-10 grid gap-5 lg:grid-cols-5 lg:gap-4">
             {/* Gold line through the medals */}
@@ -520,7 +535,7 @@ export default function AboutOverview() {
             {JOURNEY.map((step, i) => {
               const last = i === JOURNEY.length - 1;
               return (
-                <li key={step.when} className="group relative flex gap-4 lg:flex-col lg:gap-0 lg:items-center lg:text-center">
+                <Reveal as="li" key={step.when} delay={i * 0.12} className="group relative flex gap-4 lg:flex-col lg:gap-0 lg:items-center lg:text-center">
                   <span className="relative z-10 w-14 h-14 lg:w-16 lg:h-16 shrink-0">
                     <span className="legacy-pulse absolute inset-0 rounded-full" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
                     <span className="relative w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-white text-[#14183a] shadow-[0_12px_22px_-8px_rgba(120,75,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
@@ -536,7 +551,7 @@ export default function AboutOverview() {
                       <p className={`mt-2 text-sm leading-relaxed ${last ? "text-white/90" : "text-slate-600"}`}>{step.desc}</p>
                     </div>
                   </div>
-                </li>
+                </Reveal>
               );
             })}
           </ol>
@@ -560,6 +575,7 @@ export default function AboutOverview() {
           <ParentAndChild />
         </div>
         <div className="relative site-container">
+          <Reveal>
           <span className="mb-3 flex items-center justify-center gap-3" aria-hidden="true">
             <span className="h-[2px] w-14 bg-gradient-to-r from-transparent to-[#f0cf7a]" />
             <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />
@@ -571,7 +587,9 @@ export default function AboutOverview() {
           <p className="mt-3 text-center text-sm sm:text-base font-medium text-white/90">
             A comprehensive ecosystem that nurtures academic excellence, life skills and future readiness.
           </p>
+          </Reveal>
           <div className="mt-9 sm:mt-10 grid lg:grid-cols-3 gap-5 sm:gap-6">
+            <Reveal from="left" className="h-full">
             <ProgrammeCard
               href="/academics/curriculum"
               icon={BookOpen}
@@ -580,6 +598,8 @@ export default function AboutOverview() {
               photo={curriculumPhoto}
               photoPosition="object-[50%_20%]"
             />
+            </Reveal>
+            <Reveal delay={0.1} className="h-full">
             <ProgrammeCard
               href="/contact"
               icon={HeartHandshake}
@@ -588,6 +608,8 @@ export default function AboutOverview() {
               photo={parentingPhoto}
               photoPosition="object-[60%_30%]"
             />
+            </Reveal>
+            <Reveal from="right" delay={0.2} className="h-full">
             <ProgrammeCard
               href="/academics/methods-and-learning-styles"
               icon={Sparkles}
@@ -596,14 +618,16 @@ export default function AboutOverview() {
               photo={schoolingPhoto}
               photoPosition="object-[50%_25%]"
             />
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* Core values */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16">
-        <div className="site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
-          <div>
+      <section className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16">
+        <SparklesBg />
+        <div className="relative site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
+          <Reveal from="left">
             <Eyebrow>The ACHARIYA Way</Eyebrow>
             <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-4xl leading-tight tracking-tight text-[#14183a]">
               ACHARIYA <span className="block text-brand-red">Core Values</span>
@@ -611,10 +635,10 @@ export default function AboutOverview() {
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               The values that guide our people, programmes and every learning experience.
             </p>
-          </div>
+          </Reveal>
 
           {/* Arc around the centre circle from 1024px */}
-          <div className="relative hidden lg:block h-[340px]">
+          <Reveal from="right" delay={0.1} className="relative hidden lg:block h-[340px]">
             <svg className="absolute left-1/2 top-1/2 overflow-visible" width="1" height="1" fill="none" aria-hidden="true">
               {[1, -1].map((side) => (
                 <g key={side}>
@@ -643,10 +667,10 @@ export default function AboutOverview() {
                 </div>
               ))
             )}
-          </div>
+          </Reveal>
 
           {/* Phones and tablets: centre circle above a two-column list */}
-          <div className="lg:hidden">
+          <Reveal className="lg:hidden">
             <ValuesCentre className="mx-auto w-44 h-44" />
             <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 max-w-xl mx-auto">
               {VALUES_LEFT.flatMap((value, i) => [value, VALUES_RIGHT[i]]).map((value, i) => (
@@ -656,7 +680,7 @@ export default function AboutOverview() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -673,9 +697,9 @@ export default function AboutOverview() {
           </svg>
         </div>
         <div className="relative site-container grid lg:grid-cols-[auto_1fr] gap-4 lg:gap-14 items-end">
-          <div className="justify-self-center -mt-10 sm:-mt-14">
-            <GoldTrophy />
-          </div>
+          <Reveal className="justify-self-center -mt-10 sm:-mt-14">
+            <div className="aw-float"><GoldTrophy /></div>
+          </Reveal>
           <div className="pt-1 lg:pt-6 lg:self-center">
             <div className="flex items-center justify-center gap-3">
               <span className="h-[2px] w-8 rounded-full bg-brand-gold" />
@@ -687,34 +711,37 @@ export default function AboutOverview() {
       </section>
 
       {/* Global ecosystem */}
-      <section id="global" className="pt-8 sm:pt-10 pb-8 sm:pb-10 scroll-mt-28">
+      <section id="global" className="overflow-x-clip pt-8 sm:pt-10 pb-8 sm:pb-10 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-[1fr_2.2fr] gap-8 items-center">
-          <div>
+          <Reveal from="left">
             <h2 className="font-heading font-black uppercase text-2xl sm:text-4xl lg:text-2xl xl:text-[1.75rem] leading-tight tracking-tight text-[#14183a]">
               A Global <span className="block">Learning <span className="text-brand-red">Ecosystem</span></span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
               International partnerships and exposure that prepare our learners for a connected world.
             </p>
-          </div>
+          </Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {PARTNER_COUNTRIES.map((country) => (
-              <div key={country.name} className="group rounded-2xl bg-white ring-1 ring-slate-100 px-3 py-5 text-center shadow-[0_18px_36px_-22px_rgba(20,24,58,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold">
+            {PARTNER_COUNTRIES.map((country, i) => (
+              <Reveal key={country.name} delay={i * 0.1} className="h-full">
+              <div className="group h-full rounded-2xl bg-white ring-1 ring-slate-100 px-3 py-5 text-center shadow-[0_18px_36px_-22px_rgba(20,24,58,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold">
                 <country.flag className="mx-auto w-14 h-14 rounded-full shadow-md ring-2 ring-white outline outline-1 outline-slate-200 transition-transform duration-300 group-hover:scale-110" />
                 <h3 className="mt-3 font-heading font-black text-sm sm:text-base text-[#14183a] leading-snug">{country.name}</h3>
                 <p className="mt-1 text-xs text-slate-600">{country.note}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Future Ready and Shambala */}
-      <section id="future-ready" className="pb-12 sm:pb-16 scroll-mt-28">
+      <section id="future-ready" className="overflow-x-clip pb-12 sm:pb-16 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-2 gap-5">
+          <Reveal from="left" className="h-full">
           <Link
             href="/academics/methods-and-learning-styles"
-            className="group relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_80%_45%,#14508f_0%,#10255c_50%,#0c1236_100%)] text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-center ring-1 ring-sky-300/20 shadow-[0_24px_44px_-24px_rgba(14,80,143,0.9)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-gold"
+            className="group h-full relative overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_80%_45%,#14508f_0%,#10255c_50%,#0c1236_100%)] text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-center ring-1 ring-sky-300/20 shadow-[0_24px_44px_-24px_rgba(14,80,143,0.9)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-gold"
           >
             <GlowingPlant />
             <div className="relative max-w-[62%]">
@@ -728,11 +755,13 @@ export default function AboutOverview() {
             </div>
             <ArrowRing />
           </Link>
+          </Reveal>
+          <Reveal from="right" delay={0.1} className="h-full">
           <Link
             href="https://www.divyayogam.org/happy-shambala/"
             target="_blank"
             rel="noreferrer"
-            className="group relative overflow-hidden rounded-3xl bg-[#14183a] text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-center ring-1 ring-white/10 shadow-[0_24px_44px_-24px_rgba(20,24,58,0.9)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-gold"
+            className="group h-full relative overflow-hidden rounded-3xl bg-[#14183a] text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-center ring-1 ring-white/10 shadow-[0_24px_44px_-24px_rgba(20,24,58,0.9)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-gold"
           >
             <Image src="/images/shambala/maha-shambala.webp" alt="Maha Shambala gathering, a crowd holding candles at night" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-[linear-gradient(90deg,#14183a_0%,#14183a_38%,rgba(20,24,58,0.75)_60%,rgba(20,24,58,0.1)_85%)]" aria-hidden="true" />
@@ -751,6 +780,7 @@ export default function AboutOverview() {
             </div>
             <ArrowRing />
           </Link>
+          </Reveal>
         </div>
       </section>
     </>

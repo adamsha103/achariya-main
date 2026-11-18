@@ -1,10 +1,11 @@
 import { FiveArtsCTA } from "@/components/beyond-academics/FiveArtsDetail";
 import FiveArtsAwakening from "@/components/beyond-academics/FiveArtsAwakening";
-import PageHero, { pageSerif } from "@/components/about/PageHero";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
-import QuickAnswers from "@/components/seo/QuickAnswers";
+import { QuoteFaq } from "@/components/beyond-academics/PremiumKit";
 import { FIVE_ARTS_CORE_FAQS } from "@/data/pageFaqs";
 
 const PATH = "/campus-life/five-arts";
@@ -20,9 +21,9 @@ export default function FiveArtsPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={webPageSchema({ title: "5 Arts – Five Arts. One Awakening.", description: "Meditation, Mallakhamb, Yoga, Silambam and Chess, practised from pre-primary to Grade 12.", path: PATH, about: ["Meditation","Mallakhamb","Yoga","Silambam","Chess"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "5 Arts Curriculum", path: PATH }])} />
-      <PageHero {...PAGE_BANNERS[PATH]} label="Campus Life" title="5 Arts" subtitle="Five Arts. One Awakening." crumb="5 Arts" parent={{ label: "Campus Life", href: "/campus-life" }} />
+      <AboutHero {...PAGE_BANNERS[PATH]} label="Campus Life" title="5 Arts" subtitle="Five Arts. One Awakening." trail={[{ label: "Campus Life", href: "/campus-life" }]} current="5 Arts" />
       <FiveArtsAwakening />
-      <QuickAnswers faqs={FIVE_ARTS_CORE_FAQS} title="5 Arts: Quick Answers" maroon />
+      <QuoteFaq id="five-arts" faqs={FIVE_ARTS_CORE_FAQS} title="5 Arts" icons={["search", "award", "chart"]} />
       <FiveArtsCTA />
     </main>
   );

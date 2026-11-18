@@ -4,6 +4,9 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Play, Presentation, Users, X } from "lucide-react";
+import CountUp from "@/components/awards/CountUp";
+import Sparkles from "@/components/awards/Sparkles";
+import Reveal from "@/components/ui/Reveal";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import campusImg from "@/assets/images/campus/ASM-VL1.webp";
@@ -29,6 +32,7 @@ export default function AboutStory() {
 
   return (
     <section id="who-we-are" className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+      <Sparkles />
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (
         <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -37,7 +41,7 @@ export default function AboutStory() {
       ))}
       <div className="relative site-container">
         <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
-          <div>
+          <Reveal from="left">
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" />
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Story</span>
@@ -92,9 +96,9 @@ export default function AboutStory() {
                 Watch Our Story
               </button>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="relative p-3 sm:p-4 lg:self-stretch lg:flex lg:flex-col">
+          <Reveal from="right" delay={0.1} className="relative p-3 sm:p-4 lg:self-stretch lg:flex lg:flex-col">
             <span className="absolute left-0 top-0 w-2/5 h-3/5 rounded-3xl bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" aria-hidden="true" />
             <span className="absolute right-0 bottom-0 w-2/5 h-3/5 rounded-3xl bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" aria-hidden="true" />
             <div className="relative lg:flex-1 rounded-3xl bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] p-1 shadow-[0_34px_60px_-26px_rgba(120,80,0,0.75)]">
@@ -137,11 +141,11 @@ export default function AboutStory() {
                 <span className={`${pageSerif.className} mt-0.5 font-bold text-2xl sm:text-3xl leading-none lining-nums text-[#f0cf7a]`}>2000</span>
               </span>
             </span>
-          </div>
+          </Reveal>
         </div>
 
         {/* Headline figures */}
-        <div className="mt-10 sm:mt-12 rounded-2xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-24px_rgba(20,24,58,0.8)]">
+        <Reveal className="mt-10 sm:mt-12 rounded-2xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-24px_rgba(20,24,58,0.8)]">
           <div className="grid sm:grid-cols-3 gap-y-5 rounded-[calc(1rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#2a3270_0%,#14183a_65%,#0e1130_100%)] px-4 py-6">
             {STATS.map((stat, i) => (
               <div
@@ -152,13 +156,13 @@ export default function AboutStory() {
                   <stat.icon size={26} strokeWidth={1.7} />
                 </span>
                 <div className="leading-tight">
-                  <div className={`${pageSerif.className} lining-nums font-bold text-2xl sm:text-3xl text-[#f0cf7a]`}>{stat.value}</div>
+                  <CountUp value={stat.value} className={`${pageSerif.className} block lining-nums font-bold text-2xl sm:text-3xl text-[#f0cf7a]`} />
                   <div className="mt-0.5 text-xs sm:text-sm text-white/85">{stat.label}</div>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
 
     </section>

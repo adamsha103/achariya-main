@@ -1,10 +1,11 @@
 import { pageSerif } from "@/components/about/PageHero";
-import BrandBand from "@/components/ui/BrandBand";
 import { CurriculumCTA, CurriculumIntro } from "@/components/academics/curriculum/CurriculumSections";
 import JsonLd from "@/components/seo/JsonLd";
-import QuickAnswers from "@/components/seo/QuickAnswers";
+import { QuoteFaq } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import GroupCardsBand from "@/components/beyond-academics/GroupCardsBand";
+import { CURRICULUM_ICONS } from "@/data/curriculumIcons";
 import PremiumHero from "@/components/ui/PremiumHero";
-import { SubPageCards } from "@/components/ui/SubPageShell";
 import { CURRICULUM_GROUP } from "@/data/subPages";
 import { CURRICULUM_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -23,10 +24,24 @@ export default function CurriculumPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Curriculum", path: PATH }])} />
       <PremiumHero title="Academic Curriculum" subtitle="Nurturing Excellence Across All Stages" />
-      <BrandBand />
       <CurriculumIntro />
-      <SubPageCards group={CURRICULUM_GROUP} />
-      <QuickAnswers faqs={CURRICULUM_FAQS} title="Curriculum: Quick Answers" maroon />
+      <GroupCardsBand
+        id="cur-pages"
+        group={CURRICULUM_GROUP}
+        icons={CURRICULUM_ICONS}
+        art={
+          <>
+            <StageArt kind="cap" className="aw-float left-[3%] top-[12%] w-20 h-20" delay="0s" />
+            <StageArt kind="book" className="sg-bob left-[5%] top-[40%] w-16 h-16" delay="-1.2s" />
+            <StageArt kind="pencil" className="sg-swing left-[3%] top-[68%] w-16 h-16" delay="-2s" />
+            <StageArt kind="bulb" className="au-glow right-[4%] top-[12%] w-16 h-16" delay="0s" />
+            <StageArt kind="notes" className="au-note right-[3%] top-[40%] w-16 h-16" delay="-1s" />
+            <StageArt kind="abacus" className="sg-bob right-[5%] top-[68%] w-16 h-16" delay="-1.8s" />
+          </>
+        }
+        title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Curriculum</span></>}
+      />
+      <QuoteFaq id="curriculum" faqs={CURRICULUM_FAQS} title="Curriculum" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.png" />
       <CurriculumCTA />
     </main>
   );

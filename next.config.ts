@@ -14,7 +14,6 @@ const nextConfig: NextConfig = {
       { source: "/campus-life/transport", destination: "/campus-life/infrastructure/school-transport", permanent: true },
       { source: "/academics/curriculam", destination: "/academics/curriculum", permanent: true },
       // Breadcrumbs link to these parent addresses, which have no page of their own yet
-      { source: "/academics/academic-initiatives", destination: "/academics/academic-initiatives/icon-academy", permanent: false },
       { source: "/trending-achariya", destination: "/trending-achariya/events", permanent: false },
     ];
   },

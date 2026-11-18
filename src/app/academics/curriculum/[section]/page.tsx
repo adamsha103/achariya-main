@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import { notFound } from "next/navigation";
+import { BookOpen } from "lucide-react";
+import { CURRICULUM_ICONS } from "@/data/curriculumIcons";
 import { ArtsAndClubs, CurriculumCTA, IcseCampus, MultiSport, PhysicalEducation } from "@/components/academics/curriculum/CurriculumSections";
 import FiveHCurriculum from "@/components/academics/curriculum/FiveHCurriculum";
 import StageTabs from "@/components/academics/curriculum/StageTabs";
@@ -31,7 +33,7 @@ export default async function CurriculumSectionPage({ params }: Props) {
   const Section = SECTIONS[section];
   if (!page || !Section) notFound();
   return (
-    <SubPageShell group={GROUP} page={page} cta={<CurriculumCTA />}>
+    <SubPageShell group={GROUP} page={page} cta={<CurriculumCTA />} navIcons={CURRICULUM_ICONS} groupIcon={BookOpen}>
       <Section />
     </SubPageShell>
   );

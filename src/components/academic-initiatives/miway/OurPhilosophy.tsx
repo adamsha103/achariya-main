@@ -77,7 +77,7 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="flex gap-4 items-center bg-brand-light/40 dark:bg-brand-dark/40 p-4 border border-brand-dark/5 dark:border-brand-dark/30 rounded-2xl shadow-sm hover:border-brand-red/20 transition-all duration-300"
+                  className="flex gap-4 items-center bg-brand-light/40 dark:bg-brand-dark/40 p-4 border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] rounded-2xl shadow-sm hover:border-brand-red/20 transition-all duration-300"
                 >
                   <div className="w-10 h-10 rounded-full bg-brand-red text-white flex items-center justify-center flex-shrink-0 shadow-sm">
                     {item.icon}

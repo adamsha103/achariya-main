@@ -21,7 +21,7 @@ const OurEnvironment = () => {
         ].map((publicId, index) => (
           <div
             key={index}
-            className="rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 overflow-hidden bg-brand-dark/95 shadow-md hover:shadow-xl hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 w-full mx-auto group"
+            className="rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] overflow-hidden bg-brand-dark/95 shadow-md hover:shadow-xl hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 w-full mx-auto group"
           >
             <div className="relative w-full aspect-[9/16] overflow-hidden bg-black">
               <iframe

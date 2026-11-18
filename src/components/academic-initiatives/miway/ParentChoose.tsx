@@ -77,7 +77,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="group relative"
             >
-              <div className="relative p-6 flex flex-row items-start gap-5 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 overflow-hidden">
+              <div className="relative p-6 flex flex-row items-start gap-5 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 overflow-hidden">
                 {/* Watermark Icon */}
                 <reason.icon
                   className="absolute -right-6 -bottom-6 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity duration-300 text-brand-dark dark:text-white"

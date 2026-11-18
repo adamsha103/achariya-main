@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { MotionConfig, animate, motion, useInView } from "framer-motion";
+import Sparkles from "@/components/awards/Sparkles";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftRight, Calendar, CircleCheck, Handshake, Landmark, Medal, Rocket, Settings, Shield, ShieldCheck, Zap, Award, BookOpen, Building2, Dumbbell, Factory, FerrisWheel, FlaskConical, HeartPulse, Utensils, ChartNoAxesCombined, Check, Crown, Flag, Flower2, Globe2, GraduationCap, Layers, Lightbulb, Mountain, Quote, Sprout, Star, Trophy, UserCog, UserRound, Users } from "lucide-react";
 import coverPhoto from "@/assets/images/md/golden-transformation.webp";
@@ -20,12 +21,12 @@ const SERIF = { fontFamily: "var(--font-founder), serif" };
 const GOLD = "bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)]";
 
 // Fades and lifts its content in once it scrolls into view
-function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+function Reveal({ children, delay = 0, className = "", from }: { children: ReactNode; delay?: number; className?: string; from?: "left" | "right" }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={from ? { opacity: 0, x: from === "left" ? -80 : 80 } : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay, ease: EASE }}
     >
@@ -197,6 +198,7 @@ export default function Journey25() {
     <MotionConfig reducedMotion="user">
       {/* ── Prologue ── */}
       <section className="relative overflow-hidden pt-14 sm:pt-20 pb-24 sm:pb-32 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+        <Sparkles />
         {/* Gold silk swooshes, gently swaying */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
           <path d="M-40 520C260 380 520 640 820 470S1260 300 1500 380" stroke="#e8c46a" strokeOpacity="0.35" strokeWidth="2" />
@@ -215,13 +217,13 @@ export default function Journey25() {
           <path className="growth-wave" style={{ animationDelay: "-2s" }} d="M600 200C440 120 290 70 40 18" fill="none" stroke="url(#journey-ribbon-gold)" strokeWidth="2" strokeOpacity="0.7" />
         </svg>
         {/* Faded campus on the right, melting into the cream */}
-        <div className="pointer-events-none absolute -right-[7%] top-[51%] hidden lg:block w-[27%] max-w-[520px] aspect-[16/9] opacity-95 [mask-image:linear-gradient(90deg,transparent_0%,#000_40%),linear-gradient(180deg,transparent_0%,#000_25%,#000_62%,transparent_92%)] [mask-composite:intersect]" aria-hidden="true">
+        <div className="aw-float pointer-events-none absolute -right-[7%] top-[51%] hidden lg:block w-[27%] max-w-[520px] aspect-[16/9] opacity-95 [mask-image:linear-gradient(90deg,transparent_0%,#000_40%),linear-gradient(180deg,transparent_0%,#000_25%,#000_62%,transparent_92%)] [mask-composite:intersect]" aria-hidden="true">
           <Image src={campusPhoto} alt="" fill sizes="40vw" className="object-cover" />
         </div>
 
         <div className="relative site-container grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-14 items-center">
           {/* Cover in a glowing gold frame */}
-          <Reveal className="relative mx-auto w-full max-w-[400px]">
+          <Reveal from="left" className="relative mx-auto w-full max-w-[400px]">
             <span className="rr-halo absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle,rgba(240,191,60,0.55)_0%,transparent_70%)] blur-xl" aria-hidden="true" />
             {[[-4, 8, 0], [104, 18, 1.1], [-6, 70, 2], [102, 82, 0.6]].map(([x, y, d]) => (
               <svg key={`${x}${y}`} viewBox="-10 -10 20 20" className="absolute w-5 h-5 z-10" style={{ left: `${x}%`, top: `${y}%` }} aria-hidden="true">
@@ -237,18 +239,18 @@ export default function Journey25() {
             {/* Since 2000 badge */}
             <span className="absolute -bottom-7 -right-3 sm:-right-8 flex items-center gap-1.5 rounded-xl p-[2px] bg-[linear-gradient(140deg,#fff3b0_0%,#e8b531_40%,#a86a05_70%,#f6dc8f_100%)] shadow-[0_0_22px_rgba(240,191,60,0.5),0_14px_28px_-10px_rgba(122,15,20,0.85)]">
               <span className="flex items-center gap-1.5 rounded-[10px] bg-[radial-gradient(ellipse_at_50%_0%,#9e1a20_0%,#6e0c12_60%,#4f080d_100%)] px-3 py-2 text-center">
-                <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="w-8 h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
+                <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-8 h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
                 <span>
                   <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#f6dc8f]">Since</span>
                   <span className="block text-[2rem] font-bold text-white lining-nums leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]" style={SERIF}>2000</span>
                 </span>
-                <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="w-[38px] h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
+                <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway w-[38px] h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
               </span>
             </span>
           </Reveal>
 
           <div>
-            <Reveal>
+            <Reveal from="right">
               <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#98141a]">Prologue<span className="h-px w-14 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" /></span>
               <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-[1.05]">
                 <span className="block text-[#14183a]">The Conviction</span>
@@ -399,6 +401,7 @@ export default function Journey25() {
 
       {/* ── 2. One parent, four children ── */}
       <section className="relative overflow-hidden pt-14 sm:pt-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
+        <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-24 w-full h-72" fill="none" aria-hidden="true">
           <path d="M-20 300C300 160 640 360 980 220S1360 120 1460 160" stroke="#e8c46a" strokeOpacity="0.35" strokeWidth="2" />
@@ -418,14 +421,14 @@ export default function Journey25() {
           {/* The one parent, with branches down to the four children */}
           <Reveal className="mt-8 flex flex-col items-center">
             <div className="flex items-center gap-3">
-              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="w-7 sm:w-9 h-auto" aria-hidden="true" />
+              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-7 sm:w-9 h-auto" aria-hidden="true" />
               <div className={`rounded-2xl ${GOLD} p-[2px] shadow-[0_18px_36px_-16px_rgba(20,24,58,0.7)]`}>
                 <div className="rounded-[calc(1rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#2a3270_0%,#14183a_80%)] px-6 sm:px-10 py-3 text-center">
                   <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#f0cf7a]">The One Parent</span>
                   <span className="block text-lg sm:text-2xl font-bold text-white" style={SERIF}>ACHARIYA World Class Education</span>
                 </div>
               </div>
-              <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="w-8 sm:w-10 h-auto" aria-hidden="true" />
+              <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway w-8 sm:w-10 h-auto" aria-hidden="true" />
             </div>
             <span className="h-7 w-[2px] bg-gradient-to-b from-[#c9962c] to-[#e8c46a]" aria-hidden="true" />
             <span className="hidden lg:block h-[2px] w-[76%] bg-gradient-to-r from-transparent via-[#c9962c] to-transparent" aria-hidden="true" />
@@ -513,7 +516,7 @@ export default function Journey25() {
           ))}
 
           {/* Campus building: anchored to the bottom-left edge, big enough to read, melting into the navy on its top and right */}
-          <div className="pointer-events-none absolute left-0 bottom-0 hidden lg:block w-[31%] max-w-[620px] aspect-[1000/766] [mask-image:linear-gradient(90deg,#000_55%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_42%)] [mask-composite:intersect]" aria-hidden="true">
+          <div className="aw-float pointer-events-none absolute left-0 bottom-0 hidden lg:block w-[31%] max-w-[620px] aspect-[1000/766] [mask-image:linear-gradient(90deg,#000_55%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_42%)] [mask-composite:intersect]" aria-hidden="true">
             <Image src={schoolsCampus} alt="" fill sizes="31vw" className="object-cover" />
             <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,19,74,0.75)_0%,rgba(21,19,74,0.25)_40%,rgba(21,19,74,0)_65%)]" />
           </div>
@@ -582,7 +585,7 @@ export default function Journey25() {
               {SECTORS.map((s, i) => {
                 const Icon = SECTOR_ICONS[i];
                 return (
-                  <Reveal key={s.sector} delay={i * 0.08}>
+                  <Reveal key={s.sector} delay={i * 0.08} className="h-full">
                     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-[#ecdcb4] shadow-[0_22px_40px_-26px_rgba(120,80,0,0.9)] transition-all duration-500 hover:-translate-y-2 hover:ring-[#c9962c] hover:shadow-[0_0_28px_rgba(240,191,60,0.35),0_28px_48px_-26px_rgba(120,80,0,0.9)]">
                       <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-[#fff3c4]/60 to-transparent" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
                       <div className="flex-1 px-3 pt-5 pb-4 text-center">
@@ -593,7 +596,7 @@ export default function Journey25() {
                         <span className="mt-2.5 block text-base font-bold leading-tight text-[#98141a]">{s.sector}</span>
                         <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{s.items.join(", ")}</p>
                       </div>
-                      <span className="relative block aspect-[640/264] overflow-hidden">
+                      <span className="relative mx-3 mb-3 block aspect-[4/3] overflow-hidden rounded-xl ring-2 ring-[#e8c46a] shadow-[0_10px_20px_-12px_rgba(120,80,0,0.8)]">
                         <Image src={`/images/journey-sector-${SECTOR_PHOTOS[i]}.webp`} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                       </span>
                     </div>
@@ -609,7 +612,7 @@ export default function Journey25() {
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10" aria-hidden="true">
             <path d="M0 40C360 0 720 70 1080 30S1380 10 1440 20" fill="none" stroke="#f6dc8f" strokeWidth="2" strokeOpacity="0.8" />
           </svg>
-          <div className="pointer-events-none absolute left-0 bottom-0 hidden xl:block w-[24%] aspect-[16/9] opacity-20 [mask-image:linear-gradient(90deg,#000_45%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_45%)] [mask-composite:intersect]" aria-hidden="true">
+          <div className="aw-float pointer-events-none absolute left-0 bottom-0 hidden xl:block w-[24%] aspect-[16/9] opacity-20 [mask-image:linear-gradient(90deg,#000_45%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_45%)] [mask-composite:intersect]" aria-hidden="true">
             <Image src={campusPhoto} alt="" fill sizes="24vw" className="object-cover" />
           </div>
           {/* Gold silk swooshes along the bottom */}
@@ -652,13 +655,14 @@ export default function Journey25() {
 
       {/* ── 3. Credentials wall ── */}
       <section className="relative overflow-hidden pt-14 sm:pt-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+        <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 500" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-10 w-full h-80" fill="none" aria-hidden="true">
           <path d="M-20 380C280 220 620 420 960 260S1360 120 1460 180" stroke="#e8c46a" strokeOpacity="0.4" strokeWidth="2" />
           <path d="M-20 420C300 260 640 460 980 300S1380 160 1460 220" stroke="#e8c46a" strokeOpacity="0.22" strokeWidth="1.2" />
         </svg>
         {/* Faint campus on the right */}
-        <div className="pointer-events-none absolute right-0 top-0 hidden xl:block w-[24%] aspect-[16/9] opacity-30 [mask-image:linear-gradient(90deg,transparent_0%,#000_40%),linear-gradient(180deg,#000_55%,transparent_100%)] [mask-composite:intersect]" aria-hidden="true">
+        <div className="aw-float pointer-events-none absolute right-0 top-0 hidden xl:block w-[24%] aspect-[16/9] opacity-30 [mask-image:linear-gradient(90deg,transparent_0%,#000_40%),linear-gradient(180deg,#000_55%,transparent_100%)] [mask-composite:intersect]" aria-hidden="true">
           <Image src={campusPhoto} alt="" fill sizes="24vw" className="object-cover" />
         </div>
 
@@ -723,8 +727,8 @@ export default function Journey25() {
                       >
                         {i === 0 && (
                           <>
-                            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute -left-9 sm:-left-12 top-1/2 -translate-y-1/2 w-6 sm:w-9 h-auto" aria-hidden="true" />
-                            <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="absolute -right-9 sm:-right-12 top-1/2 -translate-y-1/2 w-7 sm:w-10 h-auto" aria-hidden="true" />
+                            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway absolute -left-9 sm:-left-12 top-1/2 -translate-y-1/2 w-6 sm:w-9 h-auto" aria-hidden="true" />
+                            <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway absolute -right-9 sm:-right-12 top-1/2 -translate-y-1/2 w-7 sm:w-10 h-auto" aria-hidden="true" />
                           </>
                         )}
                         <div className={`group flex w-full items-center gap-3 rounded-full pl-1.5 pr-5 py-1.5 shadow-[0_14px_28px_-14px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-[1.02] ${i === 0 ? "bg-[linear-gradient(90deg,#fff3b0_0%,#f0c94a_50%,#e8b531_100%)]" : "bg-[linear-gradient(90deg,#fffdf6_0%,#fff7e6_100%)]"}`}>
@@ -742,7 +746,7 @@ export default function Journey25() {
 
           {/* Personal recognition and campus spotlight */}
           <div className="mt-8 grid lg:grid-cols-2 gap-6 pb-10 sm:pb-12">
-            <Reveal>
+            <Reveal from="left">
               <div className="relative h-full rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,#e8c46a_35%,#fff6dc_60%,#d9a520_100%)] shadow-[0_26px_50px_-30px_rgba(120,80,0,0.9)]">
                 <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[radial-gradient(ellipse_at_50%_0%,#fffdf6_0%,#ffffff_60%,#fdf6e6_100%)] p-6 sm:p-8 text-[#14183a]">
                   <span className="flex items-center gap-3">
@@ -756,15 +760,15 @@ export default function Journey25() {
                   </ul>
                   <span className="mt-6 flex items-center justify-center gap-2" aria-hidden="true">
                     <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#c9962c]" />
-                    <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="w-4 h-auto" />
+                    <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-4 h-auto" />
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#e8b531]" />
-                    <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="w-[18px] h-auto" />
+                    <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway w-[18px] h-auto" />
                     <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#c9962c]" />
                   </span>
                 </div>
               </div>
             </Reveal>
-            <Reveal delay={0.1}>
+            <Reveal from="right" delay={0.1}>
               <div className="relative h-full rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,rgba(232,196,106,0.5)_40%,#e8b531_100%)] shadow-[0_26px_50px_-30px_rgba(20,24,58,0.9)]">
                 <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[radial-gradient(ellipse_at_30%_0%,#2a3270_0%,#14183a_55%,#0e1130_100%)] p-6 sm:p-8 text-white">
                   {/* Star trophy glowing in the corner: the star turns gently, light sweeps across it, sparkles twinkle */}
@@ -796,9 +800,10 @@ export default function Journey25() {
 
       {/* ── 4. Beyond borders & 5. System ── */}
       <section className="relative overflow-hidden pt-6 sm:pt-8 pb-16 sm:pb-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+        <Sparkles />
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}
-        <div className="pointer-events-none absolute left-0 bottom-6 sm:bottom-10 hidden lg:block w-[42%] max-w-[720px] aspect-[1152/248] [mask-image:linear-gradient(90deg,transparent_0%,#000_12%,#000_85%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_25%)] [mask-composite:intersect]" aria-hidden="true">
+        <div className="aw-float pointer-events-none absolute left-0 bottom-6 sm:bottom-10 hidden lg:block w-[42%] max-w-[720px] aspect-[1152/248] [mask-image:linear-gradient(90deg,transparent_0%,#000_12%,#000_85%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_25%)] [mask-composite:intersect]" aria-hidden="true">
           <Image src="/images/journey-globe.webp" alt="" fill sizes="44vw" className="object-cover object-bottom" />
         </div>
 
@@ -897,7 +902,7 @@ export default function Journey25() {
 
         <div className="relative site-container grid lg:grid-cols-2 gap-6">
           {/* Shambala */}
-          <Reveal>
+          <Reveal from="left">
             <div className="relative h-full rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,rgba(232,196,106,0.4)_40%,#e8b531_100%)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
               <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[radial-gradient(ellipse_at_30%_0%,#2a3270_0%,#14183a_55%,#0e1130_100%)]">
                 <span className="legacy-float absolute right-5 top-5 flex items-center justify-center w-14 h-14 rounded-full" aria-hidden="true">
@@ -922,7 +927,7 @@ export default function Journey25() {
           </Reveal>
 
           {/* Future Ready 2035 */}
-          <Reveal delay={0.1}>
+          <Reveal from="right" delay={0.1}>
             <div className="relative h-full rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#fff6c4_0%,#e8b531_40%,#a86a05_70%,#f6dc8f_100%)] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)]">
               <div className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(180deg,#fffaf0_0%,#fdf3dc_100%)] text-[#14183a]">
                 <span className="legacy-float absolute right-5 top-5 flex items-center justify-center w-14 h-14 rounded-full" style={{ animationDelay: "-2s" }} aria-hidden="true">

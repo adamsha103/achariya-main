@@ -1778,3 +1778,89 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .legacy-pulse-line { animation: none; stroke-opacity: 0.9; }
 }
+
+/* Awards page: floating side art, swaying laurels and twinkling sparkles.
+   Individual translate/rotate/scale properties so they combine with Tailwind's own transforms. */
+.aw-float { animation: awFloat 6s ease-in-out infinite; }
+.aw-sway { animation: awSway 5s ease-in-out infinite; transform-origin: 50% 100%; }
+.aw-twinkle { animation: awTwinkle 3.2s ease-in-out infinite; }
+@keyframes awFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes awSway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes awTwinkle { 0%, 100% { opacity: 0; scale: 0.4; } 50% { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .aw-float, .aw-sway, .aw-twinkle { animation: none; }
+  .aw-twinkle { opacity: 0.8; }
+}
+
+/* Sports Offerings: light running along the gold ribbons, glowing medals and a glint on the gold slashes */
+.sg-flow { stroke-dasharray: 90 1100; animation: sgFlow 7s linear infinite; }
+@keyframes sgFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1190; } }
+.sg-glow { animation: sgGlow 2.8s ease-in-out infinite; }
+@keyframes sgGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(246, 201, 69, 0)); } 50% { filter: drop-shadow(0 0 10px rgba(246, 201, 69, 0.85)); } }
+.sg-glint { background-size: 220% 100%; animation: sgGlint 3.2s ease-in-out infinite; }
+@keyframes sgGlint { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sg-flow { animation: none; stroke-dasharray: none; opacity: 0; }
+  .sg-glow, .sg-glint { animation: none; }
+}
+
+/* Sports Offerings: gold sports drawings at the sides */
+.sg-roll { animation: sgRoll 9s ease-in-out infinite; }
+@keyframes sgRoll { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 18px -10px; rotate: 200deg; } }
+.sg-bounce { animation: sgBounce 2.4s cubic-bezier(0.3, 0, 0.7, 1) infinite; }
+@keyframes sgBounce { 0%, 100% { translate: 0 0; scale: 1 1; } 45% { translate: 0 -34px; scale: 1 1; } 90% { translate: 0 0; scale: 1.08 0.92; } }
+.sg-swing { animation: sgSwing 3.6s ease-in-out infinite; transform-origin: 70% 10%; }
+@keyframes sgSwing { 0%, 100% { rotate: -10deg; } 50% { rotate: 14deg; } }
+.sg-bob { animation: sgBob 4.5s ease-in-out infinite; }
+@keyframes sgBob { 0%, 100% { translate: 0 0; rotate: -6deg; } 50% { translate: 0 -16px; rotate: 6deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .sg-roll, .sg-bounce, .sg-swing, .sg-bob { animation: none; }
+}
+
+/* Sports Offerings: the ball and cup travelling along the gold ribbons */
+.sg-mover { filter: drop-shadow(0 0 6px rgba(246, 201, 69, 0.8)); }
+@media (prefers-reduced-motion: reduce) { .sg-mover { display: none; } }
+
+/* Auditorium band: sweeping stage spotlights and rising music notes */
+.au-beam { animation: auBeam 8s ease-in-out infinite; }
+@keyframes auBeam { 0%, 100% { rotate: -18deg; } 50% { rotate: 18deg; } }
+.au-note { animation: auNote 5s ease-in-out infinite; }
+@keyframes auNote { 0% { translate: 0 10px; opacity: 0.3; } 50% { translate: -8px -12px; opacity: 1; } 100% { translate: 0 10px; opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) {
+  .au-beam, .au-note { animation: none; }
+}
+
+/* Centre of Excellence band: slowly turning gears */
+.ce-spin { animation: ceSpin 14s linear infinite; }
+.ce-spin-rev { animation: ceSpin 10s linear infinite reverse; }
+@keyframes ceSpin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .ce-spin, .ce-spin-rev { animation: none; } }
+
+/* Think Rooms band: a light bulb switching on and off */
+.au-glow { animation: auGlow 3s ease-in-out infinite; }
+@keyframes auGlow { 0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 0 rgba(246, 201, 69, 0)); } 50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(246, 201, 69, 0.95)); } }
+@media (prefers-reduced-motion: reduce) { .au-glow { animation: none; opacity: 1; } }
+
+/* Our Campuses band: map pins dropping onto the map */
+.cp-drop { animation: cpDrop 3.4s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+@keyframes cpDrop { 0% { translate: 0 -22px; opacity: 0; } 30% { translate: 0 0; opacity: 1; } 40% { translate: 0 -6px; } 50%, 80% { translate: 0 0; opacity: 1; } 100% { translate: 0 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cp-drop { animation: none; } }
+
+/* School Transport band: a bus driving across */
+.tr-drive { animation: trDrive 16s linear infinite; }
+@keyframes trDrive { 0% { translate: -120px 0; } 100% { translate: calc(100vw + 40px) 0; } }
+@media (prefers-reduced-motion: reduce) { .tr-drive { animation: none; translate: 4vw 0; } }
+
+/* A picture that floats and turns gently */
+.kit-sway { animation: kitSway 7s ease-in-out infinite; }
+@keyframes kitSway { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -16px; rotate: 3deg; } }
+@media (prefers-reduced-motion: reduce) { .kit-sway { animation: none; } }
+
+/* 5 Arts page: a light travelling along the row of medallions and down the gold spine, medallions bobbing */
+.fa-travel { animation: faTravel 6s ease-in-out infinite; }
+@keyframes faTravel { 0%, 100% { left: 8%; } 50% { left: calc(92% - 12px); } }
+.fa-drop { animation: faDrop 9s linear infinite; }
+@keyframes faDrop { 0% { top: 1.5rem; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: calc(100% - 2.25rem); opacity: 0; } }
+.fa-bob { animation: faBob 3.6s ease-in-out infinite; }
+@keyframes faBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .fa-travel, .fa-drop, .fa-bob { animation: none; } .fa-travel, .fa-drop { display: none; } }

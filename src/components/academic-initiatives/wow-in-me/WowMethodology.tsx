@@ -42,7 +42,7 @@ const WowMethodology = () => {
             The WOW in Me programme is grounded in scientific research. By utilizing psychological profiling tools and dedicated mentors, we ensure that character development is personalized, measurable, and continuous.
           </p>
           
-          <div className="flex gap-4 items-center p-6 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-brand-light/30 dark:bg-brand-dark/60">
+          <div className="flex gap-4 items-center p-6 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-brand-light/30 dark:bg-brand-dark/60">
             <div className="w-12 h-12 rounded-full bg-brand-red text-white flex items-center justify-center flex-shrink-0 shadow-sm">
               <HeartHandshake size={22} />
             </div>
@@ -68,7 +68,7 @@ const WowMethodology = () => {
               transition={{ duration: 0.6, delay: i * 0.1 }}
               className="group relative"
             >
-              <div className="relative p-6 flex flex-row items-start gap-5 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 overflow-hidden">
+              <div className="relative p-6 flex flex-row items-start gap-5 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 overflow-hidden">
                 {/* Watermark Icon */}
                 <step.icon
                   className="absolute -right-6 -bottom-6 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity duration-300 text-brand-dark dark:text-white"
