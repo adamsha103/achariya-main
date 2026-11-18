@@ -32,10 +32,10 @@ const valuesList = [
 
 // Seats on the giant wheel, placed on its rim
 const WHEEL_LEAVES = [
-  { src: "/images/values/wow-leaf-happiness.webp", width: 288, height: 260, left: "29%", top: "29%", alt: "WOW Schooling exploring Happiness Index" },
-  { src: "/images/values/wow-leaf-intelligence.webp", width: 292, height: 261, left: "71%", top: "29%", alt: "WOW Schooling focusing on Multiple Intelligence" },
-  { src: "/images/values/wow-leaf-skills.webp", width: 296, height: 249, left: "71%", top: "71%", alt: "WOW Schooling nurturing 21st Century Skills" },
-  { src: "/images/values/wow-leaf-leader.webp", width: 299, height: 249, left: "29%", top: "71%", alt: "WOW Schooling based on Leader in Me practices" },
+  { src: "/images/values/wow-leaf-happiness-2.webp", width: 420, height: 298, left: "29%", top: "29%", alt: "WOW Schooling exploring Happiness Index" },
+  { src: "/images/values/wow-leaf-intelligence-2.webp", width: 420, height: 298, left: "71%", top: "29%", alt: "WOW Schooling focusing on Multiple Intelligence" },
+  { src: "/images/values/wow-leaf-skills-2.webp", width: 420, height: 306, left: "71%", top: "71%", alt: "WOW Schooling nurturing 21st Century Skills" },
+  { src: "/images/values/wow-leaf-leader-2.webp", width: 420, height: 313, left: "29%", top: "71%", alt: "WOW Schooling based on Leader in Me practices" },
 ];
 
 // One value: on wide screens the left column is mirrored, so every icon and gold connector faces the picture
@@ -143,7 +143,9 @@ export default function StandpointsWheel() {
                 {[0, 1.3].map((delay) => (
                   <span key={delay} className="val-pulse pointer-events-none absolute left-[37.5%] top-[37.5%] w-1/4 h-1/4 rounded-full border-2 border-[#e8b531]" style={{ animationDelay: `${delay}s` }} aria-hidden="true" />
                 ))}
-                <Image src="/images/values/wow-centre.webp" alt="" fill sizes="(min-width: 640px) 560px, 100vw" className="object-contain" />
+                <span className="absolute left-[38%] top-[38%] w-[24%] h-[24%] rounded-full shadow-[0_8px_22px_-6px_rgba(110,11,16,0.6)]">
+                  <Image src="/images/values/wow-centre-2.webp" alt="Excellence through Elite Expressions" fill sizes="(min-width: 640px) 140px, 25vw" className="object-contain" />
+                </span>
               </div>
             </div>
           </div>

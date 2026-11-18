@@ -4,6 +4,10 @@ import { Award, ChefHat, ChevronRight, Cpu, GraduationCap, Medal, Music2, Trophy
 import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import CountUp from "@/components/ui/CountUp";
+import Reveal from "@/components/ui/Reveal";
+import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
+import { CreamSection } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 
 // Content from pages 51 to 59 of the ACHARIYA prospectus, for the pages it belongs to
 
@@ -288,21 +292,27 @@ const RULES = [
 
 export function AcademicRules() {
   return (
-    <section className={`py-10 sm:py-16 ${CREAM}`}>
-      <div className="site-container">
+    <CreamSection id="academic-rules">
+      <StageArt kind="checklist" className="sg-bob left-[2%] top-[16%] w-14 h-14" delay="0s" />
+      <StageArt kind="book" className="sg-bob left-[2%] top-[56%] w-14 h-14" delay="-1.2s" />
+      <StageArt kind="shield" className="aw-float right-[2%] top-[16%] w-14 h-14" delay="-0.6s" />
+      <StageArt kind="pencil" className="sg-swing right-[2%] top-[56%] w-12 h-12" delay="-1.8s" />
+      <div className="relative z-10 site-container">
         <SectionHeading label="For Parents & Students">
           Academic Rules <span className="text-[#98141a]">&amp; Regulations</span>
         </SectionHeading>
-        <ol className="mt-8 grid lg:grid-cols-2 gap-3">
+        <ol className="relative z-10 mt-10 grid lg:grid-cols-2 gap-4 max-w-[76rem] mx-auto">
           {RULES.map((rule, i) => (
-            <li key={rule} className="flex gap-4 items-start rounded-2xl bg-white ring-1 ring-[#ecdfc6] p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#c9962c]">
-              <span className="w-9 h-9 shrink-0 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-2 ring-[#e8b531] font-bold text-sm text-[#f0cf7a]">{i + 1}</span>
-              <span className="text-sm sm:text-[15px] leading-relaxed text-slate-700">{rule}</span>
-            </li>
+            <Reveal as="li" key={rule} delay={(i % 6) * 0.05} className={`group rounded-2xl p-[1.5px] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+              <span className={`flex h-full gap-4 items-start rounded-[calc(1rem-1.5px)] p-4 sm:p-5 ${IVORY}`}>
+                <span className="w-10 h-10 shrink-0 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] font-bold text-sm lining-nums text-[#fbe7b0] shadow-[0_6px_12px_-6px_rgba(110,11,16,0.8)] transition-transform duration-700 group-hover:rotate-[360deg]" style={{ fontFamily: "var(--font-founder), serif" }}>{i + 1}</span>
+                <span className="text-sm sm:text-[15px] leading-relaxed text-slate-700">{rule}</span>
+              </span>
+            </Reveal>
           ))}
         </ol>
       </div>
-    </section>
+    </CreamSection>
   );
 }
 

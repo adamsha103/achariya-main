@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import methodologyImg from "@/assets/images/methodolgy/Methodology-Learning-Styles.webp";
 import classroomImg from "@/assets/images/methodolgy/Methodology-Learning-Styles-2.webp";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 
 // Methodology & Learning page: "The Truly Intelligent Schooling", from the ACHARIYA core content.
 // Needs .founder-page and pageSerif.variable around it for the serif headings.
@@ -262,6 +263,13 @@ export default function Methodology() {
       {/* ── X, Y, Z ── */}
       <section className="relative overflow-hidden py-14 sm:py-20 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
         <BandDecor />
+        {/* Gold drawings at the sides: the academic, creative and inner intelligences */}
+        <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
+        <StageArt kind="brain" className="aw-float left-[5%] top-[44%] w-16 h-16" delay="-1.2s" />
+        <StageArt kind="abacus" className="sg-bob left-[3%] top-[74%] w-14 h-14" delay="-2s" />
+        <StageArt kind="notes" className="au-note right-[4%] top-[16%] w-16 h-16" delay="-0.5s" />
+        <StageArt kind="lotus" className="sg-bob right-[3%] top-[46%] w-16 h-16" delay="-1.6s" />
+        <StageArt kind="bulb" className="au-glow right-[5%] top-[74%] w-14 h-14" delay="-2.4s" />
         <div className="relative z-10 site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <Kicker dark>The XYZ – 3D Method</Kicker>
@@ -343,6 +351,13 @@ export default function Methodology() {
       {/* ── WOW Schooling & Panchatantra ── */}
       <section className="relative overflow-hidden py-14 sm:py-20 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
         <BandDecor sparkColor="#fad000" />
+        {/* Gold drawings at the sides: WOW Schooling and the five layers of learning */}
+        <StageArt kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
+        <StageArt kind="puzzle" className="ce-spin left-[4%] top-[48%] w-12 h-12" delay="0s" />
+        <StageArt kind="school" className="sg-bob left-[3%] top-[76%] w-16 h-16" delay="-1.6s" />
+        <StageArt kind="cap" className="aw-float right-[3%] top-[16%] w-16 h-16" delay="-0.8s" />
+        <StageArt kind="checklist" className="sg-bob right-[4%] top-[48%] w-14 h-14" delay="-1.2s" />
+        <StageArt kind="badge" className="aw-float right-[3%] top-[76%] w-14 h-14" delay="-2.2s" />
         <div className="relative z-10 site-container grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           <Reveal>
             <Kicker dark>WOW Schooling</Kicker>
@@ -376,8 +391,23 @@ export default function Methodology() {
       </section>
 
       {/* ── Labs, ownership, what parents see ── */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
-        <div className="site-container grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-10 lg:gap-14 items-center">
+      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-16 sm:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+        {/* Gold wave along the top, matching the one along the bottom */}
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10 sm:h-14 rotate-180" aria-hidden="true">
+          <path d="M0 90C300 40 620 130 940 90S1300 40 1440 60V120H0Z" fill="#f0c94a" fillOpacity="0.55" />
+          <path d="M0 104C300 60 620 146 940 108S1300 62 1440 80V120H0Z" fill="#c9962c" fillOpacity="0.5" />
+        </svg>
+        {/* Gold silk swooshes behind the video and along the bottom */}
+        <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
+          <path d="M700 620C900 480 1100 560 1250 420S1420 240 1500 300" stroke="#e8c46a" strokeOpacity="0.45" strokeWidth="3" />
+          <path d="M760 640C960 500 1160 580 1300 450S1440 280 1500 340" stroke="#e8c46a" strokeOpacity="0.25" strokeWidth="1.5" />
+          <path d="M-20 560C300 500 700 620 1000 540S1360 440 1460 470" stroke="#e8c46a" strokeOpacity="0.3" strokeWidth="2" />
+        </svg>
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-10 sm:h-14" aria-hidden="true">
+          <path d="M0 90C300 40 620 130 940 90S1300 40 1440 60V120H0Z" fill="#f0c94a" fillOpacity="0.55" />
+          <path d="M0 104C300 60 620 146 940 108S1300 62 1440 80V120H0Z" fill="#c9962c" fillOpacity="0.5" />
+        </svg>
+        <div className="relative site-container grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-10 lg:gap-14 items-center">
           <Reveal className="relative mx-auto w-full max-w-md order-last lg:order-first">
             <span className="rr-halo absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle,rgba(240,191,60,0.4)_0%,transparent_70%)] blur-xl" aria-hidden="true" />
             <span className={`absolute -inset-3 rounded-[2rem] ${GOLD} opacity-80 rotate-2`} aria-hidden="true" />

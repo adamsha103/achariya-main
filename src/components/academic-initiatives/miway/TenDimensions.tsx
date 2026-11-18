@@ -1,7 +1,6 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
 import {
   BookText,
   Binary,
@@ -14,7 +13,7 @@ import {
   UserCircle2,
   Activity,
 } from "lucide-react";
-import Heading from "@/components/ui/Heading";
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 
 interface TenDimensionsProps {
   content?: Record<string, string>;
@@ -90,192 +89,112 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
 
   const leftDimensions = dimensions.slice(0, 5);
   const rightDimensions = dimensions.slice(5, 10);
+  const SERIF = { fontFamily: "var(--font-founder), serif" };
+
+  // The highlighted dimension moves round the wheel by itself, until a visitor points at one
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setActive((a) => (a + 1) % 10), 2200);
+    return () => window.clearInterval(t);
+  }, [held]);
+  const point = (i: number) => { setActive(i); setHeld(true); };
+  const release = () => setHeld(false);
+
+  const card = (dim: (typeof dimensions)[number], i: number, right: boolean) => {
+    const on = active === i;
+    return (
+      <div key={i} onMouseEnter={() => point(i)} onMouseLeave={release}
+        className={`group rounded-2xl p-[1.5px] transition-all duration-500 ${on ? "bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.5)] lg:-translate-y-0.5" : "bg-[linear-gradient(145deg,#f0dcae_0%,#e6cf9a_50%,#d9b45a_100%)] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.6)]"}`}>
+        <div className={`relative overflow-hidden flex items-center gap-4 rounded-[calc(1rem-1.5px)] px-4 py-4 ${right ? "" : "lg:flex-row-reverse lg:text-right"} ${on ? "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_55%,#7a0f14_100%)]" : "bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]"}`}>
+          {on && <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" aria-hidden="true" />}
+          <span className={`relative w-12 h-12 rounded-full flex items-center justify-center ${dim.bgColor} text-white flex-shrink-0 ring-[3px] ring-[#f0cf7a] shadow-[0_8px_14px_-6px_rgba(0,0,0,0.5)] transition-transform duration-700 ${on ? "rotate-[360deg] scale-110" : ""}`}>
+            {dim.icon}
+          </span>
+          <span className="relative">
+            <span className={`block font-bold text-base leading-tight ${on ? "text-white" : "text-[#14183a]"}`} style={SERIF}>{dim.name}</span>
+            <span className={`block text-[10px] uppercase tracking-[0.16em] font-bold ${on ? "text-[#f6c945]" : "text-[#98141a]/70"}`}>{dim.sub}</span>
+          </span>
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <section
-      className="pt-5 pb-16 md:pt-6 md:pb-24 relative overflow-hidden"
-      id="intelligence"
-    >
-      {/* Decorative dots background */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none">
-        <div
-          className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_2px_2px,currentColor_1px,transparent_0)] bg-[size:40px_40px] text-brand-dark dark:text-brand-light"
-        />
-      </div>
-
+    <section className="relative overflow-hidden pt-5 pb-16 md:pt-6 md:pb-24" id="intelligence">
+      <style>{`
+        .td-spin { animation: tdSpin 60s linear infinite; transform-origin: 260px 260px; }
+        .td-spin-rev { animation: tdSpin 40s linear infinite reverse; transform-origin: 260px 260px; }
+        @keyframes tdSpin { to { transform: rotate(360deg); } }
+        .td-glow { animation: tdGlow 3s ease-in-out infinite; transform-origin: 260px 260px; }
+        @keyframes tdGlow { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+        @media (prefers-reduced-motion: reduce) { .td-spin, .td-spin-rev, .td-glow { animation: none; } }
+      `}</style>
       <div className="container mx-auto px-6 relative z-10">
-        <div className="mb-12">
-          <Heading
-            smallTag={getContent("dim_tag", "The Intelligence Wheel")}
-            title={getContent("dim_title", "Ten Dimensions of Human Genius")}
-            subtitle={getContent("dim_subtitle", "MIWAY cultivates holistic development across all 10 core dimensions of intelligence.")}
-            align="center"
-          />
-        </div>
+        <SectionHeading label={getContent("dim_tag", "The Intelligence Wheel")} intro={getContent("dim_subtitle", "MIWAY cultivates holistic development across all 10 core dimensions of intelligence.")}>
+          Ten Dimensions of <span className="text-[#98141a]">Human Genius</span>
+        </SectionHeading>
 
-        <div className="grid lg:grid-cols-12 gap-8 items-center">
-          {/* Left Side Items */}
-          <div className="lg:col-span-3 space-y-4">
-            {leftDimensions.map((dim, i) => (
-              <div key={i}>
-                <div className="p-5 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-brand-light/40 dark:bg-brand-dark/60 hover:bg-white dark:hover:bg-brand-dark hover:border-brand-red/20 dark:hover:border-brand-yellow/20 hover:shadow-md transition-all duration-300 group">
-                  <div className="flex items-center justify-start lg:justify-end flex-row-reverse lg:flex-row gap-4 text-left lg:text-right">
-                    <div>
-                      <div className="text-sm font-bold uppercase tracking-wider font-heading text-brand-dark dark:text-brand-light">
-                        {dim.name}
-                      </div>
-                      <div className="text-[10px] text-brand-dark/50 dark:text-brand-light/50 uppercase tracking-widest font-semibold">
-                        {dim.sub}
-                      </div>
-                    </div>
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center ${dim.bgColor} text-white flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105`}>
-                      {dim.icon}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="mt-12 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-3 space-y-4">{leftDimensions.map((d, i) => card(d, i, false))}</div>
 
-          {/* Center Wheel */}
+          {/* The wheel */}
           <div className="lg:col-span-6">
-            <div className="relative w-full aspect-square mx-auto max-w-[550px]">
-              <svg viewBox="0 0 520 520" className="w-full h-full text-brand-dark/15 dark:text-brand-light/15">
-                <circle
-                  cx="260"
-                  cy="260"
-                  r="240"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <circle
-                  cx="260"
-                  cy="260"
-                  r="180"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <circle
-                  cx="260"
-                  cy="260"
-                  r="120"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-
-                <g stroke="currentColor" strokeWidth="1.2">
-                  {[...Array(10)].map((_, i) => (
-                    <line
-                      key={i}
-                      x1="260"
-                      y1="260"
-                      x2={
-                        260 + 240 * Math.cos(((i * 36 - 90) * Math.PI) / 180)
-                      }
-                      y2={
-                        260 + 240 * Math.sin(((i * 36 - 90) * Math.PI) / 180)
-                      }
-                    />
-                  ))}
+            <div className="relative w-full aspect-square mx-auto max-w-[560px]">
+              <svg viewBox="0 0 520 520" className="w-full h-full drop-shadow-[0_24px_40px_rgba(20,24,58,0.35)]">
+                <defs>
+                  <radialGradient id="td-navy" cx="50%" cy="40%"><stop offset="0" stopColor="#2a3270" /><stop offset="0.7" stopColor="#14183a" /><stop offset="1" stopColor="#0e1130" /></radialGradient>
+                  <linearGradient id="td-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.4" stopColor="#e8b531" /><stop offset="0.7" stopColor="#a86a05" /><stop offset="1" stopColor="#f6d77a" /></linearGradient>
+                  <radialGradient id="td-red" cx="45%" cy="35%"><stop offset="0" stopColor="#d23a40" /><stop offset="0.6" stopColor="#a8161d" /><stop offset="1" stopColor="#6e0b10" /></radialGradient>
+                  <radialGradient id="td-halo"><stop offset="0" stopColor="#f6c945" stopOpacity="0.55" /><stop offset="1" stopColor="#f6c945" stopOpacity="0" /></radialGradient>
+                </defs>
+                {/* Navy disc with a gold rim */}
+                <circle cx="260" cy="260" r="252" fill="url(#td-gold)" />
+                <circle cx="260" cy="260" r="246" fill="url(#td-navy)" />
+                {/* Turning rings of gold dots and dashes */}
+                <g className="td-spin">
+                  <circle cx="260" cy="260" r="232" fill="none" stroke="#f0cf7a" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="2 10" />
                 </g>
-
+                <g className="td-spin-rev">
+                  <circle cx="260" cy="260" r="150" fill="none" stroke="#f0cf7a" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="14 8" />
+                </g>
+                <circle cx="260" cy="260" r="120" fill="none" stroke="#f0cf7a" strokeOpacity="0.25" strokeWidth="1" />
+                {/* Spokes, the active one in gold */}
+                {dimensions.map((_, i) => {
+                  const a = ((i * 36 - 90) * Math.PI) / 180;
+                  const on = active === i;
+                  return <line key={i} x1="260" y1="260" x2={260 + 210 * Math.cos(a)} y2={260 + 210 * Math.sin(a)} stroke={on ? "#f6c945" : "#f0cf7a"} strokeOpacity={on ? 1 : 0.18} strokeWidth={on ? 3 : 1.2} style={{ transition: "all 0.5s" }} />;
+                })}
+                {/* The ten nodes */}
                 {dimensions.map((dim, i) => {
-                  const angle = ((i * 36 - 90) * Math.PI) / 180;
-                  const x = 260 + 210 * Math.cos(angle);
-                  const y = 260 + 210 * Math.sin(angle);
+                  const a = ((i * 36 - 90) * Math.PI) / 180;
+                  const x = 260 + 205 * Math.cos(a);
+                  const y = 260 + 205 * Math.sin(a);
+                  const on = active === i;
+                  const [w1, w2] = dim.name.split(" ");
                   return (
-                    <g key={i} className="group cursor-pointer">
-                      <motion.circle
-                        cx={x}
-                        cy={y}
-                        r="32"
-                        className="fill-white dark:fill-brand-dark stroke-brand-dark/20 dark:stroke-brand-light/20 group-hover:stroke-brand-red dark:group-hover:stroke-brand-yellow transition-colors duration-300"
-                        strokeWidth="1.5"
-                        whileHover={{ r: 35, strokeWidth: 2 }}
-                      />
-                      <text
-                        x={x}
-                        y={y - 2}
-                        textAnchor="middle"
-                        fill="currentColor"
-                        className="text-brand-dark dark:text-brand-light text-[8px] font-sans font-bold uppercase tracking-tighter pointer-events-none"
-                      >
-                        {dim.name.split(" ")[0]}
-                      </text>
-                      <text
-                        x={x}
-                        y={y + 8}
-                        textAnchor="middle"
-                        fill="currentColor"
-                        className="text-brand-dark dark:text-brand-light text-[8px] font-sans font-bold uppercase tracking-tighter pointer-events-none"
-                      >
-                        {dim.name.split(" ")[1]}
-                      </text>
+                    <g key={i} className="cursor-pointer" onMouseEnter={() => point(i)} onMouseLeave={release}>
+                      {on && <circle cx={x} cy={y} r="46" fill="url(#td-halo)" />}
+                      <circle cx={x} cy={y} r={on ? 36 : 31} fill="url(#td-gold)" style={{ transition: "r 0.4s" }} />
+                      <circle cx={x} cy={y} r={on ? 32 : 28} fill={on ? "url(#td-red)" : "#fffdf8"} style={{ transition: "r 0.4s" }} />
+                      <text x={x} y={y - 2} textAnchor="middle" className="text-[8.5px] font-bold uppercase pointer-events-none" fill={on ? "#fff4c2" : "#14183a"} style={SERIF}>{w1}</text>
+                      <text x={x} y={y + 9} textAnchor="middle" className="text-[8.5px] font-bold uppercase pointer-events-none" fill={on ? "#f6c945" : "#98141a"} style={SERIF}>{w2}</text>
                     </g>
                   );
                 })}
-
-                <circle
-                  cx="260"
-                  cy="260"
-                  r="78"
-                  fill="rgba(0,0,0,0.04)"
-                  className="blur-md"
-                />
-                <circle
-                  cx="260"
-                  cy="260"
-                  r="75"
-                  className="fill-white dark:fill-brand-dark stroke-brand-dark/25 dark:stroke-brand-light/25"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x="260"
-                  y="250"
-                  textAnchor="middle"
-                  fill="currentColor"
-                  className="text-sm font-sans font-semibold text-brand-red dark:text-brand-yellow"
-                >
-                  Every Child
-                </text>
-                <text
-                  x="260"
-                  y="275"
-                  textAnchor="middle"
-                  fill="currentColor"
-                  className="text-md font-bold tracking-[0.1em] font-heading text-brand-dark dark:text-white"
-                >
-                  IS GENIUS
-                </text>
+                {/* Centre medallion */}
+                <circle className="td-glow" cx="260" cy="260" r="100" fill="url(#td-halo)" />
+                <circle cx="260" cy="260" r="80" fill="url(#td-gold)" />
+                <circle cx="260" cy="260" r="74" fill="url(#td-red)" />
+                <circle cx="260" cy="260" r="66" fill="none" stroke="#f0cf7a" strokeOpacity="0.7" strokeWidth="1" />
+                <text x="260" y="250" textAnchor="middle" className="text-[15px] italic" fill="#fff4c2" style={SERIF}>Every Child</text>
+                <text x="260" y="276" textAnchor="middle" className="text-[19px] font-bold tracking-[0.12em]" fill="#f6c945" style={SERIF}>IS GENIUS</text>
               </svg>
             </div>
           </div>
 
-          {/* Right Side Items */}
-          <div className="lg:col-span-3 space-y-4">
-            {rightDimensions.map((dim, i) => (
-              <div key={i} >
-                <div className="p-5 rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-brand-light/40 dark:bg-brand-dark/60 hover:bg-white dark:hover:bg-brand-dark hover:border-brand-red/20 dark:hover:border-brand-yellow/20 hover:shadow-md transition-all duration-300 group">
-                  <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-full flex items-center justify-center ${dim.bgColor} text-white flex-shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105`}>
-                      {dim.icon}
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold uppercase tracking-wider font-heading text-brand-dark dark:text-brand-light">
-                        {dim.name}
-                      </div>
-                      <div className="text-[10px] text-brand-dark/50 dark:text-brand-light/50 uppercase tracking-widest font-semibold">
-                        {dim.sub}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <div className="lg:col-span-3 space-y-4">{rightDimensions.map((d, i) => card(d, i + 5, true))}</div>
         </div>
       </div>
     </section>

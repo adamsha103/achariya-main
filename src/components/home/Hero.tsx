@@ -13,6 +13,7 @@ import {
   Palette,
   Heart,
   ChevronRight,
+  ChevronLeft,
   Award,
   Rocket,
   Lightbulb,
@@ -36,10 +37,10 @@ interface HeroProps {
 }
 
 const SLIDES = [
-  { image: "/images/hero/achariya-hero-smile.webp", title: "Hopeful smile at ACHARIYA", glow: { x: 0.53, y: 0.04 }, pin: { x: 0.625, y: 0.33 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
-  { image: "/images/hero/achariya-hero-soccer.webp", title: "Campus soccer stars", glow: { x: 0.545, y: 0.05 }, pin: { x: 0.64, y: 0.3 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
-  { image: "/images/hero/achariya-hero-collab.webp", title: "Collaborative learning on campus", glow: { x: 0.589, y: 0.048 }, pin: { x: 0.705, y: 0.28 }, position: "object-[50%_40%] xl:object-[45%_45%]" },
-  { image: "/images/hero/achariya-hero-confident.webp", title: "Confident student at ACHARIYA", glow: { x: 0.52, y: 0.035 }, pin: { x: 0.625, y: 0.33 }, position: "object-[50%_30%] xl:object-[20%_30%] hero-wide-pos" },
+  { image: "/images/hero/achariya-hero-world-class-a.webp", title: "Young ACHARIYA students on their way to school", glow: { x: 0.2, y: 0.05 }, pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[18%_30%]", caption: { icon: School, label: "ACHARIYA Schools", text: "Montessori to Grade 12" } },
+  { image: "/images/hero/achariya-hero-world-class-b.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" } },
+  { image: "/images/hero/achariya-hero-world-class-d.webp", title: "Engineering students at work in an ACHARIYA college lab", pin: { x: 0.6, y: 0.3 }, position: "object-[45%_40%]", photoPosition: "object-[33%_40%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" } },
+  { image: "/images/hero/achariya-hero-world-class-c.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" } },
 ];
 
 const STATS = [
@@ -389,7 +390,7 @@ export default function Hero({
                   fill
                   loading="eager"
                   sizes="(min-width: 1280px) 60vw, 100vw"
-                  className={`object-cover ${slide.position} transition-opacity duration-700 ${
+                  className={`object-cover ${slide.photoPosition} transition-opacity duration-700 ${
                     i === activeSlide ? "opacity-100" : "opacity-0"
                   }`}
                 />
@@ -414,18 +415,107 @@ export default function Hero({
               preserveAspectRatio="none"
               aria-hidden="true"
             >
+              <defs>
+                <linearGradient id="hero-curve-gold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#fff1a8" />
+                  <stop offset="40%" stopColor="#fad000" />
+                  <stop offset="75%" stopColor="#f2a900" />
+                  <stop offset="100%" stopColor="#fff1a8" />
+                </linearGradient>
+              </defs>
               <path d="M0 0H130C30 170 20 420 175 600H0Z" fill="#ffffff" />
-              <path d="M130 0C30 170 20 420 175 600" stroke="#fad000" strokeWidth="24" fill="none" vectorEffect="non-scaling-stroke" />
+              <path d="M130 0C30 170 20 420 175 600" stroke="url(#hero-curve-gold)" strokeWidth="24" fill="none" vectorEffect="non-scaling-stroke" />
               <path d="M160 0C62 170 56 420 210 600" stroke="#98141a" strokeWidth="8" fill="none" vectorEffect="non-scaling-stroke" />
               <path d="M96 0C0 170 -4 330 52 470" stroke="#98141a" strokeWidth="5" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
+
+            {/* Glowing gold orbit that sweeps around the students (desktop) */}
+            {!isVideoPlaying && (
+              <div className="hidden xl:block absolute left-[8%] right-0 bottom-[6%] h-[46%] pointer-events-none" aria-hidden="true">
+              <svg
+                className="absolute inset-0 w-full h-full"
+                viewBox="0 0 1000 300"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="hero-orbit-gold" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#fad000" stopOpacity="0" />
+                    <stop offset="25%" stopColor="#ffd84a" stopOpacity="0.9" />
+                    <stop offset="65%" stopColor="#fff4c2" />
+                    <stop offset="100%" stopColor="#fad000" stopOpacity="0.2" />
+                  </linearGradient>
+                  <filter id="hero-orbit-glow" x="-10%" y="-50%" width="120%" height="200%">
+                    <feGaussianBlur stdDeviation="6" />
+                  </filter>
+                </defs>
+                <path className="hero-orbit" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="url(#hero-orbit-gold)" strokeWidth="14" strokeLinecap="round" filter="url(#hero-orbit-glow)" pathLength={100} />
+                <path className="hero-orbit" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="url(#hero-orbit-gold)" strokeWidth="3.5" strokeLinecap="round" pathLength={100} />
+                {/* Spark that runs from start to finish along the orbit, fading in and out */}
+                <path className="hero-orbit-spark" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="#fff8d6" strokeWidth="5" strokeLinecap="round" pathLength={100} />
+              </svg>
+              {/* Gold dot at the orbit's end that bursts into a twinkling star when the spark arrives */}
+              <span className="absolute left-[82%] top-[6.67%] -translate-x-1/2 -translate-y-1/2 w-12 h-12">
+                <svg className="hero-orbit-star absolute inset-0 w-full h-full" viewBox="0 0 48 48">
+                  <path d="M24 2Q24 24 46 24Q24 24 24 46Q24 24 2 24Q24 24 24 2Z" fill="#fff4c2" />
+                  <path d="M24 12Q24 24 36 24Q24 24 24 36Q24 24 12 24Q24 24 24 12Z" fill="#fad000" transform="rotate(45 24 24)" />
+                </svg>
+              </span>
+              </div>
+            )}
+
+            {/* Deep red band across the bottom-right corner, behind the thumbnails (desktop) */}
+            {!isVideoPlaying && (
+              <svg className="hidden xl:block absolute right-0 bottom-0 w-[75%] h-[34%] pointer-events-none" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hero-band-red" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#b3262c" />
+                    <stop offset="100%" stopColor="#7a0f14" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 200L600 30V200Z" fill="url(#hero-band-red)" opacity="0.92" />
+              </svg>
+            )}
 
             {/* Glowing bulb at the top of the building on each slide; x and y are fractions of the photo */}
             {!isVideoPlaying && (
               <div className="absolute inset-0 pointer-events-none">
                 {SLIDES.map((slide, i) => (
-                  <HeroBulbGlow key={slide.title} alt={slide.title} x={slide.glow.x} y={slide.glow.y} visible={i === activeSlide} />
+                  slide.glow && <HeroBulbGlow key={slide.title} alt={slide.title} x={slide.glow.x} y={slide.glow.y} visible={i === activeSlide} />
                 ))}
+              </div>
+            )}
+
+
+            {/* A caption for each slide that slides in with its photo */}
+            {!isVideoPlaying && (
+              <div className="absolute left-4 top-4 sm:left-auto sm:right-6 sm:top-6 xl:left-auto xl:right-8 xl:top-10 z-10 pointer-events-none">
+                {SLIDES.map((slide, i) => {
+                  const Icon = slide.caption?.icon ?? GraduationCap;
+                  if (!slide.caption) return null;
+                  return (
+                    <span
+                      key={slide.title}
+                      className={`absolute right-0 top-0 flex items-stretch whitespace-nowrap overflow-hidden rounded-l-xl rounded-r-[28px] bg-[linear-gradient(120deg,rgba(122,15,20,0.92)_0%,rgba(152,20,26,0.85)_60%,rgba(60,8,12,0.88)_100%)] backdrop-blur-md border border-white/15 shadow-[0_18px_36px_-14px_rgba(40,4,6,0.85)] transition-all duration-700 ${i === activeSlide ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"}`}
+                      aria-hidden={i !== activeSlide}
+                    >
+                      {/* Gold accent bar */}
+                      <span className="w-1.5 bg-[linear-gradient(180deg,#fff1a8_0%,#fad000_50%,#c98500_100%)]" />
+                      <span className="flex items-center gap-3 pl-3 pr-5 py-2.5">
+                        <span className="flex items-center justify-center w-10 h-10 rotate-45 rounded-lg bg-[linear-gradient(145deg,#fff1a8_0%,#fad000_50%,#d48f00_100%)] shadow-[0_0_14px_rgba(250,208,0,0.45)]">
+                          <Icon size={18} strokeWidth={2.2} className="-rotate-45 text-[#7a0f14]" />
+                        </span>
+                        <span className="leading-tight">
+                          <span className="block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#fad000]">{slide.caption.label}</span>
+                          <span className="block text-xs sm:text-sm font-bold text-white">{slide.caption.text}</span>
+                          {/* Gold line that grows in under the name */}
+                          <span className={`block mt-1 h-[2px] rounded-full bg-[linear-gradient(90deg,#fad000,transparent)] transition-all duration-1000 delay-300 ${i === activeSlide ? "w-full" : "w-0"}`} />
+                        </span>
+                      </span>
+                    </span>
+                  );
+                })}
               </div>
             )}
 
@@ -442,15 +532,29 @@ export default function Hero({
             ) : (
               <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute inset-0 bg-[linear-gradient(160deg,transparent_45%,rgba(152,20,26,0.4)_100%)]" />
-                <span className="absolute left-[54%] top-[50%] xl:left-[72%] xl:top-[52%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white shadow-2xl flex items-center justify-center animate-pulse-subtle">
-                  <Play size={26} className="fill-brand-red text-brand-red translate-x-0.5" />
+                <span className="absolute left-[54%] top-[50%] xl:left-[72%] xl:top-[52%] -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20">
+                  {/* Gold ripples spreading out from the button */}
+                  <span className="hero-play-ripple" />
+                  <span className="hero-play-ripple" style={{ animationDelay: "1.2s" }} />
+                  <span className="hero-play-ring absolute -inset-[5px] sm:-inset-[7px] rounded-full" />
+                  <span className="relative w-full h-full rounded-full bg-white shadow-2xl flex items-center justify-center">
+                    <Play size={26} className="fill-brand-red text-brand-red translate-x-0.5" />
+                  </span>
                 </span>
               </div>
             )}
           </div>
 
           {/* Thumbnail selector, out of the way while the video plays */}
-          <div className={`relative mt-3 mx-auto w-fit xl:absolute xl:mt-0 xl:bottom-[15%] xl:right-6 z-10 bg-white rounded-2xl shadow-xl p-1.5 items-center gap-1.5 ${isVideoPlaying ? "hidden" : "flex"}`}>
+          <div className={`relative mt-3 mx-auto w-fit xl:absolute xl:mt-0 xl:bottom-[17%] xl:right-6 z-10 bg-white rounded-2xl shadow-xl p-1.5 items-center gap-1.5 ring-2 ring-[#f0cf7a]/80 ${isVideoPlaying ? "hidden" : "flex"}`}>
+            <button
+              type="button"
+              onClick={() => setActiveSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
+              aria-label="Previous slide"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-brand-red hover:text-white text-slate-700 flex items-center justify-center cursor-pointer transition-colors"
+            >
+              <ChevronLeft size={16} />
+            </button>
             {SLIDES.map((slide, i) => (
               <button
                 key={slide.title}

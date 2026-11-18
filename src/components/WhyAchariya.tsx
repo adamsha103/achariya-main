@@ -1,240 +1,95 @@
-import React from "react";
-import Image from "next/image";
-import Heading from "@/components/ui/Heading";
-import Button from "@/components/ui/Button";
+import Link from "next/link";
+import { ArrowRight, Brain, GraduationCap, School, Trophy } from "lucide-react";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
+import { CreamSection, KitHeading, RedMedal, SERIF, Story } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import Reveal from "@/components/ui/Reveal";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 
-// Icons from lucide-react
-import {
-  Trophy,
-  Brain,
-  School,
-  GraduationCap,
-  Compass,
-  Sparkles,
-  ArrowUpRight,
-  TrendingUp,
-  Layers,
-  Heart,
-} from "lucide-react";
-
-// Import images from assets
-import bannerBg from "@/assets/images/bg/New-banner-BG.webp";
-import mdImage from "@/assets/images/md/MD-ji-2.webp";
-
-export const metadata = {
-  title:
-    "Why ACHARIYA | The Choice for World Class Education & Intelligent Schooling",
-  description:
-    "Discover why ACHARIYA is the pioneer in 21st-century intelligence-based schooling, Multiple Intelligence (MI) methodology, and BMIT mapping in South India.",
-};
-
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+const PILLARS = [
+  { icon: Trophy, title: "Two Decades of Excellence", subtitle: "20+ Years Legacy", desc: "Founded at the dawn of the millennium. Celebrating two decades of transforming traditional education into modern excellence." },
+  { icon: Brain, title: "Multiple Intelligence (MI) Schooling", subtitle: "BMIT Brain Mapping", desc: "Moving away from rote information to intelligence-based learning. We map each child's inherent abilities to guide them to glory." },
+  { icon: School, title: "43 Schools, 3 College Streams", subtitle: "A Growing Family", desc: "Managed by the ACHARIYA Educational Public Trust. Serving over 12,000 happy students with class-leading facilities." },
+  { icon: GraduationCap, title: "Thousands of Alumni", subtitle: "Excelling Across Fields", desc: "Our graduates stand tall in academics, sports, fine arts, law, business, science & technology, medicine, and research." },
+];
 
 export default function WhyAchariya() {
-  const pillars = [
-    {
-      icon: (
-        <Trophy className="w-7 h-7 text-brand-red dark:text-brand-yellow" />
-      ),
-      title: "Two Decades of Excellence",
-      subtitle: "20+ Years Legacy",
-      desc: "Founded at the dawn of the millennium. Celebrating two decades of transforming traditional education into modern excellence.",
-      bgColor:
-        "from-brand-red/5 to-brand-red/5 dark:from-brand-yellow/10 dark:to-transparent",
-      borderColor: "border-brand-red/10 dark:border-brand-yellow/20",
-    },
-    {
-      icon: <Brain className="w-7 h-7 text-brand-magenta" />,
-      title: "Multiple Intelligence (MI) Schooling",
-      subtitle: "BMIT Brain Mapping",
-      desc: "Moving away from rote information to intelligence-based learning. We map each child's inherent abilities to guide them to glory.",
-      bgColor: "from-brand-magenta/5 to-brand-magenta/5",
-      borderColor: "border-brand-magenta/10",
-    },
-    {
-      icon: <School className="w-7 h-7 text-brand-gold" />,
-      title: "43 Schools, 3 College Streams",
-      subtitle: "A Growing Family",
-      desc: "Managed by the ACHARIYA Educational Public Trust. Serving over 12,000 happy students with class-leading facilities.",
-      bgColor: "from-brand-gold/5 to-brand-gold/5",
-      borderColor: "border-brand-gold/10",
-    },
-    {
-      icon: <GraduationCap className="w-7 h-7 text-emerald-500" />,
-      title: "Thousands of Alumni",
-      subtitle: "Excelling Across Fields",
-      desc: "Our graduates stand tall in academics, sports, fine arts, law, business, science & technology, medicine, and research.",
-      bgColor: "from-emerald-500/5 to-emerald-500/5",
-      borderColor: "border-emerald-500/10",
-    },
-  ];
-
-  const stats = [
-    {
-      value: "20+",
-      label: "Years of Legacy",
-      icon: <Sparkles className="w-5 h-5 text-brand-yellow" />,
-    },
-    {
-      value: "43",
-      label: "Schools",
-      icon: <School className="w-5 h-5 text-brand-red" />,
-    },
-    {
-      value: "12k+",
-      label: "Happy Students",
-      icon: <Heart className="w-5 h-5 text-brand-magenta" />,
-    },
-    {
-      value: "100%",
-      label: "MI Focus",
-      icon: <Brain className="w-5 h-5 text-emerald-400" />,
-    },
-  ];
-
   return (
-    <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
-      <BannerAndBreadCrumb title="Why ACHARIYA" />
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <AboutHero {...PAGE_BANNERS["/why-achariya"]} label="ACHARIYA" title="Why ACHARIYA" subtitle="The Choice for World Class Education" current="Why ACHARIYA" />
 
-{/* 2. THE STORY SECTION (Two-Column Grid) */}
-      <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Narrative Copy */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="space-y-4">
-              <Heading
-                smallTag="Our Philosophy"
-                title="A Legacy of Excellence in Education"
-                tagColor="text-brand-dark dark:text-brand-yellow"
-                titleColor="text-brand-red dark:text-white"
-                align="left"
-              />
-            </div>
+      <CreamSection id="why-achariya">
+        <StageArt kind="trophy" className="aw-float left-[2%] top-[22%] w-16 h-16" delay="0s" />
+        <StageArt kind="brain" className="sg-bob left-[3%] top-[62%] w-14 h-14" delay="-1.2s" />
+        <StageArt kind="school" className="sg-bob right-[2%] top-[22%] w-16 h-16" delay="-0.6s" />
+        <StageArt kind="cap" className="aw-float right-[3%] top-[62%] w-14 h-14" delay="-1.8s" />
+        <div className="site-container">
+          <KitHeading eyebrow="Our Philosophy">
+            A Legacy of Excellence <em className="text-[#98141a]" style={SERIF}>in Education</em>
+          </KitHeading>
 
-            {/* Paragraph 1 */}
-            <div className="relative space-y-2">
-              <p className="text-lg font-bold text-brand-dark dark:text-brand-light/90 leading-relaxed font-sans">
-                &ldquo;Celebrating TWO decades of excellence in education&rdquo;
-              </p>
-              <p className="text-brand-dark/80">
-                We at ACHARIYA WORLD CLASS EDUCATION made our beginnings at the
-                dawn of the millennium, humble in origins, lofty in aspirations.
-                Two decades on, we take great pride in having revolutionized the
-                space of education, staying away from the outdated 20th century
-                -{" "}
-                <span className="text-brand-dark font-semibold">
-                  INFORMATION based
-                </span>{" "}
-                - schooling and embracing the updated, 21st Century,{" "}
-                <span className="text-brand-dark font-semibold">
-                  INTELLIGENCE based
-                </span>{" "}
-                schooling.
-              </p>
-            </div>
+          <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start max-w-[76rem] mx-auto">
+            {/* The story */}
+            <Reveal from="left" className="lg:col-span-7">
+              <Story icon={Trophy}>
+                <p className="text-lg sm:text-xl italic text-[#98141a]" style={SERIF}>&ldquo;Celebrating TWO decades of excellence in education&rdquo;</p>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
+                  We at ACHARIYA WORLD CLASS EDUCATION made our beginnings at the dawn of the millennium, humble in origins, lofty in aspirations. Two decades
+                  on, we take great pride in having revolutionized the space of education, staying away from the outdated 20th century –{" "}
+                  <strong className="font-bold text-[#98141a]">INFORMATION based</strong> – schooling and embracing the updated, 21st Century,{" "}
+                  <strong className="font-bold text-[#98141a]">INTELLIGENCE based</strong> schooling.
+                </p>
+                <p className="mt-6 text-lg sm:text-xl italic text-[#98141a]" style={SERIF}>&ldquo;Multiple Intelligence (MI) &amp; BMIT&rdquo;</p>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
+                  At the centre of ACHARIYA&apos;s phenomenal success story lies the <strong className="font-bold text-[#14183a]">Multiple Intelligence (MI) based schooling</strong>.
+                  Our teachers see every child as a future Icon and using advanced tools like <strong className="font-bold text-[#14183a]">BMIT (Brain Mapping Intelligence Tests)</strong> map
+                  a child&apos;s interests to their inherent abilities and guide them to their destination of glory.
+                </p>
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
+                  Standing tall as testimony to our approach are thousands of our alumni, excelling in their own ways across fields like academics, sports,
+                  fine arts, law, Business, science &amp; technology, medicine and research.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-6 py-3 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_10px_20px_-10px_rgba(110,11,16,0.8)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(240,191,60,0.55)]">
+                    Find Campuses <ArrowRight size={16} className="text-[#f6c945]" aria-hidden="true" />
+                  </Link>
+                  <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#f6c945_45%,#d99a1c_100%)] px-6 py-3 text-sm font-bold text-[#5e0a0e] shadow-[0_10px_20px_-10px_rgba(150,95,0,0.8)] transition-all hover:-translate-y-0.5">
+                    Enquire Admissions <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </Story>
+            </Reveal>
 
-            <div className="relative space-y-2">
-              <p className="text-lg font-bold text-brand-dark dark:text-brand-light/90 leading-relaxed font-sans">
-                &ldquo;Multiple Intelligence (MI) & BMIT&rdquo;
-              </p>
-              <p className="text-brand-dark/80 ">
-                At the centre of ACHARIYA&rsquo;s phenomenal success story lies
-                the{" "}
-                <span className="font-semibold text-brand-dark dark:text-brand-light/90">
-                  Multiple Intelligence (MI) based schooling
-                </span>
-                . Our teachers see every child as a future Icon and using
-                advanced tools like{" "}
-                <span className="text-brand-dark font-semibold">
-                  BMIT (Brain Mapping Intelligence Tests)
-                </span>{" "}
-                map a child&rsquo;s interests to their inherent abilities and
-                guide them to their destination of glory.
-              </p>
-            </div>
-
-            {/* Paragraph 3 - Alumni Testimony */}
-            <div className="space-y-4">
-              <p className="text-brand-dark/80 leading-relaxed">
-                Standing tall as testimony to our approach are thousands of our
-                alumni, excelling in their own ways across fields like
-                academics, sports, fine arts, law, Business, science &
-                technology, medicine and research.
-              </p>
-            </div>
-
-            {/* CTA inside story column */}
-            <div className="pt-4 flex flex-wrap gap-4">
-              <Button btnText="Find Campuses" link="/#find-campuses" />
-              <Button
-                btnText="Enquire Admissions"
-                link="/#contact"
-                variant="secondary"
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Visual Core Pillars List */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="sticky top-28 space-y-6">
-              <h3 className="font-heading font-black text-2xl uppercase tracking-wider text-brand-dark/90 dark:text-brand-light/90 border-b border-brand-dark/5 dark:border-brand-dark/50 pb-3 flex items-center gap-2">
-                
-                Core Pillars of Choice
-              </h3>
-
-              <div className="grid grid-cols-1 gap-5">
-                {pillars.map((p, i) => (
-                  <div
-                    key={i}
-                    className={`bg-gradient-to-br ${p.bgColor} border ${p.borderColor} p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 group flex gap-4`}
-                  >
-                    <div className="flex-shrink-0 w-12 h-12 rounded-full bg-white dark:bg-brand-dark/90 border border-brand-dark/5 dark:border-brand-dark/50 shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                      {p.icon}
+            {/* The core pillars */}
+            <div className="lg:col-span-5">
+              <Reveal from="right" className="flex items-center gap-3">
+                <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
+                <h2 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Core Pillars <span className="text-[#98141a]">of Choice</span></h2>
+              </Reveal>
+              <ul className="mt-6 space-y-4">
+                {PILLARS.map((p, i) => (
+                  <Reveal as="li" key={p.title} from="right" delay={0.1 + i * 0.08} className={`group rounded-2xl p-[1.5px] shadow-[0_18px_32px_-22px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_22px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+                    <div className={`flex gap-4 rounded-[calc(1rem-1.5px)] p-5 ${IVORY}`}>
+                      <RedMedal icon={p.icon} size="w-12 h-12" iconSize={22} spin />
+                      <div>
+                        <span className="block text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#98141a]">{p.subtitle}</span>
+                        <h3 className="mt-0.5 font-bold text-lg leading-snug text-[#14183a]" style={SERIF}>{p.title}</h3>
+                        <span className="mt-1.5 block h-[2px] w-8 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-14" aria-hidden="true" />
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.desc}</p>
+                      </div>
                     </div>
-                    <div className="space-y-1">
-                      <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-brand-red dark:text-brand-yellow">
-                        {p.subtitle}
-                      </span>
-                      <h4 className="font-heading font-bold text-base text-brand-dark dark:text-white uppercase leading-snug">
-                        {p.title}
-                      </h4>
-                      <p className="text-xs text-brand-dark/80 leading-relaxed pt-1">
-                        {p.desc}
-                      </p>
-                    </div>
-                  </div>
+                  </Reveal>
                 ))}
-              </div>
-
-              {/* Decorative Mentor Image Spotlight Card */}
-              {/* <div className="relative bg-brand-red-dark text-white rounded-2xl p-6 overflow-hidden shadow-lg border border-white/5 group">
-                <div className="absolute right-0 bottom-0 w-32 h-full opacity-20 pointer-events-none">
-                  <Image
-                    src={mdImage}
-                    alt="Dr. J. Arawindhan Ji"
-                    className="object-contain object-bottom w-full h-full grayscale group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="relative z-10 max-w-[75%] space-y-2">
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-brand-yellow bg-brand-yellow/10 border border-brand-yellow/20 px-2 py-0.5 rounded">
-                    Spotlight
-                  </span>
-                  <h4 className="font-heading font-bold text-base uppercase leading-snug">
-                    Intelligence-based Pedagogy
-                  </h4>
-                  <p className="text-xs text-white/80 leading-relaxed font-medium">
-                    &ldquo;Our teachers see every child as a future Icon,
-                    guiding them to their destination of glory.&rdquo;
-                  </p>
-                  <p className="text-[10px] text-brand-yellow font-bold uppercase tracking-wider pt-1">
-                    — Dr. J. Arawindhan Ji, Chief Mentor
-                  </p>
-                </div>
-              </div> */}
+              </ul>
             </div>
           </div>
         </div>
-      </section>
+      </CreamSection>
+
+      <EnrolCTA />
     </main>
   );
 }

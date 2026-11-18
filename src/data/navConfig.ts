@@ -125,7 +125,7 @@ export const navConfig: NavItem[] = [
       { label: "Blog", href: "/blogs" },
       // No dedicated pages yet for these two; pointing at the closest existing content
       { label: "Testimonials", href: "/why-achariya" },
-      { label: "Gallery", href: "/trending-achariya/activities" },
+      { label: "Gallery", href: "/gallery" },
     ],
   },
 

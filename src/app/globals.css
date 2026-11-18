@@ -1864,3 +1864,27 @@ h6 {
 .fa-bob { animation: faBob 3.6s ease-in-out infinite; }
 @keyframes faBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @media (prefers-reduced-motion: reduce) { .fa-travel, .fa-drop, .fa-bob { animation: none; } .fa-travel, .fa-drop { display: none; } }
+
+/* Gallery: photos rise in one after another, drift slowly, and a larger preview fades in when the pointer rests */
+.gal-in { animation: galIn 0.6s ease-out both; }
+@keyframes galIn { from { opacity: 0; translate: 0 24px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.gal-drift { animation: galDrift 14s ease-in-out infinite alternate; }
+@keyframes galDrift { from { scale: 1; translate: 0 0; } to { scale: 1.06; translate: -1.5% -1%; } }
+.gal-peek { animation: galPeek 0.3s ease-out both; }
+@keyframes galPeek { from { opacity: 0; scale: 0.94; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .gal-in, .gal-drift, .gal-peek { animation: none; } }
+
+
+/* Hero caption icon: a gentle pulse */
+.hero-cap-icon { animation: heroCapIcon 2.6s ease-in-out infinite; }
+@keyframes heroCapIcon { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 181, 49, 0.55); } 50% { box-shadow: 0 0 0 7px rgba(232, 181, 49, 0); } }
+@media (prefers-reduced-motion: reduce) { .hero-cap-icon { animation: none; } }
+
+/* Hero: small icons drifting over the photo */
+.hero-icon-bob { animation: heroIconBob 4.5s ease-in-out infinite; }
+@keyframes heroIconBob { 0%, 100% { translate: 0 0; rotate: -6deg; } 50% { translate: 0 -14px; rotate: 6deg; } }
+.hero-icon-orbit { animation: heroIconOrbit 7s ease-in-out infinite; }
+@keyframes heroIconOrbit { 0%, 100% { translate: 0 0; } 25% { translate: 10px -8px; } 50% { translate: 0 -14px; } 75% { translate: -10px -6px; } }
+.hero-icon-rise { animation: heroIconRise 5s ease-in-out infinite; }
+@keyframes heroIconRise { 0%, 100% { translate: 0 6px; opacity: 0.7; } 50% { translate: 6px -12px; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-icon-bob, .hero-icon-orbit, .hero-icon-rise { animation: none; } }

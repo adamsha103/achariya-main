@@ -1,9 +1,13 @@
 import { BookOpen, Gauge, Landmark, Laptop, MessagesSquare, PenLine, Presentation, Sparkles } from "lucide-react";
-import AdmissionForm from "@/components/home/AdmissionForm";
-import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
-import AcademicsSidebar from "@/components/academics/AcademicsSidebar";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import Image from "next/image";
+import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
+import Reveal from "@/components/ui/Reveal";
+import AboutHero from "@/components/about/AboutHero";
+import { Band, CreamSection, Diamond, GOLD_TEXT, KitHeading, LAUREL, RedMedal, SERIF } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 import PhotoSlider from "@/components/academics/PhotoSlider";
-import PageHero, { pageSerif } from "@/components/about/PageHero";
+import { pageSerif } from "@/components/about/PageHero";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 
 export const metadata = {
@@ -34,83 +38,122 @@ const ACTIVITIES = [
 export default function LibraryPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <PageHero
+      <AboutHero
         {...PAGE_BANNERS["/academics/library"]}
         label="Read • Reflect • Relate"
         title="Library"
         subtitle="At ACHARIYA, reading isn’t just a subject — it’s a way of life."
-        crumb="Library"
-        parent={{ label: "Academics", href: "/academics" }}
+        trail={[{ label: "Academics", href: "/academics" }]}
+        current="Library"
       />
 
       {/* Academics menu and contact card beside the photos and story */}
-      <section className="pt-8 pb-12 sm:pt-10 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
-        <div className="site-container grid gap-8 lg:grid-cols-[300px_1fr] items-start">
-          <AcademicsSidebar current="/academics/library" />
-
-          <div className="order-1 lg:order-2 min-w-0">
-            <PhotoSlider slides={SLIDES} />
-            <div className="mt-7 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+      <CreamSection id="library" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+        <StageArt kind="book" className="sg-bob left-[2%] top-[30%] w-14 h-14" delay="0s" />
+        <StageArt kind="pencil" className="sg-swing left-[3%] top-[72%] w-12 h-12" delay="-1.4s" />
+        <StageArt kind="bulb" className="au-glow right-[2%] top-[30%] w-14 h-14" delay="-0.6s" />
+        <StageArt kind="cap" className="aw-float right-[3%] top-[72%] w-14 h-14" delay="-2s" />
+        <div className="site-container">
+          <KitHeading eyebrow="Read • Reflect • Relate">
+            Where Reading Becomes <em className="text-[#98141a]" style={SERIF}>a Way of Life</em>
+          </KitHeading>
+        </div>
+        <div className="mt-10 site-container grid gap-10 lg:gap-14 lg:grid-cols-2 items-center max-w-[76rem]">
+          <div className="min-w-0">
+            <Reveal from="left">
+              <div className="relative rounded-[1.6rem] bg-white p-2 shadow-[0_26px_50px_-24px_rgba(120,60,0,0.6)] ring-1 ring-[#ecd9ae]">
+                <PhotoSlider slides={SLIDES} tone="red" />
+                <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute right-2 bottom-2 z-10 w-3/5 h-14 rounded-br-[1.2rem]" aria-hidden="true">
+                  <path d="M200 0C150 30 90 50 0 60H200Z" fill="#98141a" />
+                  <path d="M200 8C150 36 90 54 10 60" fill="none" stroke="#e8b531" strokeWidth="5" />
+                  <path d="M200 20C160 42 110 56 50 60" fill="none" stroke="#fff0a8" strokeWidth="1.5" />
+                </svg>
+              </div>
+            </Reveal>
+            {/* The three kinds of library at a glance */}
+            <ul className="mt-6 grid grid-cols-3 gap-3">
+              {LIBRARIES.map((l, i) => (
+                <Reveal as="li" key={l.title} delay={0.15 + i * 0.08} className={`group rounded-2xl p-[1.5px] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+                  <span className={`flex h-full flex-col items-center gap-2 rounded-[calc(1rem-1.5px)] px-2 py-4 text-center ${IVORY}`}>
+                    <RedMedal icon={l.icon} size="w-11 h-11" iconSize={19} spin />
+                    <span className="text-xs sm:text-sm font-bold text-[#14183a]">{l.title}</span>
+                  </span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+          <div className="min-w-0">
+            <Reveal from="right" delay={0.1} className="relative pl-20 sm:pl-24 space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <span className="absolute left-7 sm:left-9 top-16 bottom-0 w-[2px] bg-gradient-to-b from-[#e8b531] via-[#e8b531]/60 to-transparent" aria-hidden="true" />
+              <span className="absolute left-0 sm:left-2 top-0"><RedMedal icon={BookOpen} size="w-16 h-16" iconSize={28} /></span>
               <p>
                 The library system at ACHARIYA is a <strong className="font-bold text-[#98141a]">cornerstone of our academic ecosystem</strong>, thoughtfully designed to ignite a lifelong love for reading and research among students. Each of our schools and colleges is equipped with a vast, genre-diverse physical library and a state-of-the-art digital library that gives students access to thousands of e-books, research journals, audiobooks, and interactive content. These spaces are not just silent reading corners, but vibrant learning hubs where students can explore topics beyond the syllabus, develop critical thinking, and cultivate self-learning habits. The libraries also serve as spaces for discussions, storytelling sessions, author interactions, and knowledge exhibitions, making reading an engaging community experience.
               </p>
               <p>
                 What truly sets ACHARIYA apart is its innovative <strong className="font-bold text-[#98141a]">“Classroom Library” model</strong>, a part of our WOW Schooling framework. In every classroom, students have access to curated book collections based on their age, interest, and reading levels. Through a structured reading programme that trains students in multi-speed reading, they develop fluency, comprehension, and analytical abilities. Reading is woven seamlessly into the daily academic routine—ensuring that every student reads, reflects, and relates to books as a regular practice. This initiative not only enhances literacy but also nurtures creativity, emotional intelligence, and a deeper understanding of the world. At ACHARIYA, reading isn’t just a subject—it’s a way of life.
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
-      </section>
+      </CreamSection>
 
       {/* The three kinds of library */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-white">
+      <CreamSection id="hubs" className="pt-14 pb-16 sm:pt-16 sm:pb-20">
+        <StageArt kind="school" className="sg-bob left-[3%] top-[34%] w-16 h-16" delay="0s" />
+        <StageArt kind="laptop" className="aw-float right-[3%] top-[34%] w-16 h-16" delay="-1.2s" />
         <div className="site-container">
-          <h2 className="text-center font-bold uppercase text-3xl sm:text-5xl tracking-wide text-[#14183a]">
-            Vibrant <span className="text-[#98141a]">Learning Hubs</span>
-          </h2>
-          <ul className="mt-8 grid md:grid-cols-3 gap-5">
+          <KitHeading eyebrow="ACHARIYA Libraries" small>
+            Vibrant <em className="text-[#98141a]" style={SERIF}>Learning Hubs</em>
+          </KitHeading>
+          <ul className="mt-16 grid md:grid-cols-3 gap-x-5 gap-y-14 max-w-[70rem] mx-auto">
             {LIBRARIES.map((l, i) => (
-              <li key={l.title} className={`ll-card group rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}>
-                <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] p-6 ${IVORY}`}>
-                  <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent" style={{ animationDelay: `${i * 1.4}s` }} aria-hidden="true" />
-                  <Medal icon={l.icon} className="relative w-14 h-14" iconSize={25} />
-                  <h3 className="relative mt-4 font-bold text-xl text-[#14183a]">{l.title}</h3>
-                  <span className="relative mt-2 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+              <Reveal as="li" key={l.title} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+                <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-6 pt-12 pb-12 text-center ${IVORY}`}>
+                  <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent" style={{ animationDelay: `${i * 1.4}s` }} aria-hidden="true" />
+                  <h3 className="relative font-bold text-xl sm:text-2xl text-[#14183a]" style={SERIF}>{l.title}</h3>
+                  <span className="relative mx-auto mt-3 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
                   <p className="relative mt-3 text-sm text-slate-600 leading-relaxed">{l.text}</p>
+                  <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-8" aria-hidden="true">
+                    <path d="M0 52C100 50 200 34 300 6V60H0Z" fill="#e8b531" fillOpacity="0.8" />
+                    <path d="M60 60C150 54 230 40 300 22V60Z" fill="#98141a" />
+                  </svg>
                 </div>
-              </li>
+                <span className="absolute z-10 -top-8 left-1/2 -translate-x-1/2"><RedMedal icon={l.icon} size="w-16 h-16" iconSize={28} spin /></span>
+              </Reveal>
             ))}
           </ul>
         </div>
-      </section>
+      </CreamSection>
 
       {/* Reading as a shared experience */}
-      <section className="relative overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <Band id="reading">
+        <StageArt kind="book" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="thought" className="au-note left-[4%] top-[62%] w-14 h-14" delay="-1.2s" />
+        <StageArt kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.6s" />
+        <StageArt kind="bulb" className="au-glow right-[3%] top-[60%] w-16 h-16" delay="-1.8s" />
         <div className="site-container">
-          <h2 className="text-center font-bold uppercase text-3xl sm:text-5xl tracking-wide text-white">
-            Reading Is <span className="text-[#f0cf7a]">a Way of Life</span>
-          </h2>
-          <ul className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4">
-            {ACTIVITIES.map((a) => (
-              <li key={a.label} className="ll-lift flex items-center gap-3 rounded-full border border-[#e3b64a]/50 bg-white/[0.07] py-2 pl-2 pr-5 text-sm font-semibold text-white">
-                <Medal icon={a.icon} className="w-10 h-10" iconSize={17} />
+          <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
+            <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
+            <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
+            <h2 className="font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+              Reading Is <span className={GOLD_TEXT}>a Way of Life</span>
+            </h2>
+            <Diamond dark />
+          </Reveal>
+          <ul className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-[64rem] mx-auto">
+            {ACTIVITIES.map((a, i) => (
+              <Reveal as="li" key={a.label} delay={i * 0.08} className="group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-sm sm:text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(240,191,60,0.5)]">
+                <span className="text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true">
+                  <a.icon size={40} strokeWidth={1.5} />
+                </span>
                 {a.label}
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
-      </section>
+      </Band>
 
-      {/* Enquiry */}
-      <section id="enquiry" aria-label="Admission enquiry" className="py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)] scroll-mt-[136px]">
-        <div className="site-container">
-          <div className={`mx-auto max-w-3xl rounded-3xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}>
-            <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-7">
-              <AdmissionForm sourcePage="library" compact hideHeading />
-            </div>
-          </div>
-        </div>
-      </section>
+      <EnrolCTA />
     </main>
   );
 }

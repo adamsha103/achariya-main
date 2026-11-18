@@ -76,7 +76,7 @@ export default function WhyAchariyaReasons() {
       {/* Round photo bleeding off the left edge (desktop), beside the 880px, then 1000px, card grid */}
       <div className="hidden xl:block pointer-events-none absolute left-0 top-[12%] w-[min(calc(50%-430px),440px)] min-[1600px]:w-[min(calc(50%-490px),440px)]" aria-hidden="true">
         <Image
-          src="/images/why-achariya/students-round-2.webp"
+          src="/images/why-achariya/students-round-3.webp"
           alt=""
           width={460}
           height={660}

@@ -264,6 +264,13 @@ export function EnergyToExpression() {
 export function WowJourney() {
   return (
     <CreamSection id="journey" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <style>{`
+        .wj-dash { animation: wjDash 1.6s linear infinite; }
+        @keyframes wjDash { to { stroke-dashoffset: -48; } }
+        .wj-pulse { animation: wjPulse 2.6s ease-out infinite; }
+        @keyframes wjPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .wj-dash, .wj-pulse { animation: none; } }
+      `}</style>
       <StageArt kind="brain" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
       <StageArt kind="bulb" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
       <StageArt kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -274,36 +281,68 @@ export function WowJourney() {
         </SectionHeading>
 
         {/* Winding road on wide screens */}
-        <div className="hidden lg:block mt-8">
+        <div className="hidden lg:block mt-10">
           <div className="relative w-full aspect-[1200/460]">
-            <svg viewBox={`0 0 ${ROAD_W} 460`} className="absolute inset-0 w-full h-full" aria-hidden="true">
-              <path d={ROAD_PATH} fill="none" stroke="#1b1d2b" strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={ROAD_PATH} fill="none" stroke="#f4c430" strokeWidth="4" strokeDasharray="26 22" />
-              <circle className="cur-road-dot" r="11" fill="#fff0a8" stroke="#98141a" strokeWidth="4">
-                <animateMotion dur="16s" repeatCount="indefinite" path={ROAD_PATH} />
-              </circle>
+            {/* The three domains as soft bands behind the road */}
+            <div className="absolute inset-0 grid grid-cols-[42fr_28fr_30fr] gap-0 rounded-3xl overflow-hidden" aria-hidden="true">
+              <span className="bg-[linear-gradient(180deg,rgba(152,20,26,0.06),rgba(152,20,26,0.02))] border-r-2 border-dashed border-[#e6cf9a]" />
+              <span className="bg-[linear-gradient(180deg,rgba(232,181,49,0.10),rgba(232,181,49,0.03))] border-r-2 border-dashed border-[#e6cf9a]" />
+              <span className="bg-[linear-gradient(180deg,rgba(20,24,58,0.06),rgba(20,24,58,0.02))]" />
+            </div>
+            <svg viewBox={`0 0 ${ROAD_W} 460`} className="absolute inset-0 w-full h-full drop-shadow-[0_14px_18px_rgba(20,24,58,0.25)]" aria-hidden="true">
+              <defs>
+                <linearGradient id="road-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.3" stopColor="#d9a21b" /><stop offset="0.6" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
+                <radialGradient id="road-glow"><stop offset="0" stopColor="#fff4c2" /><stop offset="0.5" stopColor="#f6c945" stopOpacity="0.6" /><stop offset="1" stopColor="#f6c945" stopOpacity="0" /></radialGradient>
+              </defs>
+              {/* Gold kerbs, the road, a thin white edge and the centre line */}
+              <path d={ROAD_PATH} fill="none" stroke="url(#road-gold)" strokeWidth="62" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={ROAD_PATH} fill="none" stroke="#1b1d2b" strokeWidth="52" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={ROAD_PATH} fill="none" stroke="#2c2f45" strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={ROAD_PATH} fill="none" stroke="#f4c430" strokeWidth="4" strokeDasharray="26 22" className="wj-dash" />
+              {/* A glowing traveller moving along the road, with a soft trail */}
+              {[0, 0.35, 0.7].map((d, k) => (
+                <g key={k} opacity={1 - k * 0.3}>
+                  <circle r={k ? 16 - k * 4 : 26} fill="url(#road-glow)" />
+                  <circle r={k ? 6 - k * 1.5 : 10} fill="#fff0a8" stroke="#98141a" strokeWidth={k ? 0 : 4} />
+                  <animateMotion dur="16s" begin={`-${d}s`} repeatCount="indefinite" path={ROAD_PATH} />
+                </g>
+              ))}
             </svg>
+            {/* Start and finish */}
+            <span className="absolute left-0 top-[44%] -translate-x-1/2 rounded-full bg-[linear-gradient(180deg,#c0313a,#7a0f14)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white ring-2 ring-[#f0cf7a] shadow-md">KG</span>
+            <span className="absolute right-0 top-[44%] translate-x-1/2 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#f6c945_45%,#d99a1c_100%)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#5e0a0e] ring-2 ring-white shadow-md">G12</span>
             {JOURNEY.map((m, i) => {
               const up = i % 2 === 0;
               return (
-                <div key={m.title} className={`absolute -translate-x-1/2 w-[15%] flex items-center text-center ${up ? "flex-col-reverse -translate-y-full" : "flex-col"}`} style={{ left: `${m.x}%`, top: `${(roadY(m.x) / 460) * 100}%` }}>
-                  <span className={`w-[3px] h-9 ${up ? "bg-gradient-to-t" : "bg-gradient-to-b"} from-[#98141a] to-[#c9962c]`} aria-hidden="true" />
-                  <span className="w-14 h-14 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] ring-[3px] ring-[#e8b531] text-[#f0cf7a]">
-                    <m.icon size={23} strokeWidth={1.8} aria-hidden="true" />
+                <div key={m.title} className={`group absolute -translate-x-1/2 w-[15%] flex items-center text-center ${up ? "flex-col-reverse -translate-y-full" : "flex-col"}`} style={{ left: `${m.x}%`, top: `${(roadY(m.x) / 460) * 100}%` }}>
+                  <span className={`w-[3px] h-10 ${up ? "bg-gradient-to-t" : "bg-gradient-to-b"} from-[#e8b531] to-[#98141a]`} aria-hidden="true" />
+                  <span className="relative">
+                    <span className="wj-pulse absolute inset-0 rounded-full ring-4 ring-[#f6c945]/50" style={{ animationDelay: `${-i * 0.6}s` }} aria-hidden="true" />
+                    <span className="relative w-16 h-16 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_10px_18px_-8px_rgba(110,11,16,0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[360deg]">
+                      <m.icon size={26} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <span className="absolute -right-1.5 -top-1.5 flex w-6 h-6 items-center justify-center rounded-full bg-[#14183a] ring-2 ring-[#f0cf7a] text-[11px] font-bold lining-nums text-[#f6c945]" style={{ fontFamily: "var(--font-founder), serif" }}>{i + 1}</span>
                   </span>
-                  <span className={`block font-bold text-sm leading-tight text-[#14183a] ${up ? "mb-1.5" : "mt-1.5"}`}>
-                    {m.title}
-                    {m.note && <span className="block font-semibold text-xs text-[#98141a]">{m.note}</span>}
+                  <span className={`block rounded-xl bg-white px-3 py-1.5 ring-1 ring-[#e6cf9a] shadow-[0_10px_20px_-14px_rgba(120,80,0,0.8)] transition-all duration-300 group-hover:ring-[#c9962c] group-hover:-translate-y-0.5 ${up ? "mb-2" : "mt-2"}`}>
+                    <span className="block font-bold text-sm leading-tight text-[#14183a]" style={{ fontFamily: "var(--font-founder), serif" }}>{m.title}</span>
+                    {m.note && <span className="block font-semibold text-[11px] text-[#98141a]">{m.note}</span>}
                   </span>
                 </div>
               );
             })}
           </div>
-          <div className="mt-2 grid grid-cols-[42fr_28fr_30fr] gap-3">
-            {DOMAINS.map((d) => (
-              <div key={d.name} className="rounded-2xl bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] px-4 py-3 text-center text-white">
-                <span className="font-bold text-lg" style={{ fontFamily: "var(--font-founder), serif" }}>{d.name}</span>
-                <span className="block text-xs font-semibold text-[#f2cf63]">{d.domain}</span>
+          {/* The three domains under their part of the road */}
+          <div className="mt-6 grid grid-cols-[42fr_28fr_30fr] gap-3">
+            {DOMAINS.map((d, i) => (
+              <div key={d.name} className="group relative rounded-2xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_0_20px_rgba(240,191,60,0.3)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(240,191,60,0.5)]">
+                <div className="relative flex items-center justify-center gap-3 overflow-hidden rounded-[calc(1rem-2px)] bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] px-4 py-3 text-white">
+                  <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: `${i * 1.5}s` }} aria-hidden="true" />
+                  <span className="relative flex w-10 h-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#f6c945_45%,#d99a1c_100%)] font-bold text-[#7a0f14] lining-nums" style={{ fontFamily: "var(--font-founder), serif" }}>{i + 1}</span>
+                  <span className="relative text-left">
+                    <span className="block font-bold text-lg leading-tight" style={{ fontFamily: "var(--font-founder), serif" }}>{d.name}</span>
+                    <span className="block text-xs font-semibold text-[#f2cf63]">{d.domain}</span>
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -334,9 +373,9 @@ export function WowJourney() {
           ))}
         </div>
 
-        <div className="mt-8 text-center">
-          <Link href="/campus-life/five-arts" className="inline-flex items-center gap-1 text-sm font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
-            Explore the Top 5 Arts <ChevronRight size={16} aria-hidden="true" />
+        <div className="mt-10 text-center">
+          <Link href="/campus-life/five-arts" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-6 py-3 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_10px_20px_-10px_rgba(110,11,16,0.8)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(240,191,60,0.5)]">
+            Explore the Top 5 Arts <ChevronRight size={16} className="text-[#f6c945]" aria-hidden="true" />
           </Link>
         </div>
       </div>

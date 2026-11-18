@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Quote } from "lucide-react";
-import PageHero, { pageSerif } from "@/components/about/PageHero";
+import { ArrowRight, CalendarDays, History, Sparkles } from "lucide-react";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import { Band, CreamSection, Diamond, GOLD_TEXT, KitHeading, LAUREL, QuoteFaq, RedMedal } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
 import { BLOG_POSTS, formatDate } from "@/data/blogs";
 import { PAST_NEWS, UPCOMING_NEWS, type NewsItem } from "@/data/news";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import { breadcrumbSchema, eventSchema, pageMeta, webPageSchema } from "@/lib/seo";
-import QuickAnswers from "@/components/seo/QuickAnswers";
 import { NEWS_FAQS } from "@/data/pageFaqs";
 
 // Past & Upcoming News (ACHARIYA core content, "14. Past & Upcoming News"). The news itself is in src/data/news.ts.
@@ -41,8 +43,8 @@ function NewsCard({ item, i }: { item: NewsItem; i: number }) {
           <span className="block font-bold text-xl sm:text-2xl leading-tight text-[#14183a]" style={SERIF}>{item.headline}</span>
           <span className="mt-2.5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
           <span className="mt-3 block text-sm sm:text-base leading-relaxed text-slate-700">{item.text}</span>
-          <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#98141a]">
-            Find out more <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-4 py-1.5 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_8px_16px_-8px_rgba(110,11,16,0.8)] transition-shadow duration-300 group-hover:shadow-[0_0_16px_rgba(240,191,60,0.55)]">
+            Find out more <ArrowRight size={15} className="text-[#f6c945] transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </span>
       </Link>
@@ -70,58 +72,63 @@ export default function NewsPage() {
       <JsonLd data={webPageSchema({ title: "News – ACHARIYA in Action", description: "Admissions 2027–28, Maha Shambala 2026 and ACHARIYA Multiversity.", path: PATH, type: "CollectionPage", about: ["School news","Admissions 2027–28"] })} />
       <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "The flagship ACHARIYA gathering.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "/images/shambala/maha-shambala.webp" })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "News", path: PATH }])} />
-      <PageHero {...PAGE_BANNERS[PATH]} label="Media" title="News" subtitle="ACHARIYA in Action" crumb="News" parent={null} />
+      <AboutHero {...PAGE_BANNERS[PATH]} label="Media" title="News" subtitle="ACHARIYA in Action" current="News" />
 
       {/* Introduction and upcoming news */}
-      <section className="pt-10 pb-12 sm:pt-12 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+      <CreamSection id="news">
+        <StageArt kind="star" className="aw-float left-[3%] top-[22%] w-14 h-14" delay="0s" />
+        <StageArt kind="masks" className="sg-bob left-[4%] top-[66%] w-16 h-16" delay="-1.2s" />
+        <StageArt kind="diya" className="au-glow right-[3%] top-[22%] w-16 h-16" delay="-0.6s" />
+        <StageArt kind="trophy" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-1.8s" />
         <div className="site-container">
-          <Reveal className="text-center max-w-4xl mx-auto">
-            <h2 className="font-bold text-3xl sm:text-5xl leading-tight text-[#14183a]" style={SERIF}>
-              ACHARIYA <span className="text-[#98141a]">in Action</span>
-            </h2>
-            <p className="mt-4 text-lg sm:text-2xl italic text-[#98141a]" style={SERIF}>
-              What we did yesterday, and what we are creating tomorrow.
-            </p>
-            <span className="mt-5 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
-              <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#c9962c]" />
-              <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />
-              <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#c9962c]" />
-            </span>
+          <KitHeading eyebrow="News">
+            ACHARIYA <em className="text-[#98141a]" style={SERIF}>in Action</em>
+          </KitHeading>
+          <Reveal delay={0.1}>
+            <p className="-mt-1 text-center text-lg sm:text-2xl italic text-[#98141a]" style={SERIF}>What we did yesterday, and what we are creating tomorrow.</p>
           </Reveal>
 
-          <Reveal className="mt-10 flex items-center gap-3">
-            <span className="relative flex w-3 h-3" aria-hidden="true"><span className="absolute inset-0 rounded-full bg-[#98141a] animate-ping opacity-60" /><span className="relative w-3 h-3 rounded-full bg-[#98141a]" /></span>
-            <h2 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Upcoming</h2>
-            <span className="h-px flex-1 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" />
+          <Reveal className="mt-12 flex items-center gap-4 max-w-[76rem] mx-auto">
+            <RedMedal icon={Sparkles} size="w-12 h-12" iconSize={20} />
+            <h2 className="font-bold text-2xl sm:text-4xl text-[#14183a]" style={SERIF}>Upcoming</h2>
+            <span className="h-[2px] flex-1 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" />
           </Reveal>
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          <div className="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
             {UPCOMING_NEWS.map((item, i) => <NewsCard key={item.slug} item={item} i={i} />)}
           </div>
+        </div>
+      </CreamSection>
 
-          <Reveal className="mt-14 flex items-center gap-3">
-            <span className="w-3 h-3 rounded-full bg-[#c9962c]" aria-hidden="true" />
-            <h2 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Past</h2>
-            <span className="h-px flex-1 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" />
+      {/* Past news on a navy band */}
+      <Band id="past-news" ribbons={false} goldCurves>
+        <StageArt kind="book" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt kind="badge" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt kind="star" className="aw-float right-[3%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt kind="lotus" className="sg-bob right-[4%] top-[64%] w-16 h-16" delay="-2s" />
+        <div className="site-container">
+          <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
+            <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
+            <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
+            <History size={34} strokeWidth={1.6} className="aw-float mx-auto text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.6)]" aria-hidden="true" />
+            <h2 className="mt-1 font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+              <span className={GOLD_TEXT}>Past</span> News
+            </h2>
+            <Diamond dark />
           </Reveal>
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
             {past.map((item, i) => <NewsCard key={item.slug} item={item} i={i} />)}
           </div>
         </div>
-      </section>
+      </Band>
 
-      <QuickAnswers faqs={NEWS_FAQS} title="News: Quick Answers" maroon />
-      {/* Closing line */}
-      <section className="pb-14 sm:pb-16 bg-[#f9f1e1]">
-        <Reveal className="site-container">
-          <blockquote className="relative mx-auto max-w-3xl rounded-[2rem] bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_45%,#b3262c_100%)] px-8 sm:px-14 py-8 text-center text-white shadow-[0_24px_50px_-24px_rgba(122,15,20,0.9)] ring-2 ring-[#e8b531]/70">
-            <Quote className="absolute -top-5 left-8 w-10 h-10 rotate-180 text-[#e8b531] fill-[#e8b531]" aria-hidden="true" />
-            <span className="absolute inset-0 overflow-hidden rounded-[2rem] pointer-events-none" aria-hidden="true"><span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: "2s" }} /></span>
-            <p className="relative text-lg sm:text-2xl italic" style={SERIF}>
-              At ACHARIYA, news is not what happened. <span className="font-bold text-[#fad000]">It is what our children made happen.</span>
-            </p>
-          </blockquote>
-        </Reveal>
-      </section>
+      <QuoteFaq
+        id="news"
+        quote={<>At ACHARIYA, news is not what happened.<br className="hidden sm:block" /> <span className="font-bold text-[#fad000]">It is what our children made happen.</span></>}
+        faqs={NEWS_FAQS}
+        title="News"
+        icons={["search", "award", "chart"]}
+        leftArt="/images/infrastructure/coe-globe-books.png"
+      />
     </main>
   );
 }

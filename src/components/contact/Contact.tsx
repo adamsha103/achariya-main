@@ -3,11 +3,13 @@
 import React, { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { allSchoolsData } from "@/data/allSchoolsData";
-import Heading from "@/components/ui/Heading";
+import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
 import AdmissionForm from "@/components/home/AdmissionForm";
 // Import SVGs as static assets from the src/assets/images folder
 import Image from "next/image";
-import { Phone, Mail, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
 import facebookIcon from "@/assets/images/sm/3dicons-facebook-front-color.webp";
 import instagramIcon from "@/assets/images/sm/3dicons-instagram-front-color.webp";
 import linkedinIcon from "@/assets/images/sm/3dicons-linkedin-front-color.webp";
@@ -158,142 +160,113 @@ export default function Contact() {
     });
   };
 
+  const SOCIALS = [
+    { name: "Facebook", icon: facebookIcon, href: "https://www.facebook.com/AchariyaWorldClassEducation/" },
+    { name: "Instagram", icon: instagramIcon, href: "https://www.instagram.com/achariya_world_class_education" },
+    { name: "YouTube", icon: youtubeIcon, href: "https://www.youtube.com/c/AchariyaWorldClassEducation" },
+    { name: "LinkedIn", icon: linkedinIcon, href: "https://www.linkedin.com/company/achariya-world-class-institutions" },
+    { name: "X (Twitter)", icon: xIcon, href: "https://x.com/achariyaschools" },
+  ];
+  const MEDAL = "shrink-0 flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
+  const CARD = "rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.25),0_26px_50px_-26px_rgba(120,60,0,0.6)]";
+  const INNER = "h-full rounded-[calc(1.5rem-2px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]";
+
   return (
-    <section id="contact" className="pt-5 pb-16 md:pt-6 md:pb-24 max-w-7xl mx-auto px-4 sm:px-6 scroll-mt-20">
+    <CreamSection id="contact">
+      <StageArt kind="pin" className="cp-drop left-[2%] top-[14%] w-14 h-14" delay="0s" />
+      <StageArt kind="school" className="sg-bob left-[2%] top-[48%] w-16 h-16" delay="-1.2s" />
+      <StageArt kind="compass" className="ce-spin left-[3%] top-[80%] w-14 h-14" delay="0s" />
+      <StageArt kind="cap" className="aw-float right-[2%] top-[14%] w-16 h-16" delay="-0.6s" />
+      <StageArt kind="pin" className="cp-drop right-[3%] top-[48%] w-14 h-14" delay="-1.6s" />
+      <StageArt kind="star" className="aw-float right-[2%] top-[80%] w-14 h-14" delay="-2.2s" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
+        <KitHeading eyebrow="Admissions 2027–28">
+          Connect With <em className="text-[#98141a]" style={SERIF}>ACHARIYA</em>
+        </KitHeading>
+        <p className="-mt-1 text-center text-base sm:text-lg italic text-[#98141a]" style={SERIF}>Find your nearest campus and register your enquiry — our admissions team will reach out to you.</p>
 
-      {/* Section Heading */}
-      <Heading
-        smallTag="Admissions 2027–28"
-        title="Connect With ACHARIYA"
-        subtitle="Find your nearest campus and register your enquiry — our admissions team will reach out to you."
-        align="center"
-      />
-
-      <div >
-
-
-        {/* ── Contact Form Column ────────────────────────────────────── */}
-        <div className="flex flex-col justify-center md:mt-6 lg:mt-10">
-          <AdmissionForm sourcePage="contact" />
-        </div>
-
-      </div>
-      {/* Two-column layout — matches FAQ / ChiefMentor pattern exactly */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mt-16">
-{/* ── RIGHT: Contact Form Column ── */}
-        <div className="lg:col-span-6 flex flex-col justify-center">
-          <div className="w-full dark:bg-brand-dark/90/90 backdrop-blur-md border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl shadow-xl p-6 md:p-8 space-y-6">
-            <div>
-              <h3 className="font-heading font-black text-brand-dark dark:text-brand-light/95 text-xs md:text-3xl uppercase tracking-wide">
-                Get In <span className="text-brand-red">Touch</span>
-              </h3>
-              <p className="text-xs font-sans text-brand-dark/40 dark:text-brand-light/50 mt-1">
-                Reach out to our corporate headquarters or admissions team directly.
-              </p>
+        {/* The enquiry form beside the contact details */}
+        <div className="mt-10 grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className={`lg:col-span-8 ${CARD}`}>
+            <div className={`${INNER} p-5 sm:p-8`}>
+              <div className="flex items-center gap-4">
+                <span className={`${MEDAL} w-14 h-14`} aria-hidden="true"><GraduationCap size={26} strokeWidth={1.8} /></span>
+                <div>
+                  <h2 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Admission <em className="text-[#98141a]" style={SERIF}>Enquiry</em></h2>
+                  <p className="text-sm text-slate-600">Share your details below – your child&apos;s ACHARIYA journey begins here.</p>
+                </div>
+              </div>
+              <span className="mt-4 mb-5 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2 h-2 rotate-45 bg-[#c9962c]" /></span>
+              <AdmissionForm sourcePage="contact" compact hideHeading wide />
             </div>
+          </div>
 
-            <div className="space-y-6">
-              {/* Phone Numbers */}
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-brand-red/10 rounded-full text-brand-red mt-0.5">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
-                    Admission Helpdesk
-                  </h4>
-                  <div className="flex flex-col gap-1">
-                    <a href="tel:+916232396232" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
-                      +91 62323 96232
-                    </a>
-                    <a href="tel:18008901969" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors flex items-center gap-1.5">
-                      1800 890 1969 <span className="text-[10px] text-brand-dark/40 dark:text-brand-light/50 font-normal font-mono uppercase tracking-wider">(Toll-Free)</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Emails */}
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-brand-red/10 rounded-full text-brand-red mt-0.5">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
-                    Email Support
-                  </h4>
-                  <a href="mailto:hello@achariya.org" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
-                    hello@achariya.org
-                  </a>
-                </div>
-              </div>
-
-              {/* HQ Address */}
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-brand-red/10 rounded-full text-brand-red mt-0.5">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
-                    Corporate Headquarters
-                  </h4>
-                  <p className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light leading-relaxed">
-                    ACHARIYAPURAM, Villianur,
-                    Puducherry – 605 110, India
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Media Links */}
-            <div className="pt-5 border-t border-brand-dark/10 dark:border-brand-dark/30">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans mb-3.5">
-                Follow Our Journey
-              </h4>
+          <div className={`lg:col-span-4 ${CARD}`}>
+            <div className={`${INNER} p-6 sm:p-7 flex flex-col justify-between gap-6`}>
               <div className="flex items-center gap-3">
-                {[
-                  { name: "Facebook", icon: facebookIcon, href: "https://www.facebook.com/AchariyaWorldClassEducation/" },
-                  { name: "Instagram", icon: instagramIcon, href: "https://www.instagram.com/achariya_world_class_education" },
-                  { name: "YouTube", icon: youtubeIcon, href: "https://www.youtube.com/c/AchariyaWorldClassEducation" },
-                  { name: "LinkedIn", icon: linkedinIcon, href: "https://www.linkedin.com/company/achariya-world-class-institutions" },
-                  { name: "X (Twitter)", icon: xIcon, href: "https://x.com/achariyaschools" }
-                ].map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={social.name}
-                    className="flex items-center justify-center w-24 h-24 bg-brand-dark/5 dark:bg-brand-dark/40 hover:bg-brand-red/10 dark:hover:bg-brand-red/20 rounded-md transition-all duration-300 transform hover:scale-105"
-                  >
-                    <Image
-                      src={social.icon}
-                      alt={social.name}
-                      width={48}
-                      height={48}
-                      className="object-cover"
-                    />
-                  </a>
-                ))}
+                <span className={`${MEDAL} w-12 h-12`} aria-hidden="true"><Phone size={20} strokeWidth={1.9} /></span>
+                <div>
+                  <h3 className="font-bold text-2xl text-[#14183a]" style={SERIF}>Get in <em className="text-[#98141a]" style={SERIF}>Touch</em></h3>
+                  <p className="text-xs text-slate-600">Reach out to our corporate headquarters or admissions team directly.</p>
+                </div>
+              </div>
+              <ul className="space-y-6">
+                <li className="flex gap-3">
+                  <span className={`${MEDAL} w-10 h-10`} aria-hidden="true"><Phone size={16} /></span>
+                  <span>
+                    <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#98141a]">Admission Helpline</span>
+                    <a href="tel:18008901969" className="block font-bold text-[#14183a] hover:text-[#98141a]">1800 890 1969 <span className="text-[10px] font-normal text-slate-500">(Toll-Free)</span></a>
+                    <a href="tel:+916232396232" className="block font-bold text-[#14183a] hover:text-[#98141a]">+91 62323 96232</a>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className={`${MEDAL} w-10 h-10`} aria-hidden="true"><Mail size={16} /></span>
+                  <span>
+                    <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#98141a]">Email Support</span>
+                    <a href="mailto:hello@achariya.org" className="block font-bold text-[#14183a] hover:text-[#98141a]">hello@achariya.org</a>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className={`${MEDAL} w-10 h-10`} aria-hidden="true"><MapPin size={16} /></span>
+                  <span>
+                    <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#98141a]">Corporate Headquarters</span>
+                    <span className="block font-bold text-[#14183a] leading-snug">ACHARIYAPURAM, Villianur, Puducherry – 605 110, India</span>
+                  </span>
+                </li>
+              </ul>
+              <div>
+                <span className="block border-t border-dashed border-[#e6cf9a] pt-5 font-bold text-lg text-[#14183a]" style={SERIF}>Follow <em className="text-[#98141a]" style={SERIF}>Our Journey</em></span>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {SOCIALS.map((s) => (
+                    <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" title={s.name} className="flex items-center justify-center w-11 h-11 rounded-xl bg-white ring-1 ring-[#ecd9ae] shadow-sm transition-all hover:-translate-y-0.5 hover:ring-[#c9962c]">
+                      <Image src={s.icon} alt={s.name} width={28} height={28} className="object-contain" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-        {/* ── LEFT: Leaflet Map Column ──────────────────────────────────────── */}
-        <div className="lg:col-span-6 w-full flex flex-col justify-center group relative">
-          <div
-            className="w-full h-full min-h-[450px] lg:min-h-0 relative overflow-hidden rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)]"
-          >
-            <div className="h-full overflow-hidden rounded-[calc(1rem-1.5px)]">
+
+        {/* Find our campuses */}
+        <div className={`mt-8 ${CARD}`}>
+          <div className={`${INNER} grid lg:grid-cols-12 gap-6 items-center p-5 sm:p-7`}>
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-4">
+                <span className={`${MEDAL} w-14 h-14`} aria-hidden="true"><MapPin size={24} strokeWidth={1.8} /></span>
+                <h3 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Find Our <em className="text-[#98141a]" style={SERIF}>Campuses</em></h3>
+              </div>
+              <p className="mt-4 text-sm sm:text-base text-slate-700">Explore our ACHARIYA campuses across Tamil Nadu and Puducherry. Choose a region on the map to see its campuses.</p>
+              <Link href="/#find-campuses" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-6 py-3 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_10px_20px_-10px_rgba(110,11,16,0.8)] transition-all hover:-translate-y-0.5">
+                View All Campuses <ArrowRight size={16} className="text-[#f6c945]" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="lg:col-span-8 h-[460px] sm:h-[500px] overflow-hidden rounded-2xl ring-2 ring-[#e8b531]">
               <AchariyaMap />
             </div>
           </div>
-
-          </div>
-
-        
-
+        </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }

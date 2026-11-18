@@ -1,6 +1,7 @@
-import React from "react";
 import Contact from "@/components/contact/Contact";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 
 export const metadata = {
   title: "Contact Us | ACHARIYA Group of Institutions",
@@ -10,14 +11,9 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
-      {/* Banner */}
-      <BannerAndBreadCrumb title="Contact Us" />
-
-      {/* Contact Content Container */}
-      <div className="py-12">
-        <Contact />
-      </div>
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <AboutHero {...PAGE_BANNERS["/contact"]} label="Connect" title="Contact Us" subtitle="Admissions 2027–28" current="Contact Us" />
+      <Contact />
     </main>
   );
 }

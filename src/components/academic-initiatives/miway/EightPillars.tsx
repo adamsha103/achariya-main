@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Target, Lightbulb, Layers, Zap, Globe, Infinity, Sparkles } from 'lucide-react';
-import Heading from '@/components/ui/Heading';
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 
 interface EightPillarsProps {
   content?: Record<string, string>;
@@ -73,55 +73,43 @@ const EightPillars = ({ content = {} }: EightPillarsProps) => {
     },
   ];
 
+  const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
     <section className="pt-5 pb-16 md:pt-6 md:pb-24 w-full">
       <div className="container mx-auto px-6">
-        <div className="mb-12">
-          <Heading
-            smallTag={getContent("pillars_tag", "Pedagogical Foundation")}
-            title={getContent("pillars_title", "The Eight Pillars of MIWAY")}
-            subtitle={getContent("pillars_subtitle", "Our learning architecture is built on eight scientifically proven methodologies.")}
-            align="center"
-          />
-        </div>
+        <SectionHeading label={getContent("pillars_tag", "Pedagogical Foundation")} intro={getContent("pillars_subtitle", "Our learning architecture is built on eight scientifically proven methodologies.")}>
+          The Eight Pillars of <span className="text-[#98141a]">MIWAY</span>
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 max-w-[80rem] mx-auto">
           {pillars.map((pillar, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.05 }}
-              className="group relative h-full"
+              transition={{ duration: 0.6, delay: (i % 4) * 0.08 }}
+              className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.5),0_28px_50px_-24px_rgba(120,80,0,0.75)]"
             >
-              <div className="relative p-8 h-full flex flex-col rounded-2xl border-[1.5px] border-[#e8b531]/70 shadow-[0_0_18px_rgba(240,191,60,0.18)] bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg hover:border-brand-red/20 transition-all duration-300 overflow-hidden">
-                {/* Watermark Icon */}
-                <pillar.icon
-                  className="absolute -right-6 -bottom-6 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity duration-300 text-brand-dark dark:text-white"
-                  size={140}
-                />
-
-                <div
-                  className={`w-14 h-14 rounded-full ${pillar.bgColor} text-white flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <pillar.icon size={26} />
-                </div>
-
-                <h3 className="text-lg font-heading font-black text-brand-dark dark:text-brand-light mb-3 uppercase tracking-wide">
-                  {pillar.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-brand-dark/70 dark:text-brand-light/70 font-sans font-medium flex-1">
-                  {pillar.desc}
-                </p>
-
-                <div className="mt-6 pt-4">
-                  <div
-                    className={`h-1 w-0 ${pillar.accentColor} group-hover:w-full transition-all duration-700 rounded-full`}
-                  />
-                </div>
+              <div className="relative h-full flex flex-col overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] px-6 pt-12 pb-12 text-center">
+                {/* Red fill rising from the bottom on hover */}
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-0 bg-[radial-gradient(ellipse_at_50%_100%,#b3262c_0%,#98141a_60%,#7a0f14_100%)] transition-all duration-700 ease-out group-hover:h-full" aria-hidden="true" />
+                <span className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
+                {/* Large faint number */}
+                <span className="pointer-events-none absolute -right-1 -top-3 text-[86px] font-bold leading-none lining-nums text-[#c9962c]/[0.12] transition-colors duration-500 group-hover:text-white/[0.08] select-none" style={SERIF} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <pillar.icon className="pointer-events-none absolute -left-5 -bottom-5 text-[#c9962c]/[0.07] transition-colors duration-500 group-hover:text-white/[0.06]" size={120} aria-hidden="true" />
+                <h3 className="relative font-bold text-lg sm:text-xl leading-snug text-[#14183a] transition-colors duration-500 group-hover:text-white" style={SERIF}>{pillar.title}</h3>
+                <span className="relative mx-auto mt-3 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-20" aria-hidden="true" />
+                <p className="relative mt-3 flex-1 text-sm leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-white/90">{pillar.desc}</p>
+                <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-8 transition-opacity duration-500 group-hover:opacity-0" aria-hidden="true">
+                  <path d="M0 52C100 50 200 34 300 6V60H0Z" fill="#e8b531" fillOpacity="0.8" />
+                  <path d="M60 60C150 54 230 40 300 22V60Z" fill="#98141a" />
+                </svg>
               </div>
+              {/* Medal on top, the pillar's own colour in a gold ring */}
+              <span className={`absolute z-20 -top-8 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-full ${pillar.bgColor} text-white ring-[3px] ring-[#f0cf7a] shadow-[0_0_0_4px_#fffdf8,0_10px_18px_-6px_rgba(0,0,0,0.5)] transition-transform duration-700 group-hover:rotate-[360deg] group-hover:scale-110`}>
+                <pillar.icon size={27} strokeWidth={1.8} />
+              </span>
             </motion.div>
           ))}
         </div>

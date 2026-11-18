@@ -209,11 +209,11 @@ export default function AcademicsOverview() {
             {/* Photo on the right (tablet and up). The image carries its own curved edge and gold line */}
             <div className="hidden md:block absolute inset-y-0 right-0 w-[37%]" aria-hidden="true">
               <Image
-                src="/images/academics/college-streams-student.webp"
+                src="/images/academics/college-streams-pair.webp"
                 alt=""
                 fill
                 sizes="(min-width: 1280px) 20vw, 34vw"
-                className="object-cover object-right"
+                className="object-cover object-[100%_18%]"
               />
             </div>
           </div>

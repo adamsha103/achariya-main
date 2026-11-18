@@ -426,3 +426,71 @@
     animation: none;
   }
 }
+
+/* Mockup-style right side: gold curve glint, glowing orbit, gold-ringed play button */
+.hero-orbit {
+  stroke-dasharray: 100;
+  animation: heroOrbitDraw 1.6s ease-out both, heroOrbitPulse 3.5s ease-in-out 1.6s infinite;
+}
+@keyframes heroOrbitDraw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes heroOrbitPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.hero-orbit-spark {
+  stroke-dasharray: 6 94;
+  stroke-dashoffset: 6;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #fff4c2) drop-shadow(0 0 10px #fad000);
+  animation: heroOrbitSpark 4.5s ease-in-out 1.6s infinite;
+}
+@keyframes heroOrbitSpark {
+  0% { stroke-dashoffset: 6; opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  92%, 100% { stroke-dashoffset: -94; opacity: 0; }
+}
+/* Star at the orbit's end: bursts when the spark arrives (same 4.5s cycle as the spark) */
+.hero-orbit-star {
+  transform: scale(0) rotate(0deg);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #fad000);
+  animation: heroOrbitStar 4.5s ease-out 1.6s infinite;
+}
+@keyframes heroOrbitStar {
+  0%, 84% { transform: scale(0) rotate(0deg); opacity: 0; }
+  90% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+  97% { transform: scale(0.8) rotate(80deg); opacity: 0.7; }
+  100% { transform: scale(0) rotate(90deg); opacity: 0; }
+}
+.hero-play-ring {
+  background: conic-gradient(from 0deg, #fff1a8, #fad000, #c98500, #fad000, #fff1a8);
+  box-shadow: 0 0 22px 4px rgba(250, 208, 0, 0.55);
+  animation: heroPlaySpin 6s linear infinite;
+}
+@keyframes heroPlaySpin {
+  to { transform: rotate(360deg); }
+}
+.hero-play-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(250, 208, 0, 0.8);
+  animation: heroPlayRipple 2.4s ease-out infinite;
+}
+@keyframes heroPlayRipple {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit,
+  .hero-orbit-spark,
+  .hero-orbit-star,
+  .hero-play-ring,
+  .hero-play-ripple {
+    animation: none;
+  }
+}

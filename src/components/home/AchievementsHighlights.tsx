@@ -144,7 +144,7 @@ export default function AchievementsHighlights() {
                       className={`absolute inset-x-[3%] top-[30%] bottom-[6%] flex items-center justify-center gap-[2%] transition-opacity duration-500 max-sm:hidden ${isNear ? "opacity-100" : "opacity-0"}`}
                     >
                       <Laurel side="left" className="w-[8%]" />
-                      <span className="font-heading font-black uppercase leading-[1.05] text-brand-red" style={{ fontSize: "calc(var(--w) * 0.054)" }}>
+                      <span className="font-heading font-black uppercase leading-[1.05] text-brand-red text-center [text-wrap:balance]" style={{ fontSize: `calc(var(--w) * ${award.title.length > 26 ? 0.044 : 0.054})` }}>
                         {award.title}
                       </span>
                       <Laurel side="right" className="w-[8%]" />
@@ -154,9 +154,9 @@ export default function AchievementsHighlights() {
                   <span className={`absolute inset-0 transition-opacity duration-700 ${isCenter ? "opacity-100" : "opacity-0"}`}>
                     <span className="absolute inset-x-0 bottom-0 top-[12%] rounded-b-[50%_24%] border-b-[3px] border-brand-gold bg-[linear-gradient(90deg,var(--color-brand-red-dark)_0%,var(--color-brand-red)_30%,var(--color-brand-red)_70%,var(--color-brand-red-dark)_100%)] shadow-[0_12px_20px_-8px_rgba(90,10,10,0.6)]" />
                     <span className="absolute inset-x-0 top-0 h-[30%] rounded-[50%] bg-[linear-gradient(180deg,#fff3b8,#d4a437)]" />
-                    <span className="absolute inset-x-[6%] top-[28%] bottom-[8%] flex items-center justify-center gap-[3%]">
+                    <span className="absolute inset-x-[5%] top-[34%] bottom-[8%] flex items-center justify-center gap-[3%]">
                       <Laurel side="left" className="w-[9%]" />
-                      <span className="font-heading font-black uppercase leading-[1.15] text-white" style={{ fontSize: "calc(var(--w) * 0.058)" }}>
+                      <span className="font-heading font-black uppercase leading-[1.1] text-white text-center [text-wrap:balance]" style={{ fontSize: `calc(var(--w) * ${award.title.length > 26 ? 0.046 : award.title.length > 20 ? 0.052 : 0.058})` }}>
                         {award.title}
                       </span>
                       <Laurel side="right" className="w-[9%]" />

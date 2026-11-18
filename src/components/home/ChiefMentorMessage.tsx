@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Play, ArrowRight, GraduationCap, Quote } from "lucide-react";
 import { Alex_Brush } from "next/font/google";
-import thumbnail from "@/assets/images/md/founder-message.webp";
+import thumbnail from "@/assets/images/md/chief-mentor-portrait.webp";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
 
 const alexBrush = Alex_Brush({
@@ -34,13 +34,14 @@ const ChiefMentorMessage = ({
     >
       {/* Gold campus illustration in the wide left margin, home page only and on very wide screens */}
       {!premium && (
-        <div className="hidden min-[1700px]:block pointer-events-none absolute left-[60px] top-[20%] w-[min(calc((100%-var(--site-width))/2-70px),250px)]" aria-hidden="true">
+        <div className="aw-float hidden min-[1600px]:block pointer-events-none absolute left-[24px] top-[30%] w-[min(calc((100%-var(--site-width))/2-30px),330px)]" aria-hidden="true">
           <Image
-            src="/images/chief-mentor/campus-sketch.webp"
+            src="/images/chief-mentor/campus-sketch-2.webp"
             alt=""
-            width={238}
-            height={381}
-            className="w-full h-auto mix-blend-multiply [mask-image:linear-gradient(90deg,transparent_0%,#000_9%,#000_80%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_12%,#000_86%,transparent_100%)] [mask-composite:intersect]"
+            width={1000}
+            height={851}
+            sizes="330px"
+            className="w-full h-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_70%,transparent_100%)]"
           />
         </div>
       )}
@@ -144,10 +145,10 @@ const ChiefMentorMessage = ({
                 <>
                   <Image
                     src={thumbnail}
-                    alt="Dr. J. Arawindhan Ji speaking on stage"
+                    alt="Dr. J. Arawindhan Ji, Founder and Chief Mentor of ACHARIYA"
                     fill
                     sizes="(min-width: 1280px) 40vw, 90vw"
-                    className={`object-cover ${premium ? "object-[54%_22%]" : "object-[54%_30%]"}`}
+                    className={`object-cover ${premium ? "object-[50%_30%]" : "object-[50%_30%]"}`}
                   />
                   <button
                     type="button"

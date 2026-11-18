@@ -47,7 +47,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/higher-college-2.webp",
+    img: "/images/live-learn/higher-education-students.webp",
     stepIcon: Building2,
     titleIcon: Building2,
     stage: "Higher Education",
@@ -151,6 +151,7 @@ export default function LiveAndLearn() {
                       src={s.img}
                       alt={s.stage}
                       fill
+                      loading="eager"
                       sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover object-[50%_25%]"
                     />

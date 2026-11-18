@@ -1,7 +1,9 @@
-import React from "react";
 import CommunityService from "@/components/beyond-academics/CommunityService";
 import CommunityGallery from "@/components/beyond-academics/CommunityGallery";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import { PAGE_BANNERS } from "@/data/pageBanners";
 
 export const metadata = {
   title: "Community Service & Social Leadership | ACHARIYA",
@@ -10,15 +12,18 @@ export const metadata = {
 
 export default function CommunityServicePage() {
   return (
-    <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
-      {/* Banner */}
-      <BannerAndBreadCrumb title="Community Service" />
-
-      {/* Content wrapper */}
-      <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
-        <CommunityService />
-        <CommunityGallery />
-      </div>
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <AboutHero
+        {...PAGE_BANNERS["/campus-life/community-service"]}
+        label="Campus Life"
+        title="Community Service"
+        subtitle="Raising Compassionate and Active Citizens"
+        trail={[{ label: "Campus Life", href: "/campus-life" }]}
+        current="Community Service"
+      />
+      <CommunityService />
+      <CommunityGallery />
+      <EnrolCTA />
     </main>
   );
 }

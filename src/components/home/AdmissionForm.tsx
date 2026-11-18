@@ -12,6 +12,8 @@ interface AdmissionFormProps {
   compact?: boolean;
   // Leaves out the "Admission Enquiry" title and intro line
   hideHeading?: boolean;
+  // Names side by side, for a wide card
+  wide?: boolean;
 }
 
 const FIELD_ICONS: Record<string, LucideIcon> = {
@@ -30,7 +32,8 @@ export default function AdmissionForm({
   defaultCampus = "",
   sourcePage = "home",
   compact = false,
-  hideHeading = false
+  hideHeading = false,
+  wide = false
 }: AdmissionFormProps) {
   const labelCls = compact
     ? "block text-xs font-bold text-[#14183a] mb-1"
@@ -219,7 +222,7 @@ export default function AdmissionForm({
 
       <form onSubmit={handleSubmit} className={`font-sans text-sm ${compact ? "space-y-2.5" : "space-y-4"}`}>
         {/* Names: side by side in compact mode */}
-        <div className={compact ? "grid grid-cols-1 gap-2.5" : "space-y-4"}>
+        <div className={compact ? `grid grid-cols-1 ${wide ? "md:grid-cols-2 gap-3" : "gap-2.5"}` : "space-y-4"}>
         {/* Student Name */}
         <div>
           <label className={labelCls}>

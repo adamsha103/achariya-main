@@ -31,6 +31,7 @@ const OTHER_PAGES = [
   "/campus-life/celebration",
   "/trending-achariya/activities",
   "/trending-achariya/events",
+  "/gallery",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

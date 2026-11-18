@@ -1,4 +1,9 @@
 import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import Reveal from "@/components/ui/Reveal";
 import blogPhoto from "@/assets/images/students/Hero-career-guide-1.webp";
 import BlogCard from "@/components/blogs/BlogCard";
 import BlogList from "@/components/blogs/BlogList";
@@ -13,7 +18,7 @@ export const metadata = pageMeta({ title, description, path: "/blogs" });
 
 export default function BlogsPage() {
   return (
-    <main className="flex-1 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -33,9 +38,23 @@ export default function BlogsPage() {
       />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }])} />
       <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo={blogPhoto} photoPosition="object-[50%_30%]" />
-      <section className="site-container py-10 sm:py-14">
-        <BlogList cards={Object.fromEntries(BLOG_POSTS.map((p) => [p.slug, <BlogCard key={p.slug} post={p} />]))} />
-      </section>
+      <CreamSection id="blog" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+        <StageArt kind="book" className="sg-bob left-[2%] top-[12%] w-16 h-16" delay="0s" />
+        <StageArt kind="pencil" className="sg-swing left-[3%] top-[44%] w-12 h-12" delay="-1.2s" />
+        <StageArt kind="cap" className="aw-float left-[2%] top-[76%] w-14 h-14" delay="-2s" />
+        <StageArt kind="bulb" className="au-glow right-[2%] top-[12%] w-14 h-14" delay="-0.6s" />
+        <StageArt kind="thought" className="au-note right-[3%] top-[44%] w-14 h-14" delay="-1.6s" />
+        <StageArt kind="star" className="aw-float right-[2%] top-[76%] w-12 h-12" delay="-2.4s" />
+        <div className="site-container">
+          <KitHeading eyebrow="ACHARIYA Blog">
+            Guidance for <em className="text-[#98141a]" style={SERIF}>Parents &amp; Students</em>
+          </KitHeading>
+          <Reveal className="mt-10">
+            <BlogList cards={Object.fromEntries(BLOG_POSTS.map((p) => [p.slug, <BlogCard key={p.slug} post={p} />]))} />
+          </Reveal>
+        </div>
+      </CreamSection>
+      <EnrolCTA />
     </main>
   );
 }
