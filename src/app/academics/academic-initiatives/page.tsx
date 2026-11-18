@@ -93,7 +93,7 @@ export default function AcademicInitiativesPage() {
         faqs={[...ICON_ACADEMY_FAQS, ...JAIHO_FAQS]}
         title="Academic Initiatives"
         icons={["search", "award", "chart"]}
-        leftArt="/images/infrastructure/coe-globe-books.png"
+        leftArt="/images/infrastructure/coe-globe-books.webp"
       />
       <EnrolCTA />
     </main>

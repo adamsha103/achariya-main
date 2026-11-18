@@ -49,10 +49,10 @@ export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon 
       <Lotus className="hidden md:block pointer-events-none absolute right-[6%] bottom-24 w-36 h-24 text-[#e3c27a]/70" />
       {/* Cap and books on the left, globe and books on the right */}
       <span className="aw-float hidden xl:block pointer-events-none absolute left-[3%] top-10 w-[22rem] h-48" aria-hidden="true">
-        <Image src="/images/infrastructure/band-cap-books.png" alt="" fill sizes="360px" className={IMG} />
+        <Image src="/images/infrastructure/band-cap-books.webp" alt="" fill sizes="360px" className={IMG} />
       </span>
       <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[2%] top-4 w-[24rem] h-60" aria-hidden="true">
-        <Image src="/images/infrastructure/band-globe-books.png" alt="" fill sizes="400px" className={IMG} />
+        <Image src="/images/infrastructure/band-globe-books.webp" alt="" fill sizes="400px" className={IMG} />
       </span>
 
       <div className="relative site-container text-center">

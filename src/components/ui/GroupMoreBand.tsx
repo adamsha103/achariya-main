@@ -34,12 +34,12 @@ export default function GroupMoreBand({ group, page, icons }: { group: SubPageGr
     <section className="relative overflow-hidden pt-14 sm:pt-16 pb-14 sm:pb-16 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
       {/* Campus sketch on the left */}
       <span className="hidden xl:block pointer-events-none absolute left-0 top-14 w-[26rem] h-56 opacity-60" aria-hidden="true">
-        <Image src="/images/faculty/campus-sketch-cream.png" alt="" fill sizes="420px" className={SKETCH} />
+        <Image src="/images/faculty/campus-sketch-cream.webp" alt="" fill sizes="420px" className={SKETCH} />
       </span>
 
       <div className="relative site-container">
         <div className="text-center">
-          <Image src="/images/infrastructure/more-building.png" alt="" width={163} height={62} className="mx-auto h-12 w-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_75%,transparent_100%)]" aria-hidden="true" />
+          <Image src="/images/infrastructure/more-building.webp" alt="" width={163} height={62} className="mx-auto h-12 w-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_75%,transparent_100%)]" aria-hidden="true" />
           <h2 className="mt-2 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
             <span className="hidden md:block h-[2px] w-20 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
             <span style={SERIF}>More in <span className="text-[#98141a]">{group.label}</span></span>
@@ -90,7 +90,7 @@ export default function GroupMoreBand({ group, page, icons }: { group: SubPageGr
               </span>
             </span>
           </Link>
-          <Image src="/images/infrastructure/more-book-laurel.png" alt="" width={149} height={84} className="hidden sm:block shrink-0 h-16 w-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_75%,transparent_100%)]" aria-hidden="true" />
+          <Image src="/images/infrastructure/more-book-laurel.webp" alt="" width={149} height={84} className="hidden sm:block shrink-0 h-16 w-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_75%,transparent_100%)]" aria-hidden="true" />
           <Link href={nextLink.href} className={`${pill} w-full`}>
             <span className={`${inner} justify-end text-right`}>
               <span>

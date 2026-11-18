@@ -230,7 +230,7 @@ export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }
       {faqs && (
         <div id={`${id}-faq`} className={`relative site-container max-w-5xl ${quote ? "mt-10 sm:mt-12" : ""}`}>
           <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-56 2xl:-right-80 top-20 w-64 h-64" aria-hidden="true">
-            <Image src="/images/infrastructure/think-cap-pencils.png" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_85%,transparent_100%)]" />
+            <Image src="/images/infrastructure/think-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_85%,transparent_100%)]" />
           </span>
           {leftArt && (
             <span className="kit-sway hidden xl:block pointer-events-none absolute -left-56 2xl:-left-80 top-24 w-64 h-64" aria-hidden="true">

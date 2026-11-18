@@ -127,7 +127,7 @@ export default function NewsPage() {
         faqs={NEWS_FAQS}
         title="News"
         icons={["search", "award", "chart"]}
-        leftArt="/images/infrastructure/coe-globe-books.png"
+        leftArt="/images/infrastructure/coe-globe-books.webp"
       />
     </main>
   );

@@ -41,7 +41,7 @@ export default function CurriculumPage() {
         }
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Curriculum</span></>}
       />
-      <QuoteFaq id="curriculum" faqs={CURRICULUM_FAQS} title="Curriculum" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.png" />
+      <QuoteFaq id="curriculum" faqs={CURRICULUM_FAQS} title="Curriculum" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.webp" />
       <CurriculumCTA />
     </main>
   );

@@ -209,7 +209,7 @@ export default function CelebrationPage() {
         faqs={CELEBRATION_FAQS}
         title="Celebrations"
         icons={["search", "award", "chart"]}
-        leftArt="/images/infrastructure/coe-globe-books.png"
+        leftArt="/images/infrastructure/coe-globe-books.webp"
       />
     </main>
   );
