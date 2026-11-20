@@ -325,8 +325,7 @@ export default function Hero({
         <div className="relative z-10 site-container xl:pointer-events-none">
           <div className="relative xl:pointer-events-auto max-xl:text-center max-xl:max-w-2xl max-xl:mx-auto xl:w-[44%] pt-[84px] sm:pt-[122px] space-y-4">
             <div className="flex items-center max-xl:justify-center gap-3">
-              <span className="w-8 sm:w-10 h-[3px] bg-brand-red rounded-full" />
-              <span className="text-brand-red font-extrabold text-[13px] sm:text-[15px] xl:text-base uppercase tracking-[0.14em] sm:tracking-[0.16em]">
+              <span className="text-brand-red font-extrabold text-base sm:text-lg xl:text-xl uppercase tracking-[0.14em] sm:tracking-[0.16em]">
                 Welcome to ACHARIYA
               </span>
             </div>

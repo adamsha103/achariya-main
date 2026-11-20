@@ -2,9 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Scale, School, Presentation, GraduationCap, Users } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
+import goldenHourCampus from "@/assets/images/campus/campus-golden-hour.webp";
+
+// Campus photos that slide across behind the stat cards
+const SLIDES = [
+  { src: campusPhoto, position: "object-[50%_30%] lg:object-[50%_50%]" },
+  { src: goldenHourCampus, position: "object-[50%_45%]" },
+  { src: "/images/08B Explore Our Campuses.webp", position: "object-[50%_45%]" },
+  { src: "/images/infrastructure/asm-villianur-campus.webp", position: "object-[50%_45%]" },];
 
 // Edit the figures here. `end` is the number that counts up; prefix/suffix wrap it.
 // TODO: confirm the student–teacher ratio and alumni count with ACHARIYA before launch.
@@ -64,6 +73,25 @@ function LaurelBranch({ className = "" }: { className?: string }) {
 export default function AchariyaInNumbers() {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [slide, setSlide] = useState(0);
+  const [animate, setAnimate] = useState(true);
+
+  // Move to the next campus photo every few seconds, always in the same direction
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      setSlide((s) => {
+        // If the browser skipped the jump back (for example in a background tab), restart from the first photo
+        if (s >= SLIDES.length) {
+          setAnimate(false);
+          return 0;
+        }
+        setAnimate(true);
+        return s + 1;
+      });
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
 
   // Start counting the first time the grid scrolls into view
   useEffect(() => {
@@ -84,9 +112,25 @@ export default function AchariyaInNumbers() {
 
   return (
     <section className="relative overflow-hidden pt-6 sm:pt-8 pb-10 sm:pb-12 bg-white">
-      {/* Campus photo below the heading, fading softly into the white page at the top and bottom */}
-      <div className="absolute inset-x-0 top-[245px] sm:top-[220px] lg:top-[226px] h-[280px] sm:h-[400px] lg:h-[480px]" style={EDGE_MASK} aria-hidden="true">
-        <Image src={campusPhoto} alt="" fill sizes="100vw" className="object-cover object-[50%_30%] lg:object-[50%_50%]" />
+      {/* Campus photos below the heading, sliding across on their own and fading softly into the white page at the top and bottom */}
+      <div className="absolute inset-x-0 top-[245px] sm:top-[220px] lg:top-[226px] h-[280px] sm:h-[400px] lg:h-[480px] overflow-hidden" style={EDGE_MASK} aria-hidden="true">
+        <div
+          className={`flex h-full ${animate ? "transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]" : ""}`}
+          style={{ transform: `translateX(-${slide * 100}%)` }}
+          onTransitionEnd={() => {
+            // Reached the copy of the first photo: jump back to the real first photo without animating
+            if (slide === SLIDES.length) {
+              setAnimate(false);
+              setSlide(0);
+            }
+          }}
+        >
+          {[...SLIDES, SLIDES[0]].map((s, i) => (
+            <div key={i} className="relative h-full w-full shrink-0">
+              <Image src={s.src} alt="" fill sizes="100vw" className={`object-cover ${s.position}`} />
+            </div>
+          ))}
+        </div>
         <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_80%,#ffffff_100%)]" />
       </div>
 
@@ -153,6 +197,10 @@ export default function AchariyaInNumbers() {
 
               <div className="mt-2 sm:mt-3 font-heading font-black text-[#14183a] text-[13px] sm:text-base leading-snug">{n.label}</div>
               <div className="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-slate-600 leading-snug">{n.note}</div>
+              {/* The alumni card opens the Alumni page */}
+              {n.label === "Alumni" && (
+                <Link href="/alumni" className="absolute inset-0 rounded-2xl sm:rounded-3xl" aria-label="Meet our alumni" />
+              )}
 
               <span className="mt-2 sm:mt-2.5 flex items-center gap-1 text-[#d9ae4a]" aria-hidden="true">
                 <LaurelBranch className="w-3 h-4 sm:w-3.5 sm:h-5 rotate-[55deg]" />

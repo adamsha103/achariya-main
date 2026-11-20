@@ -136,7 +136,7 @@ export default function GalleryGrid({ photos, groups }: { photos: GalleryPhoto[]
 
       {/* Larger preview while the pointer rests on a photo */}
       {peek !== null && open === null && shown[peek] && (
-        <div className="gal-peek pointer-events-none fixed inset-0 z-[90] hidden md:flex items-center justify-center bg-[#0b0e26]/35 backdrop-blur-[2px]" aria-hidden="true">
+        <div className="gal-peek pointer-events-none fixed inset-0 z-[90] hidden md:flex items-center justify-center bg-[#0b0e26]/35" aria-hidden="true">
           <figure className="w-[min(70vw,880px)] rounded-3xl p-[3px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_0_50px_rgba(240,191,60,0.45),0_40px_80px_-30px_rgba(0,0,0,0.8)]">
             <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-3px)] bg-[#0b0e26]">
               <Image src={shown[peek].src} alt="" fill sizes="70vw" className="object-cover" />

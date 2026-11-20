@@ -1,109 +1,111 @@
-import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import Overview from "@/components/academics/Overview";
-import Methodology from "@/components/academics/Methodology";
-import Faculty from "@/components/academics/Faculty";
-import Jaiho from "@/components/academics/Jaiho";
+import { Atom, BookOpen, Brain, Coins, Compass, Crown, GraduationCap, Library, Sparkles, Star, UserCheck } from "lucide-react";
+import { pageSerif } from "@/components/about/PageHero";
+import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
+import { CreamSection } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import GroupCardsBand from "@/components/beyond-academics/GroupCardsBand";
+import JsonLd from "@/components/seo/JsonLd";
+import PremiumHero from "@/components/ui/PremiumHero";
+import Reveal from "@/components/ui/Reveal";
+import type { SubPageGroup } from "@/data/subPages";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import overviewImg from "@/assets/images/academics/overview-building-confident-learners.webp";
 
-// Import UI elements
-import EnrolCTA from "@/components/awards/EnrolCTA";
-import Heading from "@/components/ui/Heading";
+const PATH = "/academics";
 
-// Import icons
-import {
-  Sparkles,
-  Brain,
-  BookOpen,
-  UserCheck,
-  Coins,
-  Compass,
-} from "lucide-react";
-
-// Import images
-
-export const metadata = {
+export const metadata = pageMeta({
   title: "ACHARIYA Academics | Building Confident & Skilled Learners",
   description:
-    "Explore ACHARIYA's pioneering curriculum: Montessori education, BMIT brain mapping, 3D learning, JAIHO entrepreneurship, and world class faculty.",
+    "Explore ACHARIYA academics: MI-based methodology, the curriculum, WOW Schooling, faculty, library, advanced laboratories, ICON Academy, JAIHO, MI Way and WOW in Me.",
+  path: PATH,
+});
+
+// Every Academics page, shown as photo cards in the same style as the sub-pages
+const ACADEMICS_GROUP: SubPageGroup = {
+  label: "Academics",
+  href: PATH,
+  main: { label: "Academics", href: PATH },
+  pages: [
+    { slug: "methods-and-learning-styles", label: "Methodology & Learning", text: "The Truly Intelligent Schooling: BMIT brain-map profiling and the ACHARIYA XYZ – 3D Method awaken academic, creative and inner intelligence." },
+    { slug: "curriculum", label: "Curriculum", text: "Stage-wise programmes from Preschool to High School, preparing students for logical and creative problem-solving." },
+    { slug: "wow-schooling", label: "WOW Schooling", text: "3C Practices, 3D Education, the ICAN to ICON Life Blueprint, Energy to Expression and the journey from KG to Grade 12." },
+    { slug: "influential-factors", label: "Influential Factors", text: "Empowering and enriching strategies, impact creation and results that build proactive support and constant progression." },
+    { slug: "faculty", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
+    { slug: "library", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
+    { slug: "advanced-laboratories", label: "Advanced Laboratories", text: "Science, computer and innovation labs where learning is hands-on." },
+    { slug: "academic-initiatives/icon-academy", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
+    { slug: "academic-initiatives/jaiho", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
+    { slug: "academic-initiatives/miway", label: "MI Way", text: "The proprietary MiWay curriculum, developed with MIWAY Publishing around MI principles." },
+    { slug: "academic-initiatives/wow-in-me", label: "WOW in Me", text: "Helping every child find and celebrate the WOW within." },
+  ],
 };
 
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+const ICONS = {
+  "methods-and-learning-styles": Compass,
+  curriculum: BookOpen,
+  "wow-schooling": Star,
+  "influential-factors": Sparkles,
+  faculty: UserCheck,
+  library: Library,
+  "advanced-laboratories": Atom,
+  "academic-initiatives/icon-academy": Crown,
+  "academic-initiatives/jaiho": Coins,
+  "academic-initiatives/miway": Brain,
+  "academic-initiatives/wow-in-me": GraduationCap,
+};
 
 export default function AcademicsPage() {
-  const sections = [
-    { name: "Overview", id: "#overview", icon: <BookOpen size={14} /> },
-    { name: "Methodology", id: "#methodology", icon: <Compass size={14} /> },
-    { name: "Curriculum Stages", id: "#curriculum", icon: <Brain size={14} /> },
-    { name: "Faculty", id: "#faculty", icon: <UserCheck size={14} /> },
-    { name: "JAIHO Club", id: "#jaiho", icon: <Coins size={14} /> },
-  ];
-
   return (
-    <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
-      {/* 1. HERO BANNER */}
-      <BannerAndBreadCrumb title="Academics" />
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: PATH }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
+      <PremiumHero title="Academics" subtitle="Building Confident & Skilled Learners" />
 
-      {/* 2. SECTION ANCHOR NAVIBAR (Sticky Sub-nav) */}
-      <div className="w-full bg-white dark:bg-brand-dark/90 border-b border-brand-dark/8 dark:border-brand-dark/5 sticky top-[72px] z-30 shadow-sm backdrop-blur-md bg-white/95 dark:bg-brand-dark/90/95">
-        <div className="container mx-auto px-6 overflow-x-auto py-3 scrollbar-none">
-          <div className="flex items-center space-x-6 lg:justify-center min-w-max">
-            {sections.map((sec, idx) => (
-              <a
-                key={idx}
-                href={sec.id}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-brand-dark/60 dark:text-brand-light/80 hover:text-brand-red dark:hover:text-brand-yellow hover:bg-brand-dark/5 dark:hover:bg-brand-dark/80 transition-all"
-              >
-                {sec.icon}
-                <span>{sec.name}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 3. SECTIONS CONTENT */}
-      <div className="divide-y divide-brand-dark/5 dark:divide-slate-900">
-        <Overview />
-      
-
-        {/* Curriculum Stage Link Section */}
-        <section
-          id="curriculum"
-          className="pt-5 pb-14 md:pt-6 md:pb-20 container mx-auto px-6 scroll-mt-20"
-        >
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <Heading
-              smallTag="ACHARIYA Curriculum"
-              title="Stage-Wise Learning Pathway"
-              subtitle="From early preschool foundations to board-level higher education readiness."
-              tagColor="text-brand-magenta"
-              align="center"
-            />
-            <p className="text-sm md:text-base text-brand-dark/65 dark:text-brand-light/75 leading-relaxed font-medium">
-              We offer comprehensive, stage-specific curriculum programmes across
-              Preschool, Primary, Middle School, and High School levels. Our
-              academic model integrates Multiple Intelligence learning to
-              prepare students for logical and creative problem-solving.
+      <CreamSection id="academics-intro">
+        <div className="site-container grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+          <Reveal className="lg:col-span-7">
+            <SectionHeading label="Academic Core" align="left">
+              Building Confident &amp; <span className="text-[#98141a]">Skilled Learners</span>
+            </SectionHeading>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
+              ACHARIYA World Class Education stands at the forefront of innovative pedagogy, integrating <strong className="text-[#14183a]">Multiple Intelligence (MI) theory</strong> and <strong className="text-[#14183a]">Brain Mapping Intelligence Tests (BMIT)</strong> to tailor education to each student&apos;s unique cognitive profile. This personalized approach ensures that learners are not only academically proficient but also emotionally and socially adept.
             </p>
-            <div className="pt-6">
-              <Link
-                href="/academics/curriculum"
-                className="inline-flex items-center gap-2 px-8 py-3 bg-brand-red text-white hover:bg-brand-red-dark font-sans font-black text-xs uppercase tracking-widest rounded-xl transition-all duration-300 shadow-md hover:shadow-lg cursor-pointer"
-              >
-                Explore Full Curriculum
-                <Sparkles size={14} className="animate-pulse" />
-              </Link>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
+              Central to ACHARIYA&apos;s academic framework is the proprietary <strong className="text-[#14183a]">MiWay curriculum</strong>, developed in collaboration with <strong className="text-[#14183a]">MIWAY Publishing</strong>, with a team of dedicated educators trained in MI methodologies, positioning ACHARIYA as a leader in delivering holistic and future-ready education.
+            </p>
+          </Reveal>
+          <Reveal from="right" className="lg:col-span-5 w-full max-w-[440px] mx-auto">
+            <div className="group rounded-3xl p-[5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_24px_48px_-26px_rgba(120,60,0,0.7)]">
+              <div className="relative aspect-square overflow-hidden rounded-[calc(1.5rem-5px)]">
+                <Image src={overviewImg} alt="ACHARIYA students giving a thumbs up on campus" fill preload sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
             </div>
-          </div>
-        </section>
+          </Reveal>
+        </div>
+      </CreamSection>
 
-        <Faculty />
-        <Jaiho />
-      </div>
+      <GroupCardsBand
+        id="academics-pages"
+        group={ACADEMICS_GROUP}
+        icons={ICONS}
+        art={
+          <>
+            <StageArt kind="cap" className="aw-float left-[3%] top-[10%] w-20 h-20" delay="0s" />
+            <StageArt kind="book" className="sg-bob left-[5%] top-[35%] w-16 h-16" delay="-1.2s" />
+            <StageArt kind="pencil" className="sg-swing left-[3%] top-[60%] w-16 h-16" delay="-2s" />
+            <StageArt kind="abacus" className="sg-bob left-[5%] top-[85%] w-16 h-16" delay="-0.8s" />
+            <StageArt kind="bulb" className="au-glow right-[4%] top-[10%] w-16 h-16" delay="0s" />
+            <StageArt kind="notes" className="au-note right-[3%] top-[35%] w-16 h-16" delay="-1s" />
+            <StageArt kind="star" className="aw-float right-[5%] top-[60%] w-16 h-16" delay="-1.8s" />
+            <StageArt kind="trophy" className="aw-float right-[3%] top-[85%] w-16 h-16" delay="-2.4s" />
+          </>
+        }
+        title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
+      />
 
-      {/* 4. CALL TO ACTION FOR ADMISSIONS */}
-      <EnrolCTA />
+      <CurriculumCTA />
     </main>
   );
 }

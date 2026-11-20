@@ -11,9 +11,9 @@ export const PILLARS = [
 ];
 
 export const PUDUCHERRY_CAMPUSES: Photo[] = [
-  { src: img("asm-villianur"), label: "ACHARIYA Siksha Mandir", note: "Villianur", alt: "ACHARIYA Siksha Mandir campus at Villianur, with a long arched building and green lawn" },
-  { src: img("aklavya-thengaitittu"), label: "Aklavya International School", note: "Thengaitittu", alt: "Aklavya International School building at Thengaitittu" },
-  { src: img("sri-sampourna-villianur"), label: "ACHARIYA Sri Sampourna Vidyalayam", note: "Villianur", alt: "Blue and yellow ACHARIYA Sri Sampourna Vidyalayam building at Villianur" },
+  { src: img("asm-villianur-campus"), label: "ACHARIYA Siksha Mandir", note: "Villianur", alt: "ACHARIYA Siksha Mandir campus at Villianur, with a long arched building and green lawn" },
+  { src: img("aklavya-campus"), label: "Aklavya International School", note: "Thengaitittu", alt: "Aklavya International School building at Thengaitittu" },
+  { src: img("ssv-villianur-campus"), label: "ACHARIYA Sri Sampourna Vidyalayam", note: "Villianur", alt: "Blue and yellow ACHARIYA Sri Sampourna Vidyalayam building at Villianur" },
   { src: img("absm-thengaitittu"), label: "ACHARIYA Bala Siksha Mandir", note: "Thengaitittu", alt: "Brick and white ACHARIYA Bala Siksha Mandir building at Thengaitittu" },
 ];
 
@@ -31,9 +31,9 @@ export const OTHER_CAMPUSES: Photo[] = [
 ];
 
 export const THINK_PHOTOS: Photo[] = [
-  { src: img("think-3"), alt: "An ACHARIYA student thinking, in a Think Room filled with learning materials on red and yellow shelves" },
-  { src: img("think-1"), alt: "Learning materials arranged on red and yellow Think Room shelves" },
-  { src: img("think-2"), alt: "A curved red and yellow shelf of Think Room learning materials" },
+  { src: img("think-room-1"), alt: "An ACHARIYA student thinking, in a Think Room filled with learning materials on red and yellow shelves" },
+  { src: img("think-room-2"), alt: "Learning materials arranged on red and yellow Think Room shelves" },
+  { src: img("think-room-3"), alt: "A curved red and yellow shelf of Think Room learning materials" },
 ];
 
 export const ENRICHING_LAB: Photo[] = [
@@ -53,11 +53,11 @@ export const ICT_LAB: Photo[] = [
 ];
 
 export const AUDITORIUM: Photo[] = [
-  { src: img("auditorium-1"), label: "Aklavya International School", alt: "Hundreds of Aklavya International School students gathered on the auditorium steps" },
-  { src: img("auditorium-2"), label: "International Kids Film Festival", alt: "Young students gathered in front of the auditorium entrance" },
-  { src: img("auditorium-3"), label: "Citation Day Celebration", alt: "Students performing on stage at a Citation Day celebration" },
-  { src: img("auditorium-4"), label: "ACHARIYA World Record 2020", alt: "The auditorium stage set for the ACHARIYA World Record 2020 event" },
-  { src: img("auditorium-5"), alt: "Students and parents seated in rows inside the auditorium" },
+  { src: img("auditorium-aklavya"), label: "Aklavya International School", alt: "Aklavya International School students gathered on the auditorium steps" },
+  { src: img("auditorium-film-festival"), label: "International Kids Film Festival", alt: "Hundreds of students gathered on the steps in front of the auditorium entrance" },
+  { src: img("auditorium-celebration"), label: "Celebration 2019–2020", alt: "Students performing on the auditorium stage at the 2019–2020 celebration" },
+  { src: img("auditorium-stage"), label: "ACHARIYA Coordination Award", alt: "ACHARIYA staff receiving the Coordination Award on the auditorium stage" },
+  { src: img("auditorium-audience"), alt: "Students and teachers seated in rows inside the auditorium" },
 ];
 
 export const CENTRE_OF_EXCELLENCE: Photo[] = [
@@ -77,7 +77,7 @@ export const SPORTS_FACILITIES: Photo[] = [
   { src: img("badminton"), label: "Badminton", alt: "A green outdoor badminton court" },
 ];
 
-export const HEALTH_PHOTO: Photo = { src: img("health-centre"), alt: "Beds with blue curtains in the ACHARIYA Health Centre" };
+export const HEALTH_PHOTO: Photo = { src: img("health-centre-room"), alt: "Beds with blue curtains in the ACHARIYA Health Centre" };
 
 export const HEALTH_TEXT = [
   "ACHARIYA has a dedicated Health Centre, run by a professional team of healthcare professionals. The Health Centre provides round the clock care to our students.",
@@ -88,8 +88,8 @@ export const HEALTH_TEXT = [
 export const HEALTH_EQUIPMENT = ["Oxygen Concentrators", "Non-Invasive Ventilator", "Electrocardiogram (ECG)", "Multi-Parameter Monitor", "Automated External Defibrillators (AEDs)"];
 
 export const CAFETERIA_PHOTOS: Photo[] = [
-  { src: img("cafeteria-1"), alt: "The school cafeteria with colourful wall art and wooden seating" },
-  { src: img("cafeteria-2"), alt: "A wooden table with round stools in the school cafeteria" },
+  { src: img("cafeteria-hall"), alt: "The school cafeteria with colourful wall art and wooden seating" },
+  { src: img("cafeteria-table"), alt: "A wooden table with round stools in the school cafeteria" },
 ];
 
 export const SECURITY = [
@@ -97,13 +97,13 @@ export const SECURITY = [
     title: "Security Guards",
     intro: "Security guards at the school maintain the safety and peacefulness of the school's environment, and are responsible for:",
     items: ["Patrol on campus", "Guidance for parents", "Responding to emergencies"],
-    photo: { src: img("security-guard"), alt: "A school security guard guiding a parent on a motorbike" },
+    photo: { src: img("security-guard-gate"), alt: "A school security guard guiding a parent on a motorbike" },
   },
   {
     title: "CCTV Surveillance",
     intro: "All campuses are installed with an adequate quantity of CCTV cameras:",
     items: ["To monitor and keep track of activities taking place in school premises", "To identify and capture any intruders or offenders", "Monitoring strangers"],
-    photo: { src: img("cctv"), alt: "A CCTV camera mounted on a school campus" },
+    photo: { src: img("cctv-camera"), alt: "A CCTV camera mounted on a school campus" },
   },
 ];
 

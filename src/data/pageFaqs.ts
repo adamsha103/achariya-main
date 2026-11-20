@@ -387,3 +387,18 @@ export const CAREERS_FAQS: Faq[] = [
     answer: "Through structured training and certification by the ACHARIYA Centre of Excellence, a culture of Empower – Enliven – Enrich – Ensure – Enable, and growth across 43 schools and 3 college streams in Puducherry and Tamil Nadu.",
   },
 ];
+
+export const ALUMNI_FAQS: Faq[] = [
+  {
+    question: "Who can join the ACHARIYA Alumni Network?",
+    answer: "Anyone who has studied at an ACHARIYA school or college – from Montessori to college – can join the ACHARIYA Alumni Network.",
+  },
+  {
+    question: "How do I register as an ACHARIYA alumnus?",
+    answer: "Fill in the Join the Alumni Network form on this page with your name, batch and school or college, or contact us at hello@achariya.org.",
+  },
+  {
+    question: "How can alumni give back to ACHARIYA?",
+    answer: "Alumni can mentor students, give guest talks, attend reunions and share their stories to inspire the next generation of Achariyans.",
+  },
+];

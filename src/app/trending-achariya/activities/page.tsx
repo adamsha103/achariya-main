@@ -5,6 +5,7 @@ import Link from "next/link";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { activitiesData } from "@/data/activitiesData";
 import { ArrowUpRight } from "lucide-react";
+import PageSchema from "@/components/seo/PageSchema";
 import * as Icons from "lucide-react";
 
 export default function AchariyaActivitiesPage() {
@@ -19,6 +20,7 @@ export default function AchariyaActivitiesPage() {
 
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-[#0c0c0c] pb-24">
+      <PageSchema title="Co-Curricular Activities" description="ACHARIYA co-curricular activities: sports, arts and clubs with structured curricula, trained coaches and dedicated facilities on every campus." path="/trending-achariya/activities" crumbs={[{ name: "Activities", path: "/trending-achariya/activities" }]} type="CollectionPage" about={["Co-curricular activities", "Sports", "Clubs"]} />
       {/* Breadcrumb Banner */}
       <BannerAndBreadCrumb title="ACHARIYA Co-Curricular Activities" />
 

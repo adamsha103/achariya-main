@@ -4,11 +4,14 @@ import Link from "next/link";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, ArrowRight, Sunrise } from "lucide-react";
+import PageSchema from "@/components/seo/PageSchema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Campus Life | ACHARIYA World Class Education",
-  description: "Explore ACHARIYA's rich co-curricular programmes: sports academies, the 5 Arts curriculum, premium hostels, safe transport, infrastructure, and community service.",
-};
+const PATH = "/campus-life";
+const DESCRIPTION =
+  "Explore ACHARIYA's rich co-curricular programmes: sports academies, the 5 Arts curriculum, premium hostels, safe transport, infrastructure, and community service.";
+
+export const metadata = pageMeta({ title: "Campus Life | ACHARIYA World Class Education", description: DESCRIPTION, path: PATH });
 
 const cards = [
   {
@@ -16,14 +19,14 @@ const cards = [
     desc: "Follow a typical school day, from the morning bus and meditation to classes, sports, the 5 Arts and the evening at the hostel.",
     href: "/campus-life/a-day-in-achariya-life",
     icon: <Sunrise className="w-6 h-6 text-amber-500" />,
-    image: "/images/blog/students-learning-together.webp",
+    image: "/images/campus-life/day-in-achariya-life.webp",
   },
   {
     title: "Sports & Athletics",
     desc: "State-of-the-art training, professional coaching, fitness curricula, and championships in cricket, football, and track.",
     href: "/campus-life/infrastructure/sports-infrastructure",
     icon: <Dumbbell className="w-6 h-6 text-brand-red" />,
-    image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop",
+    image: "/images/campus-life/sports-athletics.webp",
   },
   {
     title: "5 Arts Curriculum",
@@ -37,21 +40,21 @@ const cards = [
     desc: "Modern campus spaces, science & robotics labs, smart workspaces, and libraries designed to support learning stages.",
     href: "/campus-life/infrastructure",
     icon: <School className="w-6 h-6 text-brand-gold" />,
-    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop",
+    image: "/images/campus-life/infrastructure.webp",
   },
   {
     title: "Hostel Facilities",
     desc: "Safe, healthy, and premium student residences offering personal mentoring, healthy nutrition, and study guidance.",
     href: "/campus-life/infrastructure/residential-facilities",
     icon: <Bed className="w-6 h-6 text-emerald-500" />,
-    image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?q=80&w=600&auto=format&fit=crop",
+    image: "/images/campus-life/hostel.webp",
   },
   {
     title: "Transport System",
     desc: "Secure, GPS-tracked bus networks covering major regions with trained drivers and dynamic safety protocols.",
     href: "/campus-life/infrastructure/school-transport",
     icon: <Navigation className="w-6 h-6 text-blue-500" />,
-    image: "https://images.unsplash.com/photo-1557223562-6c77ef16210f?q=80&w=600&auto=format&fit=crop",
+    image: "/images/campus-life/transport.webp",
   },
   {
     title: "Community Service",
@@ -65,13 +68,14 @@ const cards = [
     desc: "Vibrant student life filled with ACHARIYA Days, sports meets, cultural fests, and musical performances.",
     href: "/campus-life/celebration",
     icon: <Gift className="w-6 h-6 text-indigo-500" />,
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=600&auto=format&fit=crop",
+    image: "/images/campus-life/celebrations.webp",
   },
 ];
 
 export default function BeyondAcademicsPage() {
   return (
     <main className="flex-1 flex flex-col bg-brand-light/20 dark:bg-brand-dark/95">
+      <PageSchema title="Campus Life" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Campus Life", path: "/campus-life" }]} type="CollectionPage" about={["Campus life","Co-curricular activities"]} />
       {/* Banner */}
       <BannerAndBreadCrumb title="Campus Life" />
 

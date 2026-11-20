@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useCallback } from "react";
-import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
+import logo from "@/assets/images/achariya-logos/achariya-logo-square.webp";
 import {
   Mail,
   PhoneCall,
@@ -411,22 +411,98 @@ export default function Navbar() {
           className="relative w-full pt-1"
         >
           <div className="site-container">
+          {/* Below 1200px the card gets a gold frame, a cream fill, a lotus and a centred logo */}
+          <div className="max-xl:rounded-[1.5rem] max-xl:p-[2.5px] max-xl:bg-[linear-gradient(120deg,#fff0a8_0%,#c9962c_22%,#fbe36a_48%,#a86a05_72%,#f6d77a_100%)] max-xl:shadow-[0_12px_30px_-10px_rgba(80,0,6,0.45)]">
           <nav
             aria-label="Main Navigation"
-            className="bg-white rounded-2xl shadow-[0_10px_30px_-8px_rgba(80,0,6,0.25)] py-1 px-4 sm:px-6 flex items-center justify-between gap-4"
+            className="relative bg-white rounded-2xl shadow-[0_10px_30px_-8px_rgba(80,0,6,0.25)] py-1 px-4 sm:px-6 flex items-center justify-between gap-4 max-xl:justify-center max-xl:overflow-hidden max-xl:rounded-[calc(1.5rem-2.5px)] max-xl:bg-[linear-gradient(180deg,#fffdf9_0%,#f8f0e2_100%)] max-xl:py-2 max-xl:shadow-none"
           >
+            {/* Below 1200px: gold swirl lines, a glow behind the logo, and a maroon and gold wave along the bottom */}
+            <div className="xl:hidden pointer-events-none absolute inset-0" aria-hidden="true">
+              <svg viewBox="0 0 1000 200" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+                <defs>
+                  <linearGradient id="nav-gold" x1="0" x2="1">
+                    <stop offset="0" stopColor="#b8861c" />
+                    <stop offset="0.25" stopColor="#fff0a8" />
+                    <stop offset="0.5" stopColor="#e8b531" />
+                    <stop offset="0.75" stopColor="#fff0a8" />
+                    <stop offset="1" stopColor="#c9962c" />
+                  </linearGradient>
+                  <linearGradient id="nav-maroon" x1="0" x2="1">
+                    <stop offset="0" stopColor="#8a1218" />
+                    <stop offset="0.5" stopColor="#b3262c" />
+                    <stop offset="1" stopColor="#7a0f14" />
+                  </linearGradient>
+                  <linearGradient id="nav-swirl" x1="0" x2="1">
+                    <stop offset="0" stopColor="#e8b531" stopOpacity="0" />
+                    <stop offset="0.5" stopColor="#e8b531" stopOpacity="0.7" />
+                    <stop offset="1" stopColor="#e8b531" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                {/* Thin gold swirls in the top corners */}
+                <path d="M0 150C60 70 170 20 330 6" fill="none" stroke="url(#nav-swirl)" strokeWidth="2" />
+                <path d="M0 170C80 95 190 45 360 26" fill="none" stroke="url(#nav-swirl)" strokeWidth="1.2" />
+                <path d="M1000 30C930 20 860 60 800 120C770 150 740 168 700 176" fill="none" stroke="url(#nav-swirl)" strokeWidth="2" />
+                <path d="M1000 55C935 48 880 85 830 135C800 162 770 176 730 182" fill="none" stroke="url(#nav-swirl)" strokeWidth="1.2" />
+                {/* Straight maroon band with a single gold line on top */}
+                <rect x="0" y="189" width="1000" height="11" fill="url(#nav-maroon)" />
+                <rect x="0" y="184" width="1000" height="5.5" fill="url(#nav-gold)" />              </svg>
+              {/* Premium gold medallion on the left: graduation cap on an open book between laurel branches */}
+              <div className="absolute left-3 sm:left-6 top-1/2 -translate-y-[56%] flex items-center justify-center">
+                <span className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[radial-gradient(circle,rgba(255,214,102,0.55),transparent_65%)]" />
+                <span className="relative flex w-14 h-14 sm:w-[72px] sm:h-[72px] items-center justify-center rounded-full p-[2px] bg-[conic-gradient(from_210deg,#fff0a8,#c9962c,#fbe36a,#a86a05,#fff0a8)] shadow-[0_8px_18px_-8px_rgba(120,60,0,0.75)]">
+                  <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_28%,#fffdf6_0%,#fbefd2_60%,#f1dcaa_100%)] ring-1 ring-inset ring-[#e8b531]/60">
+                    <svg viewBox="0 0 140 100" className="w-[82%] h-auto drop-shadow-[0_1px_1px_rgba(120,60,0,0.35)]">
+                      <defs>
+                        <linearGradient id="nav-emblem" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0" stopColor="#f6d77a" />
+                          <stop offset="0.45" stopColor="#c9962c" />
+                          <stop offset="0.7" stopColor="#8a5a0e" />
+                          <stop offset="1" stopColor="#d9a520" />
+                        </linearGradient>
+                      </defs>
+                      <g fill="url(#nav-emblem)">
+                        {[0, 1, 2, 3, 4].map((k) => (
+                          <g key={k}>
+                            <ellipse cx={18 + k * 1.4} cy={80 - k * 12} rx="3.4" ry="7" transform={`rotate(${-38 + k * 7} ${18 + k * 1.4} ${80 - k * 12})`} />
+                            <ellipse cx={122 - k * 1.4} cy={80 - k * 12} rx="3.4" ry="7" transform={`rotate(${38 - k * 7} ${122 - k * 1.4} ${80 - k * 12})`} />
+                          </g>
+                        ))}
+                        <path d="M26 92C14 78 12 50 23 26" fill="none" stroke="url(#nav-emblem)" strokeWidth="2" />
+                        <path d="M114 92C126 78 128 50 117 26" fill="none" stroke="url(#nav-emblem)" strokeWidth="2" />
+                        <path d="M70 90C59 83 45 81 33 82V57C45 56 59 58 70 65C81 58 95 56 107 57V82C95 81 81 83 70 90Z" />
+                        <path d="M70 65V90" stroke="#fffaf0" strokeWidth="1.6" fill="none" />
+                        <path d="M40 65C48 64 56 66 64 69M40 73C48 72 56 74 64 77M100 65C92 64 84 66 76 69M100 73C92 72 84 74 76 77" stroke="#fffaf0" strokeWidth="1.3" fill="none" />
+                        <path d="M70 16L98 28L70 40L42 28Z" />
+                        <path d="M55 34V44C55 44 61 50 70 50C79 50 85 44 85 44V34L70 40Z" />
+                        <path d="M98 28V42" stroke="url(#nav-emblem)" strokeWidth="2" fill="none" />
+                        <circle cx="98" cy="45" r="3" />
+                      </g>
+                    </svg>
+                    {/* Light passing over the medallion */}
+                    <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                  </span>
+                </span>
+                {/* Twinkling sparkles */}
+                <svg viewBox="0 0 10 10" className="absolute -top-1 -right-2 w-3 h-3 text-[#e8b531] animate-pulse"><path d="M5 0L6 4L10 5L6 6L5 10L4 6L0 5L4 4Z" fill="currentColor" /></svg>
+                <svg viewBox="0 0 10 10" className="absolute bottom-0 -left-2 w-2 h-2 text-[#c9962c] animate-pulse [animation-delay:0.8s]"><path d="M5 0L6 4L10 5L6 6L5 10L4 6L0 5L4 4Z" fill="currentColor" /></svg>
+              </div>
+              {/* Golden glow behind the logo */}
+              <span className="absolute left-1/2 top-1/2 w-44 h-44 sm:w-56 sm:h-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,102,0.45),transparent_62%)]" />
+            </div>
+
             {/* Logo */}
             <Link
               href="/"
-              className="hover:scale-105 transition-transform duration-200 flex items-center shrink-0"
+              className="relative hover:scale-105 transition-transform duration-200 flex items-center shrink-0"
               aria-label="ACHARIYA Home"
             >
               <Image
                 src={logo}
-                width={96}
-                height={96}
+                width={120}
+                height={120}
                 alt="ACHARIYA Logo"
-                className="h-16 sm:h-[88px] w-auto object-contain"
+                className="h-20 w-20 sm:h-24 sm:w-24 xl:h-20 xl:w-20 my-1 object-contain shadow-[0_8px_18px_-8px_rgba(120,60,0,0.6)]"
                 priority
               />
             </Link>
@@ -456,13 +532,16 @@ export default function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={isOpen}
               aria-controls="mobile-drawer"
-              className="xl:hidden w-11 h-11 rounded-xl bg-[linear-gradient(140deg,#b3262c_0%,#98141a_50%,#7a0f14_100%)] shadow-[0_8px_16px_-6px_rgba(122,15,20,0.7)] flex flex-col items-center justify-center gap-[5px] px-[11px] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+              className="xl:hidden absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl p-[2.5px] bg-[linear-gradient(140deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] shadow-[0_10px_20px_-8px_rgba(122,15,20,0.75)] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <span className="block h-[3px] w-full rounded-full bg-white" />
-              <span className="block h-[3px] w-full rounded-full bg-white" />
-              <span className="block h-[3px] w-full rounded-full bg-white" />
+              <span className="flex h-full w-full flex-col items-center justify-center gap-[5px] rounded-[calc(1rem-2.5px)] bg-[linear-gradient(140deg,#c4313a_0%,#98141a_50%,#7a0f14_100%)] px-[11px] sm:px-[13px]">
+                <span className="block h-[3px] w-full rounded-full bg-white" />
+                <span className="block h-[3px] w-full rounded-full bg-white" />
+                <span className="block h-[3px] w-full rounded-full bg-white" />
+              </span>
             </button>
           </nav>
+          </div>
           </div>
         </div>
       </header>

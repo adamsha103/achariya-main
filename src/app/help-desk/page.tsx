@@ -5,6 +5,7 @@ import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { MoreLink } from "@/components/ui/SubPageShell";
 import { HelpCircle } from "lucide-react";
+import PageSchema from "@/components/seo/PageSchema";
 
 interface FAQItem {
   id: number;
@@ -91,6 +92,7 @@ export default function HelpDeskPage() {
 
   return (
     <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
+      <PageSchema title="Help Desk & Support" description="ACHARIYA Help Desk: submit a query to the support team, find admission and campus contacts, and read the academic rules for parents and students." path="/help-desk" crumbs={[{ name: "Help Desk", path: "/help-desk" }]} type="ContactPage" about={["Parent support", "Admissions help"]} />
       {/* Banner */}
       <BannerAndBreadCrumb title="Help Desk & Support" />
 

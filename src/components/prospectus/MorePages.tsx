@@ -83,42 +83,6 @@ export function RankingsAndRecords() {
   );
 }
 
-// ── Shambala ──
-export function Shambala() {
-  return (
-    <section className={`py-8 sm:py-12 ${NAVY}`}>
-      <div className="site-container">
-        <SectionHeading label="Oneness Meditation" dark>
-          <span className="text-[#f0cf7a]">Shambala</span>
-        </SectionHeading>
-        <div className="mt-8 grid sm:grid-cols-3 gap-3">
-          {[{ v: "12.12.12", t: "The First Oneness Meditation" }, { v: "12,000", t: "Achariyans Came Together" }, { v: "World Peace", t: "And Harmony" }].map((s) => (
-            <div key={s.t} className="rounded-2xl bg-[#e8b531]/10 ring-1 ring-[#e8b531]/60 px-4 py-5 text-center">
-              <span className={`${pageSerif.className} block font-bold text-3xl sm:text-4xl text-[#f0cf7a]`}>{s.v === "12,000" ? <CountUp value={s.v} /> : s.v}</span>
-              <span className="mt-1 block text-sm font-semibold text-white/90">{s.t}</span>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 grid lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
-          <Photo src={img("shambala-main")} alt="Thousands of Achariyans holding candles in a spiral at night" className="lg:col-span-7 aspect-[3/2] lg:aspect-auto lg:min-h-[420px]" sizes="(min-width: 1024px) 55vw, 94vw" />
-          <div className="lg:col-span-5 space-y-3">
-            {[
-              { title: "What is Shambala?", text: "Meditation in a unique spiral arrangement, with soul-stirring music specially chosen for the occasion and the elevated awareness of fellow meditators." },
-              { title: "History", text: "On 12.12.12, 12,000 Achariyans came together for the first Oneness Meditation for world peace and harmony." },
-              { title: "Motto", text: "Join us at Shambala to connect and commune with the cosmos. Together, happily, let's make the world a better place to live in." },
-            ].map((item) => (
-              <div key={item.title} className="rounded-2xl bg-white/[0.07] ring-1 ring-white/15 p-5 transition-colors duration-300 hover:ring-[#e8b531]">
-                <h3 className="font-bold text-xl text-[#f0cf7a]">{item.title}</h3>
-                <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-white/90">{item.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 // ── Courses Offered ──
 const COLLEGES: { name: string; short: string; photo: string; alt: string; icon: LucideIcon; groups: { title: string; items: string[] }[] }[] = [
   {
@@ -235,7 +199,7 @@ export function OurInstitutions() {
 const CAMPUS_PHOTOS = [
   { src: "/images/infrastructure/asm-villianur.webp", name: "ACHARIYA Siksha Mandir" },
   { src: "/images/infrastructure/absm-thengaitittu.webp", name: "ACHARIYA Bala Siksha Mandir" },
-  { src: "/images/infrastructure/aklavya-thengaitittu.webp", name: "Aklavya International School" },
+  { src: "/images/infrastructure/aklavya-international-school.webp", name: "Aklavya International School" },
   { src: "/images/infrastructure/sri-sampourna-villianur.webp", name: "ACHARIYA Sri Sampourna Vidyalayam" },
   { src: img("aasc"), name: "ACHARIYA Arts and Science College" },
   { src: img("acet"), name: "ACHARIYA College of Engineering Technology" },

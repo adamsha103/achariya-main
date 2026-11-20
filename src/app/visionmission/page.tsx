@@ -26,7 +26,7 @@ import Reveal from "@/components/ui/Reveal";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
-import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 const pageTitle = "Vision & Mission | ACHARIYA World Class Education";
 const pageDescription =
@@ -167,6 +167,7 @@ export default function VisionMissionPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: pageTitle, description: pageDescription, url: absoluteUrl("/visionmission"), about: { "@id": ORG_ID } }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision & Mission", path: "/visionmission" }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
       <AboutHero
         label="Purpose • Promise • Possibility"
         title="Vision & Mission"

@@ -9,7 +9,7 @@ import BlogCard from "@/components/blogs/BlogCard";
 import BlogList from "@/components/blogs/BlogList";
 import JsonLd from "@/components/seo/JsonLd";
 import { BLOG_POSTS } from "@/data/blogs";
-import { ORG_ID, SITE_URL, absoluteUrl, breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { ORG_ID, SITE_URL, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 const title = "ACHARIYA Blog | Guidance for Parents & Students";
 const description = "Clear guidance from ACHARIYA on choosing a school, ICSE, CBSE and State Board, the Dasavadani curriculum, the 5 Arts, parenting and admissions.";
@@ -37,6 +37,7 @@ export default function BlogsPage() {
         }}
       />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo={blogPhoto} photoPosition="object-[50%_30%]" />
       <CreamSection id="blog" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
         <StageArt kind="book" className="sg-bob left-[2%] top-[12%] w-16 h-16" delay="0s" />

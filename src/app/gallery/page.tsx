@@ -6,7 +6,7 @@ import { StageArt } from "@/components/beyond-academics/StageArt";
 import GalleryGrid, { type GalleryPhoto } from "@/components/gallery/GalleryGrid";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, imageGallerySchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 const PATH = "/gallery";
 
@@ -30,47 +30,33 @@ const PHOTOS: GalleryPhoto[] = [
   p("/images/celebrations/science-expo.webp", "Science Expo", "Celebrations"),
   p("/images/celebrations/tech-expo.webp", "Tech Expo", "Celebrations"),
   p("/images/celebrations/sports-day.webp", "Annual Sports Meet", "Sports", "ACHARIYA students racing at the Annual Sports Meet"),
-  p("/images/influential/sports-meet.webp", "Sports Meet March Past", "Sports", "ACHARIYA students marching with flags"),
-  p("/images/influential/human-pyramid.webp", "Human Pyramid", "Sports"),
   p("/images/influential/archery.webp", "Archery", "Sports"),
-  p("/images/influential/hockey.webp", "Hockey", "Sports"),
   p("/images/infrastructure/football.webp", "Football Field", "Sports"),
-  p("/images/infrastructure/basketball.webp", "Basketball Courts", "Sports"),
-  p("/images/infrastructure/tennis.webp", "Tennis Court", "Sports"),
-  p("/images/infrastructure/kho-kho.webp", "Kho-Kho", "Sports"),
-  p("/images/influential/celebrate-malkhamb.webp", "Mallakhamb", "5 Arts"),
-  p("/images/influential/celebrate-yoga.webp", "Yoga", "5 Arts"),
-  p("/images/influential/blindfold-chess.webp", "Blindfold Chess", "5 Arts"),
   p("/images/infrastructure/chess-room.webp", "Chess Room", "5 Arts"),
   p("/images/faculty/lean-canvas-session.webp", "Start-up Session", "Learning", "Working through a Lean Canvas on an interactive board"),
   p("/images/faculty/computer-lab-mentoring.webp", "Computer Lab", "Learning"),
   p("/images/faculty/science-lab.webp", "Science Lab", "Learning"),
   p("/images/faculty/biology-lab.webp", "Biology Lab", "Learning"),
   p("/images/faculty/physics-lab.webp", "Physics Lab", "Learning"),
-  p("/images/infrastructure/think-3.webp", "Think Room", "Learning"),
-  p("/images/infrastructure/enrich-2.webp", "Enriching Lab", "Learning"),
+  p("/images/infrastructure/think-room-1.webp", "Think Room", "Learning"),
   p("/images/infrastructure/ict-1.webp", "ICT Lab", "Learning"),
   p("/images/library/library-students-reading.webp", "Library", "Learning", "Students reading at long tables in an ACHARIYA library"),
   p("/images/curriculum/music-veena.webp", "Music Class", "Learning"),
   p("/images/infrastructure/asm-villianur.webp", "ACHARIYA Siksha Mandir, Villianur", "Campuses"),
-  p("/images/infrastructure/aklavya-thengaitittu.webp", "Aklavya International School", "Campuses"),
-  p("/images/infrastructure/chennai.webp", "Chennai Campus", "Campuses"),
-  p("/images/infrastructure/coimbatore.webp", "Coimbatore Campus", "Campuses"),
+  p("/images/infrastructure/aklavya-international-school.webp", "Aklavya International School", "Campuses"),
   p("/images/infrastructure/auditorium-1.webp", "Auditorium", "Campuses"),
   p("/images/infrastructure/excellence-1.webp", "Centre of Excellence", "Campuses"),
   p("/images/infrastructure/hostel-1.webp", "Hostel", "Campuses"),
   p("/images/infrastructure/bus-1.webp", "School Transport", "Campuses"),
-  p("/images/influential/award-stage.webp", "Award Ceremony", "Achievements"),
-  p("/images/influential/british-council.webp", "British Council ISA", "Achievements"),
-  p("/images/influential/scholarship-cheque.webp", "Scholarship Celebration", "Achievements"),
-  p("/images/influential/swachh-award.webp", "Swachh Vidyalaya Puraskar", "Achievements"),
 ];
-const GROUPS = ["Celebrations", "Sports", "5 Arts", "Learning", "Campuses", "Achievements"];
+const GROUPS = ["Celebrations", "Sports", "5 Arts", "Learning", "Campuses"];
 
 export default function GalleryPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Gallery", path: PATH }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
+      <JsonLd data={imageGallerySchema({ name: "Life at ACHARIYA in Pictures", description: String(metadata.description), path: PATH, images: PHOTOS.map((p) => ({ src: p.src, caption: p.alt })) })} />
       <AboutHero label="Media" title="Gallery" subtitle="Life at ACHARIYA in Pictures" current="Gallery" photo="/images/celebrations/annual-day.webp" photoPosition="object-[50%_40%]" />
 
       <CreamSection id="gallery" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>

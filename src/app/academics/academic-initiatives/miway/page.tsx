@@ -1,4 +1,6 @@
 import Image from "next/image";
+import PageSchema from "@/components/seo/PageSchema";
+import { pageMeta } from "@/lib/seo";
 import AboutHero from "@/components/about/AboutHero";
 import { pageSerif } from "@/components/about/PageHero";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
@@ -20,10 +22,14 @@ import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 
 const PATH = "/academics/academic-initiatives/miway";
+const DESCRIPTION = "MIWAY is ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids for the neuroscience-backed MIWAY curriculum.";
+
+export const metadata = pageMeta({ title: "MIWAY | ACHARIYA's Own Ed-Tech Division", description: DESCRIPTION, path: PATH });
 
 export default function MiwayPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <PageSchema title="MIWAY – ACHARIYA's Own Ed-Tech Division" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Academics", path: "/academics" }, { name: "Academic Initiatives", path: "/academics/academic-initiatives" }, { name: "MIWAY", path: PATH }]} about={["Educational technology", "MIWAY curriculum"]} />
       <AboutHero {...PAGE_BANNERS[PATH]} label="Academic Initiatives" title="MIWAY" subtitle="ACHARIYA's Own Ed-Tech Division" trail={[{ label: "Academics", href: "/academics" }]} current="MIWAY" />
       <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "miway")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
       <CreamSection id="miway" className="pt-14 pb-10 sm:pt-16 sm:pb-12" bottom={false}>

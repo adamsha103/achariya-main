@@ -1,7 +1,7 @@
 import { pageSerif } from "@/components/about/PageHero";
 import HigherEducation from "@/components/academics/HigherEducation";
 import JsonLd from "@/components/seo/JsonLd";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 const PATH = "/colleges";
 
@@ -16,6 +16,7 @@ export default function CollegesPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Colleges", path: PATH }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <HigherEducation />
     </main>
   );

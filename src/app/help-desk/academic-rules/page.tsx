@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 export default function AcademicRulesPage() {
   return (
-    <SinglePageShell title="Academic Rules" subtitle="For Parents & Students" trail={[{"name":"Help Desk","path":"/help-desk"},{"name":"Academic Rules","path":"/help-desk/academic-rules"}]}>
+    <SinglePageShell description={String(metadata.description)} title="Academic Rules" subtitle="For Parents & Students" trail={[{"name":"Help Desk","path":"/help-desk"},{"name":"Academic Rules","path":"/help-desk/academic-rules"}]}>
       <AcademicRules />
     </SinglePageShell>
   );

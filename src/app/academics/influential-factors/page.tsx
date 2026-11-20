@@ -9,7 +9,7 @@ import { INFLUENTIAL_ICONS } from "@/data/groupIcons";
 import PremiumHero from "@/components/ui/PremiumHero";
 import { INFLUENTIAL_FAQS } from "@/data/pageFaqs";
 import { INFLUENTIAL_GROUP as GROUP } from "@/data/subPages";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Influential Factors | Strategies & Results | ACHARIYA",
@@ -21,6 +21,7 @@ export default function InfluentialFactorsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: GROUP.label, path: GROUP.href }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Influential Factors" subtitle="Proactive Support, Constant Progression" />
       <CreamSection id="inf-intro" className="pt-14 pb-16 sm:pt-16 sm:pb-20">
         <div className="site-container">

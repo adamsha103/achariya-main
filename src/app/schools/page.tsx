@@ -5,8 +5,9 @@ import BoardsDetail from "@/components/schools/BoardsDetail";
 import CampusFinder from "@/components/home/CampusFinder";
 import SchoolsOverview from "@/components/schools/SchoolsOverview";
 import JsonLd from "@/components/seo/JsonLd";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import schoolPhoto from "@/assets/images/campus/ASM-VL1.webp";
+import { campusesSchema } from "@/lib/campusSchema";
 
 const PATH = "/schools";
 
@@ -20,7 +21,9 @@ export const metadata = pageMeta({
 export default function SchoolsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={campusesSchema("/schools")} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Schools", path: PATH }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <AboutHero
         label="Our Institutions"
         title="Schools"

@@ -18,7 +18,7 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import { INITIATIVES_GROUP, INITIATIVE_ICONS } from "@/data/initiatives";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 const PATH = "/academics/academic-initiatives";
 
@@ -34,6 +34,7 @@ export default function AcademicInitiativesPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Academic Initiatives", path: PATH }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <AboutHero {...PAGE_BANNERS["/academics/academic-initiatives/icon-academy"]} label="Academics" title="Academic Initiatives" subtitle="Change-makers, Choice-makers and Chance-makers" trail={[{ label: "Academics", href: "/academics" }]} current="Academic Initiatives" />
       {/* The four initiatives with their logos */}
       <CreamSection id="initiatives-intro">

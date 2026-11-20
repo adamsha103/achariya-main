@@ -36,6 +36,34 @@ ${link("Celebrations & Events", "/campus-life/celebration", "Maha Shambala on 21
 ${link("News", "/trending-achariya/events", "Admissions 2027–28, Maha Shambala 2026 and ACHARIYA Multiversity")}
 ${link("Careers", "/careers", "careers in teaching, administration and campus services")}
 
+## Schools, colleges and academics
+
+${link("Schools", "/schools", "43 schools: ACHARIYA Siksha Mandir, Bala Siksha Mandir, Aklavya International School (ICSE / ISC) and Sri Sampourna Vidyalayam, with every campus listed")}
+${link("Colleges", "/colleges", "Arts & Science, Engineering and Hotel Management colleges")}
+${link("Academics", "/academics", "every academics page: methodology, curriculum, WOW Schooling, faculty, library, laboratories and academic initiatives")}
+${link("Methodology & Learning", "/academics/methods-and-learning-styles", "BMIT brain-map profiling and the ACHARIYA XYZ – 3D Method")}
+${link("Curriculum", "/academics/curriculum", "the 5 H model, Montessori, the ICSE / ISC campus, CBSE Primary to Higher Secondary, sports, music, arts and clubs")}
+${link("WOW Schooling", "/academics/wow-schooling", "3C Practices, 3D Education, the ICAN to ICON Life Blueprint and Energy to Expression")}
+${link("Library", "/academics/library", "physical and digital libraries, and a Classroom Library in every classroom")}
+${link("Advanced Laboratories", "/academics/advanced-laboratories", "physics, chemistry, biology and computer laboratories")}
+${link("MIWAY", "/academics/academic-initiatives/miway", "ACHARIYA's own ed-tech division: video lessons, audio-visual resources and music-based memory aids")}
+${link("WOW in Me", "/academics/academic-initiatives/wow-in-me", "the life-skills curriculum for Grades 1 to 12")}
+
+## Campus life
+
+${link("Campus Life", "/campus-life", "a day at ACHARIYA, sports, the 5 Arts, infrastructure, hostels, transport, community service and celebrations")}
+${link("Shambala", "/campus-life/shambala", "Oneness Meditation: 12,000 Achariyans on 12.12.12, Happy Shambala 2026, and Maha Shambala on 21 December 2026 in Puducherry")}
+${link("Think Rooms", "/campus-life/infrastructure/think-rooms", "the Six Thinking Hats and ACHARIYA's own Orange Hat")}
+${link("Health, Food & Safety", "/campus-life/infrastructure/health-food-safety", "the Health Centre, cafeterias, security guards and CCTV surveillance")}
+${link("Community Service", "/campus-life/community-service", "empathy and social leadership through community campaigns")}
+${link("Gallery", "/gallery", "photos of celebrations, sports, the 5 Arts, learning, campuses and achievements")}
+
+## Connect
+
+${link("Alumni", "/alumni", "50,000+ alumni: reconnect, mentor students, give guest talks and join the Alumni Network")}
+${link("Help Desk", "/help-desk", "submit a query and read the academic rules for parents and students")}
+${link("Why ACHARIYA", "/why-achariya", "why parents choose ACHARIYA, with testimonials")}
+
 ## Blog
 
 ${BLOG_POSTS.map((p) => link(p.title, `/blogs/${p.slug}`, p.description)).join("\n")}

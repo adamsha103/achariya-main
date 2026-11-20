@@ -1,4 +1,6 @@
 import Image from "next/image";
+import PageSchema from "@/components/seo/PageSchema";
+import { pageMeta } from "@/lib/seo";
 import AboutHero from "@/components/about/AboutHero";
 import { pageSerif } from "@/components/about/PageHero";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
@@ -13,10 +15,14 @@ import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 
 const PATH = "/academics/academic-initiatives/wow-in-me";
+const DESCRIPTION = "WOW in Me is ACHARIYA's signature life-skills curriculum for students from Grades 1 to 12.";
+
+export const metadata = pageMeta({ title: "WOW in Me | Life Skills Curriculum | ACHARIYA", description: DESCRIPTION, path: PATH });
 
 export default function WowInMePage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <PageSchema title="WOW in Me – Life Skills Curriculum" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Academics", path: "/academics" }, { name: "Academic Initiatives", path: "/academics/academic-initiatives" }, { name: "WOW in Me", path: PATH }]} about={["Life skills education"]} />
       <AboutHero {...PAGE_BANNERS[PATH]} label="Academic Initiatives" title="WOW in Me" subtitle="Life Skills Curriculum" trail={[{ label: "Academics", href: "/academics" }]} current="WOW in Me" />
       <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "wow-in-me")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
       <CreamSection id="wow-in-me" className="pt-14 pb-10 sm:pt-16 sm:pb-12" bottom={false}>

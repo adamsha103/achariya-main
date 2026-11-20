@@ -9,12 +9,14 @@ import { StageArt } from "@/components/beyond-academics/StageArt";
 import PhotoSlider from "@/components/academics/PhotoSlider";
 import { pageSerif } from "@/components/about/PageHero";
 import { PAGE_BANNERS } from "@/data/pageBanners";
+import PageSchema from "@/components/seo/PageSchema";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = {
-  title: "Library | ACHARIYA World Class Education",
-  description:
-    "Every ACHARIYA school and college has a genre-diverse physical library and a digital library, and every classroom has a curated Classroom Library under the WOW Schooling framework.",
-};
+const PATH = "/academics/library";
+const DESCRIPTION =
+  "Every ACHARIYA school and college has a genre-diverse physical library and a digital library, and every classroom has a curated Classroom Library under the WOW Schooling framework.";
+
+export const metadata = pageMeta({ title: "Library | ACHARIYA World Class Education", description: DESCRIPTION, path: PATH });
 
 const SLIDES = [
   { src: "/images/library/library-students-reading-new.webp", alt: "Students reading at long tables in an ACHARIYA library" },
@@ -38,6 +40,7 @@ const ACTIVITIES = [
 export default function LibraryPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <PageSchema title="Library" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Academics", path: "/academics" }, { name: "Library", path: "/academics/library" }]} about={["School library","Digital library"]} />
       <AboutHero
         {...PAGE_BANNERS["/academics/library"]}
         label="Read • Reflect • Relate"

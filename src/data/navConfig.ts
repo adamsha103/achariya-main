@@ -136,6 +136,7 @@ export const navConfig: NavItem[] = [
     children: [
       { label: "Admission", href: "/contact" },
       { label: "Careers", href: "/careers" },
+      { label: "Alumni", href: "/alumni" },
       { label: "Academic Rules", href: "/help-desk/academic-rules" },
       { label: "Contact Us", href: "/contact" },
     ],

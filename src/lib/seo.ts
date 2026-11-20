@@ -126,6 +126,17 @@ export const eventSchema = ({ name, description, date, place, path, image }: { n
   ...(image ? { image: absoluteUrl(image) } : {}),
 });
 
+// A page of photos
+export const imageGallerySchema = ({ name, description, path, images }: { name: string; description: string; path: string; images: { src: string; caption: string }[] }) => ({
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  name,
+  description,
+  url: absoluteUrl(path),
+  publisher: { "@id": ORG_ID },
+  image: images.map((img) => ({ "@type": "ImageObject", contentUrl: absoluteUrl(img.src), caption: img.caption })),
+});
+
 // The founder, described once so the founder page and the organisation agree
 export const FOUNDER_ID = `${SITE_URL}/founder#person`;
 export const founderSchema = {

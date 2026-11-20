@@ -3,7 +3,7 @@ import { InfrastructureCTA } from "@/components/beyond-academics/Infrastructure"
 import InfrastructureOverview from "@/components/beyond-academics/InfrastructureOverview";
 import JsonLd from "@/components/seo/JsonLd";
 import PremiumHero from "@/components/ui/PremiumHero";
-import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 const PATH = "/campus-life/infrastructure";
 
@@ -17,6 +17,7 @@ export default function InfrastructurePage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "Infrastructure & Facilities", path: PATH }])} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Infrastructure & Facilities" subtitle="Spaces That Inspire Learning" />
       <InfrastructureOverview />
       <InfrastructureCTA />

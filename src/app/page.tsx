@@ -21,9 +21,9 @@ import ConnectSection from "@/components/home/ConnectSection";
 import BrandLogos from "@/components/home/BrandLogos";
 import FiveArts from "@/components/home/FiveArtsShowcase";
 import JsonLd from "@/components/seo/JsonLd";
-import { allSchoolsData } from "@/data/allSchoolsData";
+import { campusesSchema } from "@/lib/campusSchema";
 import { HOME_FAQS } from "@/data/pageFaqs";
-import { ORG_ID, faqSchema, pageMeta } from "@/lib/seo";
+import { faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "ACHARIYA | Schools & Colleges in Puducherry & Tamil Nadu",
@@ -32,38 +32,14 @@ export const metadata = pageMeta({
   path: "/",
 });
 
-// Every campus with its address and phone, for search engines and AI answer tools
-const campusesSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "ACHARIYA schools and colleges",
-  itemListElement: allSchoolsData.map((c, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": c.type === "college" ? "CollegeOrUniversity" : "School",
-      name: c.schoolName,
-      parentOrganization: { "@id": ORG_ID },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: c.fullAddress,
-        addressLocality: c.city,
-        addressRegion: c.state,
-        addressCountry: "IN",
-      },
-      telephone: c.phones[0],
-      email: c.emails[0],
-    },
-  })),
-};
-
 // Homepage order follows the "Website Flow" brief: trust is built first,
 // and the admission enquiry form comes last.
 export default function Home() {
   return (
     <main className="flex-1 flex flex-col">
       <JsonLd data={faqSchema(HOME_FAQS)} />
-      <JsonLd data={campusesSchema} />
+      <JsonLd data={campusesSchema()} />
+      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: "/", about: ["Schools in Puducherry", "Schools in Tamil Nadu", "CBSE, ICSE and State Board schools", "Colleges"] })} />
       <Hero
         title="ACHARIYA World Class Education"
         subtitle="Admissions open for the academic year 2027–28. Empowering Minds. Enriching Lives."

@@ -71,9 +71,9 @@ const HALVES = [
     text: "Enrichment is woven into every day.",
     bg: "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)]",
     photos: [
-      { src: ict("enrich-3"), alt: "A teacher and a young student working with learning cards on the floor" },
-      { src: ict("enrich-4"), alt: "A young student building with wooden blocks" },
-      { src: ict("enrich-5"), alt: "Five young students smiling and holding shapes they made" },
+      { src: ict("tradition-1"), alt: "Young ACHARIYA students in uniform standing together in the Enriching Lab" },
+      { src: ict("tradition-2"), alt: "A young student building with blocks on a colourful mat" },
+      { src: ict("tradition-3"), alt: "Young students playing a learning board game in front of a chalkboard" },
     ],
   },
   {
@@ -82,9 +82,9 @@ const HALVES = [
     text: "Technology is woven into teaching.",
     bg: "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]",
     photos: [
-      { src: ict("ict-1"), alt: "Learners working at rows of computers in the ICT Lab" },
-      { src: ict("ict-3"), alt: "Learners at computers with a teacher beside them" },
-      { src: ict("ict-4"), alt: "A learner working at an all-in-one computer" },
+      { src: ict("technology-1"), alt: "Students working at rows of computers in the ICT Lab" },
+      { src: ict("technology-2"), alt: "A teacher guiding a student at a computer in the ICT Lab" },
+      { src: ict("technology-3"), alt: "A learner working at a computer in the ICT Lab" },
     ],
   },
 ];
@@ -153,7 +153,7 @@ export default function EnrichingIct() {
               </div>
               <ul className="mt-7 grid grid-cols-3 gap-2 sm:gap-3">
                 {h.photos.map((p) => (
-                  <li key={p.src} className="group relative aspect-[4/5] overflow-hidden rounded-2xl ring-2 ring-[#e8b531]/80 shadow-[0_0_18px_rgba(240,191,60,0.3),0_18px_30px_-18px_rgba(0,0,0,0.8)]">
+                  <li key={p.src} className="group relative aspect-[872/1380] overflow-hidden rounded-2xl ring-2 ring-[#e8b531]/80 shadow-[0_0_18px_rgba(240,191,60,0.3),0_18px_30px_-18px_rgba(0,0,0,0.8)]">
                     <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 200px, 30vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   </li>
                 ))}

@@ -10,7 +10,7 @@ const count = (...prefixes: string[]) => allSchoolsData.filter((s) => prefixes.s
 const BRANDS = [
   { name: "ACHARIYA Siksha Mandir", short: "ASM", photo: "/images/infrastructure/asm-villianur.webp", campuses: count("ASM"), text: "The flagship ACHARIYA schools, from Montessori to Class 12, including the residential campus at ACHARIYAPURAM, Villianur." },
   { name: "ACHARIYA Bala Siksha Mandir", short: "ABSM", photo: "/images/infrastructure/absm-thengaitittu.webp", campuses: count("ABSM"), text: "Neighbourhood schools that bring multiple-intelligence learning close to home across Puducherry and Tamil Nadu." },
-  { name: "Aklavya International School", short: "Aklavya", photo: "/images/infrastructure/aklavya-thengaitittu.webp", campuses: count("AKLAVYA"), text: "International learning in Puducherry, recognised with the British Council International School Award." },
+  { name: "Aklavya International School", short: "Aklavya", photo: "/images/infrastructure/aklavya-international-school.webp", campuses: count("AKLAVYA"), text: "International learning in Puducherry, recognised with the British Council International School Award." },
   { name: "ACHARIYA Sri Sampourna Vidyalayam", short: "SSV", photo: "/images/infrastructure/sri-sampourna-villianur.webp", campuses: count("SSV"), text: "Pre-Montessori to Class 10 at Villianur, winner of the Swachh Vidyalaya Puraskar Award." },
 ];
 

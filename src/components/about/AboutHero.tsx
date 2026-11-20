@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight, Home, type LucideIcon } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
@@ -28,7 +29,11 @@ export default function AboutHero({
   photo = campusPhoto,
   photoPosition = "object-[50%_35%]",
   features = [],
+  decor,
+  photoClassName = "",
 }: {
+  decor?: ReactNode;
+  photoClassName?: string;
   label?: string;
   title?: string;
   subtitle?: string;
@@ -43,9 +48,11 @@ export default function AboutHero({
       <section className={`${pageSerif.variable} relative overflow-hidden text-white bg-[radial-gradient(ellipse_at_top_left,#2a3270_0%,#14183a_55%,#0e1130_100%)]`}>
         {/* Campus photo fading into the navy from the left */}
         <div className="absolute top-0 bottom-[26px] sm:bottom-[38px] right-0 w-full md:w-[60%] overflow-hidden md:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.08)_10%,rgba(0,0,0,0.3)_20%,rgba(0,0,0,0.65)_30%,rgba(0,0,0,0.9)_38%,#000_45%),linear-gradient(180deg,#000_80%,transparent_100%)] md:[mask-composite:intersect]" aria-hidden="true">
-          <Image src={photo} alt="" fill preload sizes="(min-width: 768px) 60vw, 100vw" className={`object-cover ${photoPosition}`} />
+          <Image src={photo} alt="" fill preload sizes="(min-width: 768px) 60vw, 100vw" className={`object-cover ${photoPosition} ${photoClassName}`} />
           <span className="absolute inset-0 md:bg-[linear-gradient(90deg,#14183a_0%,rgba(20,24,58,0.55)_18%,rgba(20,24,58,0)_40%)] max-md:bg-[linear-gradient(90deg,rgba(14,17,48,0.92)_0%,rgba(20,24,58,0.7)_100%)]" />
         </div>
+        {/* Optional page-specific animated layer */}
+        {decor}
 
         {/* Gold ribbon sweeping in from the top left corner */}
         <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="pointer-events-none absolute top-0 left-0 w-[60%] md:w-[36%] h-[16%] md:h-[26%]" aria-hidden="true">

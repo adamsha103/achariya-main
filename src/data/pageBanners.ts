@@ -23,7 +23,6 @@ import yogaDisplay from "@/assets/images/wow-students/Wow-13.webp";
 import wow11 from "@/assets/images/wow-students/Wow-11.webp";
 import wow14 from "@/assets/images/wow-students/Wow-14.webp";
 import wow16 from "@/assets/images/wow-students/Wow-16.webp";
-import lab6 from "@/assets/images/labs/Lab-6.webp";
 import hostelBuilding from "@/assets/images/hostel/Hostel-2.webp";
 
 type Banner = { photo: StaticImageData | string; photoPosition?: string };
@@ -55,9 +54,9 @@ export const PAGE_BANNERS = {
   "/academics/curriculum/health-physical-education": { photo: "/images/academics/Curriculum/banner-health-physical-education.webp", photoPosition: "object-[60%_40%]" },
   "/academics/curriculum/multi-sport-activities": { photo: "/images/academics/Curriculum/banner-multi-sport-activities.webp", photoPosition: "object-[60%_40%]" },
   "/academics/curriculum/music-arts-clubs": { photo: "/images/academics/Curriculum/banner-music-arts-clubs.webp", photoPosition: "object-[60%_40%]" },
-  "/campus-life/infrastructure/think-rooms": { photo: lab6, photoPosition: "object-[50%_50%]" },
+  "/campus-life/infrastructure/think-rooms": { photo: "/images/infrastructure/banner-think-rooms.webp", photoPosition: "object-[60%_45%]" },
   "/campus-life/infrastructure/enriching-ict-labs": { photo: computerLabMentoring, photoPosition: "object-[50%_35%]" },
-  "/campus-life/infrastructure/auditorium": { photo: auditorium, photoPosition: "object-[50%_45%]" },
+  "/campus-life/infrastructure/auditorium": { photo: "/images/infrastructure/banner-auditorium.webp", photoPosition: "object-[55%_50%]" },
   "/campus-life/infrastructure/centre-of-excellence": { photo: biologyLab, photoPosition: "object-[50%_60%]" },
   "/campus-life/infrastructure/sports-infrastructure": { photo: sportsBanner },
   "/campus-life/infrastructure/school-transport": { photo: transportFleet },
@@ -67,7 +66,7 @@ export const PAGE_BANNERS = {
   "/academics/influential-factors/impact-creation": { photo: "/images/influential/banner-impact-creation.webp", photoPosition: "object-[60%_40%]" },
   "/academics/influential-factors/why-achariya-school": { photo: "/images/influential/banner-why-achariya-school.webp", photoPosition: "object-[60%_40%]" },
   "/academics/influential-factors": { photo: "/images/influential/banner-influential-factors.webp", photoPosition: "object-[60%_40%]" },
-  "/campus-life/shambala": { photo: "/images/influential/shambala-main.webp", photoPosition: "object-center" },
+  "/campus-life/shambala": { photo: "/images/shambala/banner-shambala.webp", photoPosition: "object-[50%_45%]" },
   "/academics/wow-schooling": { photo: "/images/wow-schooling/banner-wow-schooling.webp", photoPosition: "object-[55%_40%]" },
   "/academics/faculty": { photo: "/images/faculty/Faculty.webp", photoPosition: "object-[60%_40%]" },
   "/colleges": { photo: college },
@@ -82,6 +81,8 @@ export const PAGE_BANNERS = {
   "/campus-life/community-service": { photo: communityMeeting, photoPosition: "object-[50%_30%]" },
   "/campus-life/five-arts": { photo: silambam, photoPosition: "object-[50%_40%]" },
   "/campus-life/infrastructure": { photo: asmCampus, photoPosition: "object-[50%_55%]" },
+  "/campus-life/infrastructure/health-food-safety": { photo: "/images/infrastructure/banner-health-food-safety.webp", photoPosition: "object-[55%_45%]" },
+  "/campus-life/infrastructure/our-campuses": { photo: "/images/infrastructure/banner-our-campuses.webp", photoPosition: "object-[50%_50%]" },
 
   "/blogs": { photo: studentsStudying, photoPosition: "object-[50%_30%]" },
   "/contact": { photo: campusGate, photoPosition: "object-[50%_60%]" },
