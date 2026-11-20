@@ -122,7 +122,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
   };
 
   return (
-    <section className="relative overflow-hidden pt-5 pb-16 md:pt-6 md:pb-24" id="intelligence">
+    <section className="relative overflow-hidden pt-5 pb-12 md:pt-6 md:pb-16" id="intelligence">
       <style>{`
         .td-spin { animation: tdSpin 60s linear infinite; transform-origin: 260px 260px; }
         .td-spin-rev { animation: tdSpin 40s linear infinite reverse; transform-origin: 260px 260px; }

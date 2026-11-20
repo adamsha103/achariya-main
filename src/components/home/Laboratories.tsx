@@ -147,7 +147,7 @@ export default function Laboratories() {
   return (
     <section
       id="laboratories"
-      className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 scroll-mt-20"
+      className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 scroll-mt-20"
     >
       <Heading
         smallTag="State-of-the-Art Facilities"

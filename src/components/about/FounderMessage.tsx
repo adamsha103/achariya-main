@@ -21,12 +21,12 @@ const FOCUS = [
 // Our Motto and the Chief Mentor's message, from the ACHARIYA prospectus
 export default function FounderMessage() {
   return (
-    <section id="message" className="py-10 sm:py-14 scroll-mt-28">
+    <section id="message" className="py-8 sm:py-10 scroll-mt-28">
       <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
         <div className={GOLD_FRAME}>
           <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] p-7 sm:p-10 text-white">
             <span className="pointer-events-none absolute inset-2.5 rounded-2xl border border-[#e3b64a]/30" aria-hidden="true" />
-            <h2 className={`${pageSerif.className} relative font-bold uppercase text-3xl sm:text-4xl tracking-wide`}>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} relative font-bold uppercase tracking-wide`}>
               Our <span className={GOLD_TEXT}>Motto</span>
             </h2>
             <p className="relative mt-2 font-bold uppercase tracking-wider text-sm sm:text-lg text-white">Change : Evolve : Transcend</p>
@@ -51,7 +51,7 @@ export default function FounderMessage() {
         <div className={GOLD_FRAME}>
           <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)] p-7 sm:p-10 text-white">
             <span className="pointer-events-none absolute inset-2.5 rounded-2xl border border-[#e3b64a]/30" aria-hidden="true" />
-            <h2 className={`${pageSerif.className} relative font-bold uppercase text-3xl sm:text-4xl tracking-wide`}>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} relative font-bold uppercase tracking-wide`}>
               Message from <span className={`block ${GOLD_TEXT}`}>The Chief Mentor</span>
             </h2>
             <span className="relative mt-3 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />

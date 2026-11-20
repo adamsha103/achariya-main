@@ -32,7 +32,7 @@ function Heading({ first, accent, sub, dark = false }: { first: string; accent: 
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.7, ease: EASE }}
     >
-      <h2 className={`font-bold uppercase text-3xl sm:text-5xl tracking-wide ${dark ? "text-white" : "text-[#14183a]"}`}>
+      <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide ${dark ? "text-white" : "text-[#14183a]"}`}>
         {first} <span className={dark ? "text-[#f0cf7a]" : "text-[#98141a]"}>{accent}</span>
       </h2>
       <p className={`mt-2 text-sm sm:text-base ${dark ? "text-white/75" : "text-slate-700"}`}>{sub}</p>
@@ -45,7 +45,7 @@ export function LeadershipPhilosophy() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Leadership philosophy */}
-      <section className="pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
+      <section className="pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
         <div className="site-container">
           <Heading first="Leadership" accent="Philosophy" sub="A people-centric, future-focused approach to education, rooted in timeless values." />
           <div className="mt-9 grid md:grid-cols-3 gap-5">
@@ -144,7 +144,7 @@ export function LegacyTimeline() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-20 bg-[#2a0f6b] bg-[url(/images/legacy-violet-bg.webp)] bg-cover bg-center lg:bg-fixed">
+      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-14 bg-[#2a0f6b] bg-[url(/images/legacy-violet-bg.webp)] bg-cover bg-center lg:bg-fixed">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <TimelineSideDecor />

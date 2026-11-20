@@ -29,7 +29,7 @@ function Heading({ kicker, first, accent, sub }: { kicker: string; first: string
         {kicker}
         <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
       </span>
-      <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]">
+      <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">
         {first} <span className="text-[#98141a]">{accent}</span>
       </h2>
       {sub && <p className="mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">{sub}</p>}
@@ -41,7 +41,7 @@ export default function SchoolsOverview() {
   return (
     <>
       {/* Numbers */}
-      <section className="bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] pt-12 sm:pt-16">
+      <section className="bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] pt-10 sm:pt-12">
         <div className="site-container">
           <Heading kicker="Since 2000" first="Schools That Grow" accent="Every Child" sub="ACHARIYA schools see every child as a future icon. Each campus teaches to a child's multiple intelligences, from the first Montessori day to the Class 12 board exams." />
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -62,7 +62,7 @@ export default function SchoolsOverview() {
       </section>
 
       {/* School families */}
-      <section className="bg-[#f9f1e1] py-12 sm:py-16">
+      <section className="bg-[#f9f1e1] py-10 sm:py-12">
         <div className="site-container">
           <Heading kicker="Our School Family" first="Four Names," accent="One Promise" />
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -84,11 +84,11 @@ export default function SchoolsOverview() {
       </section>
 
       {/* Stages */}
-      <section className="bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-12 sm:py-16 text-white">
+      <section className="bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-10 sm:py-12 text-white">
         <div className="site-container">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#f0cf7a]">From I CAN to ICON</span>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight">Every Stage of <span className="text-[#f0cf7a]">School Life</span></h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">Every Stage of <span className="text-[#f0cf7a]">School Life</span></h2>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STAGES.map((s, i) => (

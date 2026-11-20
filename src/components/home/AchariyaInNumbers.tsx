@@ -83,7 +83,7 @@ export default function AchariyaInNumbers() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-white">
+    <section className="relative overflow-hidden pt-6 sm:pt-8 pb-10 sm:pb-12 bg-white">
       {/* Campus photo below the heading, fading softly into the white page at the top and bottom */}
       <div className="absolute inset-x-0 top-[245px] sm:top-[220px] lg:top-[226px] h-[280px] sm:h-[400px] lg:h-[480px]" style={EDGE_MASK} aria-hidden="true">
         <Image src={campusPhoto} alt="" fill sizes="100vw" className="object-cover object-[50%_30%] lg:object-[50%_50%]" />
@@ -110,7 +110,7 @@ export default function AchariyaInNumbers() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">25+ Years of World Class Education</span>
             <LaurelBranch className="w-5 h-7 sm:w-6 sm:h-8 -scale-x-100" />
           </div>
-          <h2 className={`${pageSerif.className} mt-2 font-bold uppercase text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-[#14183a]`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2 font-bold uppercase tracking-tight text-[#14183a]`}>
             ACHARIYA <span className={`${pageSerif.className} text-brand-red`}>in Numbers</span>
           </h2>
           <div className="mt-2 flex items-center justify-center gap-2 text-[#c9971c]" aria-hidden="true">

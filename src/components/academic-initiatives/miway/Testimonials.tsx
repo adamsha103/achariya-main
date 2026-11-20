@@ -101,7 +101,7 @@ const Testimonials = ({ content = {} }: TestimonialsProps) => {
   };
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 relative overflow-hidden">
+    <section className="pt-5 pb-12 md:pt-6 md:pb-16 relative overflow-hidden">
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none">
         <div

@@ -17,7 +17,7 @@ const CAMPUSES = [
 
 export default function OurCampuses() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-8 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
       <div className="relative site-container">
         {/* Heading */}
         <div className="text-center">
@@ -26,7 +26,7 @@ export default function OurCampuses() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Green, Serene &amp; World Class</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
-          <h2 className="mt-2.5 sm:mt-3 font-heading font-black text-[1.9rem] min-[400px]:text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2.5 sm:mt-3 font-heading font-black min-[400px]:text-4xl tracking-tight text-[#14183a]">
             <span>
               Our <span className="text-brand-red">Campuses</span>
             </span>

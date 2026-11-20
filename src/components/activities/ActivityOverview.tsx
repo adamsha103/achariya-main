@@ -69,7 +69,7 @@ export default function ActivityOverview({
   whyBeneficial,
 }: ActivityOverviewProps) {
   return (
-    <section className="container px-4 sm:px-6 mx-auto pt-5 pb-16 relative">
+    <section className="container px-4 sm:px-6 mx-auto pt-5 pb-12 relative">
       {/* Back button at the top-left */}
       <div className="mb-10">
         <Link

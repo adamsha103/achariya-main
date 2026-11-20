@@ -48,7 +48,7 @@ function Dots({ className = "" }: { className?: string }) {
 
 export default function AwardsFaq({ faqs }: { faqs: Faq[] }) {
   return (
-    <section aria-label="Frequently Asked Questions" className="relative overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_0%,#ffffff_0%,#fdf8ef_45%,#f7ecd6_100%)]">
+    <section aria-label="Frequently Asked Questions" className="relative overflow-hidden pt-10 sm:pt-12 pb-12 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_0%,#ffffff_0%,#fdf8ef_45%,#f7ecd6_100%)]">
       <JsonLd data={faqSchema(faqs)} />
 
       {/* Gold sweeps in the top corners, navy and gold waves in the bottom corners */}
@@ -114,7 +114,7 @@ export default function AwardsFaq({ faqs }: { faqs: Faq[] }) {
                 Got Questions?
                 <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
               </span>
-              <h2 className="mt-3 font-bold uppercase text-2xl sm:text-4xl lg:text-[2.5rem] leading-[1.1] tracking-wide text-[#98141a]" style={SERIF}>
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-[1.1] tracking-wide text-[#98141a]" style={SERIF}>
                 Frequently Asked Questions
               </h2>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">

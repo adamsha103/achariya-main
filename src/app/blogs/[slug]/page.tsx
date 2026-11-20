@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-6 space-y-4 text-[15px] sm:text-base leading-relaxed text-slate-800">
             {post.sections.map((s, i) => {
               if (s.type === "heading") {
-                return <h2 key={i} id={headingId(s.text)} className={`${pageSerif.className} pt-4 font-bold text-2xl sm:text-3xl leading-snug text-[#14183a] scroll-mt-40`}>{s.text}</h2>;
+                return <h2 key={i} id={headingId(s.text)} className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} pt-4 font-bold leading-snug text-[#14183a] scroll-mt-40`}>{s.text}</h2>;
               }
               if (s.type === "paragraph") return <p key={i}>{s.text}</p>;
               if (s.type === "list") {
@@ -158,9 +158,9 @@ export default async function BlogPostPage({ params }: Props) {
       <QuickAnswers faqs={post.faqs} title="Questions Parents Ask" />
 
       {more.length > 0 && (
-        <section className="py-10 sm:py-14 bg-[#fdf8ef]">
+        <section className="py-8 sm:py-10 bg-[#fdf8ef]">
           <div className="site-container">
-            <h2 className={`${pageSerif.className} text-center font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]`}>More to Read</h2>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} text-center font-bold uppercase tracking-wide text-[#14183a]`}>More to Read</h2>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {more.map((p) => <BlogCard key={p.slug} post={p} />)}
             </div>

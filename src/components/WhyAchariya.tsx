@@ -67,7 +67,7 @@ export default function WhyAchariya() {
             <div className="lg:col-span-5">
               <Reveal from="right" className="flex items-center gap-3">
                 <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
-                <h2 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Core Pillars <span className="text-[#98141a]">of Choice</span></h2>
+                <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-[#14183a]" style={SERIF}>Core Pillars <span className="text-[#98141a]">of Choice</span></h2>
               </Reveal>
               <ul className="mt-6 space-y-4">
                 {PILLARS.map((p, i) => (

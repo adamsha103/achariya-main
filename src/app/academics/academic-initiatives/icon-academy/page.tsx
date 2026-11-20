@@ -10,7 +10,6 @@ import Reveal from "@/components/ui/Reveal";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import iconAcademyLogo from "@/assets/images/assosiates-logo/ICON-ACADEMY-Banner-png.webp";
 import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
-import overviewPhoto from "@/assets/images/students/Why-achariya.webp";
 import { ICON_ACADEMY_FAQS } from "@/data/pageFaqs";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
@@ -75,7 +74,7 @@ export default function IconAcademyPage() {
       <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "icon-academy")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
 
       {/* Introduction */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-14 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-12 sm:pt-10 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -109,7 +108,7 @@ export default function IconAcademyPage() {
               </span>
               <span className="h-[2px] w-16 sm:w-32 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
             </span>
-            <h2 className="font-bold text-3xl sm:text-5xl lg:text-[2.9rem] lg:whitespace-nowrap leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold lg:whitespace-nowrap leading-tight text-[#14183a]" style={SERIF}>
               Where Every Intelligence <em className="text-[#98141a]" style={SERIF}>Finds Its Stage</em>
             </h2>
             <p className="mt-3 text-base sm:text-xl italic text-[#98141a]" style={SERIF}>
@@ -125,11 +124,11 @@ export default function IconAcademyPage() {
           <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-[76rem] mx-auto">
             <Reveal from="left">
               <div className="group relative rounded-[1.6rem] bg-white p-2 shadow-[0_26px_50px_-24px_rgba(120,60,0,0.6)] ring-1 ring-[#ecd9ae]">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-[1.2rem]">
-                  <Image src={overviewPhoto} alt="ACHARIYA students" fill sizes="(min-width: 1024px) 580px, 92vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
+                <div className="relative aspect-[10/3] overflow-hidden rounded-[1.2rem]">
+                  <Image src="/images/05 Be a Part of the ACHARIYA Journey.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="(min-width: 1024px) 580px, 92vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
                   <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
                 </div>
-                <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute right-2 bottom-2 z-10 w-3/5 h-14 rounded-br-[1.2rem]" aria-hidden="true">
+                <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute right-2 bottom-2 z-10 w-3/5 h-8 rounded-br-[1.2rem]" aria-hidden="true">
                   <path d="M200 0C150 30 90 50 0 60H200Z" fill="#98141a" />
                   <path d="M200 8C150 36 90 54 10 60" fill="none" stroke="#e8b531" strokeWidth="5" />
                   <path d="M200 20C160 42 110 56 50 60" fill="none" stroke="#fff0a8" strokeWidth="1.5" />
@@ -204,7 +203,7 @@ export default function IconAcademyPage() {
       </section>
 
       {/* The Dasavadhani Club */}
-      <section className="relative overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-20 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-14 sm:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -263,7 +262,7 @@ export default function IconAcademyPage() {
               <Brain size={46} strokeWidth={1.6} className="fill-[#f6c945]/40 drop-shadow-[0_0_8px_rgba(246,201,69,0.5)]" />
               <span className="h-[2px] w-16 sm:w-32 bg-gradient-to-l from-transparent to-[#e8b531]" />
             </span>
-            <h2 className="font-bold text-2xl sm:text-4xl lg:text-[3.3rem] leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               The <span className={GOLD_TEXT}>Dasavadhani Club</span>
             </h2>
             <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
@@ -289,7 +288,7 @@ export default function IconAcademyPage() {
       </section>
 
       {/* Quick answers, closing line and the other initiative */}
-      <section className="relative overflow-hidden pt-14 sm:pt-16 pb-24 sm:pb-32 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(ICON_ACADEMY_FAQS)} />
         <SparklesBg />
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
@@ -316,7 +315,7 @@ export default function IconAcademyPage() {
             <span className="mx-auto flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-2 ring-[#f0cf7a] text-[#fbe7b0]" aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>ICON Academy: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />

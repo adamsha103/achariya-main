@@ -99,7 +99,7 @@ function GoldFrame({ children, className = "" }: { children: React.ReactNode; cl
 // The prospectus panel: the five arts every student learns, each opening its own page
 export function TopFiveArts() {
   return (
-    <section className="relative overflow-hidden pb-10 sm:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#f9f1e1_100%)]">
+    <section className="relative overflow-hidden pb-8 sm:pb-10 bg-[linear-gradient(180deg,#fdf8ef_0%,#f9f1e1_100%)]">
       <Mandala className="prem-spin hidden xl:block absolute left-[calc(50%-var(--site-width)/2-110px)] top-6 w-52 h-52 text-[#c9962c]/60" />
       <Mandala className="prem-spin hidden xl:block absolute right-[calc(50%-var(--site-width)/2-110px)] top-6 w-52 h-52 text-[#c9962c]/60" />
       <div className="relative site-container">
@@ -107,7 +107,7 @@ export function TopFiveArts() {
           <p className="relative text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#f2cf63]">ACHARIYA&apos;s</p>
           <div className="relative mt-1 flex items-center justify-center gap-3 sm:gap-5">
             <span className="h-px flex-1 max-w-32 bg-gradient-to-r from-transparent to-[#f2cf63]" aria-hidden="true" />
-            <h2 className="font-bold uppercase text-3xl sm:text-5xl tracking-wide">Top <span className="text-[#f2cf63]">5</span> Arts</h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">Top <span className="text-[#f2cf63]">5</span> Arts</h2>
             <span className="h-px flex-1 max-w-32 bg-gradient-to-l from-transparent to-[#f2cf63]" aria-hidden="true" />
           </div>
           <p className="relative mt-2 font-semibold text-sm sm:text-lg">Mandatory for Each Achariyan</p>
@@ -131,7 +131,7 @@ export function TopFiveArts() {
 export default function FiveArtsDetail() {
   return (
     <>
-      <section className="pb-10 sm:pb-16 bg-[#f9f1e1]">
+      <section className="pb-8 sm:pb-12 bg-[#f9f1e1]">
         <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
           <div>
             <SectionHeading label="Co-Curricular Lifelines" align="left" intro="Balancing body, mind and spirit through timeless Indian wisdom.">
@@ -171,7 +171,7 @@ const SCENE: { id: string; art: StaticImageData; x: number; bottom: number; w: n
 
 export function FiveArtsScene() {
   return (
-    <section className="pb-10 sm:pb-14 bg-[#f9f1e1]">
+    <section className="pb-8 sm:pb-10 bg-[#f9f1e1]">
       <div className="site-container">
         <div className="relative overflow-hidden rounded-3xl ring-1 ring-[#e3b64a] shadow-[0_28px_50px_-30px_rgba(120,60,0,0.8)] aspect-[5/4] sm:aspect-[16/8] lg:aspect-[16/6] [--k:1.22] sm:[--k:1] bg-[linear-gradient(180deg,#fdeecb_0%,#fbd9a0_45%,#f3a765_75%,#e98a4c_100%)]">
           <span className="prem-rays absolute left-1/2 top-[62%] w-[160%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
@@ -228,7 +228,7 @@ export function ArtSection({ art, number, lead, tag }: { art: Art; number: numbe
                     <span className="h-[2px] w-8 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
                     Art {number} of the 5 Arts
                   </span>
-                  <h2 className="mt-1 font-bold text-4xl sm:text-5xl leading-tight text-[#14183a]" style={SERIF}>{art.title}</h2>
+                  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1 font-bold leading-tight text-[#14183a]" style={SERIF}>{art.title}</h2>
                 </div>
               </div>
               <span className="mt-5 flex items-center gap-2" aria-hidden="true">
@@ -254,7 +254,7 @@ export function ArtSection({ art, number, lead, tag }: { art: Art; number: numbe
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
-            <h2 className="font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               {art.subtitle.split(" of ")[0]} <span className={GOLD_TEXT}>of {art.subtitle.split(" of ").slice(1).join(" of ")}</span>
             </h2>
             <Diamond dark />
@@ -282,7 +282,7 @@ export function ArtBenefits() {
     </ul>
   );
   return (
-    <section className="py-10 sm:py-14 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+    <section className="py-8 sm:py-10 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
       <div className="site-container grid md:grid-cols-2 gap-5">
         <div className="rounded-3xl bg-white/[0.06] ring-1 ring-white/15 p-5 sm:p-7 transition-colors duration-300 hover:ring-[#e8b531]">
           <h2 className="font-bold text-xl sm:text-2xl text-[#f0cf7a]">The 5 Arts Help Students</h2>
@@ -299,10 +299,10 @@ export function ArtBenefits() {
 
 export function FiveArtsCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
       <CtaDecor />
       <div className="relative site-container text-center">
-        <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
+        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">
           Body, Mind <span className="text-[#f2cf63]">and Spirit</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">See where the 5 Arts fit into your child&apos;s school day, and find the ACHARIYA campus nearest to you.</p>

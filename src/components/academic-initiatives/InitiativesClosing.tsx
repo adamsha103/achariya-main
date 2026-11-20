@@ -10,7 +10,7 @@ const SERIF = { fontFamily: "var(--font-founder), serif" };
 
 export default function InitiativesClosing({ other }: { other: { title: string; text: string; href: string; logo: StaticImageData } }) {
   return (
-    <section className="py-14 sm:py-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+    <section className="py-10 sm:py-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
       <div className="site-container">
         <Reveal>
           <blockquote className="relative mx-auto max-w-3xl rounded-[2rem] bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_45%,#b3262c_100%)] px-8 sm:px-14 py-8 text-center text-white shadow-[0_24px_50px_-24px_rgba(122,15,20,0.9)] ring-2 ring-[#e8b531]/70">

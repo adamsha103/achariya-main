@@ -1888,3 +1888,11 @@ h6 {
 .hero-icon-rise { animation: heroIconRise 5s ease-in-out infinite; }
 @keyframes heroIconRise { 0%, 100% { translate: 0 6px; opacity: 0.7; } 50% { translate: 6px -12px; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hero-icon-bob, .hero-icon-orbit, .hero-icon-rise { animation: none; } }
+
+/* Responsive safety net for every page (base layer, so any utility class on an element still wins):
+   media never wider than its column, long words and links wrap instead of pushing the page sideways on phones */
+@layer base {
+  img, video, iframe, canvas { max-width: 100%; }
+  h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
+}
+html { overflow-x: clip; }

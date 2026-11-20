@@ -28,7 +28,7 @@ export default function ActivityGallery({ activityName, gallery }: ActivityGalle
   if (!gallery || gallery.length === 0) return null;
 
   return (
-    <section className="container px-4 sm:px-6 mx-auto pt-5 pb-16 relative">
+    <section className="container px-4 sm:px-6 mx-auto pt-5 pb-12 relative">
       {/* Left aligned Heading using the custom Divider system */}
       <Heading
         smallTag="Explore Gallery"

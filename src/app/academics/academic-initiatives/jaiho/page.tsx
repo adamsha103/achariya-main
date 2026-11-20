@@ -47,7 +47,7 @@ const STAGES = [
   {
     icon: School,
     tag: "In School",
-    photo: { src: "/images/Collaborative Learning on Campus.webp", alt: "ACHARIYA school students working together on a laptop", pos: "object-[38%_50%]" },
+    photo: { src: "/images/jaiho/jaiho-clubs.webp", alt: "ACHARIYA school students working together on a laptop", pos: "object-center" },
     title: "JAIHO Clubs",
     text: "JAIHO Clubs set weekly real-world tasks that build:",
     points: [
@@ -59,7 +59,7 @@ const STAGES = [
   {
     icon: GraduationCap,
     tag: "In College",
-    photo: { src: "/images/faculty/lean-canvas-session.webp", alt: "Working through a Lean Canvas business plan in a start-up session", pos: "object-[30%_50%]" },
+    photo: { src: "/images/jaiho/jaiho-batch.webp", alt: "BBA students of the JAIHO Batch working in a computer lab with their mentors", pos: "object-center" },
     title: "The JAIHO Batch",
     text: "The dedicated JAIHO Batch takes BBA students through:",
     points: [
@@ -86,7 +86,7 @@ export default function JaihoPage() {
       <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "jaiho")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
 
       {/* Introduction */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-14 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-12 sm:pt-10 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -126,7 +126,7 @@ export default function JaihoPage() {
               </span>
               <span className="h-[2px] w-16 sm:w-32 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
             </span>
-            <h2 className="font-bold text-3xl sm:text-5xl lg:text-[2.9rem] leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight text-[#14183a]" style={SERIF}>
               Journey to Achieve, Inspire, <em className="text-[#98141a]" style={SERIF}>Harness Opportunities</em>
             </h2>
             <p className="mt-3 text-base sm:text-xl italic text-[#98141a]" style={SERIF}>
@@ -167,7 +167,7 @@ export default function JaihoPage() {
       </section>
 
       {/* In school and in college */}
-      <section className="relative overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-24 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-14 pb-14 sm:pt-16 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -220,11 +220,11 @@ export default function JaihoPage() {
         <div className="relative site-container grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-[80rem] mx-auto">
           {STAGES.map((s, i) => (
             <Reveal key={s.title} from={i === 0 ? "left" : "right"} delay={i * 0.12} className="group rounded-3xl border-[1.5px] border-[#f0c35a] shadow-[0_0_26px_rgba(240,191,60,0.3),inset_0_0_18px_rgba(240,191,60,0.12)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_32px_rgba(240,191,60,0.45)]">
-              <div className="relative h-full overflow-hidden rounded-3xl grid sm:grid-cols-[40%_1fr]">
-                <div className="relative min-h-[13rem] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_65%,transparent)] sm:[mask-image:linear-gradient(to_right,#000_60%,transparent)]">
-                  <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 1024px) 260px, (min-width: 640px) 40vw, 92vw" className={`object-cover ${s.photo.pos} transition-transform duration-[1500ms] group-hover:scale-105`} />
+              <div className="relative h-full overflow-hidden rounded-3xl flex flex-col">
+                <div className="relative aspect-[1380/872] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]">
+                  <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 1024px) 620px, 92vw" className={`object-cover ${s.photo.pos} transition-transform duration-[1500ms] group-hover:scale-105`} />
                 </div>
-                <div className="relative flex flex-col justify-center p-6 sm:p-7 sm:pl-4">
+                <div className="relative flex flex-col justify-center p-6 sm:p-7 pt-2 sm:pt-3">
                 <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent" style={{ animationDelay: `${i * 1.5}s` }} aria-hidden="true" />
                 <div className="relative flex items-center gap-4">
                   <span className={`shrink-0 flex items-center justify-center w-16 h-16 rounded-full ring-4 transition-transform duration-700 group-hover:rotate-[360deg] ${RED_MEDAL}`} aria-hidden="true">
@@ -232,7 +232,7 @@ export default function JaihoPage() {
                   </span>
                   <div>
                     <span className="block text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-[#f0cf7a]">{s.tag}</span>
-                    <h2 className="font-bold text-2xl sm:text-3xl leading-tight" style={SERIF}>{i === 0 ? <span className={GOLD_TEXT}>{s.title}</span> : <>The <span className={GOLD_TEXT}>JAIHO Batch</span></>}</h2>
+                    <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>{i === 0 ? <span className={GOLD_TEXT}>{s.title}</span> : <>The <span className={GOLD_TEXT}>JAIHO Batch</span></>}</h2>
                   </div>
                 </div>
                 <span className="relative mt-5 flex items-center gap-2" aria-hidden="true">
@@ -258,7 +258,7 @@ export default function JaihoPage() {
       </section>
 
       {/* Quick answers, closing line and the other initiative */}
-      <section className="relative overflow-hidden pt-14 sm:pt-16 pb-24 sm:pb-32 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(JAIHO_FAQS)} />
         <SparklesBg />
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
@@ -285,7 +285,7 @@ export default function JaihoPage() {
             <span className="mx-auto flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-2 ring-[#f0cf7a] text-[#fbe7b0]" aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>JAIHO: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />

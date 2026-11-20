@@ -104,7 +104,7 @@ export default function SingleFestDetailsPage({ params }: PageProps) {
       <BannerAndBreadCrumb title={fest.title} img={fest.image} />
 
       {/* ── Section 1: Minimal Details Section ──────────────────────── */}
-      <section className="pt-5 pb-16 bg-white dark:bg-brand-dark scroll-mt-20">
+      <section className="pt-5 pb-12 bg-white dark:bg-brand-dark scroll-mt-20">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Content column: Copy & description */}
@@ -172,7 +172,7 @@ export default function SingleFestDetailsPage({ params }: PageProps) {
       </section>
 
       {/* ── Section 2: Fest Gallery (Masonry Grid) ───────────────────── */}
-      <section className="pt-5 pb-16 container mx-auto px-6 bg-transparent border-t border-brand-dark/5 dark:border-white/10">
+      <section className="pt-5 pb-12 container mx-auto px-6 bg-transparent border-t border-brand-dark/5 dark:border-white/10">
         <Heading
           smallTag="Visual Memories"
           title="Fest Gallery"

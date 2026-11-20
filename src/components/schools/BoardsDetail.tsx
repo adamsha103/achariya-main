@@ -116,7 +116,7 @@ function Fact({ icon: Icon, title, children }: { icon: typeof BookOpen; title: s
 // The three school boards explained in depth, with a side-by-side comparison
 export default function BoardsDetail() {
   return (
-    <section className="relative bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] py-12 sm:py-16">
+    <section className="relative bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] py-10 sm:py-12">
       <div className="site-container">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">
@@ -124,7 +124,7 @@ export default function BoardsDetail() {
             Choose the Right Board
             <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
           </span>
-          <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">
             ICSE, CBSE <span className="text-[#98141a]">and State Board</span>
           </h2>
           <p className="mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">

@@ -15,7 +15,7 @@ const JaihoOverview = () => {
   ];
 
   return (
-    <section className="py-8 sm:py-12 site-container">
+    <section className="py-8 sm:py-10 site-container">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left column: Title and Intro */}
         <div className="lg:col-span-6 space-y-6">

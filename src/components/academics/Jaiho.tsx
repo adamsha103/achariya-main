@@ -1,12 +1,12 @@
 import React from "react";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
-import jaihoImg from "@/assets/images/students/Hero-career-guide-1.webp";
+import jaihoImg from "@/assets/images/academics/jaiho-club.webp";
 import { TrendingUp, Coins, Compass, Rocket } from "lucide-react";
 
 export default function Jaiho() {
   return (
-    <section id="jaiho" className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 scroll-mt-20">
+    <section id="jaiho" className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 scroll-mt-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         
         {/* Left Column: Text & Structured */}

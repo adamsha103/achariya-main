@@ -141,7 +141,7 @@ export default function CelebrationPage() {
               <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full bg-[#fad000] animate-ping opacity-75" /><span className="relative w-2 h-2 rounded-full bg-[#fad000]" /></span>
               The Flagship ACHARIYA Gathering
             </span>
-            <h2 className="mt-4 font-bold text-4xl sm:text-6xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-4 font-bold leading-tight" style={SERIF}>
               Maha <span className={GOLD_TEXT}>Shambala</span>
             </h2>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -165,7 +165,7 @@ export default function CelebrationPage() {
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
-            <h2 className="font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               A Year of <span className={GOLD_TEXT}>Celebrations</span>
             </h2>
             <Diamond dark />

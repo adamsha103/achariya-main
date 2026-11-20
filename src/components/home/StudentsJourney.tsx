@@ -93,7 +93,7 @@ export default function StudentsJourney() {
   const stepVideo = (d: number) => setVideoIndex((v) => (v + d + videoCount) % videoCount);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden pt-10 sm:pt-20 pb-20 sm:pb-32 bg-[#14183a] text-white">
+    <section ref={sectionRef} className="relative overflow-hidden pt-8 sm:pt-14 pb-14 sm:pb-24 bg-[#14183a] text-white">
       {/* Campus building photo under a navy tint so the cards stay readable */}
       <div ref={photoRef} className="pointer-events-none absolute inset-x-0 -inset-y-[15%] will-change-transform bg-cover bg-center grayscale-[30%]" style={{ backgroundImage: bgImage(voicesBg, 1600) }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(20,24,58,0.92)_0%,rgba(28,34,82,0.85)_55%,rgba(14,17,44,0.94)_100%)]" aria-hidden="true" />
@@ -113,7 +113,7 @@ export default function StudentsJourney() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#f0cf7a]">The ACHARIYA Family Speaks</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase text-[1.6rem] min-[400px]:text-3xl sm:text-5xl leading-tight tracking-wide`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase min-[400px]:text-3xl leading-tight tracking-wide`}>
             Voices of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>ACHARIYA</span>
           </h2>
           <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-lg text-white/90 font-medium">Stories from our students, parents and alumni.</p>

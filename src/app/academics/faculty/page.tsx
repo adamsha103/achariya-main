@@ -29,7 +29,7 @@ const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100
 
 // Photos showing teachers come first, then the laboratories
 const SLIDES = [
-  { src: "/images/faculty/lean-canvas-session.webp", alt: "Faculty member working through a Lean Canvas on an interactive board" },
+  { src: "/images/faculty/Faculty.webp", alt: "Faculty mentors guiding students in an ACHARIYA computer lab" },
   { src: "/images/faculty/computer-lab-mentoring.webp", alt: "Faculty guiding learners in a computer lab" },
   { src: "/images/faculty/computer-lab-class.webp", alt: "Teacher supervising students working on computers" },
   { src: "/images/faculty/biology-lab.webp", alt: "Biology laboratory with microscopes and specimens" },
@@ -67,7 +67,7 @@ export default function FacultyPage() {
       />
 
       {/* Introduction beside the photos */}
-      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -107,7 +107,7 @@ export default function FacultyPage() {
               </span>
               <span className="h-[2px] w-20 sm:w-36 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </span>
-            <h2 className="font-bold text-3xl sm:text-5xl lg:text-[2.7rem] lg:whitespace-nowrap leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold lg:whitespace-nowrap leading-tight text-[#14183a]" style={SERIF}>
               Mentors Who <em className="text-[#98141a]" style={SERIF}>Empower, Enliven and Enrich</em>
             </h2>
             <p className="mt-2 text-base sm:text-lg italic text-[#1f2550]" style={SERIF}>
@@ -175,7 +175,7 @@ export default function FacultyPage() {
       </section>
 
       {/* ACHARIYA Centre of Excellence */}
-      <section className="relative overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-20 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-14 sm:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -233,7 +233,7 @@ export default function FacultyPage() {
               <GraduationCap size={48} strokeWidth={1.6} className="fill-[#f6c945]/60 drop-shadow-[0_0_8px_rgba(246,201,69,0.5)]" />
               <span className="h-[2px] w-16 sm:w-32 bg-gradient-to-l from-transparent to-[#e8b531]" />
             </span>
-            <h2 className="font-bold text-2xl sm:text-4xl lg:text-[3.3rem] leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               The ACHARIYA <span className={GOLD_TEXT}>Centre of Excellence</span>
             </h2>
             <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
@@ -260,7 +260,7 @@ export default function FacultyPage() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-14 sm:pt-16 pb-24 sm:pb-32 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(FACULTY_FAQS)} />
         <SparklesBg />
         <span className="aw-float hidden xl:block pointer-events-none absolute left-[6%] top-12 w-52 h-40" aria-hidden="true">
@@ -304,7 +304,7 @@ export default function FacultyPage() {
             <span className="mx-auto flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-2 ring-[#f0cf7a] text-[#fbe7b0]" aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>Faculty: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />

@@ -30,9 +30,9 @@ const HATS = [
 ];
 
 const BOOKS = [
-  { src: img("white-book"), title: "My White Book", alt: "Cover of My White Book" },
-  { src: img("life-blueprint"), title: "My Life Blue Print", alt: "Cover of My Life Blue Print, a career clusters guide" },
-  { src: img("green-book"), title: "My Green Book", alt: "Cover of My Green Book, Dream to Destiny" },
+  { src: img("book-white-book"), title: "My White Book", alt: "Cover of My White Book" },
+  { src: img("book-life-blueprint"), title: "My Life Blue Print", alt: "Cover of My Life Blue Print, a career clusters guide" },
+  { src: img("book-green-book"), title: "My Green Book", alt: "Cover of My Green Book, Dream to Destiny" },
 ];
 
 const HPE_LIST = ["Physical fitness assessment (Fit India & Khelo India programmes)", "Gross motor skill assessment (skill test)", "Annual sports meet"];
@@ -190,7 +190,7 @@ export function EmpoweringStrategies() {
             ))}
           </div>
           <div className={`mt-8 grid md:grid-cols-2 gap-6 items-center ${CARD}`}>
-            <Photo src={img("achievement-chart")} alt="My Achievement Chart and the WOW Schooling happiness index card" className="aspect-[530/270]" sizes="(min-width: 768px) 45vw, 90vw" />
+            <Photo src={img("chart-achievement")} alt="My Achievement Chart and the WOW Schooling happiness index card" className="aspect-[1764/892]" sizes="(min-width: 768px) 45vw, 90vw" />
             <div>
               <h3 className="font-bold text-2xl text-[#14183a]">My Achievement Chart</h3>
               <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700">WOW Schooling: exploring the happiness index, with a chart to track what a child does each day.</p>

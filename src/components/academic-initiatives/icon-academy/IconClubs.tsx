@@ -7,7 +7,7 @@ import { Briefcase, BrainCircuit, Rocket, CheckCircle } from "lucide-react";
 
 const IconClubs = () => {
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6">
+    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
       <div className="mb-12">
         <Heading
           smallTag="Specialized Integration"

@@ -95,7 +95,7 @@ export default function HelpDeskPage() {
       <BannerAndBreadCrumb title="Help Desk & Support" />
 
       {/* Grid: Form */}
-      <section className="pt-5 pb-16 max-w-5xl mx-auto px-6">
+      <section className="pt-5 pb-12 max-w-5xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Support Form Container */}

@@ -155,7 +155,7 @@ const DayAndBoardingSchools = () => {
   return (
     <section
       id="day-and-boarding-schools"
-      className="relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
+      className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
     >
       <div className="relative site-container">
         <div className="text-center">
@@ -164,7 +164,7 @@ const DayAndBoardingSchools = () => {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Two Unique Experiences</span>
             <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
           </div>
-          <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black uppercase tracking-tight text-[#14183a]">
             Day &amp; Boarding <span className="text-brand-red">Schools</span>
           </h2>
           <p className="mt-4 max-w-4xl mx-auto text-sm sm:text-base text-slate-700">

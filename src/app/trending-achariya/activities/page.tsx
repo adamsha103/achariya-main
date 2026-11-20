@@ -23,9 +23,9 @@ export default function AchariyaActivitiesPage() {
       <BannerAndBreadCrumb title="ACHARIYA Co-Curricular Activities" />
 
       {/* Grid Container Section */}
-      <section className="container mx-auto px-6 pt-5 pb-16">
+      <section className="container mx-auto px-6 pt-5 pb-12">
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
-          <h2 className="text-2xl md:text-3xl font-heading font-black text-brand-dark dark:text-white uppercase tracking-tight leading-tight">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black text-brand-dark dark:text-white uppercase tracking-tight leading-tight">
             Nurturing Inherent Potentials
           </h2>
           <p className="text-sm text-brand-dark/65 dark:text-brand-light/65 font-medium leading-relaxed font-sans max-w-xl mx-auto">

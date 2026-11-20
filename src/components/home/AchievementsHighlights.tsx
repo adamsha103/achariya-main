@@ -48,7 +48,7 @@ export default function AchievementsHighlights() {
   }, [paused, count]);
 
   return (
-    <section className="relative overflow-hidden pt-6 sm:pt-12 pb-24 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
+    <section className="relative overflow-hidden pt-6 sm:pt-10 pb-16 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
       {/* Warm light from the corners */}
       <span className="pointer-events-none absolute -left-40 top-1/3 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.16),transparent)]" aria-hidden="true" />
       <span className="pointer-events-none absolute -right-40 top-1/4 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.14),transparent)]" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function AchievementsHighlights() {
           </div>
           <div className="mt-3 flex items-center justify-center gap-3 sm:gap-7">
             <Laurel side="left" className="w-6 min-[400px]:w-8 sm:w-14 lg:w-[68px] drop-shadow-[0_3px_4px_rgba(180,120,0,0.3)]" />
-            <h2 className={`${pageSerif.className} font-bold text-[1.6rem] min-[400px]:text-[1.9rem] sm:text-5xl lg:text-[3.6rem] leading-tight text-[#14183a]`}>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} font-bold min-[400px]:text-[1.9rem] leading-tight text-[#14183a]`}>
               Achievements &amp; <span className={`${pageSerif.className} text-brand-red`}>Awards</span>
             </h2>
             <Laurel side="right" className="w-6 min-[400px]:w-8 sm:w-14 lg:w-[68px] drop-shadow-[0_3px_4px_rgba(180,120,0,0.3)]" />

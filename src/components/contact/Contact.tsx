@@ -192,7 +192,7 @@ export default function Contact() {
               <div className="flex items-center gap-4">
                 <span className={`${MEDAL} w-14 h-14`} aria-hidden="true"><GraduationCap size={26} strokeWidth={1.8} /></span>
                 <div>
-                  <h2 className="font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>Admission <em className="text-[#98141a]" style={SERIF}>Enquiry</em></h2>
+                  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-[#14183a]" style={SERIF}>Admission <em className="text-[#98141a]" style={SERIF}>Enquiry</em></h2>
                   <p className="text-sm text-slate-600">Share your details below – your child&apos;s ACHARIYA journey begins here.</p>
                 </div>
               </div>

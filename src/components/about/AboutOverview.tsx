@@ -383,7 +383,7 @@ export default function AboutOverview() {
       <AboutStory />
 
       {/* What makes ACHARIYA unique */}
-      <section className="relative overflow-hidden pt-2 sm:pt-4 pb-12 sm:pb-16">
+      <section className="relative overflow-hidden pt-2 sm:pt-4 pb-10 sm:pb-12">
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -398,7 +398,7 @@ export default function AboutOverview() {
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Approach</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-3 text-center font-bold uppercase leading-tight tracking-wide text-[#14183a]`}>
             What Makes <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>ACHARIYA Unique</span>
           </h2>
           </Reveal>
@@ -455,7 +455,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Group at a glance */}
-      <section className="relative overflow-hidden py-12 sm:py-16 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+      <section className="relative overflow-hidden py-10 sm:py-12 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Stars and sparks in the space on both sides */}
@@ -471,7 +471,7 @@ export default function AboutOverview() {
             <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />
             <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#e3b64a]" />
           </span>
-          <h2 className={`${pageSerif.className} text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} text-center font-bold uppercase leading-tight tracking-wide`}>
             The Group <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>at a Glance</span>
           </h2>
           </Reveal>
@@ -500,7 +500,7 @@ export default function AboutOverview() {
       </section>
 
       {/* 25-year journey */}
-      <section id="journey" className="relative overflow-hidden pt-8 pb-12 sm:pt-10 sm:pb-16 scroll-mt-28">
+      <section id="journey" className="relative overflow-hidden pt-8 pb-10 sm:pt-8 sm:pb-12 scroll-mt-28">
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -515,7 +515,7 @@ export default function AboutOverview() {
             <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Legacy</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 text-center font-bold uppercase lining-nums text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-3 text-center font-bold uppercase lining-nums leading-tight tracking-wide text-[#14183a]`}>
             Our 25-Year <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>Journey</span>
           </h2>
           </Reveal>
@@ -555,7 +555,7 @@ export default function AboutOverview() {
       </div>
 
       {/* Programmes and initiatives */}
-      <section id="programmes" className="relative overflow-hidden py-12 sm:py-16 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] scroll-mt-28">
+      <section id="programmes" className="relative overflow-hidden py-10 sm:py-12 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] scroll-mt-28">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Very wide screens: the curriculum on the left and parenting on the right */}
@@ -572,7 +572,7 @@ export default function AboutOverview() {
             <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />
             <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </span>
-          <h2 className={`${pageSerif.className} text-center font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} text-center font-bold uppercase leading-tight tracking-wide`}>
             Our <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>Programmes &amp; Initiatives</span>
           </h2>
           <p className="mt-3 text-center text-sm sm:text-base font-medium text-white/90">
@@ -615,12 +615,12 @@ export default function AboutOverview() {
       </section>
 
       {/* Core values */}
-      <section className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16">
+      <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12">
         <SparklesBg />
         <div className="relative site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
           <Reveal from="left">
             <Eyebrow>The ACHARIYA Way</Eyebrow>
-            <h2 className="mt-3 font-heading font-black uppercase text-3xl sm:text-4xl leading-tight tracking-tight text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black uppercase leading-tight tracking-tight text-[#14183a]">
               ACHARIYA <span className="block text-brand-red">Core Values</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -702,10 +702,10 @@ export default function AboutOverview() {
       </section>
 
       {/* Global ecosystem */}
-      <section id="global" className="overflow-x-clip pt-8 sm:pt-10 pb-8 sm:pb-10 scroll-mt-28">
+      <section id="global" className="overflow-x-clip pt-8 sm:pt-8 pb-8 sm:pb-8 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-[1fr_2.2fr] gap-8 items-center">
           <Reveal from="left">
-            <h2 className="font-heading font-black uppercase text-2xl sm:text-4xl lg:text-2xl xl:text-[1.75rem] leading-tight tracking-tight text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black uppercase leading-tight tracking-tight text-[#14183a]">
               A Global <span className="block">Learning <span className="text-brand-red">Ecosystem</span></span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -727,7 +727,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Future Ready and Shambala */}
-      <section id="future-ready" className="overflow-x-clip pb-12 sm:pb-16 scroll-mt-28">
+      <section id="future-ready" className="overflow-x-clip pb-10 sm:pb-12 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-2 gap-5">
           <Reveal from="left" className="h-full">
           <Link
@@ -781,13 +781,13 @@ export default function AboutOverview() {
 // Closing band after the Chief Mentor's Message.
 export function AboutCta() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] text-white">
+    <section className="relative overflow-hidden bg-[linear-gradient(100deg,#0e1130_0%,#14183a_55%,#2a3270_100%)] text-white">
       <div className="absolute inset-y-0 right-0 w-full lg:w-[42%] opacity-25 lg:opacity-100 lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
         <Image src="/images/04 Be a Part of the ACHARIYA Journey.webp" alt="" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[50%_60%]" />
       </div>
       <div className="relative site-container py-10 sm:py-14">
         <div className="lg:max-w-[56%]">
-          <h2 className="font-heading font-black uppercase text-2xl sm:text-4xl tracking-tight">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black uppercase tracking-tight">
             Be a Part of the <span className="text-brand-gold">ACHARIYA Journey</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-white/90 leading-relaxed">
@@ -797,7 +797,7 @@ export function AboutCta() {
             <Link href="/#find-campuses" className="inline-flex items-center gap-2 rounded-full bg-brand-gold hover:bg-[#ffe135] text-slate-900 font-bold text-sm px-6 py-3 transition-colors">
               Explore Our Institutions <ArrowRight size={16} />
             </Link>
-            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/70 hover:bg-white hover:text-brand-red text-white font-bold text-sm px-6 py-3 transition-colors">
+            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full ring-1 ring-white/70 hover:bg-white hover:text-[#14183a] text-white font-bold text-sm px-6 py-3 transition-colors">
               Admissions Enquiry <ArrowRight size={16} />
             </Link>
           </div>

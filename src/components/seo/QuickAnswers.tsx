@@ -7,7 +7,7 @@ import { faqSchema, type Faq } from "@/lib/seo";
 // Answers stay in the page even when closed, so they can always be read by crawlers.
 export default function QuickAnswers({ faqs, title = "Quick Answers", intro, maroon = false }: { faqs: Faq[]; title?: string; intro?: string; maroon?: boolean }) {
   return (
-    <section aria-label={title} className="py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <section aria-label={title} className="py-8 sm:py-10 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
       <JsonLd data={faqSchema(faqs)} />
       <div className="site-container max-w-4xl">
         <div className="text-center">
@@ -16,7 +16,7 @@ export default function QuickAnswers({ faqs, title = "Quick Answers", intro, mar
             <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]`}>{title}</h2>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-3 font-bold uppercase tracking-wide text-[#14183a]`}>{title}</h2>
           {intro && <p className="mt-3 text-sm sm:text-base text-slate-700">{intro}</p>}
         </div>
         <div className="mt-7 space-y-3">

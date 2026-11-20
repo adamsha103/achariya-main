@@ -44,7 +44,7 @@ const ParentTestimonials: React.FC<ParentTestimonialsProps> = ({ testimonialsLis
   const displayList = testimonialsList && testimonialsList.length > 0 ? testimonialsList : defaultTestimonials;
 
   return (
-    <section id="testimonials" className="pt-5 pb-16 md:pt-6 md:pb-24 bg-brand-dark/5 dark:bg-brand-dark/95/20 scroll-mt-20 border-t border-brand-dark/5 dark:border-brand-dark/60">
+    <section id="testimonials" className="pt-5 pb-12 md:pt-6 md:pb-16 bg-brand-dark/5 dark:bg-brand-dark/95/20 scroll-mt-20 border-t border-brand-dark/5 dark:border-brand-dark/60">
       <div className="container mx-auto px-6">
         <Heading
           smallTag="Parent Trust"

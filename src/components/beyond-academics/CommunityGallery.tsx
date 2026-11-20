@@ -127,7 +127,7 @@ export default function CommunityGallery() {
         <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
         <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
         <p className="text-sm font-extrabold uppercase tracking-[0.3em] text-[#f0cf7a]">Community Gallery</p>
-        <h2 className="mt-2 font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>Our Social Service <span className={GOLD_TEXT}>Footprints</span></h2>
+        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight" style={SERIF}>Our Social Service <span className={GOLD_TEXT}>Footprints</span></h2>
         <Diamond dark />
       </div>
       <div className="mt-10" />

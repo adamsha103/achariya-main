@@ -196,7 +196,7 @@ export default function Journey25() {
   return (
     <MotionConfig reducedMotion="user">
       {/* ── Prologue ── */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-24 sm:pb-32 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-16 sm:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         <Sparkles />
         {/* Gold silk swooshes, gently swaying */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
@@ -251,7 +251,7 @@ export default function Journey25() {
           <div>
             <Reveal from="right">
               <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#98141a]">Prologue<span className="h-px w-14 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" /></span>
-              <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-[1.05]">
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-[1.05]">
                 <span className="block text-[#14183a]">The Conviction</span>
                 <span className="block text-[#98141a]">That Started It</span>
               </h2>
@@ -329,7 +329,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 1. Ten phases ── */}
-      <section className="relative overflow-hidden pt-12 sm:pt-16 bg-[radial-gradient(ellipse_at_50%_20%,#2c3184_0%,#1c1f63_45%,#11133f_100%)] text-white">
+      <section className="relative overflow-hidden pt-10 sm:pt-12 bg-[radial-gradient(ellipse_at_50%_20%,#2c3184_0%,#1c1f63_45%,#11133f_100%)] text-white">
         {/* Glossy gold ribbons in all four corners */}
         <CornerRibbon className="top-0 left-0" />
         <CornerRibbon className="top-0 right-0 -scale-x-100" delay={-2} />
@@ -346,7 +346,7 @@ export default function Journey25() {
             </span>
             <div className="mt-3 flex items-center justify-center gap-3 sm:gap-6">
               <PhaseLaurel className="legacy-float w-10 h-24 sm:w-16 sm:h-36 shrink-0" />
-              <h2 className="font-bold uppercase text-3xl sm:text-5xl leading-[1.08] drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)]">
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-[1.08] drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)]">
                 <span className="block text-white">The Golden</span>
                 <span className="rr-title block bg-[linear-gradient(100deg,#f6dc8f_0%,#f6dc8f_38%,#fff8d6_46%,#ffffff_50%,#fff8d6_54%,#f0c94a_62%,#e8b531_100%)] bg-[length:250%_100%] bg-clip-text text-transparent">Transformation</span>
               </h2>
@@ -399,7 +399,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 2. One parent, four children ── */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-24 w-full h-72" fill="none" aria-hidden="true">
@@ -413,7 +413,7 @@ export default function Journey25() {
         <div className="relative site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <span className="inline-block rounded-full bg-[linear-gradient(90deg,#c9962c,#f6dc8f,#c9962c)] px-5 py-1 text-[11px] font-extrabold uppercase tracking-[0.25em] text-[#14183a] shadow-sm">The ACHARIYA Journey</span>
-            <h2 className="mt-4 font-bold uppercase text-3xl sm:text-5xl leading-tight text-[#14183a]">One Parent, <span className="text-[#98141a]">Four Children</span></h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-4 font-bold uppercase leading-tight text-[#14183a]">One Parent, <span className="text-[#98141a]">Four Children</span></h2>
             <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">ACHARIYA World Class Education is the one parent. Over 25 years it raised four children: Colleges, Schools, Companies and Initiatives. They in turn produced 400+ grandchildren across 302+ dimensions, and 540+ national awards and accolades as great-grandchildren.</p>
           </Reveal>
 
@@ -650,7 +650,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 3. Credentials wall ── */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 500" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-10 w-full h-80" fill="none" aria-hidden="true">
@@ -670,7 +670,7 @@ export default function Journey25() {
             </span>
             <div className="mt-3 flex items-center justify-center gap-3 sm:gap-5">
               <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="legacy-float w-8 sm:w-11 h-auto" aria-hidden="true" />
-              <h2 className="font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight bg-[linear-gradient(180deg,#b3262c_0%,#7a0f14_100%)] bg-clip-text text-transparent">The Credentials Wall</h2>
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight bg-[linear-gradient(180deg,#b3262c_0%,#7a0f14_100%)] bg-clip-text text-transparent">The Credentials Wall</h2>
               <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="legacy-float w-9 sm:w-12 h-auto" style={{ animationDelay: "-2s" }} aria-hidden="true" />
             </div>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">Twenty-five years of recognition: everything earned by students, institutions and the founder himself.</p>
@@ -795,7 +795,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 4. Beyond borders & 5. System ── */}
-      <section className="relative overflow-hidden pt-6 sm:pt-8 pb-16 sm:pb-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
         <Sparkles />
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}
@@ -808,7 +808,7 @@ export default function Journey25() {
           <div className="relative">
             <Reveal>
               <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#c9962c]">The ACHARIYA Journey<span className="h-px w-12 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" /></span>
-              <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl leading-tight text-[#14183a]">Beyond <span className="text-[#98141a]">Borders</span></h2>
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">Beyond <span className="text-[#98141a]">Borders</span></h2>
               <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">The journey that began with one conviction now reaches learners and educators well outside India.</p>
             </Reveal>
             <Reveal delay={0.1}>
@@ -838,7 +838,7 @@ export default function Journey25() {
           <div>
             <Reveal>
               <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#c9962c]">The ACHARIYA Journey<span className="h-px w-12 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" /></span>
-              <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl leading-tight text-[#14183a]">The System <span className="text-[#98141a]">Behind the Scale</span></h2>
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">The System <span className="text-[#98141a]">Behind the Scale</span></h2>
               <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">A family this large stays consistent only through a deliberate governance chain: the machinery that turns one founder&apos;s conviction into the same standard on every campus.</p>
             </Reveal>
             <ol className="mt-6 space-y-2.5">
@@ -886,7 +886,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 6. Shambala & the next chapter ── */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-10 bg-[radial-gradient(ellipse_at_50%_0%,#2f2a7a_0%,#1d1a4f_45%,#120f36_100%)] text-white">
+      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-8 bg-[radial-gradient(ellipse_at_50%_0%,#2f2a7a_0%,#1d1a4f_45%,#120f36_100%)] text-white">
         {/* Gold silk swooshes */}
         <svg viewBox="0 0 1440 300" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 bottom-0 w-full h-56" fill="none" aria-hidden="true">
           <path d="M-20 250C300 120 700 280 1000 170S1300 60 1460 120" stroke="#f6dc8f" strokeOpacity="0.5" strokeWidth="2.5" />
@@ -908,7 +908,7 @@ export default function Journey25() {
                 </span>
                 <div className="p-6 sm:p-8">
                   <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#f0cf7a]">Chapter 6</span>
-                  <h2 className="mt-2 font-bold uppercase text-2xl sm:text-3xl leading-tight pr-16">Shambala — <span className="text-[#f0cf7a]">The Inner Journey</span></h2>
+                  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold uppercase leading-tight pr-16">Shambala — <span className="text-[#f0cf7a]">The Inner Journey</span></h2>
                   <p className="mt-4 text-sm sm:text-[15px] text-white/85 leading-relaxed">Alongside the outward growth runs a quieter thread: Shambala gatherings, held every year since 2012, building through Pournami gatherings and mala practice toward Maha Shambala, ACHARIYA&apos;s flagship event in Puducherry each December.</p>
                   <p className="mt-4 flex items-start gap-3 rounded-xl bg-[#14183a]/80 ring-1 ring-[#e3b64a]/60 px-4 py-3 text-sm text-[#f6dc8f]">
                     <Calendar size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -933,7 +933,7 @@ export default function Journey25() {
                 </span>
                 <div className="p-6 sm:p-8">
                   <span className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.25em] text-[#98141a]">The Next Chapter<span className="h-px w-10 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" /></span>
-                  <h2 className="mt-2 font-bold uppercase text-2xl sm:text-3xl leading-tight pr-16">Future <span className="text-[#98141a]">Ready 2035</span></h2>
+                  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold uppercase leading-tight pr-16">Future <span className="text-[#98141a]">Ready 2035</span></h2>
                   <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-slate-700">Twenty-five years brought one conviction to 400+ institutions, companies and initiatives, and 540+ national awards and accolades. The journey continues into Future Ready 2035, including a commitment to build a minimum of 100 age-appropriate real-life simulators per class, from Pre-KG to Grade 12, across the entire ACHARIYA network.</p>
                   <p className="mt-5 text-xl sm:text-2xl italic font-bold text-[#98141a]" style={SERIF}>From a little more, to a Lot more — the journey goes on.</p>
                 </div>

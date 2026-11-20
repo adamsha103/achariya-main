@@ -46,7 +46,7 @@ const ACCOLADES: { title: string; note: string; icon: LucideIcon }[] = [
 export function RankingsAndRecords() {
   return (
     <>
-      <section className={`py-10 sm:py-16 ${CREAM}`}>
+      <section className={`py-8 sm:py-12 ${CREAM}`}>
         <div className="site-container">
           <SectionHeading label="Recognition">
             Rankings <span className="text-[#98141a]">&amp; Records</span>
@@ -64,7 +64,7 @@ export function RankingsAndRecords() {
           </div>
         </div>
       </section>
-      <section className={`py-12 sm:py-16 bg-[#f9f1e1]`}>
+      <section className={`py-10 sm:py-12 bg-[#f9f1e1]`}>
         <div className="site-container">
           <SectionHeading label="Moments of Pride">
             Awards <span className="text-[#98141a]">&amp; Blindfolded Records</span>
@@ -86,7 +86,7 @@ export function RankingsAndRecords() {
 // ── Shambala ──
 export function Shambala() {
   return (
-    <section className={`py-10 sm:py-16 ${NAVY}`}>
+    <section className={`py-8 sm:py-12 ${NAVY}`}>
       <div className="site-container">
         <SectionHeading label="Oneness Meditation" dark>
           <span className="text-[#f0cf7a]">Shambala</span>
@@ -158,7 +158,7 @@ const COLLEGES: { name: string; short: string; photo: string; alt: string; icon:
 
 export function CoursesOffered() {
   return (
-    <section className={`py-10 sm:py-16 ${CREAM}`}>
+    <section className={`py-8 sm:py-12 ${CREAM}`}>
       <div className="site-container">
         <SectionHeading label="Continue as an Achariyan" intro="On completion of schooling, our students have a wide range of opportunities to continue their higher education as an Achariyan at our place, exploring their potential towards excellence.">
           Courses <span className="text-[#98141a]">Offered</span>
@@ -198,7 +198,7 @@ const INSTITUTIONS = [
 
 export function OurInstitutions() {
   return (
-    <section className={`py-10 sm:py-16 ${CREAM}`}>
+    <section className={`py-8 sm:py-12 ${CREAM}`}>
       <div className="site-container grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-4 text-center">
           <Photo src={img("proud-achariyan")} alt="A smiling ACHARIYA student with a hand on the heart" className="aspect-[4/5] max-w-[340px] mx-auto" sizes="(min-width: 1024px) 30vw, 80vw" />
@@ -245,7 +245,7 @@ const CAMPUS_PHOTOS = [
 export function InstitutionsShowcase() {
   return (
     <>
-      <section className={`py-10 sm:py-14 ${NAVY}`}>
+      <section className={`py-8 sm:py-10 ${NAVY}`}>
         <div className="site-container grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[{ v: "43", t: "Schools" }, { v: "12,000+", t: "Students" }, { v: "1,000+", t: "Educators and Professionals" }, { v: "2000", t: "Our Journey Began" }].map((s) => (
             <div key={s.t} className="rounded-2xl bg-white/[0.07] ring-1 ring-[#e8b531]/60 px-3 py-5 text-center">
@@ -255,7 +255,7 @@ export function InstitutionsShowcase() {
           ))}
         </div>
       </section>
-      <section className={`py-10 sm:py-16 ${CREAM}`}>
+      <section className={`py-8 sm:py-12 ${CREAM}`}>
         <div className="site-container">
           <SectionHeading label="Where Achariyans Learn">
             Our <span className="text-[#98141a]">Campuses</span>
@@ -319,7 +319,7 @@ export function AcademicRules() {
 // ── On the Celebrations page ──
 export function CelebrationHighlights() {
   return (
-    <section className={`founder-page ${pageSerif.variable} py-10 sm:py-14 ${MAROON}`}>
+    <section className={`founder-page ${pageSerif.variable} py-8 sm:py-10 ${MAROON}`}>
       <div className="site-container grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div className="lg:col-span-5">
           <SectionHeading label="Celebration" dark align="left">
@@ -346,7 +346,7 @@ const PYRAMID = ["Enterprise", "Entrepreneurship", "Self-Employment", "Employmen
 
 export function JaihoEntrepreneurSchool() {
   return (
-    <section className={`founder-page ${pageSerif.variable} py-10 sm:py-16 ${MAROON}`}>
+    <section className={`founder-page ${pageSerif.variable} py-8 sm:py-12 ${MAROON}`}>
       <div className="site-container grid lg:grid-cols-2 gap-8 items-center">
         <div>
           <SectionHeading label="Creative Entrepreneur School" dark align="left">

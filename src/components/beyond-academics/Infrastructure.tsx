@@ -84,7 +84,7 @@ function Chips({ items }: { items: string[] }) {
 
 export function InfrastructureIntro() {
   return (
-    <section className={`py-8 sm:py-12 ${CREAM}`}>
+    <section className={`py-8 sm:py-10 ${CREAM}`}>
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="State-of-the-Art Campuses" align="left">
@@ -209,7 +209,7 @@ export function Campuses() {
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-24 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-24 w-auto -scale-x-100" aria-hidden="true" />
-            <h2 className="font-bold text-2xl sm:text-4xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               The campus may change.<br /><span className={GOLD_TEXT}>The ACHARIYA way does not.</span>
             </h2>
             <Diamond dark />
@@ -284,7 +284,7 @@ export function ThinkRooms() {
   const OUTCOME_ICONS = [Brain, Scale, MessagesSquare];
   return (
     <>
-      <section id="think-rooms" className="relative overflow-hidden pt-14 pb-16 sm:pt-16 sm:pb-20 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section id="think-rooms" className="relative overflow-hidden pt-10 pb-12 sm:pt-12 sm:pb-14 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
           <defs>
@@ -345,7 +345,7 @@ export function ThinkRooms() {
                 ACHARIYA Infrastructure
                 <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
               </p>
-              <h2 className="mt-2 font-bold text-3xl sm:text-4xl lg:text-[2.2rem] leading-tight text-[#14183a]" style={SERIF}>
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight text-[#14183a]" style={SERIF}>
                 The Think Room – <em className="text-[#98141a]" style={SERIF}>Where Every Question Is Welcome</em>
               </h2>
               <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
@@ -390,7 +390,7 @@ export function ThinkRooms() {
       </section>
 
       {/* The seven hats */}
-      <section className="relative overflow-hidden pt-16 pb-16 sm:pt-20 sm:pb-20 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-14 sm:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
             <linearGradient id="tr-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.3" stopColor="#d9a21b" /><stop offset="0.6" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
@@ -430,7 +430,7 @@ export function ThinkRooms() {
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-6 h-24 lg:h-28 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-6 h-24 lg:h-28 w-auto -scale-x-100" aria-hidden="true" />
-            <h2 className="font-bold text-2xl sm:text-4xl lg:text-[2.8rem] leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               One problem. Seven hats.<br /><span className={GOLD_TEXT}>Countless possibilities.</span>
             </h2>
             <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
@@ -459,7 +459,7 @@ export function ThinkRooms() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-16 sm:pt-20 pb-16 sm:pb-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-12 sm:pt-14 pb-12 sm:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(THINK_ROOM_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="tr-q" />
@@ -508,7 +508,7 @@ export function ThinkRooms() {
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>Think Rooms: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
@@ -525,7 +525,7 @@ export function ThinkRooms() {
 
 export function Labs() {
   return (
-    <section id="labs" className={`py-12 sm:py-20 scroll-mt-36 ${CREAM}`}>
+    <section id="labs" className={`py-10 sm:py-14 scroll-mt-36 ${CREAM}`}>
       <div className="site-container space-y-10 sm:space-y-14">
         <div>
           <SectionHeading label="Hands-On Learning">
@@ -697,7 +697,7 @@ export function CentreOfExcellence() {
   );
   return (
     <>
-      <section id="centre-of-excellence" className="relative overflow-hidden pt-14 pb-16 sm:pt-16 sm:pb-20 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section id="centre-of-excellence" className="relative overflow-hidden pt-10 pb-12 sm:pt-12 sm:pb-14 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
           <defs>
@@ -736,7 +736,7 @@ export function CentreOfExcellence() {
               ACHARIYA
               <span className="h-[2px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
             </p>
-            <h2 className="mt-2 font-bold text-3xl sm:text-5xl lg:text-[3.2rem] leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight text-[#14183a]" style={SERIF}>
               <span className="sr-only">ACHARIYA </span>Centre of Excellence –<br />
               <em className="text-[#98141a] lg:whitespace-nowrap" style={SERIF}>Where Vision Becomes System</em>
             </h2>
@@ -807,7 +807,7 @@ export function CentreOfExcellence() {
       </section>
 
       {/* Knowledge and Skill Matrix, and training for every level */}
-      <section className="relative overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-24 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-14 pb-14 sm:pt-16 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10 sm:h-14" aria-hidden="true">
           <defs>
@@ -884,14 +884,14 @@ export function CentreOfExcellence() {
       </section>
 
       {/* Six engines of excellence, and the library of ACHARIYA works */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#fffdf9_0%,#fdf8ef_100%)]">
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-[linear-gradient(180deg,#fffdf9_0%,#fdf8ef_100%)]">
         <SparklesBg />
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-28">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-2 h-24 lg:h-28 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-2 h-24 lg:h-28 w-auto -scale-x-100" aria-hidden="true" />
             <GraduationCap size={40} strokeWidth={1.6} className="aw-float mx-auto text-[#7a0f14] fill-[#14183a]/80" aria-hidden="true" />
-            <h2 className="mt-1 font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Six Engines of <span className="text-[#98141a]">Excellence</span>
             </h2>
             {diamond}
@@ -916,7 +916,7 @@ export function CentreOfExcellence() {
               <BookOpen size={34} strokeWidth={1.6} className="fill-[#f6c945]/50" />
               <span className="h-[2px] w-20 sm:w-40 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </span>
-            <h2 className="mt-2 font-bold text-2xl sm:text-4xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight text-[#14183a]" style={SERIF}>
               A Growing Library of <span className="text-[#98141a]">ACHARIYA Works</span>
             </h2>
           </Reveal>
@@ -974,7 +974,7 @@ export function CentreOfExcellence() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-20 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-8 sm:pt-10 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(CENTRE_OF_EXCELLENCE_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="ce-q" />
@@ -1013,7 +1013,7 @@ export function CentreOfExcellence() {
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>Centre of Excellence: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
@@ -1030,7 +1030,7 @@ export function CentreOfExcellence() {
 
 export function SportsInfrastructure() {
   return (
-    <section id="sports-infrastructure" className={`py-12 sm:py-20 scroll-mt-36 ${NAVY}`}>
+    <section id="sports-infrastructure" className={`py-10 sm:py-14 scroll-mt-36 ${NAVY}`}>
       <div className="site-container">
         <SectionHeading label="Courts & Fields" dark>
           Sports <span className="text-[#f0cf7a]">Infrastructure</span>
@@ -1185,10 +1185,10 @@ export function Residential() {
 
 export function InfrastructureCTA() {
   return (
-    <section className={`relative overflow-hidden py-12 sm:py-16 ${MAROON}`}>
+    <section className={`relative overflow-hidden py-10 sm:py-12 ${MAROON}`}>
       <CtaDecor />
       <div className="relative site-container text-center">
-        <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
+        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">
           See Our Campus <span className="text-[#f2cf63]">for Yourself</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">Visit your nearest ACHARIYA campus and walk through the classrooms, labs and grounds.</p>

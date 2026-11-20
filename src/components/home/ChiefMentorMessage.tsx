@@ -30,7 +30,7 @@ const ChiefMentorMessage = ({
   return (
     <section
       id="why-achariya"
-      className={`relative overflow-hidden pt-5 sm:pt-6 ${showCurves ? "pb-28 sm:pb-36" : "pb-14 sm:pb-20"} ${premium ? "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]" : "bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]"} scroll-mt-20`}
+      className={`relative overflow-hidden pt-5 sm:pt-6 ${showCurves ? "pb-20 sm:pb-36" : "pb-10 sm:pb-14"} ${premium ? "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]" : "bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]"} scroll-mt-20`}
     >
       {/* Gold campus illustration in the wide left margin, home page only and on very wide screens */}
       {!premium && (
@@ -62,7 +62,7 @@ const ChiefMentorMessage = ({
               from Our <span className="text-[#98141a]">Chief Mentor</span>
             </h2>
           ) : (
-  <h2 className="mt-3 font-heading font-black text-[1.7rem] min-[400px]:text-3xl sm:text-4xl lg:text-5xl leading-[1.12] tracking-tight text-[#14183a]">
+  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black min-[400px]:text-3xl leading-[1.12] tracking-tight text-[#14183a]">
             A Heartfelt Message from{" "}
             <br className="hidden sm:block" />
             <span className="text-brand-red">

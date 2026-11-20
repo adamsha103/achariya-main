@@ -43,7 +43,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
 
   const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6">
+    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-stretch max-w-[80rem] mx-auto">
         {/* The photo in a gold frame, with a red and gold corner sweep and a floating badge */}
         <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="group relative lg:col-span-6 min-h-[320px] lg:min-h-full">
@@ -73,7 +73,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
               <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               {getContent("choose_tag", "The MIWAY Difference")}
             </span>
-            <h2 className="mt-2 font-bold text-3xl sm:text-4xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Why Parents &amp; Educators <em className="text-[#98141a]" style={SERIF}>Choose MIWAY</em>
             </h2>
             <span className="mt-3 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" /></span>

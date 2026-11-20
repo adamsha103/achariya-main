@@ -17,7 +17,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
           <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-24 w-auto" aria-hidden="true" />
           <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-24 w-auto -scale-x-100" aria-hidden="true" />
           <Sparkles size={30} strokeWidth={1.6} className="aw-float mx-auto text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.6)]" aria-hidden="true" />
-          <h2 className="mt-1 font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1 font-bold leading-tight" style={SERIF}>
             {title}
           </h2>
           <Diamond dark />
@@ -36,7 +36,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
                     <span className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/3 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-1000 group-hover:translate-x-[420%]" aria-hidden="true" />
                     <span className="relative block aspect-[16/10] overflow-hidden">
                       {photo && <Image src={photo} alt="" fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />}
-                      <span className="absolute inset-0 bg-gradient-to-t from-[#6e0b10]/95 via-[#98141a]/25 to-transparent" aria-hidden="true" />
+                      <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 via-black/30 to-transparent" aria-hidden="true" />
                       {/* Thin gold frame inside the photo */}
                       <span className="pointer-events-none absolute inset-2.5 rounded-2xl border border-[#f0cf7a]/45" aria-hidden="true" />
                       <span className="absolute left-4 top-4 flex items-center justify-center w-10 h-10 rounded-full p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_50%,#a86a05_100%)] shadow-[0_0_12px_rgba(246,201,69,0.6)]">

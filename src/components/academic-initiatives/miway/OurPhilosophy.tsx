@@ -20,7 +20,7 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
   };
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6">
+    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
       <div className="relative flex flex-col lg:flex-row items-center gap-12 md:gap-20">
         {/* Content Side */}
         <div className="flex-1 order-2 lg:order-1">
@@ -106,10 +106,10 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
             >
               {/* Image */}
               <Image
-                src={getContent("phil_main_image", "/visionary-success.webp")}
-                alt="Learning Reimagined"
+                src={getContent("phil_main_image", "/images/miway/miway-get-to-know.webp")}
+                alt="Two smiling ACHARIYA students giving a thumbs up"
                 fill
-                className="object-cover"
+                className="object-cover object-top"
               />
 
               {/* Dark Blue Overlay */}
@@ -131,32 +131,6 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
                 />
               </div>
             </motion.div>
-
-            {/* Floating Mission Card */}
-            <div className="hidden md:block">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="absolute -top-4 -right-4 z-30 w-48 bg-brand-red/95 dark:bg-brand-red-dark/95 backdrop-blur-md border border-brand-yellow/30 p-4 shadow-2xl rounded-2xl"
-              >
-                {/* Mission Label */}
-                <div className="inline-block border border-brand-yellow px-3 py-1 rounded-full mb-3 text-center">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-brand-yellow font-black">
-                    {getContent("phil_mission_tag", "Mission")}
-                  </span>
-                </div>
-
-                {/* Mission Text */}
-                <p className="text-xs leading-relaxed text-white font-sans font-semibold">
-                  {getContent(
-                    "phil_mission_desc",
-                    "Transforming children into confident, creative, and future-ready human beings.",
-                  )}
-                </p>
-              </motion.div>
-            </div>
           </div>
         </div>
       </div>

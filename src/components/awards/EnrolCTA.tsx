@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
@@ -6,6 +7,9 @@ import { ChevronRight } from "lucide-react";
 // AnimatedDecor is the background of every other maroon closing band (through CtaDecor).
 
 export function AnimatedDecor() {
+  // Unique per banner, so two banners on one page never share (or break) each other's glow definitions
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const shine = `cta-shine-${uid}`, ribbon = `cta-ribbon-${uid}`, orb = `cta-orb-${uid}`;
   // Three smooth ribbons running the full width, each a pair of gentle S-curves
   const waves = [
     { d: "M0 150C220 90 470 95 720 140S1210 205 1440 120", o: 0.55, w: 1.6, delay: "0s" },
@@ -20,25 +24,25 @@ export function AnimatedDecor() {
       {/* Gold waves that sway, each with a light running along it */}
       <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="cta-sway absolute inset-x-0 bottom-0 w-full h-[55%] text-[#f2cf63]" fill="none" stroke="currentColor" strokeWidth="1">
         <defs>
-          <filter id="cta-shine" x="-20%" y="-300%" width="140%" height="700%">
+          <filter id={shine} x="-20%" y="-300%" width="140%" height="700%">
             <feGaussianBlur stdDeviation="3.5" result="b" />
             <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
-          <linearGradient id="cta-ribbon" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#f2cf63" stopOpacity="0" /><stop offset="0.18" stopColor="#f2cf63" /><stop offset="0.5" stopColor="#fff0a8" /><stop offset="0.82" stopColor="#f2cf63" /><stop offset="1" stopColor="#f2cf63" stopOpacity="0" /></linearGradient>
-          <radialGradient id="cta-orb"><stop offset="0" stopColor="#ffffff" /><stop offset="0.45" stopColor="#fff3b0" /><stop offset="1" stopColor="#fad000" /></radialGradient>
+          <linearGradient id={ribbon} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#f2cf63" stopOpacity="0" /><stop offset="0.18" stopColor="#f2cf63" /><stop offset="0.5" stopColor="#fff0a8" /><stop offset="0.82" stopColor="#f2cf63" /><stop offset="1" stopColor="#f2cf63" stopOpacity="0" /></linearGradient>
+          <radialGradient id={orb}><stop offset="0" stopColor="#ffffff" /><stop offset="0.45" stopColor="#fff3b0" /><stop offset="1" stopColor="#fad000" /></radialGradient>
         </defs>
         {waves.map((w) => (
           <g key={w.d}>
             {/* Soft glow under the line, then the crisp line, both fading out at the edges */}
-            <path d={w.d} stroke="url(#cta-ribbon)" strokeOpacity={w.o * 0.35} strokeWidth={w.w * 5} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-            <path d={w.d} stroke="url(#cta-ribbon)" strokeOpacity={w.o} strokeWidth={w.w} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d={w.d} stroke={`url(#${ribbon})`} strokeOpacity={w.o * 0.35} strokeWidth={w.w * 5} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d={w.d} stroke={`url(#${ribbon})`} strokeOpacity={w.o} strokeWidth={w.w} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             {/* A glowing orb glides along the wave, eased, fading in and out, with fading sparkles trailing it */}
             {[0, 0.12, 0.24, 0.36, 0.5].map((lag, k) => (
               <circle
                 key={lag}
                 r={k === 0 ? 5 : 3.2 - k * 0.5}
-                fill={k === 0 ? "url(#cta-orb)" : "#ffe680"}
-                filter={k === 0 ? "url(#cta-shine)" : undefined}
+                fill={k === 0 ? `url(#${orb})` : "#ffe680"}
+                filter={k === 0 ? `url(#${shine})` : undefined}
                 opacity="0"
               >
                 <animateMotion
@@ -104,7 +108,7 @@ export function AnimatedDecor() {
 
 export default function EnrolCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
       <AnimatedDecor />
       {/* Wide screens: an admission form filling itself in on the left */}
       <svg viewBox="0 0 150 170" className="hidden xl:block pointer-events-none absolute left-[6%] top-1/2 -translate-y-1/2 w-36 h-auto drop-shadow-[0_18px_24px_rgba(0,0,0,0.35)]" aria-hidden="true">
@@ -137,7 +141,7 @@ export default function EnrolCTA() {
           </span>
           Admissions Open 2026 - 2027
         </span>
-        <h2 className="mt-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide">
+        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-4 font-bold uppercase tracking-wide">
           Enroll Your Child <span className="cta-shimmer bg-[linear-gradient(100deg,#f2cf63_0%,#f2cf63_40%,#fff8d6_50%,#f2cf63_60%,#f2cf63_100%)] bg-[length:250%_100%] bg-clip-text text-transparent">at ACHARIYA</span>
         </h2>
         <span className="mt-3 mx-auto flex items-center justify-center gap-2" aria-hidden="true">

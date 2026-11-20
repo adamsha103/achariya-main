@@ -122,7 +122,7 @@ function Heading({ label, title, accent, dark = false }: { label: string; title:
         <span className="h-px w-8 sm:w-12 bg-current opacity-70" />
       </span>
       {/* Gold line with a diamond, the gold laurel, the title, and the same mirrored on the right */}
-      <h2 className={`${pageSerif.className} mt-2 flex items-center justify-center gap-2 sm:gap-3 font-bold uppercase text-2xl sm:text-4xl tracking-wide ${dark ? "text-white" : "text-[#14183a]"}`}>
+      <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2 flex items-center justify-center gap-2 sm:gap-3 font-bold uppercase tracking-wide ${dark ? "text-white" : "text-[#14183a]"}`}>
         <span className="hidden md:flex items-center gap-1.5 shrink-0" aria-hidden="true">
           <span className="rr-line h-[2px] w-12 lg:w-24 rounded-full bg-gradient-to-r from-transparent to-[#e8b531]" />
           <span className="w-2 h-2 rotate-45 bg-[linear-gradient(135deg,#fff0a8,#c9962c)]" />
@@ -152,7 +152,7 @@ export default function RankingsRecords() {
       <section className="relative overflow-hidden text-white bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_55%,#0e1130_100%)]">
         {/* Trophy, books and campus at dusk, fading into the navy on the left */}
         <div className="rr-slide-in absolute inset-y-0 right-0 w-full opacity-30 md:opacity-100 md:w-auto md:max-w-[62%] md:aspect-[1300/694] md:[mask-image:linear-gradient(90deg,transparent_0%,#000_30%)]" aria-hidden="true">
-          <Image src="/images/rankings/hero-trophy-5.webp" alt="" fill preload sizes="(min-width: 768px) 55vw, 100vw" className="object-cover object-right-bottom" />
+          <Image src="/images/rankings/banner-rankings-records.webp" alt="" fill preload sizes="(min-width: 768px) 55vw, 100vw" className="object-cover object-[62%_50%]" />
         </div>
         <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,24,58,0.95)_0%,rgba(20,24,58,0.75)_35%,rgba(20,24,58,0)_55%)]" aria-hidden="true" />
         <div className="relative site-container grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-6 pt-10 pb-20 sm:pt-14 sm:pb-28 md:min-h-[400px]">
@@ -296,7 +296,7 @@ export default function RankingsRecords() {
       {/* ── Brand line and value strip ── */}
       {/* Whole body below the hero sits on the cream, gold and navy waves background; it stays still while the page scrolls on desktop */}
       <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
-      <section className="relative overflow-hidden pt-8 sm:pt-10 pb-12">
+      <section className="relative overflow-hidden pt-8 sm:pt-8 pb-10">
         {/* Gold dust drifting across the band */}
         {[12, 24, 38, 62, 76, 88].map((x, i) => (
           <span key={x} className="cta-spark absolute bottom-0 rounded-full bg-[#e8b531] shadow-[0_0_8px_2px_rgba(232,181,49,0.5)]" style={{ left: `${x}%`, width: i % 2 ? 3 : 4, height: i % 2 ? 3 : 4, animationDelay: `${-i * 1.4}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
@@ -343,7 +343,7 @@ export default function RankingsRecords() {
       </section>
 
       {/* ── Navy panel of medal cards ── */}
-      <section className="pb-12 sm:pb-16">
+      <section className="pb-10 sm:pb-12">
         <div className="site-container">
           <div className={`rr-frame relative rounded-[2rem] p-[2px] ${GOLD} bg-[length:200%_200%] shadow-[0_40px_70px_-34px_rgba(20,24,58,0.85)]`}>
             <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#2f3a86_0%,#14183a_58%,#0b0e28_100%)] px-4 sm:px-8 pt-6 pb-8 sm:pb-10">
@@ -443,7 +443,7 @@ export default function RankingsRecords() {
       </section>
 
       {/* ── Photo gallery ── */}
-      <section className="relative overflow-hidden py-12 sm:py-16">
+      <section className="relative overflow-hidden py-10 sm:py-12">
         {/* Soft gold glows and drifting dust */}
         <span className="rr-halo pointer-events-none absolute -left-32 top-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.18)_0%,transparent_65%)]" aria-hidden="true" />
         <span className="rr-halo pointer-events-none absolute -right-32 bottom-10 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.16)_0%,transparent_65%)]" style={{ animationDelay: "-2.5s" }} aria-hidden="true" />

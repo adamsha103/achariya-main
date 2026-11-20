@@ -53,7 +53,7 @@ export default function CertificatesGallery() {
     "absolute top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#c7343a,#98141a_60%,#6e0b10)] text-white shadow-[0_10px_20px_-8px_rgba(122,15,20,0.9)] ring-2 ring-[#f0cf7a] transition-transform hover:scale-110";
 
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f5e8cf_100%)]">
+    <section className="relative overflow-hidden py-10 sm:py-12 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f5e8cf_100%)]">
       {/* Satin folds */}
       <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
         <defs>
@@ -77,7 +77,7 @@ export default function CertificatesGallery() {
             Gallery of Honours
             <span className="h-px w-8 sm:w-12 bg-[#c9962c]" aria-hidden="true" />
           </span>
-          <h2 className="mt-3 font-bold uppercase text-2xl sm:text-4xl lg:text-5xl tracking-wide text-[#98141a]" style={{ fontFamily: "var(--font-founder), serif" }}>
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase tracking-wide text-[#98141a]" style={{ fontFamily: "var(--font-founder), serif" }}>
             Certificates &amp; Awards
           </h2>
           <p className="mt-3 text-sm sm:text-lg text-[#2a2f4f]">A glimpse of our prestigious recognitions and official certifications.</p>

@@ -30,7 +30,7 @@ const JaihoIncubation = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-16 site-container">
+    <section className="py-10 sm:py-12 site-container">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-stretch">
         {/* Left Side: Stretched Image */}
         <div className="relative w-full h-full lg:col-span-6 min-h-[300px] lg:min-h-full rounded-3xl overflow-hidden ring-[5px] ring-[#d4a437] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">

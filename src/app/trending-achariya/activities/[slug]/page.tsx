@@ -26,7 +26,7 @@ export default function ActivityDetailPage() {
     return (
       <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95 py-24 text-center">
         <div className="max-w-md mx-auto space-y-6 px-6">
-          <h2 className="text-3xl font-heading font-black text-brand-dark dark:text-white uppercase tracking-wide">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black text-brand-dark dark:text-white uppercase tracking-wide">
             Activity Not Found
           </h2>
           <p className="text-sm font-sans text-brand-dark/60 dark:text-brand-light/60">

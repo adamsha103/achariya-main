@@ -179,7 +179,7 @@ export default function VisionMissionPage() {
       {/* Page body on the same academic certificate background as Rankings & Records; it stays still while scrolling on desktop */}
       <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
       {/* Vision and Mission cards on plain cream, without the wave background */}
-      <section className="relative pt-5 pb-12 sm:pt-6 sm:pb-16 bg-[#fbf7f0]">
+      <section className="relative pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[#fbf7f0]">
         <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
           {STATEMENTS.map((s, i) => (
             // Gold frame around a rich colour card
@@ -203,7 +203,7 @@ export default function VisionMissionPage() {
                   </span>
                 </span>
 
-                <h2 className="relative mt-5 font-bold uppercase text-3xl sm:text-5xl tracking-wide">
+                <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] relative mt-5 font-bold uppercase tracking-wide">
                   Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">{s.title}</span>
                 </h2>
                 <span className="relative mt-3 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#fff0a8] to-[#c9962c]" aria-hidden="true" />
@@ -230,13 +230,13 @@ export default function VisionMissionPage() {
       </section>
 
       {/* Motto */}
-      <section className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16 text-white bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.018)_0,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_7px),radial-gradient(ellipse_at_center,#1d2760_0%,#121a48_60%,#0c1236_100%)]">
+      <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12 text-white bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.018)_0,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_7px),radial-gradient(ellipse_at_center,#1d2760_0%,#121a48_60%,#0c1236_100%)]">
         <GoldRibbon />
         <GoldRibbon flip />
         <div className="relative site-container">
           <Reveal className="text-center">
             <Label light>Our Motto</Label>
-            <h2 className="mt-4 font-bold uppercase text-2xl sm:text-5xl tracking-wide">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-4 font-bold uppercase tracking-wide">
               <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_55%,#d99a1c_100%)] bg-clip-text text-transparent">Change : Evolve : Transcend</span>
             </h2>
             <p className="mt-5 max-w-3xl mx-auto text-sm sm:text-base font-medium text-white/90 leading-relaxed">
@@ -300,7 +300,7 @@ export default function VisionMissionPage() {
         <div className="relative site-container">
           <Reveal className="text-center">
             <Label>Our Educational Promise</Label>
-            <h2 className="mt-4 font-bold uppercase text-2xl sm:text-4xl lg:text-5xl leading-tight tracking-wide text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-4 font-bold uppercase leading-tight tracking-wide text-[#14183a]">
               More Than Education,
               <br />
               A <span className="text-[#98141a]">Complete Life Preparation</span>
@@ -332,7 +332,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* What we focus on */}
-      <section className="pt-8 pb-12 sm:pt-10 sm:pb-16">
+      <section className="pt-8 pb-10 sm:pt-8 sm:pb-12">
         {/* Centre panel with the seven cards around it: three each side and the last one underneath */}
         <div className="site-container grid sm:grid-cols-2 xl:grid-cols-3 xl:auto-rows-fr gap-4 sm:gap-5">
           <Reveal className="relative overflow-hidden rounded-3xl p-[2px] sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:row-span-2 bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
@@ -347,7 +347,7 @@ export default function VisionMissionPage() {
                   7
                 </span>
               </span>
-              <h2 className="relative mt-4 font-bold uppercase text-3xl sm:text-4xl leading-[1.15] tracking-wide">
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] relative mt-4 font-bold uppercase leading-[1.15] tracking-wide">
                 What We
                 <br />
                 <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Focus On</span>
@@ -384,7 +384,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* How we bring the vision to life */}
-      <section className="relative overflow-hidden pt-5 pb-12 sm:pt-6 sm:pb-16">
+      <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12">
         {/* Fine gold contour lines in the upper corners */}
         {[false, true].map((flip) => (
           <svg
@@ -402,7 +402,7 @@ export default function VisionMissionPage() {
         ))}
         <div className="relative site-container">
           <Reveal className="text-center">
-            <h2 className="font-bold uppercase text-2xl sm:text-4xl lg:text-5xl tracking-wide text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide text-[#14183a]">
               How We Bring Our <span className="text-[#98141a]">Vision to Life</span>
             </h2>
             <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base font-medium text-[#14183a]/80 leading-relaxed">
@@ -450,7 +450,7 @@ export default function VisionMissionPage() {
           <Image src="/images/05 Be a Part of the ACHARIYA Journey.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="42vw" className="object-cover object-[50%_60%]" />
         </div>
         <Reveal className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
-          <h2 className="font-bold uppercase text-3xl sm:text-4xl leading-tight tracking-wide">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight tracking-wide">
             Be a Part of the
             <br />
             <span className="text-[#e3b64a]">ACHARIYA Journey</span>

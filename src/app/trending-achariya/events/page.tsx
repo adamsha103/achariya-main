@@ -90,7 +90,7 @@ export default function NewsPage() {
 
           <Reveal className="mt-12 flex items-center gap-4 max-w-[76rem] mx-auto">
             <RedMedal icon={Sparkles} size="w-12 h-12" iconSize={20} />
-            <h2 className="font-bold text-2xl sm:text-4xl text-[#14183a]" style={SERIF}>Upcoming</h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-[#14183a]" style={SERIF}>Upcoming</h2>
             <span className="h-[2px] flex-1 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" />
           </Reveal>
           <div className="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
@@ -110,7 +110,7 @@ export default function NewsPage() {
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
             <History size={34} strokeWidth={1.6} className="aw-float mx-auto text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.6)]" aria-hidden="true" />
-            <h2 className="mt-1 font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1 font-bold leading-tight" style={SERIF}>
               <span className={GOLD_TEXT}>Past</span> News
             </h2>
             <Diamond dark />

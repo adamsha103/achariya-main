@@ -105,7 +105,7 @@ export default function CoreValuesSection() {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <section className="relative w-full overflow-hidden pt-5 pb-10 lg:pt-6 lg:pb-8 bg-[linear-gradient(180deg,#ffffff_0%,#fff7f8_100%)]">
+    <section className="relative w-full overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-8 bg-[linear-gradient(180deg,#ffffff_0%,#fff7f8_100%)]">
       <div className="site-container">
         <div className="grid gap-6 sm:gap-8 xl:grid-cols-2 items-center">
           {/* Left Grid */}
@@ -116,7 +116,7 @@ export default function CoreValuesSection() {
               <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">WOW Schooling</span>
               <span className="h-[2px] w-10 rounded-full bg-brand-red" />
             </div>
-            <h2 className="mt-1.5 font-heading font-black uppercase text-[1.5rem] min-[400px]:text-[1.75rem] sm:text-[2.6rem] leading-tight tracking-tight text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1.5 font-heading font-black uppercase min-[400px]:text-[1.75rem] leading-tight tracking-tight text-[#14183a]">
               <span className="text-brand-red">ACHARIYA</span> Core Values
             </h2>
             <div className="mt-1.5 flex items-center gap-1" aria-hidden="true">

@@ -180,8 +180,8 @@ export function MultiSport() {
         </SectionHeading>
 
         <GoldFrame className="mt-8 sm:mt-10">
-          <div className="relative aspect-[2/1] sm:aspect-[1391/272] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/curriculum/sports-strip.webp" alt="ACHARIYA students climbing, hurdling, sprinting and marching at a stadium sports meet" fill sizes="(min-width: 1320px) 1280px, 94vw" className="object-cover object-[70%_50%] transition-transform duration-700 group-hover:scale-[1.03]" />
+          <div className="relative aspect-[2/1] sm:aspect-[1712/392] overflow-hidden rounded-[calc(1.5rem-5px)]">
+            <Image src="/images/curriculum/sports-strip-new.webp" alt="ACHARIYA students taking part in a range of sports" fill sizes="(min-width: 1320px) 1280px, 94vw" className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
           </div>
         </GoldFrame>
 

@@ -88,7 +88,7 @@ export default function ActivitiesPage() {
       <BannerAndBreadCrumb title="Student Activities" />
 
       {/* Filter Tabs */}
-      <section className="pt-5 pb-10 container mx-auto px-6">
+      <section className="pt-5 pb-8 container mx-auto px-6">
         <div className="flex flex-wrap justify-center gap-3 border-b border-brand-dark/5 dark:border-white/5 pb-6">
           {categories.map((cat) => (
             <button

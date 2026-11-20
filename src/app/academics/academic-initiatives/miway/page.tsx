@@ -74,7 +74,7 @@ export default function MiwayPage() {
         <Testimonials />
       </CreamSection>
       {/* CTA Section */}
-      <section className="pt-20 pb-12 md:pt-36 md:pb-16 container mx-auto px-6 overflow-visible">
+      <section className="pt-14 pb-10 md:pt-36 md:pb-12 container mx-auto px-6 overflow-visible">
         <div className="max-w-5xl mx-auto relative border border-white/10 rounded-3xl shadow-2xl overflow-visible">
           {/* Rounded clipped background and overlay container */}
           <div

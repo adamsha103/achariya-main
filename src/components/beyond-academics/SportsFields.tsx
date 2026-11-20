@@ -154,7 +154,7 @@ export default function SportsFields() {
   return (
     <>
       {/* Introduction */}
-      <section id="sports-infrastructure" className="relative overflow-hidden pt-14 pb-20 sm:pt-16 sm:pb-28 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section id="sports-infrastructure" className="relative overflow-hidden pt-10 pb-14 sm:pt-12 sm:pb-20 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
           <defs>
             <linearGradient id="sp-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6e0b10" /><stop offset="1" stopColor="#a8161d" /></linearGradient>
@@ -188,7 +188,7 @@ export default function SportsFields() {
               ACHARIYA
               <span className="h-[2px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
             </p>
-            <h2 className="mt-2 font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Fields of <em className="text-[#98141a]" style={SERIF}>Focus</em>
             </h2>
             {diamond}
@@ -253,7 +253,7 @@ export default function SportsFields() {
       </section>
 
       {/* The four groups of sport */}
-      <section className="relative overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-24 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold sweeps across the corners */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
           <defs>
@@ -309,7 +309,7 @@ export default function SportsFields() {
               <Trophy size={34} strokeWidth={1.6} className="aw-float sg-glow fill-[#f6c945]/50" />
               <span className="h-[2px] w-16 sm:w-32 bg-gradient-to-l from-transparent to-[#e8b531]" />
             </span>
-            <h2 className="mt-1 font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1 font-bold leading-tight" style={SERIF}>
               Our Sports <span className={GOLD_TEXT}>Offerings</span>
             </h2>
           </Reveal>
@@ -362,7 +362,7 @@ export default function SportsFields() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_60%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-12 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_60%,#f7ead2_100%)]">
         <JsonLd data={faqSchema(SPORTS_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="sp-q" />
@@ -411,7 +411,7 @@ export default function SportsFields() {
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>Sports Infrastructure: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />

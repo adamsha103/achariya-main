@@ -60,7 +60,7 @@ const STAGES = [
 
 export default function LiveAndLearn() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
       {/* Decorative doodles (desktop): paper plane left, graduation cap right */}
       {/* Plane and trail are one SVG that floats together; the plane sits where the trail ends */}
       <svg className="hidden xl:block pointer-events-none absolute left-[3%] top-36 w-48 ll-plane-group" viewBox="0 -10 200 120" fill="none" aria-hidden="true">
@@ -94,7 +94,7 @@ export default function LiveAndLearn() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">From the first step to graduation</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
-          <h2 className="mt-3 font-heading font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight text-[#14183a]">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black min-[400px]:text-3xl tracking-tight text-[#14183a]">
             A Different Way to{" "}
             <span className="relative inline-block text-brand-red">
               Live &amp; Learn

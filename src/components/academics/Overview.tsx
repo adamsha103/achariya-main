@@ -2,11 +2,11 @@ import React from "react";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
 import { Brain, BookOpen, GraduationCap } from "lucide-react";
-import academicOverviewImg from "@/assets/images/academics/Academis-Overview.webp";
+import academicOverviewImg from "@/assets/images/academics/overview-building-confident-learners.webp";
 
 export default function Overview() {
   return (
-    <section id="overview" className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 scroll-mt-20">
+    <section id="overview" className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 scroll-mt-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column: Text Content */}
         <div className="lg:col-span-7 space-y-6">

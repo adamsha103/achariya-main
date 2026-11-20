@@ -1,7 +1,8 @@
 // Every section that has its own address, as /main-page/page/sub-page.
 // The menu, sitemap, page links and page details are all built from this list.
 
-export type SubPage = { slug: string; label: string; text: string; image?: string };
+// moreImage: photo for this page's card in the "More in …" band (falls back to the page banner)
+export type SubPage = { slug: string; label: string; text: string; image?: string; moreImage?: string };
 export type SubPageGroup = { label: string; href: string; main: { label: string; href: string }; pages: SubPage[] };
 
 const CAMPUS_LIFE = { label: "Campus Life", href: "/campus-life" };
@@ -25,12 +26,12 @@ export const CURRICULUM_GROUP: SubPageGroup = {
   href: "/academics/curriculum",
   main: ACADEMICS,
   pages: [
-    { slug: "5h-curriculum", label: "5 H Curriculum", text: "ACHARIYA's 5 H Curriculum develops the Head, Heart, Happiness, Hand and Health of every child, as designed by the Chief Mentor.", image: "/images/blog/students-learning-together.webp" },
-    { slug: "every-stage", label: "Every Stage", text: "What children learn at ACHARIYA at every stage: Montessori, CBSE Primary, Upper Primary, Secondary and Higher Secondary.", image: "/images/curriculum/cbse-students.webp" },
-    { slug: "icse-isc-campus", label: "ICSE / ISC Campus", text: "Aklavya International School follows the ICSE system, with emphasis on physical and mental development and on character building.", image: "/images/curriculum/icse-students.webp" },
-    { slug: "health-physical-education", label: "Health & Physical Education", text: "The objectives, contents and learning outcomes of Health and Physical Education at ACHARIYA.", image: "/images/influential/human-pyramid.webp" },
-    { slug: "multi-sport-activities", label: "Multi Sport Activities", text: "17 sports to choose from at ACHARIYA, with the objectives of the sports programme and what students learn from it.", image: "/images/curriculum/sports-strip.webp" },
-    { slug: "music-arts-clubs", label: "Music, Arts & Clubs", text: "Music and dance training, arts and craft, and the club activities that cater to the varied interests of ACHARIYA students.", image: "/images/curriculum/music-veena.webp" },
+    { slug: "5h-curriculum", label: "5 H Curriculum", text: "ACHARIYA's 5 H Curriculum develops the Head, Heart, Happiness, Hand and Health of every child, as designed by the Chief Mentor.", image: "/images/academics/Curriculum/03F Explore Our Curriculum.webp" },
+    { slug: "every-stage", label: "Every Stage", text: "What children learn at ACHARIYA at every stage: Montessori, CBSE Primary, Upper Primary, Secondary and Higher Secondary.", image: "/images/academics/Curriculum/03A Explore Our Curriculum.webp" },
+    { slug: "icse-isc-campus", label: "ICSE / ISC Campus", text: "Aklavya International School follows the ICSE system, with emphasis on physical and mental development and on character building.", image: "/images/academics/Curriculum/03C Explore Our Curriculum.webp" },
+    { slug: "health-physical-education", label: "Health & Physical Education", text: "The objectives, contents and learning outcomes of Health and Physical Education at ACHARIYA.", image: "/images/academics/Curriculum/03B Explore Our Curriculum.webp" },
+    { slug: "multi-sport-activities", label: "Multi Sport Activities", text: "17 sports to choose from at ACHARIYA, with the objectives of the sports programme and what students learn from it.", image: "/images/academics/Curriculum/03D Explore Our Curriculum.webp" },
+    { slug: "music-arts-clubs", label: "Music, Arts & Clubs", text: "Music and dance training, arts and craft, and the club activities that cater to the varied interests of ACHARIYA students.", image: "/images/academics/Curriculum/03E Explore Our Curriculum.webp" },
   ],
 };
 
@@ -39,11 +40,11 @@ export const WOW_GROUP: SubPageGroup = {
   href: "/academics/wow-schooling",
   main: ACADEMICS,
   pages: [
-    { slug: "3c-practices", label: "3C Practices", text: "ACHARIYA's 3C Practices are a behavioural system to understand, align and execute, across WOW Levels 1, 2 and 3." },
-    { slug: "3d-education", label: "3D Education", text: "3D Education combines digital learning outside the classroom, direct learning inside it, and delivery of outcomes through activities." },
-    { slug: "life-blueprint", label: "Life Blueprint", text: "Career vs. Life Calling: how the ACHARIYA Life Blueprint takes a child from ICAN to ICON. Plan your career, prepare for your calling." },
-    { slug: "energy-to-expression", label: "Energy to Expression", text: "Expression begins with energy. See how energy passes through mind and perception to become expression at ACHARIYA." },
-    { slug: "wow-journey", label: "The WOW Journey", text: "The road every WOW School student travels from KG to Grade 12, from Avadhany to Dasavadhany, through the Knowing, Doing and Being domains." },
+    { slug: "3c-practices", label: "3C Practices", text: "ACHARIYA's 3C Practices are a behavioural system to understand, align and execute, across WOW Levels 1, 2 and 3.", image: "/images/wow-schooling/card-3c-practices.webp" },
+    { slug: "3d-education", label: "3D Education", text: "3D Education combines digital learning outside the classroom, direct learning inside it, and delivery of outcomes through activities.", image: "/images/wow-schooling/card-3d-education.webp" },
+    { slug: "life-blueprint", label: "Life Blueprint", text: "Career vs. Life Calling: how the ACHARIYA Life Blueprint takes a child from ICAN to ICON. Plan your career, prepare for your calling.", image: "/images/wow-schooling/card-life-blueprint.webp" },
+    { slug: "energy-to-expression", label: "Energy to Expression", text: "Expression begins with energy. See how energy passes through mind and perception to become expression at ACHARIYA.", image: "/images/wow-schooling/card-energy-to-expression.webp" },
+    { slug: "wow-journey", label: "The WOW Journey", text: "The road every WOW School student travels from KG to Grade 12, from Avadhany to Dasavadhany, through the Knowing, Doing and Being domains.", image: "/images/wow-schooling/card-wow-journey.webp" },
   ],
 };
 
@@ -69,10 +70,10 @@ export const INFLUENTIAL_GROUP: SubPageGroup = {
   href: "/academics/influential-factors",
   main: ACADEMICS,
   pages: [
-    { slug: "empowering-strategies", label: "Empowering Strategies", text: "WOW @ Home activities, Six Thinking Hats and the books and charts that build proactive support for every Achariyan.", image: "/images/influential/green-book.webp" },
-    { slug: "enriching-strategies", label: "Enriching Strategies", text: "Fitness and skill assessments, sports meets, tournaments, coaching camps and sports scholarships at ACHARIYA.", image: "/images/influential/hockey.webp" },
-    { slug: "impact-creation", label: "Impact Creation", text: "How ACHARIYA creates impact: WOW in Me through WOW Schooling, the WOW in Me formula and the WOW T Upgrade.", image: "/images/influential/celebrate-malkhamb.webp" },
-    { slug: "why-achariya-school", label: "Why ACHARIYA School?", text: "National achievements, world records, NEET and JEE results, the K12 road map and education supplements at ACHARIYA.", image: "/images/influential/award-stage.webp" },
+    { slug: "empowering-strategies", label: "Empowering Strategies", text: "WOW @ Home activities, Six Thinking Hats and the books and charts that build proactive support for every Achariyan.", image: "/images/influential/card-empowering-strategies.webp", moreImage: "/images/influential/more-empowering-strategies.webp" },
+    { slug: "enriching-strategies", label: "Enriching Strategies", text: "Fitness and skill assessments, sports meets, tournaments, coaching camps and sports scholarships at ACHARIYA.", image: "/images/influential/card-enriching-strategies.webp", moreImage: "/images/influential/more-enriching-strategies.webp" },
+    { slug: "impact-creation", label: "Impact Creation", text: "How ACHARIYA creates impact: WOW in Me through WOW Schooling, the WOW in Me formula and the WOW T Upgrade.", image: "/images/influential/card-impact-creation.webp", moreImage: "/images/influential/more-impact-creation.webp" },
+    { slug: "why-achariya-school", label: "Why ACHARIYA School?", text: "National achievements, world records, NEET and JEE results, the K12 road map and education supplements at ACHARIYA.", image: "/images/influential/card-why-achariya-school.webp", moreImage: "/images/influential/more-why-achariya-school.webp" },
   ],
 };
 

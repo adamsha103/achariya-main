@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
-import facultyImg from "@/assets/images/campus/Faculty-1.webp";
+import facultyImg from "@/assets/images/academics/faculty-torchbearers.webp";
 import { UserCheck, Award, Heart, CheckCircle2 } from "lucide-react";
 
 export default function Faculty() {
@@ -12,7 +12,7 @@ export default function Faculty() {
   ];
 
   return (
-    <section id="faculty" className="pt-5 pb-16 md:pt-6 md:pb-24 border-t border-brand-dark/5 dark:border-brand-dark/60 bg-brand-dark/5/20 scroll-mt-20">
+    <section id="faculty" className="pt-5 pb-12 md:pt-6 md:pb-16 border-t border-brand-dark/5 dark:border-brand-dark/60 bg-brand-dark/5/20 scroll-mt-20">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           

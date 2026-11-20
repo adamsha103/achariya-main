@@ -63,7 +63,7 @@ const WowColorBooks = () => {
   const SERIF = { fontFamily: "var(--font-founder), serif" };
 
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 w-full">
+    <section className="pt-5 pb-12 md:pt-6 md:pb-16 w-full">
       <div className="container mx-auto px-6">
         <SectionHeading label="Thematic Books" intro="Our curriculum is delivered through six beautifully designed, color-coded books integrated into the schedule.">
           Six Color-Coded <span className="text-[#98141a]">Books</span>

@@ -370,7 +370,7 @@ export default function DayInAchariya() {
     <>
       {/* Intro and the journey of the day, on the maroon, navy and gold wave background (it stays still while
           scrolling on desktop, so the waves frame the screen as the roadmap passes) */}
-      <section className="relative overflow-hidden py-10 sm:py-16 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
+      <section className="relative overflow-hidden py-8 sm:py-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
         {/* Faint gold silk lines */}
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-0 w-full h-[600px]" fill="none" aria-hidden="true">
           <path d="M-20 420C260 300 560 520 860 380S1300 220 1460 300" stroke="#e8c46a" strokeOpacity="0.3" strokeWidth="2" />
@@ -387,7 +387,7 @@ export default function DayInAchariya() {
             <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.35em] text-[#98141a]">
               <span className="h-px w-8 sm:w-12 bg-[#98141a]" aria-hidden="true" />Campus Life<span className="h-px w-8 sm:w-12 bg-[#98141a]" aria-hidden="true" />
             </span>
-            <h2 className="mt-3 font-bold text-3xl sm:text-5xl lg:text-6xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
               A Day in <span className="rr-title inline-block bg-[linear-gradient(100deg,#98141a_0%,#98141a_38%,#e8b531_50%,#98141a_62%,#98141a_100%)] bg-[length:250%_100%] bg-clip-text text-transparent">ACHARIYA</span> Life
             </h2>
             <p className="mt-2 text-lg sm:text-2xl font-semibold text-[#14183a]">Every Day, from a Little More to Lot More</p>
@@ -421,7 +421,7 @@ export default function DayInAchariya() {
 
       {/* Evening at the hostel: the day carries on after the GOAL, on the same wave background as the roadmap, with a
           crescent moon and stars */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center lg:bg-fixed">
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center lg:bg-fixed">
         {/* Thin gold rule along the top, joining this section to the roadmap above */}
         <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#e8b531] to-transparent" aria-hidden="true" />
         {/* Crescent moon with a soft glow */}
@@ -449,7 +449,7 @@ export default function DayInAchariya() {
               <BedDouble size={16} aria-hidden="true" /> For Hostel Students
               <span className="h-px w-8 sm:w-12 bg-[#98141a]" aria-hidden="true" />
             </span>
-            <h2 className="mt-3 font-bold text-3xl sm:text-5xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Evening at the <span className="text-[#98141a]">Hostel</span>
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
@@ -521,10 +521,10 @@ export default function DayInAchariya() {
 
 export function DayCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
       <CtaDecor />
       <div className="relative site-container text-center">
-        <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
+        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">
           See a Day at ACHARIYA <span className="text-[#f2cf63]">for Yourself</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">

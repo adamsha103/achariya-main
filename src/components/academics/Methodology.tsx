@@ -214,7 +214,7 @@ export default function Methodology() {
   return (
     <MotionConfig reducedMotion="user">
       {/* ── The truly intelligent schooling ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-8 sm:pt-10 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         {/* Gold silk swooshes behind the video and along the bottom */}
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
           <path d="M700 620C900 480 1100 560 1250 420S1420 240 1500 300" stroke="#e8c46a" strokeOpacity="0.45" strokeWidth="3" />
@@ -228,7 +228,7 @@ export default function Methodology() {
         <div className="relative site-container grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 lg:gap-14 items-center">
           <Reveal>
             <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#c9962c]">Methodology &amp; Learning<span className="h-px w-12 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" /></span>
-            <h2 className="mt-3 font-bold uppercase text-2xl sm:text-3xl lg:text-[2.4rem] leading-[1.1]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-[1.1]">
               <span className="block text-[#14183a]">The Truly</span>
               <span className="block"><span className="text-[#14183a]">Intelligent </span><span className="text-[#98141a]">Schooling</span></span>
             </h2>
@@ -261,7 +261,7 @@ export default function Methodology() {
       </section>
 
       {/* ── X, Y, Z ── */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
         <BandDecor />
         {/* Gold drawings at the sides: the academic, creative and inner intelligences */}
         <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
@@ -273,7 +273,7 @@ export default function Methodology() {
         <div className="relative z-10 site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <Kicker dark>The XYZ – 3D Method</Kicker>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">
               Three Intelligences, <span className="text-[#f0cf7a]">One Child</span>
             </h2>
           </Reveal>
@@ -321,11 +321,11 @@ export default function Methodology() {
       </section>
 
       {/* ── ICON roles ── */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[#fdf8ef] bg-[url(/images/Elegant%20Maroon%20and%20Navy%20Wave%20Background.webp)] bg-cover bg-center">
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-[#fdf8ef] bg-[url(/images/Elegant%20Maroon%20and%20Navy%20Wave%20Background.webp)] bg-cover bg-center">
         <div className="site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <Kicker>From I CAN to ICON</Kicker>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">
               Five Roles <span className="text-[#98141a]">Every Child Grows Through</span>
             </h2>
             <p className="mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">In ICON-based learning, each student grows through five roles. This is how I CAN becomes ICON, and how every child moves from a little more to a lot more.</p>
@@ -349,7 +349,7 @@ export default function Methodology() {
       </section>
 
       {/* ── WOW Schooling & Panchatantra ── */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
+      <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
         <BandDecor sparkColor="#fad000" />
         {/* Gold drawings at the sides: WOW Schooling and the five layers of learning */}
         <StageArt kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
@@ -361,7 +361,7 @@ export default function Methodology() {
         <div className="relative z-10 site-container grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           <Reveal>
             <Kicker dark>WOW Schooling</Kicker>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl leading-tight">Spinning on <span className="text-[#f0cf7a]">5 to 10</span></h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">Spinning on <span className="text-[#f0cf7a]">5 to 10</span></h2>
             <p className="mt-3 text-sm sm:text-base text-white/85 leading-relaxed">WOW Schooling spins on 5 ICONs, 6 Thinking Hats + 1 (the ACHARIYA Orange Hat), 7 Habits, 8 Skillsets of Life, 9 Life Values and 10 Dasavadhani domains.</p>
             <ul className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
               {WOW_NUMBERS.map((w) => (
@@ -374,7 +374,7 @@ export default function Methodology() {
           </Reveal>
           <Reveal delay={0.15}>
             <Kicker dark>The ACHARIYA Panchatantra</Kicker>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl leading-tight">Five <span className="text-[#f0cf7a]">Layers of Learning</span></h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">Five <span className="text-[#f0cf7a]">Layers of Learning</span></h2>
             <ol className="mt-6 space-y-2.5">
               {PANCHATANTRA.map((l, i) => (
                 <li key={l} className="flex items-center gap-3 rounded-full bg-white pl-1.5 pr-5 py-1.5 text-[#14183a] shadow-[0_12px_24px_-16px_rgba(0,0,0,0.6)]">
@@ -391,7 +391,7 @@ export default function Methodology() {
       </section>
 
       {/* ── Labs, ownership, what parents see ── */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-16 sm:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-12 sm:pb-16 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         {/* Gold wave along the top, matching the one along the bottom */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10 sm:h-14 rotate-180" aria-hidden="true">
           <path d="M0 90C300 40 620 130 940 90S1300 40 1440 60V120H0Z" fill="#f0c94a" fillOpacity="0.55" />
@@ -419,7 +419,7 @@ export default function Methodology() {
           </Reveal>
           <Reveal delay={0.15}>
             <Kicker>Built into every day</Kicker>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-4xl leading-tight text-[#14183a]">Labs, Habits <span className="text-[#98141a]">and Ownership</span></h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">Labs, Habits <span className="text-[#98141a]">and Ownership</span></h2>
             <ul className="mt-6 space-y-4">
               {PILLARS.map((p) => (
                 <li key={p.title} className="flex gap-4 rounded-2xl bg-white ring-1 ring-[#ecdcb4] p-5 shadow-[0_18px_34px_-28px_rgba(120,80,0,0.9)]">

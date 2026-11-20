@@ -7,7 +7,7 @@ import { BookOpen, Users, Award, Briefcase, Zap, GraduationCap } from "lucide-re
 
 const JaihoPrograms = () => {
   return (
-    <section className="py-12 sm:py-16 bg-[#f9f1e1] w-full">
+    <section className="py-10 sm:py-12 bg-[#f9f1e1] w-full">
       <div className="site-container">
         <div className="mb-12">
           <SectionHeading label="Academic Pathways" intro="How JAIHO prepares students at every level of education for future leadership." align="center">School and College Integration</SectionHeading>

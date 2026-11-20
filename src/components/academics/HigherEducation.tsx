@@ -223,7 +223,7 @@ export default function HigherEducation() {
               <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Three colleges, one promise</span>
               <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
             </div>
-            <h2 className={`${pageSerif.className} mt-3 font-bold text-3xl sm:text-5xl tracking-tight text-[#14183a]`}>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-3 font-bold tracking-tight text-[#14183a]`}>
               Our{" "}
               <span className={`${pageSerif.className} relative inline-block text-brand-red`}>
                 Colleges

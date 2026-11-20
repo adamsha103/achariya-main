@@ -195,7 +195,7 @@ export function QuoteFlow({ id }: { id: string }) {
 // flow: flowing gold lines with light running along them on both sides of the quote
 export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }: { id: string; quote?: ReactNode; faqs?: Faq[]; title: string; icons?: FaqIcon[]; leftArt?: string; flow?: boolean }) {
   return (
-    <section className="relative overflow-hidden pt-12 sm:pt-16 pb-16 sm:pb-20 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
+    <section className="relative overflow-hidden pt-10 sm:pt-12 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
       {faqs && <JsonLd data={faqSchema(faqs)} />}
       <SparklesBg />
       {flow && <QuoteFlow id={id} />}
@@ -241,7 +241,7 @@ export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="mt-3 flex items-center justify-center gap-4 font-bold uppercase text-2xl sm:text-4xl tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>{title}: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />

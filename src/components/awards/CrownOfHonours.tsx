@@ -151,7 +151,7 @@ export default function CrownOfHonours() {
   return (
     <>
       {/* Intro */}
-      <section className="relative overflow-hidden pt-10 pb-12 sm:pt-12 sm:pb-14 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f7ecd6_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-10 sm:pt-10 sm:pb-10 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f7ecd6_100%)]">
         <Silk />
         <Laurel className="hidden md:block left-6 lg:left-[5%] top-1/2 -translate-y-1/2" />
         <Laurel className="hidden md:block right-6 lg:right-[5%] top-1/2 -translate-y-1/2" flip />
@@ -169,7 +169,7 @@ export default function CrownOfHonours() {
               </span>
               <span className="h-[2px] w-16 sm:w-28 rounded-full bg-gradient-to-l from-transparent to-[#d9b45a]" />
             </div>
-            <h2 className="mt-5 font-bold text-4xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-5 font-bold leading-[1.05] tracking-tight text-[#14183a]" style={SERIF}>
               The Crown of <span className="text-[#98141a]">Honours</span>
             </h2>
             <p className="mt-4 text-lg sm:text-2xl font-medium leading-snug text-[#1f2550]">
@@ -185,7 +185,7 @@ export default function CrownOfHonours() {
       </section>
 
       {/* A story written in numbers */}
-      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
         <span className="pointer-events-none absolute -right-20 -bottom-24 w-96 h-60 rounded-full bg-[radial-gradient(ellipse,rgba(255,170,60,0.35)_0%,transparent_65%)]" aria-hidden="true" />
         <span className="pointer-events-none absolute -left-24 -top-24 w-80 h-60 rounded-full bg-[radial-gradient(ellipse,rgba(120,140,255,0.18)_0%,transparent_65%)]" aria-hidden="true" />
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
@@ -213,7 +213,7 @@ export default function CrownOfHonours() {
       </section>
 
       {/* Eight jewels conferred on the Founder */}
-      <section className="relative overflow-hidden pt-20 sm:pt-28 pb-24 sm:pb-32 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
         {/* Red and gold waves along the top and bottom edges */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>
@@ -249,7 +249,7 @@ export default function CrownOfHonours() {
             <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-28 lg:h-32 w-auto" aria-hidden="true" />
             <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
             <Label>Eight Jewels</Label>
-            <h2 className="mt-3 font-bold text-2xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Conferred on <span className="text-[#98141a] whitespace-nowrap">Dr. J. Arawindhan Ji</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base font-medium text-[#2a2f4f]">Founder &amp; Chief Mentor, ACHARIYA</p>
@@ -296,7 +296,7 @@ export default function CrownOfHonours() {
       </section>
 
       {/* Honours by category */}
-      <section className="relative overflow-hidden pt-12 sm:pt-16 pb-24 sm:pb-32 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
         <Sparkles />
         {/* Gold globe on the left and the gold medal on the right */}
         <Image src="/images/awards/recognition-globe.webp" alt="" width={273} height={183} style={{ animationDelay: "-1.5s" }} className="aw-float hidden xl:block pointer-events-none absolute -left-6 top-[38%] w-[20rem] h-auto [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]" aria-hidden="true" />
@@ -313,7 +313,7 @@ export default function CrownOfHonours() {
             <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-28 lg:h-32 w-auto" aria-hidden="true" />
             <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
             <Label>Recognition</Label>
-            <h2 className="mt-3 font-bold text-2xl sm:text-4xl lg:text-5xl leading-tight text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Honoured by the <span className="text-[#98141a] sm:whitespace-nowrap">World and the Nation</span>
             </h2>
             <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">

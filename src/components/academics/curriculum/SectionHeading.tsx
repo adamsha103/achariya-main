@@ -20,7 +20,7 @@ export default function SectionHeading({ label, children, intro, dark = false, a
         <span className={`text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.3em] ${dark ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>{label}</span>
         {center && <span className="h-[2px] w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />}
       </div>
-      <h2 className={`mt-3 font-bold text-3xl sm:text-5xl leading-tight ${dark ? "text-white" : "text-[#14183a]"}`} style={{ fontFamily: "var(--font-founder), serif" }}>{children}</h2>
+      <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight ${dark ? "text-white" : "text-[#14183a]"}`} style={{ fontFamily: "var(--font-founder), serif" }}>{children}</h2>
       <span className={`mt-4 flex items-center gap-2 ${center ? "justify-center" : ""}`} aria-hidden="true">
         <span className={`h-[2px] w-20 sm:w-32 bg-gradient-to-r ${center ? "from-transparent" : "from-[#c9962c]"} to-[#c9962c]`} />
         <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" />

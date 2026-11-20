@@ -62,7 +62,7 @@ const REASONS = [
 
 export default function WhyAchariyaReasons() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-8 sm:pt-6 sm:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
       {/* Faint gold contour lines */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">
@@ -190,7 +190,7 @@ export default function WhyAchariyaReasons() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Why families choose us</span>
             <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
           </div>
-          <h2 className={`${pageSerif.className} mt-3 font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-3 font-bold tracking-tight text-[#14183a]`}>
             Why{" "}
             <span className={`${pageSerif.className} relative inline-block text-brand-red`}>
               ACHARIYA?

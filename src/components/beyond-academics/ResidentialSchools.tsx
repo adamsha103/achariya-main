@@ -48,7 +48,7 @@ function Bullets({ items, dark = false }: { items: string[]; dark?: boolean }) {
 
 export default function ResidentialSchools() {
   return (
-    <section id="residential-schools" className={`founder-page ${pageSerif.variable} py-12 sm:py-20 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36`}>
+    <section id="residential-schools" className={`founder-page ${pageSerif.variable} py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36`}>
       <div className="site-container">
         <SectionHeading label="Boarding at ACHARIYA">
           Residential <span className="text-[#98141a]">Schools</span>

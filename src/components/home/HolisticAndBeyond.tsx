@@ -43,7 +43,7 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
         <span className="h-[3px] w-10 rounded-full bg-brand-red" />
         <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">{tag}</span>
       </div>
-      <h2 className="mt-2.5 sm:mt-3 font-heading font-black text-[1.75rem] min-[400px]:text-3xl sm:text-5xl tracking-tight text-[#14183a]">
+      <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2.5 sm:mt-3 font-heading font-black min-[400px]:text-3xl tracking-tight text-[#14183a]">
         {plain}{" "}
         <span className="relative inline-block text-brand-red">
           {accent}
@@ -61,7 +61,7 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
 // Holistic Education and Beyond Academics sit side by side, as the site brief suggests.
 export default function HolisticAndBeyond() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
       <div className="relative site-container grid gap-10 sm:gap-12 xl:gap-0 xl:grid-cols-2">
         {/* Holistic Education */}
         <div className="xl:pr-12">

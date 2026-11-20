@@ -148,7 +148,7 @@ export default function CampusFinder() {
       : [stream, collegeCity].filter(Boolean).join(" · ") || "All colleges";
 
   return (
-    <section id="find-campuses" className="relative overflow-hidden pt-5 sm:pt-6 pb-8 sm:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)] scroll-mt-28">
+    <section id="find-campuses" className="relative overflow-hidden pt-5 sm:pt-6 pb-8 sm:pb-8 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)] scroll-mt-28">
       {/* Faint gold contour lines behind the content */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">
@@ -177,7 +177,7 @@ export default function CampusFinder() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">43 Schools &amp; 3 College Streams</span>
             <span className="w-2.5 h-5 rounded-r-full border-r-[3px] border-brand-gold" aria-hidden="true" />
           </div>
-          <h2 className="mt-3 font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#14183a]">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black tracking-tight text-[#14183a]">
             Find Your{" "}
             <span className="relative inline-block text-brand-red">
               Campus

@@ -17,8 +17,8 @@ export const metadata = {
 };
 
 const SLIDES = [
-  { src: "/images/library/library-students-reading.webp", alt: "Students reading at long tables in an ACHARIYA library" },
-  { src: "/images/library/library-reading-room.webp", alt: "Library reading room with bookshelves, tables and stacks of books" },
+  { src: "/images/library/library-students-reading-new.webp", alt: "Students reading at long tables in an ACHARIYA library" },
+  { src: "/images/library/library-reading-room-new.webp", alt: "Library reading room with bookshelves, tables and stacks of books" },
 ];
 
 const LIBRARIES = [
@@ -135,7 +135,7 @@ export default function LibraryPage() {
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
-            <h2 className="font-bold text-3xl sm:text-5xl leading-tight" style={SERIF}>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight" style={SERIF}>
               Reading Is <span className={GOLD_TEXT}>a Way of Life</span>
             </h2>
             <Diamond dark />

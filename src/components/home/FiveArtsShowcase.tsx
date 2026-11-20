@@ -116,7 +116,7 @@ export default function FiveArtsShowcase() {
     <section
       ref={ref}
       id="five-arts"
-      className="relative overflow-hidden scroll-mt-20 pt-8 sm:pt-10 pb-6 sm:pb-8 text-white bg-[linear-gradient(180deg,#7a0f14_0%,#98141a_24%,#c43a1c_50%,#ee8a24_70%,#fbd24a_86%,#fbd24a_100%)]"
+      className="relative overflow-hidden scroll-mt-20 pt-8 sm:pt-8 pb-6 sm:pb-8 text-white bg-[linear-gradient(180deg,#7a0f14_0%,#98141a_24%,#c43a1c_50%,#ee8a24_70%,#fbd24a_86%,#fbd24a_100%)]"
     >
       {/* Sky: turning sun rays, clouds, branch, drifting leaves */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -149,7 +149,7 @@ export default function FiveArtsShowcase() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#ffe9a8]">The ACHARIYA Advantage</span>
             <span className="h-px w-8 sm:w-24 bg-gradient-to-l from-transparent to-brand-gold" />
           </div>
-          <h2 className={`${pageSerif.className} lining-nums mt-2 font-bold text-[2rem] sm:text-5xl lg:text-6xl tracking-tight drop-shadow-[0_3px_10px_rgba(60,0,0,0.5)]`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} lining-nums mt-2 font-bold tracking-tight drop-shadow-[0_3px_10px_rgba(60,0,0,0.5)]`}>
             The 5 Arts{" "}
             <span className={`${pageSerif.className} relative inline-block text-brand-gold`}>
               Curriculum

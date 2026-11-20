@@ -31,7 +31,7 @@ export default function AboutStory() {
   };
 
   return (
-    <section id="who-we-are" className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+    <section id="who-we-are" className="relative overflow-hidden pt-6 sm:pt-8 pb-10 sm:pb-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
       <Sparkles />
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (
@@ -47,7 +47,7 @@ export default function AboutStory() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Our Story</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`${pageSerif.className} mt-3 font-bold uppercase text-2xl sm:text-[2rem] leading-[1.15] tracking-wide text-[#14183a]`}>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-3 font-bold uppercase leading-[1.15] tracking-wide text-[#14183a]`}>
               Celebrating TWO Decades
               <span className={`${pageSerif.className} block bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent`}>of Excellence in Education</span>
             </h2>

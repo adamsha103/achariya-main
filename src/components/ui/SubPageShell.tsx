@@ -59,7 +59,7 @@ function Related({ group, current }: { group: SubPageGroup; current: string }) {
   const i = group.pages.findIndex((page) => page.slug === current);
   const pages = [1, 2, 3].map((n) => group.pages[(i + n) % group.pages.length]).filter((page) => page.slug !== current);
   return (
-    <section className="py-10 sm:py-14 bg-[#f9f1e1]">
+    <section className="py-8 sm:py-10 bg-[#f9f1e1]">
       <div className="site-container">
         <div className="flex items-center justify-center gap-3" aria-hidden="true">
           <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
@@ -176,7 +176,7 @@ export function SubPageCards({ group, dark = false }: { group: SubPageGroup; dar
   const size = "w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-13.34px)]";
   const sizeFour = "w-full sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]";
   return (
-    <section className={`py-10 sm:py-16 ${dark ? "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]" : "bg-[#f9f1e1]"}`}>
+    <section className={`py-8 sm:py-12 ${dark ? "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]" : "bg-[#f9f1e1]"}`}>
       <div className="site-container flex flex-wrap justify-center gap-5">
         {group.pages.map((page, i) => {
           const photo = page.image ?? bannerFor(subHref(group, page))?.photo;
@@ -202,7 +202,7 @@ export function SubPageCards({ group, dark = false }: { group: SubPageGroup; dar
 // A band on an existing page that opens its new sub page
 export function MoreLink({ href, title, text }: { href: string; title: string; text: string }) {
   return (
-    <section className="py-8 sm:py-10 bg-[#fbf7f0]">
+    <section className="py-8 sm:py-8 bg-[#fbf7f0]">
       <div className="site-container">
         <Link href={href} className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-3xl p-5 sm:p-7 text-white bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] ring-1 ring-[#e3b64a]/60">
           <span>

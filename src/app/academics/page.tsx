@@ -70,7 +70,7 @@ export default function AcademicsPage() {
         {/* Curriculum Stage Link Section */}
         <section
           id="curriculum"
-          className="pt-5 pb-20 md:pt-6 md:pb-28 container mx-auto px-6 scroll-mt-20"
+          className="pt-5 pb-14 md:pt-6 md:pb-20 container mx-auto px-6 scroll-mt-20"
         >
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <Heading

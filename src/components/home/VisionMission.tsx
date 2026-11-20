@@ -25,7 +25,7 @@ export default function VisionMission() {
   return (
     <section
       id="vision-mission"
-      className="relative overflow-hidden pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
+      className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
     >
       <div className="relative site-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Vision & Mission */}
@@ -36,7 +36,7 @@ export default function VisionMission() {
                 <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">{b.tag}</span>
                 <span className="h-[2px] w-10 rounded-full bg-brand-red" />
               </div>
-              <h2 className="mt-2 font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-heading font-black uppercase tracking-tight text-[#14183a]">
                 Our <span className="text-brand-red">{b.title}</span>
               </h2>
               <div className="mt-5 flex gap-5 items-start rounded-2xl bg-white border border-slate-100 p-5 sm:p-6 shadow-[0_14px_36px_-20px_rgba(120,0,8,0.35)]">

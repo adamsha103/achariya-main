@@ -116,7 +116,7 @@ function getHeightClass(index: number): string {
 
 export default function HostelGallery() {
   return (
-    <section id="hostel-gallery" className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6 bg-transparent scroll-mt-20">
+    <section id="hostel-gallery" className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 bg-transparent scroll-mt-20">
       <Heading
         smallTag="Hostel Gallery"
         title="Explore Our Hostel Life"

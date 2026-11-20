@@ -9,10 +9,10 @@ const OurInfrastructrue = () => {
   return (
     <div>
       {/* OUR INFRASTRUCTURE (MAX SCREEN VIDEO BANNER)*/}
-      <section id="infrastructure" className="pt-5 pb-14 sm:pt-6 sm:pb-20 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_100%)] scroll-mt-20">
+      <section id="infrastructure" className="pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_100%)] scroll-mt-20">
       <div className="site-container">
         <div className="text-center">
-          <h2 className="font-heading font-black uppercase text-3xl sm:text-5xl tracking-tight text-[#14183a]">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black uppercase tracking-tight text-[#14183a]">
             Empowering Minds. <span className="text-brand-red">Enriching Lives.</span>
           </h2>
           <p className="mt-4 max-w-4xl mx-auto text-sm sm:text-base text-slate-700 leading-relaxed">

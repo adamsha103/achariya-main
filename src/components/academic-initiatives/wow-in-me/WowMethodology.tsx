@@ -29,13 +29,13 @@ const WowMethodology = () => {
 
   const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
-    <section className="pt-5 pb-16 md:pt-6 md:pb-24 container mx-auto px-6">
+    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-[80rem] mx-auto">
         <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-5">
           <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#98141a]">
             <span className="h-[2px] w-10 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" /> Academic Pedagogy
           </span>
-          <h2 className="mt-2 font-bold text-3xl sm:text-5xl leading-tight text-[#14183a]" style={SERIF}>Scientific <em className="text-[#98141a]" style={SERIF}>Methodology</em></h2>
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight text-[#14183a]" style={SERIF}>Scientific <em className="text-[#98141a]" style={SERIF}>Methodology</em></h2>
           <span className="mt-3 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#fff0a8] to-[#c9962c]" /></span>
           <p className="mt-5 text-base md:text-lg leading-relaxed text-slate-700">
             The WOW in Me programme is grounded in <strong className="font-bold text-[#98141a]">scientific research</strong>. By utilizing psychological profiling tools and dedicated mentors, we ensure that character development is <strong className="font-bold text-[#98141a]">personalized, measurable, and continuous</strong>.

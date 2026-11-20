@@ -17,7 +17,7 @@ const AchievementsAndAwards = () => {
   const [activeAward, setActiveAward] = useState<any | null>(null);
 
   return (
-    <section id="awards" className="pt-5 pb-20 relative bg-transparent overflow-hidden">
+    <section id="awards" className="pt-5 pb-14 relative bg-transparent overflow-hidden">
       {/* Inline Styles specifically for Swiper overlap and scaling */}
       <style>{`
         /* 

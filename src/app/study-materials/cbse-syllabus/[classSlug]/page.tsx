@@ -58,7 +58,7 @@ export default function CbseClassSyllabusPage() {
         <BannerAndBreadCrumb title="Syllabus Not Found" />
         <div className="container mx-auto px-6 py-20 text-center space-y-6 max-w-2xl">
           <HelpCircle className="w-16 h-16 text-brand-red mx-auto animate-bounce" />
-          <h2 className="text-3xl font-heading font-black text-brand-dark dark:text-white uppercase">
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black text-brand-dark dark:text-white uppercase">
             Class Syllabus Not Found
           </h2>
           <p className="text-sm font-sans text-brand-dark/60 dark:text-brand-light/60">
@@ -95,7 +95,7 @@ export default function CbseClassSyllabusPage() {
       {/* Dynamic Header Banner */}
       <BannerAndBreadCrumb title={`${syllabus.className} Syllabus`} />
 
-      <section className="container mx-auto px-6 pt-5 pb-16">
+      <section className="container mx-auto px-6 pt-5 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* ── Left Column: Syllabus details ───────────────────────────── */}

@@ -24,7 +24,7 @@ function Lotus({ className = "" }: { className?: string }) {
 export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon }: { group: SubPageGroup; page: SubPage; icons: Record<string, LucideIcon>; groupIcon: LucideIcon }) {
   const items = [{ href: group.href, label: group.label, Icon: GroupIcon, current: false }, ...group.pages.map((p) => ({ href: subHref(group, p), label: p.label, Icon: icons[p.slug], current: p.slug === page.slug }))];
   return (
-    <section className={`relative overflow-hidden pt-8 sm:pt-10 pb-20 sm:pb-28 bg-[radial-gradient(ellipse_at_50%_20%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]`}>
+    <section className={`relative overflow-hidden pt-8 sm:pt-8 pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_20%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]`}>
       {/* Red and gold waves along the bottom */}
       <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-20 sm:h-32" aria-hidden="true">
         <defs>
@@ -65,7 +65,7 @@ export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon 
           <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block pointer-events-none absolute left-0 top-2 h-32 w-auto" aria-hidden="true" />
           <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block pointer-events-none absolute right-0 top-2 h-32 w-auto -scale-x-100" aria-hidden="true" />
           <p className="font-bold text-3xl sm:text-5xl lg:text-[3.4rem] lg:whitespace-nowrap leading-tight text-[#14183a]" style={SERIF}>{group.label}</p>
-          <h2 className="relative mx-auto mt-3 w-fit rounded-xl bg-[linear-gradient(180deg,#b3262c_0%,#98141a_50%,#7a0f14_100%)] px-10 sm:px-16 py-2 sm:py-2.5 font-bold text-2xl sm:text-5xl text-white ring-[3px] ring-[#e8b531] shadow-[0_14px_26px_-14px_rgba(110,11,16,0.9)] [clip-path:polygon(4%_0,96%_0,100%_50%,96%_100%,4%_100%,0_50%)]" style={SERIF}>
+          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] relative mx-auto mt-3 w-fit rounded-xl bg-[linear-gradient(180deg,#b3262c_0%,#98141a_50%,#7a0f14_100%)] px-10 sm:px-16 py-2 sm:py-2.5 font-bold text-white ring-[3px] ring-[#e8b531] shadow-[0_14px_26px_-14px_rgba(110,11,16,0.9)] [clip-path:polygon(4%_0,96%_0,100%_50%,96%_100%,4%_100%,0_50%)]" style={SERIF}>
             {page.label}
           </h2>
         </div>

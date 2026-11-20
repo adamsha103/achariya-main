@@ -64,7 +64,7 @@ const Heading = ({
       
       {title && (
         <h2
-          className={`text-3xl md:text-4xl ${align === "left" || align === "right" ? "max-w-xl" : "max-w-5xl"} font-black font-heading uppercase tracking-tight leading-tight ${titleColor}`}
+          className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${align === "left" || align === "right" ? "max-w-xl" : "max-w-5xl"} font-black font-heading uppercase tracking-tight leading-tight ${titleColor}`}
         >
           {title}
         </h2>

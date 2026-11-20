@@ -58,7 +58,7 @@ export default function FounderProfile() {
   return (
     <>
       {/* Founder profile */}
-      <section id="profile" className="relative overflow-hidden pt-6 pb-14 sm:pt-8 sm:pb-16 scroll-mt-28">
+      <section id="profile" className="relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12 scroll-mt-28">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -106,7 +106,7 @@ export default function FounderProfile() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Founder &amp; Chief Mentor</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className="mt-3 font-bold uppercase whitespace-nowrap text-[1.55rem] min-[400px]:text-3xl sm:text-5xl lg:text-[2.6rem] xl:text-[3.4rem] leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan Ji</h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase whitespace-nowrap min-[400px]:text-3xl leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan Ji</h2>
             <p className="mt-2 font-bold text-[#14183a] text-base sm:text-lg">Founder, Chief Mentor &amp; Managing Director</p>
             <p className="text-sm sm:text-base text-slate-600">ACHARIYA World Class Education</p>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
@@ -142,12 +142,12 @@ export default function FounderProfile() {
       </section>
 
       {/* Growth under his leadership */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_center,#1b2556_0%,#111a44_60%,#0c1336_100%)] text-white">
+      <section className="relative overflow-hidden py-8 sm:py-10 bg-[radial-gradient(ellipse_at_center,#1b2556_0%,#111a44_60%,#0c1336_100%)] text-white">
         <SideAnimation className="hidden sm:block w-[30%]" zoneClassName="w-[55%]" />
         <div className="relative site-container">
           <div className="grid lg:grid-cols-[auto_1fr] gap-5 lg:gap-12 items-start">
             <div>
-              <h2 className="font-bold uppercase text-2xl sm:text-4xl leading-tight tracking-wide">
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight tracking-wide">
                 Growth Under
                 <br />
                 <span className="text-[#e3b64a]">His Leadership</span>
@@ -165,7 +165,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Beyond the classroom */}
-      <section className="relative overflow-hidden pt-6 pb-12 sm:pt-8 sm:pb-16 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
+      <section className="relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -179,7 +179,7 @@ export default function FounderProfile() {
               <span className="w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#f0cf7a] to-[#c9962c]" />
               <span className="h-[2px] w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </span>
-            <h2 className="font-bold uppercase text-3xl sm:text-5xl leading-tight tracking-wide text-[#14183a]">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight tracking-wide text-[#14183a]">
               A Vision That Goes Beyond
               <br />
               <span className={MAROON}>the Classroom</span>
@@ -218,7 +218,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Dasavadani curriculum */}
-      <section className="pb-12 sm:pb-16">
+      <section className="pb-10 sm:pb-12">
         <div className="site-container">
           <div className="relative overflow-hidden rounded-3xl lg:pr-[37%] xl:pr-[35%] bg-[linear-gradient(110deg,#7a0f14_0%,#98141a_55%,#7a0f14_100%)] text-white p-6 sm:p-10 shadow-[0_24px_50px_-24px_rgba(120,0,8,0.7)]">
             <span className="pointer-events-none absolute right-40 -top-10 w-72 h-72 rounded-full bg-[#e3b64a]/20 blur-3xl" aria-hidden="true" />
@@ -227,7 +227,7 @@ export default function FounderProfile() {
                 <BookOpen size={30} strokeWidth={1.5} />
               </span>
               <div>
-                <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">The Dasavadani Curriculum</h2>
+                <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">The Dasavadani Curriculum</h2>
                 <div className="mt-3 space-y-3 text-sm sm:text-base text-white/90 leading-relaxed">
                   <p>
                     Dr. Arawindhan Ji is the architect of the proprietary Dasavadani multiple-intelligence-based curriculum. It is
@@ -260,7 +260,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Awards */}
-      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-12 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)]">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Stars and sparks in the space on both sides */}
@@ -276,7 +276,7 @@ export default function FounderProfile() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#f0cf7a]">Recognition</span>
               <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#e3b64a]" />
             </div>
-            <h2 className="mt-3 font-bold uppercase text-3xl sm:text-5xl tracking-wide text-white">
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase tracking-wide text-white">
               Awards &amp; <span className="text-[#f0cf7a]">Honours</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-white/75">
@@ -323,13 +323,13 @@ export default function FounderProfile() {
 // Closing call to action, shown after the profile.
 export function FounderCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
       {/* Campus tinted red, fading in from the middle of the band */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[45%] opacity-20 lg:opacity-50 mix-blend-luminosity [mask-image:linear-gradient(270deg,#000_35%,transparent),linear-gradient(180deg,transparent,#000_45%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
         <Image src="/images/founder/cta-building.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_75%]" />
       </div>
       <div className="relative site-container text-center">
-        <h2 className="font-bold uppercase text-2xl sm:text-4xl tracking-wide">
+        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">
           Inspired by a Vision. Empowered to <span className="text-[#f2cf63]">Achieve.</span>
         </h2>
         <p className="mt-3 max-w-2xl mx-auto text-sm sm:text-base text-white/90 leading-relaxed">
