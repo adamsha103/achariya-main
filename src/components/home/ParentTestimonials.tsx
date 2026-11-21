@@ -44,7 +44,7 @@ const ParentTestimonials: React.FC<ParentTestimonialsProps> = ({ testimonialsLis
   const displayList = testimonialsList && testimonialsList.length > 0 ? testimonialsList : defaultTestimonials;
 
   return (
-    <section id="testimonials" className="pt-5 pb-12 md:pt-6 md:pb-16 bg-brand-dark/5 dark:bg-brand-dark/95/20 scroll-mt-20 border-t border-brand-dark/5 dark:border-brand-dark/60">
+    <section id="testimonials" className="pt-5 pb-8 lg:pt-6 lg:pb-16 bg-brand-dark/5 dark:bg-brand-dark/95/20 scroll-mt-20 border-t border-brand-dark/5 dark:border-brand-dark/60">
       <div className="container mx-auto px-6">
         <Heading
           smallTag="Parent Trust"
@@ -56,7 +56,7 @@ const ParentTestimonials: React.FC<ParentTestimonialsProps> = ({ testimonialsLis
         />
 
         {/* Testimonials 3-Column Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-8 lg:mt-12">
           {displayList.map((item, index) => {
             const initial = item.name.charAt(0).toUpperCase();
             const colorClass = initialColors[index % initialColors.length];

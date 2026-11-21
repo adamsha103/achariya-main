@@ -99,7 +99,7 @@ function GoldFrame({ children, className = "" }: { children: React.ReactNode; cl
 // The prospectus panel: the five arts every student learns, each opening its own page
 export function TopFiveArts() {
   return (
-    <section className="relative overflow-hidden pb-8 sm:pb-10 bg-[linear-gradient(180deg,#fdf8ef_0%,#f9f1e1_100%)]">
+    <section className="relative overflow-hidden pb-8 lg:pb-10 bg-[linear-gradient(180deg,#fdf8ef_0%,#f9f1e1_100%)]">
       <Mandala className="prem-spin hidden xl:block absolute left-[calc(50%-var(--site-width)/2-110px)] top-6 w-52 h-52 text-[#c9962c]/60" />
       <Mandala className="prem-spin hidden xl:block absolute right-[calc(50%-var(--site-width)/2-110px)] top-6 w-52 h-52 text-[#c9962c]/60" />
       <div className="relative site-container">
@@ -131,7 +131,7 @@ export function TopFiveArts() {
 export default function FiveArtsDetail() {
   return (
     <>
-      <section className="pb-8 sm:pb-12 bg-[#f9f1e1]">
+      <section className="pb-8 lg:pb-12 bg-[#f9f1e1]">
         <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
           <div>
             <SectionHeading label="Co-Curricular Lifelines" align="left" intro="Balancing body, mind and spirit through timeless Indian wisdom.">
@@ -171,7 +171,7 @@ const SCENE: { id: string; art: StaticImageData; x: number; bottom: number; w: n
 
 export function FiveArtsScene() {
   return (
-    <section className="pb-8 sm:pb-10 bg-[#f9f1e1]">
+    <section className="pb-8 lg:pb-10 bg-[#f9f1e1]">
       <div className="site-container">
         <div className="relative overflow-hidden rounded-3xl ring-1 ring-[#e3b64a] shadow-[0_28px_50px_-30px_rgba(120,60,0,0.8)] aspect-[5/4] sm:aspect-[16/8] lg:aspect-[16/6] [--k:1.22] sm:[--k:1] bg-[linear-gradient(180deg,#fdeecb_0%,#fbd9a0_45%,#f3a765_75%,#e98a4c_100%)]">
           <span className="prem-rays absolute left-1/2 top-[62%] w-[160%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full" aria-hidden="true" />
@@ -282,7 +282,7 @@ export function ArtBenefits() {
     </ul>
   );
   return (
-    <section className="py-8 sm:py-10 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+    <section className="py-8 lg:py-10 bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
       <div className="site-container grid md:grid-cols-2 gap-5">
         <div className="rounded-3xl bg-white/[0.06] ring-1 ring-white/15 p-5 sm:p-7 transition-colors duration-300 hover:ring-[#e8b531]">
           <h2 className="font-bold text-xl sm:text-2xl text-[#f0cf7a]">The 5 Arts Help Students</h2>
@@ -299,7 +299,7 @@ export function ArtBenefits() {
 
 export function FiveArtsCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-8 lg:py-12">
       <CtaDecor />
       <div className="relative site-container text-center">
         <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">

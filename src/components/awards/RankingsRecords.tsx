@@ -296,7 +296,7 @@ export default function RankingsRecords() {
       {/* ── Brand line and value strip ── */}
       {/* Whole body below the hero sits on the cream, gold and navy waves background; it stays still while the page scrolls on desktop */}
       <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
-      <section className="relative overflow-hidden pt-8 sm:pt-8 pb-10">
+      <section className="relative overflow-hidden pt-8 lg:pt-8 pb-8 lg:pb-10">
         {/* Gold dust drifting across the band */}
         {[12, 24, 38, 62, 76, 88].map((x, i) => (
           <span key={x} className="cta-spark absolute bottom-0 rounded-full bg-[#e8b531] shadow-[0_0_8px_2px_rgba(232,181,49,0.5)]" style={{ left: `${x}%`, width: i % 2 ? 3 : 4, height: i % 2 ? 3 : 4, animationDelay: `${-i * 1.4}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
@@ -343,7 +343,7 @@ export default function RankingsRecords() {
       </section>
 
       {/* ── Navy panel of medal cards ── */}
-      <section className="pb-10 sm:pb-12">
+      <section className="pb-8 lg:pb-12">
         <div className="site-container">
           <div className={`rr-frame relative rounded-[2rem] p-[2px] ${GOLD} bg-[length:200%_200%] shadow-[0_40px_70px_-34px_rgba(20,24,58,0.85)]`}>
             <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#2f3a86_0%,#14183a_58%,#0b0e28_100%)] px-4 sm:px-8 pt-6 pb-8 sm:pb-10">
@@ -415,7 +415,7 @@ export default function RankingsRecords() {
           </div>
 
           {/* Stat row: a cream ribbon framed in gold, with laurels that sway */}
-          <div className="relative mt-10 flex items-center justify-center gap-3 sm:gap-6">
+          <div className="relative mt-8 lg:mt-10 flex items-center justify-center gap-3 sm:gap-6">
             <span className="rr-laurel-l hidden md:block shrink-0">
               <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="w-20 h-auto drop-shadow-[0_6px_10px_rgba(181,127,18,0.35)]" aria-hidden="true" />
             </span>
@@ -443,7 +443,7 @@ export default function RankingsRecords() {
       </section>
 
       {/* ── Photo gallery ── */}
-      <section className="relative overflow-hidden py-10 sm:py-12">
+      <section className="relative overflow-hidden py-8 lg:py-12">
         {/* Soft gold glows and drifting dust */}
         <span className="rr-halo pointer-events-none absolute -left-32 top-20 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.18)_0%,transparent_65%)]" aria-hidden="true" />
         <span className="rr-halo pointer-events-none absolute -right-32 bottom-10 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.16)_0%,transparent_65%)]" style={{ animationDelay: "-2.5s" }} aria-hidden="true" />

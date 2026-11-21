@@ -77,7 +77,7 @@ export default function EventGallery() {
   const current = open === null ? null : events[open];
 
   return (
-    <section className="pt-5 pb-8 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#ffffff_0%,#fff6f4_100%)] overflow-hidden">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#ffffff_0%,#fff6f4_100%)] overflow-hidden">
       <div className="site-container">
         {/* Heading */}
         <div className="text-center">
@@ -86,7 +86,7 @@ export default function EventGallery() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Life on Campus</span>
             <span className="h-[2px] w-10 sm:w-20 rounded-full bg-brand-red" />
           </div>
-          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 inline-flex items-start gap-2 font-heading font-black uppercase min-[400px]:text-4xl tracking-tight text-[#14183a]">
+          <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 inline-flex items-start gap-2 font-bold min-[400px]:text-4xl tracking-tight text-[#14183a]">
             <span>
               Event{" "}
               <span className="relative inline-block text-brand-red">

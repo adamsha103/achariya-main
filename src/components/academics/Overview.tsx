@@ -6,7 +6,7 @@ import academicOverviewImg from "@/assets/images/academics/overview-building-con
 
 export default function Overview() {
   return (
-    <section id="overview" className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 scroll-mt-20">
+    <section id="overview" className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6 scroll-mt-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Column: Text Content */}
         <div className="lg:col-span-7 space-y-6">

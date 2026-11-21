@@ -69,7 +69,7 @@ export function AnimatedDecor() {
         ))}
       </svg>
       {/* Top right: a small gold rocket climbing gently, its flame flickering and puffing exhaust, with twinkles */}
-      <svg viewBox="0 0 120 70" className="absolute right-[8%] top-[16%] w-24 sm:w-28 h-auto overflow-visible" fill="none">
+      <svg viewBox="0 0 120 70" className="absolute right-1 top-1 w-12 sm:right-[3%] sm:top-[4%] sm:w-16 lg:right-[8%] lg:top-[16%] lg:w-28 h-auto overflow-visible" fill="none">
         <g className="cta-plane">
           <g transform="rotate(45 86 28)">
             {/* Exhaust puffs leaving the flame, along the rocket's own axis */}
@@ -108,7 +108,7 @@ export function AnimatedDecor() {
 
 export default function EnrolCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-8 lg:py-12">
       <AnimatedDecor />
       {/* Wide screens: an admission form filling itself in on the left */}
       <svg viewBox="0 0 150 170" className="hidden xl:block pointer-events-none absolute left-[6%] top-1/2 -translate-y-1/2 w-36 h-auto drop-shadow-[0_18px_24px_rgba(0,0,0,0.35)]" aria-hidden="true">

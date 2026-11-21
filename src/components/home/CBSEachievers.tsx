@@ -205,7 +205,7 @@ const CBSEachievers = () => {
     >
       <section
         id="cbse-achievers"
-        className="container px-4 sm:px-6 mx-auto overflow-x-hidden pt-5 pb-12 md:pt-6 md:pb-12 scroll-mt-20"
+        className="container px-4 sm:px-6 mx-auto overflow-x-hidden pt-5 pb-8 lg:pt-6 lg:pb-12 scroll-mt-20"
       >
         <div className="container mx-auto px-6">
           <Heading

@@ -44,7 +44,7 @@ export const DAY_FAQS: Faq[] = [
 export const CURRICULUM_FAQS: Faq[] = [
   {
     question: "What is the ACHARIYA 5 H curriculum?",
-    answer: "The 5 H curriculum develops five domains of a child: Head (knowing), Heart (feeling), Happiness (being), Hand (doing) and Health (living). It was dreamed, designed and delivered by Dr. J. Arawindhan Ji, Chief Mentor of ACHARIYA World Class Education.",
+    answer: "The 5 H curriculum develops five domains of a child: Head (knowing), Heart (feeling), Happiness (being), Hand (doing) and Health (living). It was dreamed, designed and delivered by Dr. J. Arawindhan, Chief Mentor of ACHARIYA World Class Education.",
   },
   {
     question: "Which curriculum do ACHARIYA schools follow?",
@@ -158,18 +158,18 @@ export const ABOUT_FAQS: Faq[] = [
 export const FOUNDER_FAQS: Faq[] = [
   {
     question: "Who is the founder of ACHARIYA?",
-    answer: "Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He has built the ACHARIYA education ecosystem since 2000.",
+    answer: "Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He has built the ACHARIYA education ecosystem since 2000.",
   },
   {
-    question: "What is Dr. J. Arawindhan Ji’s background?",
-    answer: "Dr. J. Arawindhan Ji is a Mechanical Engineer by training with 25 years of leadership in the education sector. He brings a structured, systems-oriented approach to institutional leadership and educational innovation.",
+    question: "What is Dr. J. Arawindhan’s background?",
+    answer: "Dr. J. Arawindhan is a Mechanical Engineer by training with 25 years of leadership in the education sector. He brings a structured, systems-oriented approach to institutional leadership and educational innovation.",
   },
   {
     question: "What is the Dasavadani curriculum?",
-    answer: "The Dasavadani curriculum is a proprietary, multiple-intelligence-based curriculum designed by Dr. J. Arawindhan Ji. It brings together academics, leadership, creativity, physical development and life skills, and is used across ACHARIYA Schools, WOW Programmes and Heguru Centres.",
+    answer: "The Dasavadani curriculum is a proprietary, multiple-intelligence-based curriculum designed by Dr. J. Arawindhan. It brings together academics, leadership, creativity, physical development and life skills, and is used across ACHARIYA Schools, WOW Programmes and Heguru Centres.",
   },
   {
-    question: "What awards has Dr. J. Arawindhan Ji received?",
+    question: "What awards has Dr. J. Arawindhan received?",
     answer: "His honours include the Holistic Education Award (News7), the Trendsetter Award (Times Interact), the Edu Icon Award (The Times of India), the Rashtriya Ratna Award and the Indira Gandhi Sadbhavana Award (Global Economic Council), the Best Educator Award (Youth Peace Centre, Puducherry), the Outstanding Youth Award in Academics & Leadership (JCI India), the Swachh Puraskar Award and the Alumnus of the Decade Award (Infinite Thoughts Journal).",
   },
   {
@@ -220,7 +220,7 @@ export const AWARDS_FAQS: Faq[] = [
     answer: "ACHARIYA's story in numbers: 600+ World Records, 540+ National Awards and Accolades, 300+ National Champions and 1,000+ State-Level Champions.",
   },
   {
-    question: "Which awards has Dr. J. Arawindhan Ji received?",
+    question: "Which awards has Dr. J. Arawindhan received?",
     answer: "The Rashtriya Ratna Award and the Indira Gandhi Sadbhavana Award (Global Economic Council), the Edu Icon Award (The Times of India), the Trendsetter Award (Times Interact), the Holistic Education Award (News7), the Best Educator Award (Youth Peace Centre, Puducherry), the Outstanding Youth Award in Academics & Leadership (JCI India) and the Alumnus of the Decade Award (Infinite Thoughts Journal).",
   },
   {
@@ -284,7 +284,7 @@ export const THINK_ROOM_FAQS: Faq[] = [
 export const CENTRE_OF_EXCELLENCE_FAQS: Faq[] = [
   {
     question: "What does the ACHARIYA Centre of Excellence do?",
-    answer: "It documents the value-based practices envisioned by Dr. J. Arawindhan Ji, trains every member of the ACHARIYA family in them, and certifies that they are lived – from the classroom to the campus gate.",
+    answer: "It documents the value-based practices envisioned by Dr. J. Arawindhan, trains every member of the ACHARIYA family in them, and certifies that they are lived – from the classroom to the campus gate.",
   },
   {
     question: "What are the six engines of excellence?",

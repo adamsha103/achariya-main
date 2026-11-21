@@ -260,7 +260,7 @@ export default function HigherEducation() {
                         <theme.icon size={18} aria-hidden="true" />
                         <span className="text-xs font-bold uppercase tracking-[0.16em]">{college.stream}</span>
                       </span>
-                      <span className={`${pageSerif.className} lining-nums absolute -top-2 right-3 font-black text-7xl text-white/15 select-none`} aria-hidden="true">
+                      <span className={`${pageSerif.className} lining-nums absolute -top-2 right-3 font-black text-4xl sm:text-6xl lg:text-7xl text-white/15 select-none`} aria-hidden="true">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </span>

@@ -50,7 +50,7 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
 export function FounderHero() {
-  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan Ji, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" />;
+  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" />;
 }
 
 // Full profile of the Founder, from the "Founder & Chief Mentor" content document.
@@ -58,7 +58,7 @@ export default function FounderProfile() {
   return (
     <>
       {/* Founder profile */}
-      <section id="profile" className="relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12 scroll-mt-28">
+      <section id="profile" className="relative overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12 scroll-mt-28">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -76,7 +76,7 @@ export default function FounderProfile() {
                   <div className="relative aspect-[20/21] overflow-hidden [border-radius:50%_50%_22px_22px/48%_48%_22px_22px]">
                     <Image
                       src={founderPhoto}
-                      alt="Dr. J. Arawindhan Ji, Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education"
+                      alt="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education"
                       fill
                       sizes="(min-width: 1024px) 40vw, 90vw"
                       className="object-cover object-[50%_30%]"
@@ -106,13 +106,13 @@ export default function FounderProfile() {
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#14183a]">Founder &amp; Chief Mentor</span>
               <span className="h-[2px] w-10 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase whitespace-nowrap min-[400px]:text-3xl leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan Ji</h2>
+            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase whitespace-nowrap min-[400px]:text-3xl leading-tight tracking-wide bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] bg-clip-text text-transparent">Dr. J. Arawindhan</h2>
             <p className="mt-2 font-bold text-[#14183a] text-base sm:text-lg">Founder, Chief Mentor &amp; Managing Director</p>
             <p className="text-sm sm:text-base text-slate-600">ACHARIYA World Class Education</p>
             <span className="mt-4 block h-[3px] w-16 rounded-full bg-gradient-to-r from-[#e3b64a] to-[#c9962c]" aria-hidden="true" />
             <div className="mt-4 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
               <p>
-                Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He
+                Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education. He
                 brings <strong className={`font-bold ${MAROON}`}>25 years of leadership</strong> in the education sector, and has built a high-impact education ecosystem since
                 2000. The name ACHARIYA means <strong className={`font-bold ${MAROON}`}>“Guru”</strong>.
               </p>
@@ -142,7 +142,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Growth under his leadership */}
-      <section className="relative overflow-hidden py-8 sm:py-10 bg-[radial-gradient(ellipse_at_center,#1b2556_0%,#111a44_60%,#0c1336_100%)] text-white">
+      <section className="relative overflow-hidden py-8 lg:py-10 bg-[radial-gradient(ellipse_at_center,#1b2556_0%,#111a44_60%,#0c1336_100%)] text-white">
         <SideAnimation className="hidden sm:block w-[30%]" zoneClassName="w-[55%]" />
         <div className="relative site-container">
           <div className="grid lg:grid-cols-[auto_1fr] gap-5 lg:gap-12 items-start">
@@ -165,7 +165,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Beyond the classroom */}
-      <section className="relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
+      <section className="relative overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -197,7 +197,7 @@ export default function FounderProfile() {
                   <span className="relative overflow-hidden sm:w-[150px] shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-1 px-4 py-4 text-center bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] text-white">
                     <item.icon size={120} strokeWidth={1.1} className="pointer-events-none absolute -right-7 -bottom-8 text-white/[0.09]" aria-hidden="true" />
                     <item.icon size={22} strokeWidth={1.8} className="relative shrink-0 text-[#f0cf7a]" aria-hidden="true" />
-                    <span className="relative font-bold text-3xl leading-tight lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent" style={{ fontFamily: "var(--font-founder), serif" }}>{item.stat}</span>
+                    <span className="relative font-bold text-2xl sm:text-3xl leading-tight lining-nums bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent" style={{ fontFamily: "var(--font-founder), serif" }}>{item.stat}</span>
                     <span className="relative text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-white/90">{item.unit}</span>
                   </span>
                   <span className="flex-1 flex items-center gap-3 p-4 sm:p-5">
@@ -218,7 +218,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Dasavadani curriculum */}
-      <section className="pb-10 sm:pb-12">
+      <section className="pb-8 lg:pb-12">
         <div className="site-container">
           <div className="relative overflow-hidden rounded-3xl lg:pr-[37%] xl:pr-[35%] bg-[linear-gradient(110deg,#7a0f14_0%,#98141a_55%,#7a0f14_100%)] text-white p-6 sm:p-10 shadow-[0_24px_50px_-24px_rgba(120,0,8,0.7)]">
             <span className="pointer-events-none absolute right-40 -top-10 w-72 h-72 rounded-full bg-[#e3b64a]/20 blur-3xl" aria-hidden="true" />
@@ -230,7 +230,7 @@ export default function FounderProfile() {
                 <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">The Dasavadani Curriculum</h2>
                 <div className="mt-3 space-y-3 text-sm sm:text-base text-white/90 leading-relaxed">
                   <p>
-                    Dr. Arawindhan Ji is the architect of the proprietary Dasavadani multiple-intelligence-based curriculum. It is
+                    Dr. J. Arawindhan is the architect of the proprietary Dasavadani multiple-intelligence-based curriculum. It is
                     implemented across ACHARIYA Schools, WOW Programmes and Heguru Centres. It brings together academics,
                     leadership, creativity, physical development and life skills, and reflects his vision of holistic education.
                   </p>
@@ -260,7 +260,7 @@ export default function FounderProfile() {
       </section>
 
       {/* Awards */}
-      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-12 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-12 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)]">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Stars and sparks in the space on both sides */}
@@ -323,7 +323,7 @@ export default function FounderProfile() {
 // Closing call to action, shown after the profile.
 export function FounderCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-8 lg:py-12">
       {/* Campus tinted red, fading in from the middle of the band */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[45%] opacity-20 lg:opacity-50 mix-blend-luminosity [mask-image:linear-gradient(270deg,#000_35%,transparent),linear-gradient(180deg,transparent,#000_45%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
         <Image src="/images/founder/cta-building.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_75%]" />

@@ -29,7 +29,7 @@ export default function AlumniForm() {
 
   if (sent) {
     return (
-      <div className="rounded-3xl bg-white p-8 text-center ring-1 ring-[#e6cf9a]">
+      <div className="rounded-3xl bg-white p-5 sm:p-8 text-center ring-1 ring-[#e6cf9a]">
         <CheckCircle2 className="mx-auto w-12 h-12 text-emerald-600" aria-hidden="true" />
         <p className="mt-3 font-bold text-lg text-[#14183a]">Thank you for reconnecting!</p>
         <p className="mt-1 text-sm text-slate-600">Your email app has opened with your details. Send the email and our alumni team will get in touch.</p>

@@ -116,7 +116,7 @@ export default function FiveArtsShowcase() {
     <section
       ref={ref}
       id="five-arts"
-      className="relative overflow-hidden scroll-mt-20 pt-8 sm:pt-8 pb-6 sm:pb-8 text-white bg-[linear-gradient(180deg,#7a0f14_0%,#98141a_24%,#c43a1c_50%,#ee8a24_70%,#fbd24a_86%,#fbd24a_100%)]"
+      className="relative overflow-hidden scroll-mt-20 pt-8 lg:pt-8 pb-6 lg:pb-8 text-white bg-[linear-gradient(180deg,#7a0f14_0%,#98141a_24%,#c43a1c_50%,#ee8a24_70%,#fbd24a_86%,#fbd24a_100%)]"
     >
       {/* Sky: turning sun rays, clouds, branch, drifting leaves */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">

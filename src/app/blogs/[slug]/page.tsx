@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }: Props) {
       <QuickAnswers faqs={post.faqs} title="Questions Parents Ask" />
 
       {more.length > 0 && (
-        <section className="py-8 sm:py-10 bg-[#fdf8ef]">
+        <section className="py-8 lg:py-10 bg-[#fdf8ef]">
           <div className="site-container">
             <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} text-center font-bold uppercase tracking-wide text-[#14183a]`}>More to Read</h2>
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -80,7 +80,7 @@ export default function BeyondAcademicsPage() {
       <BannerAndBreadCrumb title="Campus Life" />
 
       {/* Overview Intro */}
-      <section className="pt-5 pb-12 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
+      <section className="pt-5 pb-8 lg:pb-12 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
         <div className="max-w-4xl mx-auto px-6 text-center space-y-6">
           <Heading
             smallTag="holistic development"
@@ -94,7 +94,7 @@ export default function BeyondAcademicsPage() {
       </section>
 
       {/* Cards List Grid */}
-      <section className="pt-5 pb-12 container mx-auto px-6">
+      <section className="pt-5 pb-8 lg:pb-12 container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {cards.map((card, idx) => (
             <div

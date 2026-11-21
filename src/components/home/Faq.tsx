@@ -30,7 +30,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
   const displayFaqs = faqData && faqData.length > 0 ? faqData : HOME_FAQS;
 
   return (
-    <section id="faqs" className="relative overflow-hidden pt-6 sm:pt-8 pb-8 sm:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-20">
+    <section id="faqs" className="relative overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-20">
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (
         <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -52,7 +52,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
                   <div key={st.label} className={`flex flex-col items-center text-center px-1 ${i > 0 ? "border-l border-[#e3b64a]/35" : ""}`}>
                     <span className="w-10 h-10 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a] flex items-center justify-center"><st.icon size={19} strokeWidth={1.8} /></span>
                     <span className={`${pageSerif.className} mt-2 font-bold text-lg sm:text-2xl leading-none lining-nums text-[#f0cf7a]`}>{st.value}</span>
-                    <span className="mt-1 text-[10px] sm:text-xs text-white/85 leading-tight">{st.label}</span>
+                    <span className="mt-1 text-xs sm:text-sm text-white/85 leading-tight">{st.label}</span>
                   </div>
                 ))}
               </div>
@@ -68,7 +68,7 @@ const Faq: React.FC<FaqProps> = ({ faqData }) => {
               <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Got Questions?</span>
               <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
             </div>
-            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase min-[400px]:text-3xl leading-tight tracking-wide text-[#14183a]`}>
+            <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold min-[400px]:text-3xl leading-tight tracking-tight text-[#14183a]`}>
               Frequently Asked <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Questions</span>
             </h2>
             <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-slate-700">

@@ -75,7 +75,7 @@ export default function ActivityLabSetup({
   labSetupOutro,
 }: ActivityLabSetupProps) {
   return (
-    <section className="bg-brand-light/10 dark:bg-[#111] pt-5 pb-10 border-t border-brand-dark/5 dark:border-white/5 relative overflow-hidden">
+    <section className="bg-brand-light/10 dark:bg-[#111] pt-5 pb-8 lg:pb-10 border-t border-brand-dark/5 dark:border-white/5 relative overflow-hidden">
       <div className="container px-4 sm:px-6 mx-auto ">
 
         {/* Centered subtitle, title and red bar underline */}
@@ -145,7 +145,7 @@ export default function ActivityLabSetup({
         </div>
 
         {/* Bottom Centered Outro and Pill CTA Button */}
-        {/* <div className="max-w-3xl mx-auto text-center mt-12 space-y-8">
+        {/* <div className="max-w-3xl mx-auto text-center mt-8 lg:mt-12 space-y-8">
           <p className="text-xs text-brand-dark/70 dark:text-white/60 leading-relaxed font-semibold max-w-2xl mx-auto">
             {labSetupOutro}
           </p>

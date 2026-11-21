@@ -127,7 +127,7 @@ export function PhysicalEducation() {
           Health &amp; <span className="text-[#98141a]">Physical Education</span>
         </SectionHeading>
 
-        <div className="mt-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-4 relative mx-auto w-full max-w-[380px] aspect-square">
             <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
               {HPE_HUB.map((item, i) => {
@@ -233,7 +233,7 @@ export function ArtsAndClubs() {
           Music, Arts <span className="text-[#98141a]">&amp; Clubs</span>
         </SectionHeading>
 
-        <div className="mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <GoldFrame className="lg:col-span-5">
             <div className="relative aspect-[734/690] overflow-hidden rounded-[calc(1.5rem-5px)]">
               <Image src="/images/curriculum/music-veena.webp" alt="An ACHARIYA student playing the veena, with students on the keyboard and guitar" fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />

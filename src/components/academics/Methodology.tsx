@@ -19,7 +19,7 @@ const EASE = [0.2, 0.8, 0.2, 1] as const;
 // Fades and lifts its content in once it scrolls into view
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.6, delay, ease: EASE }}>
+    <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.6, delay, ease: EASE }}>
       {children}
     </motion.div>
   );
@@ -214,7 +214,7 @@ export default function Methodology() {
   return (
     <MotionConfig reducedMotion="user">
       {/* ── The truly intelligent schooling ── */}
-      <section className="relative overflow-hidden pt-8 sm:pt-10 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-10 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         {/* Gold silk swooshes behind the video and along the bottom */}
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
           <path d="M700 620C900 480 1100 560 1250 420S1420 240 1500 300" stroke="#e8c46a" strokeOpacity="0.45" strokeWidth="3" />
@@ -240,7 +240,7 @@ export default function Methodology() {
               At ACHARIYA, learning is not limited to textbooks, memorisation or marks. Every learning path begins with the child: <strong className="text-[#14183a]">BMIT</strong>, our fingerprint-based brain-map profiling, reveals each child&apos;s dominant intelligences before the first lesson is planned.
             </p>
             <p className="mt-3 text-slate-700 leading-relaxed text-[15px]">
-              Then the <strong className="text-[#98141a]">ACHARIYA XYZ – 3D Method</strong> takes over: a whole-brain learning ecosystem envisioned by Dr. J. Arawindhan Ji, bringing together <strong className="text-[#14183a]">MiWay Academic Systems</strong>, <strong className="text-[#14183a]">HEGURU</strong> right-brain education and the <strong className="text-[#14183a]">Q School</strong> learning framework.
+              Then the <strong className="text-[#98141a]">ACHARIYA XYZ – 3D Method</strong> takes over: a whole-brain learning ecosystem envisioned by Dr. J. Arawindhan, bringing together <strong className="text-[#14183a]">MiWay Academic Systems</strong>, <strong className="text-[#14183a]">HEGURU</strong> right-brain education and the <strong className="text-[#14183a]">Q School</strong> learning framework.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {PILLAR_CHIPS.map((c) => (
@@ -261,7 +261,7 @@ export default function Methodology() {
       </section>
 
       {/* ── X, Y, Z ── */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+      <section className="relative overflow-hidden py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
         <BandDecor />
         {/* Gold drawings at the sides: the academic, creative and inner intelligences */}
         <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
@@ -277,14 +277,14 @@ export default function Methodology() {
               Three Intelligences, <span className="text-[#f0cf7a]">One Child</span>
             </h2>
           </Reveal>
-          <ol className="mt-12 grid md:grid-cols-3 gap-5 lg:gap-6">
+          <ol className="mt-8 lg:mt-12 grid md:grid-cols-3 gap-5 lg:gap-6">
             {XYZ.map((d, i) => (
               <Reveal key={d.letter} delay={i * 0.12}>
               <li className="group relative h-full overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 p-6 sm:p-7 transition-all duration-500 hover:-translate-y-2 hover:ring-[#f0cf7a] hover:bg-white/10">
                 <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 1.2}s` }} aria-hidden="true" />
                 <CardSparks seed={i} />
                 <div className="relative flex items-center gap-4">
-                  <span className={`flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${d.theme} ring-2 ring-[#e8b531] text-4xl font-bold text-[#f6dc8f] shadow-lg transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110`} style={SERIF}>
+                  <span className={`flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${d.theme} ring-2 ring-[#e8b531] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#f6dc8f] shadow-lg transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-110`} style={SERIF}>
                     {d.letter}
                   </span>
                   <span className={`flex items-center justify-center w-11 h-11 rounded-full ${GOLD} text-[#14183a]`}><d.icon size={22} aria-hidden="true" /></span>
@@ -301,7 +301,7 @@ export default function Methodology() {
           </ol>
 
           {/* How a class flows */}
-          <Reveal delay={0.1} className="mt-12 rounded-3xl bg-white/[0.05] ring-1 ring-[#e3b64a]/30 p-6 sm:p-8">
+          <Reveal delay={0.1} className="mt-8 lg:mt-12 rounded-3xl bg-white/[0.05] ring-1 ring-[#e3b64a]/30 p-6 sm:p-8">
             <p className="text-center text-sm sm:text-base text-white/85 leading-relaxed max-w-3xl mx-auto">
               Every class flows through all three, so that children <span className="font-bold text-[#f0cf7a]">feel learning, not just hear it</span>.
             </p>
@@ -321,7 +321,7 @@ export default function Methodology() {
       </section>
 
       {/* ── ICON roles ── */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[#fdf8ef] bg-[url(/images/Elegant%20Maroon%20and%20Navy%20Wave%20Background.webp)] bg-cover bg-center">
+      <section className="relative overflow-hidden py-8 lg:py-14 bg-[#fdf8ef] bg-[url(/images/Elegant%20Maroon%20and%20Navy%20Wave%20Background.webp)] bg-cover bg-center">
         <div className="site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <Kicker>From I CAN to ICON</Kicker>
@@ -330,7 +330,7 @@ export default function Methodology() {
             </h2>
             <p className="mt-4 text-sm sm:text-lg text-slate-600 leading-relaxed">In ICON-based learning, each student grows through five roles. This is how I CAN becomes ICON, and how every child moves from a little more to a lot more.</p>
           </Reveal>
-          <ol className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <ol className="mt-8 lg:mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {ICON_ROLES.map((r, i) => (
               <Reveal key={r.name} delay={i * 0.08}>
               <li className="group relative h-full overflow-hidden rounded-2xl bg-white ring-1 ring-[#ecdcb4] p-5 text-center shadow-[0_18px_34px_-28px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
@@ -349,7 +349,7 @@ export default function Methodology() {
       </section>
 
       {/* ── WOW Schooling & Panchatantra ── */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
+      <section className="relative overflow-hidden py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
         <BandDecor sparkColor="#fad000" />
         {/* Gold drawings at the sides: WOW Schooling and the five layers of learning */}
         <StageArt kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
@@ -391,7 +391,7 @@ export default function Methodology() {
       </section>
 
       {/* ── Labs, ownership, what parents see ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-12 sm:pb-16 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-14 pb-8 lg:pb-16 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         {/* Gold wave along the top, matching the one along the bottom */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10 sm:h-14 rotate-180" aria-hidden="true">
           <path d="M0 90C300 40 620 130 940 90S1300 40 1440 60V120H0Z" fill="#f0c94a" fillOpacity="0.55" />
@@ -443,7 +443,7 @@ export default function Methodology() {
         </div>
 
         {/* Closing line */}
-        <Reveal className="site-container mt-14">
+        <Reveal className="site-container mt-10 lg:mt-14">
           <blockquote className="relative mx-auto max-w-3xl overflow-visible rounded-3xl bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_45%,#b3262c_100%)] px-8 py-8 text-center text-white shadow-[0_24px_50px_-24px_rgba(122,15,20,0.9)] ring-1 ring-[#e8b531]/60">
             <Quote className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#e8b531] p-2 text-[#7a0f14]" aria-hidden="true" />
             <span className="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none" aria-hidden="true"><span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: "2s" }} /></span>

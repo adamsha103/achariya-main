@@ -122,7 +122,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
   };
 
   return (
-    <section className="relative overflow-hidden pt-5 pb-12 md:pt-6 md:pb-16" id="intelligence">
+    <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-16" id="intelligence">
       <style>{`
         .td-spin { animation: tdSpin 60s linear infinite; transform-origin: 260px 260px; }
         .td-spin-rev { animation: tdSpin 40s linear infinite reverse; transform-origin: 260px 260px; }
@@ -136,7 +136,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
           Ten Dimensions of <span className="text-[#98141a]">Human Genius</span>
         </SectionHeading>
 
-        <div className="mt-12 grid lg:grid-cols-12 gap-8 items-center">
+        <div className="mt-8 lg:mt-12 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-3 space-y-4">{leftDimensions.map((d, i) => card(d, i, false))}</div>
 
           {/* The wheel */}

@@ -88,7 +88,7 @@ export default function NewsPage() {
             <p className="-mt-1 text-center text-lg sm:text-2xl italic text-[#98141a]" style={SERIF}>What we did yesterday, and what we are creating tomorrow.</p>
           </Reveal>
 
-          <Reveal className="mt-12 flex items-center gap-4 max-w-[76rem] mx-auto">
+          <Reveal className="mt-8 lg:mt-12 flex items-center gap-4 max-w-[76rem] mx-auto">
             <RedMedal icon={Sparkles} size="w-12 h-12" iconSize={20} />
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-[#14183a]" style={SERIF}>Upcoming</h2>
             <span className="h-[2px] flex-1 bg-gradient-to-r from-[#c9962c] to-transparent" aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function NewsPage() {
             </h2>
             <Diamond dark />
           </Reveal>
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
             {past.map((item, i) => <NewsCard key={item.slug} item={item} i={i} />)}
           </div>
         </div>

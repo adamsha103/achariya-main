@@ -7,7 +7,7 @@ import { BookOpen, Users, Award, Briefcase, Zap, GraduationCap } from "lucide-re
 
 const JaihoPrograms = () => {
   return (
-    <section className="py-10 sm:py-12 bg-[#f9f1e1] w-full">
+    <section className="py-8 lg:py-12 bg-[#f9f1e1] w-full">
       <div className="site-container">
         <div className="mb-12">
           <SectionHeading label="Academic Pathways" intro="How JAIHO prepares students at every level of education for future leadership." align="center">School and College Integration</SectionHeading>
@@ -20,7 +20,7 @@ const JaihoPrograms = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex flex-col p-8 rounded-2xl ring-1 ring-[#ecdfc6] bg-white shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
+            className="flex flex-col p-5 sm:p-8 rounded-2xl ring-1 ring-[#ecdfc6] bg-white shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
           >
             <div className="absolute top-4 right-4 text-brand-red/10">
               <Users size={120} strokeWidth={1} />
@@ -58,7 +58,7 @@ const JaihoPrograms = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col p-8 rounded-2xl ring-1 ring-[#ecdfc6] bg-white shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
+            className="flex flex-col p-5 sm:p-8 rounded-2xl ring-1 ring-[#ecdfc6] bg-white shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
           >
             <div className="absolute top-4 right-4 text-brand-gold/10">
               <GraduationCap size={120} strokeWidth={1} />

@@ -118,7 +118,7 @@ export default function GalleryGrid({ photos, groups }: { photos: GalleryPhoto[]
       </div>
 
       {/* Wide screens: four moving columns, one down and the next up */}
-      <div key={`cols-${group}`} className="mt-10 hidden lg:grid grid-cols-4 gap-4 h-[56rem] overflow-hidden [perspective:1200px]">
+      <div key={`cols-${group}`} className="mt-8 lg:mt-10 hidden lg:grid grid-cols-4 gap-4 h-[56rem] overflow-hidden [perspective:1200px]">
         {cols.map((col, c) => (
           <div key={c} className="gal-col relative">
             <div className={c % 2 ? "gal-down" : "gal-up"} style={{ "--d": `${50 + c * 6}s` } as CSSProperties}>
@@ -130,7 +130,7 @@ export default function GalleryGrid({ photos, groups }: { photos: GalleryPhoto[]
       </div>
 
       {/* Smaller screens: the photos in a grid */}
-      <div key={group} className="mt-10 lg:hidden columns-1 sm:columns-2 gap-4">
+      <div key={group} className="mt-8 lg:mt-10 lg:hidden columns-1 sm:columns-2 gap-4">
         {shown.map((p, i) => card(p, i, p.src))}
       </div>
 

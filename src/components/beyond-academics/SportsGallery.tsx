@@ -233,7 +233,7 @@ export default function SportsGallery() {
     : sportsData.filter(c => c.category === activeCategory);
 
   return (
-    <section id="our-sports" className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 bg-transparent scroll-mt-20">
+    <section id="our-sports" className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6 bg-transparent scroll-mt-20">
       <Heading
         smallTag="Sports Gallery"
         title="Our Hall of sports"

@@ -86,7 +86,7 @@ export default function JaihoPage() {
       <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "jaiho")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
 
       {/* Introduction */}
-      <section className="relative overflow-hidden pt-10 pb-12 sm:pt-10 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -140,13 +140,13 @@ export default function JaihoPage() {
           </Reveal>
 
           {/* J A I H O */}
-          <ul className="mt-16 grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-12 sm:gap-x-5 max-w-[68rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-12 sm:gap-x-5 max-w-[68rem] mx-auto">
             {LETTERS.map((l, i) => (
               <Reveal as="li" key={l.letter} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER} ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-11 pb-10 text-center ${IVORY}`}>
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
                   <span className="pointer-events-none absolute -right-2 -bottom-6 text-[96px] font-bold leading-none text-[#c9962c]/[0.12] select-none" style={SERIF} aria-hidden="true">{l.letter}</span>
-                  <span className="relative block font-bold text-5xl leading-none text-[#98141a]" style={SERIF}>{l.letter}</span>
+                  <span className="relative block font-bold text-3xl sm:text-4xl lg:text-5xl leading-none text-[#98141a]" style={SERIF}>{l.letter}</span>
                   <span className="relative mt-2 block font-bold text-base sm:text-lg text-[#14183a]" style={SERIF}>{l.word}</span>
                   <span className="relative mx-auto mt-2 block h-[3px] w-8 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-14" aria-hidden="true" />
                   <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-8" aria-hidden="true">
@@ -167,7 +167,7 @@ export default function JaihoPage() {
       </section>
 
       {/* In school and in college */}
-      <section className="relative overflow-hidden pt-14 pb-14 sm:pt-16 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-10 lg:pt-16 lg:pb-16 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -258,7 +258,7 @@ export default function JaihoPage() {
       </section>
 
       {/* Quick answers, closing line and the other initiative */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(JAIHO_FAQS)} />
         <SparklesBg />
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
@@ -310,7 +310,7 @@ export default function JaihoPage() {
         </Reveal>
 
         {/* The other initiative */}
-        <Reveal delay={0.15} className="relative site-container mt-10">
+        <Reveal delay={0.15} className="relative site-container mt-8 lg:mt-10">
           <Link href="/academics/academic-initiatives/icon-academy" className="group mx-auto flex max-w-3xl items-center gap-5 rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_18px_34px_-22px_rgba(120,60,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45)]">
             <span className="relative flex w-full items-center gap-5 overflow-hidden rounded-[calc(1rem-1.5px)] bg-white px-5 py-4">
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#fbeccb]/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />

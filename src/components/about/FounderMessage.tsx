@@ -21,7 +21,7 @@ const FOCUS = [
 // Our Motto and the Chief Mentor's message, from the ACHARIYA prospectus
 export default function FounderMessage() {
   return (
-    <section id="message" className="py-8 sm:py-10 scroll-mt-28">
+    <section id="message" className="py-8 lg:py-10 scroll-mt-28">
       <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
         <div className={GOLD_FRAME}>
           <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-2px)] bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] p-7 sm:p-10 text-white">
@@ -73,11 +73,11 @@ export default function FounderMessage() {
             </div>
             <div className="relative mt-6 pt-5 border-t border-[#e3b64a]/30 flex items-center gap-4">
               <span className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0 overflow-hidden rounded-full ring-2 ring-[#e8b531]">
-                <Image src={photo} alt="Dr. J. Arawindhan Ji" fill sizes="64px" className="object-cover object-[50%_20%]" />
+                <Image src={photo} alt="Dr. J. Arawindhan" fill sizes="64px" className="object-cover object-[50%_20%]" />
               </span>
               <div>
                 <p className="text-sm text-white/85">With All Love, Joy &amp; Happiness</p>
-                <p className={`${signature.className} whitespace-nowrap text-[1.3rem] min-[400px]:text-[1.6rem] sm:text-4xl leading-tight text-[#f0cf7a]`}>Dr. J. Arawindhan Ji</p>
+                <p className={`${signature.className} whitespace-nowrap text-[1.3rem] min-[400px]:text-[1.6rem] sm:text-4xl leading-tight text-[#f0cf7a]`}>Dr. J. Arawindhan</p>
                 <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white">Chief Mentor</p>
               </div>
             </div>

@@ -383,7 +383,7 @@ export default function AboutOverview() {
       <AboutStory />
 
       {/* What makes ACHARIYA unique */}
-      <section className="relative overflow-hidden pt-2 sm:pt-4 pb-10 sm:pb-12">
+      <section className="relative overflow-hidden pt-2 lg:pt-4 pb-8 lg:pb-12">
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -455,7 +455,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Group at a glance */}
-      <section className="relative overflow-hidden py-10 sm:py-12 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+      <section className="relative overflow-hidden py-8 lg:py-12 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Stars and sparks in the space on both sides */}
@@ -500,7 +500,7 @@ export default function AboutOverview() {
       </section>
 
       {/* 25-year journey */}
-      <section id="journey" className="relative overflow-hidden pt-8 pb-10 sm:pt-8 sm:pb-12 scroll-mt-28">
+      <section id="journey" className="relative overflow-hidden pt-8 pb-8 lg:pt-8 lg:pb-12 scroll-mt-28">
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -520,7 +520,7 @@ export default function AboutOverview() {
           </h2>
           </Reveal>
           {/* Vertical on phones and tablets, horizontal from 1024px */}
-          <ol className="relative mt-10 grid gap-5 lg:grid-cols-5 lg:gap-4">
+          <ol className="relative mt-8 lg:mt-10 grid gap-5 lg:grid-cols-5 lg:gap-4">
             {/* Gold line through the medals */}
             <span className="absolute left-[27px] top-2 bottom-2 w-[3px] bg-gradient-to-b from-[#f0cf7a] via-[#c9962c] to-[#98141a] lg:left-[10%] lg:right-[10%] lg:top-[31px] lg:bottom-auto lg:w-auto lg:h-[3px] lg:bg-gradient-to-r" aria-hidden="true" />
             {JOURNEY.map((step, i) => {
@@ -537,7 +537,7 @@ export default function AboutOverview() {
                   <span className="hidden lg:block h-5 w-[2px] bg-[#c9962c]" aria-hidden="true" />
                   <div className="flex-1 w-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.75)] transition-transform duration-300 group-hover:-translate-y-1">
                     <div className={`h-full rounded-[calc(1rem-1.5px)] px-4 py-4 ${last ? "bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] text-white" : "bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]"}`}>
-                      <span className={`${pageSerif.className} block font-bold text-3xl leading-tight lining-nums ${last ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>{step.when}</span>
+                      <span className={`${pageSerif.className} block font-bold text-2xl sm:text-3xl leading-tight lining-nums ${last ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>{step.when}</span>
                       <span className="mt-1.5 lg:mx-auto block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-14" aria-hidden="true" />
                       <p className={`mt-2 text-sm leading-relaxed ${last ? "text-white/90" : "text-slate-600"}`}>{step.desc}</p>
                     </div>
@@ -555,7 +555,7 @@ export default function AboutOverview() {
       </div>
 
       {/* Programmes and initiatives */}
-      <section id="programmes" className="relative overflow-hidden py-10 sm:py-12 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] scroll-mt-28">
+      <section id="programmes" className="relative overflow-hidden py-8 lg:py-12 text-white bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] scroll-mt-28">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         {/* Very wide screens: the curriculum on the left and parenting on the right */}
@@ -615,7 +615,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Core values */}
-      <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12">
+      <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12">
         <SparklesBg />
         <div className="relative site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
           <Reveal from="left">
@@ -676,7 +676,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Achievements: the trophy rises above the top edge of the band */}
-      <section className="relative z-10 pb-6 sm:pb-7 bg-[radial-gradient(ellipse_at_18%_50%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white">
+      <section className="relative z-10 pb-6 lg:pb-7 bg-[radial-gradient(ellipse_at_18%_50%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
           {BAND_SPARKS.map(([x, y]) => (
             <span key={x} className="legacy-float absolute w-1 h-1 rounded-full bg-brand-gold shadow-[0_0_8px_3px_rgba(250,208,0,0.6)]" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${-x / 10}s` }} />
@@ -702,7 +702,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Global ecosystem */}
-      <section id="global" className="overflow-x-clip pt-8 sm:pt-8 pb-8 sm:pb-8 scroll-mt-28">
+      <section id="global" className="overflow-x-clip pt-8 lg:pt-8 pb-8 lg:pb-8 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-[1fr_2.2fr] gap-8 items-center">
           <Reveal from="left">
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black uppercase leading-tight tracking-tight text-[#14183a]">
@@ -727,7 +727,7 @@ export default function AboutOverview() {
       </section>
 
       {/* Future Ready and Shambala */}
-      <section id="future-ready" className="overflow-x-clip pb-10 sm:pb-12 scroll-mt-28">
+      <section id="future-ready" className="overflow-x-clip pb-8 lg:pb-12 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-2 gap-5">
           <Reveal from="left" className="h-full">
           <Link
@@ -762,7 +762,7 @@ export default function AboutOverview() {
                 Shambala &amp; <span className="block text-brand-gold">Maha Shambala</span>
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-white/90 leading-relaxed">
-                Join Arawindhan Ji and thousands of seekers worldwide for the Maha Shambala initiation, collective meditation, and spiritual awakening.
+                Join Dr. J. Arawindhan and thousands of seekers worldwide for the Maha Shambala initiation, collective meditation, and spiritual awakening.
               </p>
               <p className="mt-3 inline-flex items-start gap-2 rounded-xl sm:rounded-full border border-brand-gold/70 bg-black/30 px-3 py-1.5 text-xs sm:text-sm font-bold text-brand-gold">
                 <CalendarDays size={16} className="shrink-0 mt-px" />

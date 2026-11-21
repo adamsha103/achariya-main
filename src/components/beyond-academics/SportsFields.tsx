@@ -154,7 +154,7 @@ export default function SportsFields() {
   return (
     <>
       {/* Introduction */}
-      <section id="sports-infrastructure" className="relative overflow-hidden pt-10 pb-14 sm:pt-12 sm:pb-20 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section id="sports-infrastructure" className="relative overflow-hidden pt-8 pb-10 lg:pt-12 lg:pb-20 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
           <defs>
             <linearGradient id="sp-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6e0b10" /><stop offset="1" stopColor="#a8161d" /></linearGradient>
@@ -194,7 +194,7 @@ export default function SportsFields() {
             {diamond}
           </Reveal>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
             {/* Photos in gold frames */}
             <Reveal from="left">
               <div className={`group rounded-[1.4rem] p-[3px] ${GOLD_FRAME} shadow-[0_26px_50px_-24px_rgba(120,60,0,0.7)]`}>
@@ -253,7 +253,7 @@ export default function SportsFields() {
       </section>
 
       {/* The four groups of sport */}
-      <section className="relative overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-10 lg:pt-14 lg:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold sweeps across the corners */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
           <defs>
@@ -314,7 +314,7 @@ export default function SportsFields() {
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid md:grid-cols-2 gap-6 lg:gap-8 max-w-[74rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid md:grid-cols-2 gap-6 lg:gap-8 max-w-[74rem] mx-auto">
             {GROUPS.map((g, gi) => (
               <Reveal key={g.title} from={gi % 2 ? "right" : "left"} delay={(gi % 2) * 0.12} className={`group rounded-3xl p-[3px] ${GOLD_FRAME} shadow-[0_0_28px_rgba(246,201,69,0.45),0_24px_44px_-22px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_38px_rgba(246,201,69,0.65),0_24px_44px_-22px_rgba(0,0,0,0.7)]`}>
                 <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-3px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)] p-4 sm:p-5 text-[#14183a]">
@@ -362,7 +362,7 @@ export default function SportsFields() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-12 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_60%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_60%,#f7ead2_100%)]">
         <JsonLd data={faqSchema(SPORTS_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="sp-q" />

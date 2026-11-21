@@ -151,7 +151,7 @@ export default function CrownOfHonours() {
   return (
     <>
       {/* Intro */}
-      <section className="relative overflow-hidden pt-8 pb-10 sm:pt-10 sm:pb-10 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f7ecd6_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-10 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f7ecd6_100%)]">
         <Silk />
         <Laurel className="hidden md:block left-6 lg:left-[5%] top-1/2 -translate-y-1/2" />
         <Laurel className="hidden md:block right-6 lg:right-[5%] top-1/2 -translate-y-1/2" flip />
@@ -185,7 +185,7 @@ export default function CrownOfHonours() {
       </section>
 
       {/* A story written in numbers */}
-      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
         <span className="pointer-events-none absolute -right-20 -bottom-24 w-96 h-60 rounded-full bg-[radial-gradient(ellipse,rgba(255,170,60,0.35)_0%,transparent_65%)]" aria-hidden="true" />
         <span className="pointer-events-none absolute -left-24 -top-24 w-80 h-60 rounded-full bg-[radial-gradient(ellipse,rgba(120,140,255,0.18)_0%,transparent_65%)]" aria-hidden="true" />
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
@@ -193,7 +193,7 @@ export default function CrownOfHonours() {
         ))}
         <div className="relative site-container">
           <Reveal className="text-center"><Label light>A Story Written in Numbers</Label></Reveal>
-          <ul className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-6">
+          <ul className="mt-8 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-6">
             {NUMBERS.map((n, i) => (
               <Reveal as="li" key={n.label} delay={i * 0.1} className="group relative transition-transform duration-300 hover:-translate-y-1.5">
                 <div className="relative h-full overflow-hidden rounded-2xl bg-[linear-gradient(170deg,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.03)_100%)] ring-1 ring-white/15 backdrop-blur-sm px-4 pt-11 pb-7 text-center shadow-[0_24px_44px_-22px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:ring-[#e8b531]/60 group-hover:shadow-[0_0_30px_rgba(240,191,60,0.25)]">
@@ -213,7 +213,7 @@ export default function CrownOfHonours() {
       </section>
 
       {/* Eight jewels conferred on the Founder */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+      <section className="relative overflow-hidden pt-10 lg:pt-20 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
         {/* Red and gold waves along the top and bottom edges */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>
@@ -250,7 +250,7 @@ export default function CrownOfHonours() {
             <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
             <Label>Eight Jewels</Label>
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
-              Conferred on <span className="text-[#98141a] whitespace-nowrap">Dr. J. Arawindhan Ji</span>
+              Conferred on <span className="text-[#98141a] whitespace-nowrap">Dr. J. Arawindhan</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base font-medium text-[#2a2f4f]">Founder &amp; Chief Mentor, ACHARIYA</p>
             <span className="mt-4 mx-auto flex items-center justify-center gap-2" aria-hidden="true">
@@ -287,7 +287,7 @@ export default function CrownOfHonours() {
               </Reveal>
             ))}
           </ol>
-          <Reveal className="mt-10 text-center">
+          <Reveal className="mt-8 lg:mt-10 text-center">
             <Link href="/founder" className="group/btn inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#7a0f14_100%)] ring-2 ring-[#e8b531] text-white font-bold text-sm sm:text-base px-8 py-3 shadow-[0_12px_26px_-10px_rgba(122,15,20,0.9),inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform hover:-translate-y-0.5">
               <UserRound size={18} aria-hidden="true" /> Meet the Founder <ArrowRight size={18} className="transition-transform group-hover/btn:translate-x-1" aria-hidden="true" />
             </Link>
@@ -296,7 +296,7 @@ export default function CrownOfHonours() {
       </section>
 
       {/* Honours by category */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
         <Sparkles />
         {/* Gold globe on the left and the gold medal on the right */}
         <Image src="/images/awards/recognition-globe.webp" alt="" width={273} height={183} style={{ animationDelay: "-1.5s" }} className="aw-float hidden xl:block pointer-events-none absolute -left-6 top-[38%] w-[20rem] h-auto [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]" aria-hidden="true" />

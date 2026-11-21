@@ -68,7 +68,7 @@ export default function AboutHero({
         {/* Gold dot grid in the top left corner */}
         <span className="pointer-events-none absolute top-3 left-5 sm:left-8 hidden sm:block w-24 h-9 bg-[radial-gradient(circle,#f2cf63_1.4px,transparent_1.8px)] bg-[length:12px_12px] opacity-70" aria-hidden="true" />
 
-        <div className={`relative site-container ${features.length ? "min-h-[300px] sm:min-h-[380px] lg:min-h-[440px]" : "min-h-[260px] sm:min-h-[320px] lg:min-h-[380px]"} flex items-center pt-12 sm:pt-14 pb-16 sm:pb-20`}>
+        <div className={`relative site-container ${features.length ? "min-h-[260px] sm:min-h-[340px] lg:min-h-[440px]" : "min-h-[200px] sm:min-h-[280px] lg:min-h-[380px]"} flex items-center pt-8 sm:pt-12 lg:pt-14 pb-14 sm:pb-16 lg:pb-20`}>
           <div className="max-w-3xl min-w-0">
             <span className="rr-rise flex items-center gap-3 sm:pl-12 lg:pl-16 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#f2cf63]">
               {label}
@@ -90,7 +90,7 @@ export default function AboutHero({
                 ))}
               </svg>
               <div className="min-w-0">
-            <h1 className={`${pageSerif.className} rr-title mt-2 font-bold uppercase text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-wide bg-[linear-gradient(100deg,#ffffff_0%,#ffffff_38%,#fff3c4_46%,#f0bf3c_50%,#fff3c4_54%,#ffffff_62%,#ffffff_100%)] bg-[length:250%_100%] bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]`} style={{ animationDelay: "0.1s" }}>
+            <h1 className={`${pageSerif.className} rr-title mt-2 font-bold uppercase text-[1.7rem] sm:text-[2.5rem] lg:text-6xl leading-tight tracking-wide bg-[linear-gradient(100deg,#ffffff_0%,#ffffff_38%,#fff3c4_46%,#f0bf3c_50%,#fff3c4_54%,#ffffff_62%,#ffffff_100%)] bg-[length:250%_100%] bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]`} style={{ animationDelay: "0.1s" }}>
               {title}
             </h1>
             <span className="rr-rise rr-line mt-4 block h-[2px] w-16 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c]" style={{ animationDelay: "0.25s" }} aria-hidden="true" />

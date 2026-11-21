@@ -7,7 +7,7 @@ import { faqSchema, type Faq } from "@/lib/seo";
 // Answers stay in the page even when closed, so they can always be read by crawlers.
 export default function QuickAnswers({ faqs, title = "Quick Answers", intro, maroon = false }: { faqs: Faq[]; title?: string; intro?: string; maroon?: boolean }) {
   return (
-    <section aria-label={title} className="py-8 sm:py-10 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <section aria-label={title} className="py-8 lg:py-10 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
       <JsonLd data={faqSchema(faqs)} />
       <div className="site-container max-w-4xl">
         <div className="text-center">

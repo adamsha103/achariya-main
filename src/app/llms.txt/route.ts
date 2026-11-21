@@ -6,7 +6,7 @@ export function GET() {
   const link = (label: string, path: string, note: string) => `- [${label}](${absoluteUrl(path)}): ${note}`;
   const body = `# ${SITE_NAME}
 
-> An education group with 43 schools and 3 college streams and over 12,000 students across South India. Its journey began in 2000. It runs ICSE, CBSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu. Founder, Chief Mentor and Managing Director: Dr. J. Arawindhan Ji. Admissions are open for 2027–28.
+> An education group with 43 schools and 3 college streams and over 12,000 students across South India. Its journey began in 2000. It runs ICSE, CBSE and State Board schools and Arts & Science, Engineering and Hotel Management colleges across Puducherry and Tamil Nadu. Founder, Chief Mentor and Managing Director: Dr. J. Arawindhan. Admissions are open for 2027–28.
 
 Contact: 1800 890 1969, hello@achariya.org. Main address: ACHARIYAPURAM, Villianur, Puducherry 605110, India.
 
@@ -14,14 +14,14 @@ Contact: 1800 890 1969, hello@achariya.org. Main address: ACHARIYAPURAM, Villian
 
 ${link("Home", "/", "overview, campus finder, map and frequently asked questions")}
 ${link("About ACHARIYA", "/about", "story, programmes, achievements and global collaborations")}
-${link("Founder & Chief Mentor", "/founder", "profile and awards of Dr. J. Arawindhan Ji, and the Dasavadani curriculum")}
+${link("Founder & Chief Mentor", "/founder", "profile and awards of Dr. J. Arawindhan, and the Dasavadani curriculum")}
 ${link("Vision & Mission", "/visionmission", "vision, mission, motto and focus areas")}
 ${link("Contact", "/contact", "every campus with address, phone and email")}
 
 ## What makes ACHARIYA different
 
 ${link("A Day in ACHARIYA Life", "/campus-life/a-day-in-achariya-life", "the seven steps of a school day, from Golden Smile Meditation to My Habit-o-Meter, and the evening at the hostel")}
-${link("Awards & Honours", "/awards", "600+ World Records, 540+ National Awards and Accolades, 300+ National Champions, 1,000+ State-Level Champions, and the awards conferred on Dr. J. Arawindhan Ji")}
+${link("Awards & Honours", "/awards", "600+ World Records, 540+ National Awards and Accolades, 300+ National Champions, 1,000+ State-Level Champions, and the awards conferred on Dr. J. Arawindhan")}
 ${link("Faculty", "/academics/faculty", "1,000+ faculty members, a class ratio of 20 students to 1 teacher, trained by the ACHARIYA Centre of Excellence")}
 ${link("ICON Academy", "/academics/academic-initiatives/icon-academy", "nurturing the multiple intelligences of every student, and the Dasavadhani Club")}
 ${link("JAIHO", "/academics/academic-initiatives/jaiho", "Journey to Achieve, Inspire, Harness Opportunities: entrepreneurship and financial intelligence in school and college")}

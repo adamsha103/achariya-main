@@ -46,7 +46,7 @@ export default function AcademicInitiativesPage() {
           <KitHeading>
             Academic <em className="text-[#98141a]" style={{ fontFamily: "var(--font-founder), serif" }}>Initiatives</em>
           </KitHeading>
-          <ul className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-14 max-w-[76rem] mx-auto">
+          <ul className="mt-10 lg:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-14 max-w-[76rem] mx-auto">
             {INITIATIVES_GROUP.pages.map((p, i) => (
               <Reveal as="li" key={p.slug} delay={i * 0.1}>
                 <Link href={subHref(INITIATIVES_GROUP, p)} className={`group relative block h-full rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>

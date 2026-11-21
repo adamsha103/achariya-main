@@ -39,7 +39,7 @@ export default function FiveHCurriculum() {
       <StageArt kind="diya" className="au-glow right-[4%] top-[58%] w-16 h-16" delay="-1.4s" />
       <StageArt kind="star" className="aw-float right-[3%] top-[86%] w-12 h-12" delay="-0.7s" />
       <div className="relative site-container">
-        <SectionHeading label="ACHARIYA's" dark intro="Dreamed, designed and delivered by Dr. J. Arawindhan Ji, Chief Mentor, ACHARIYA World Class Education.">
+        <SectionHeading label="ACHARIYA's" dark intro="Dreamed, designed and delivered by Dr. J. Arawindhan, Chief Mentor, ACHARIYA World Class Education.">
           The 5 H <span className="text-[#f0cf7a]">Curriculum</span>
         </SectionHeading>
 

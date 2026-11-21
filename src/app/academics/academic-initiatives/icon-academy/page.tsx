@@ -74,7 +74,7 @@ export default function IconAcademyPage() {
       <GroupNavBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "icon-academy")!} icons={INITIATIVE_ICONS} groupIcon={INITIATIVES_GROUP_ICON} />
 
       {/* Introduction */}
-      <section className="relative overflow-hidden pt-10 pb-12 sm:pt-10 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -121,7 +121,7 @@ export default function IconAcademyPage() {
             </span>
           </Reveal>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-[76rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-[76rem] mx-auto">
             <Reveal from="left">
               <div className="group relative rounded-[1.6rem] bg-white p-2 shadow-[0_26px_50px_-24px_rgba(120,60,0,0.6)] ring-1 ring-[#ecd9ae]">
                 <div className="relative aspect-[10/3] overflow-hidden rounded-[1.2rem]">
@@ -152,7 +152,7 @@ export default function IconAcademyPage() {
           </div>
 
           {/* The eight intelligences */}
-          <ul className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-5 max-w-[76rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-5 max-w-[76rem] mx-auto">
             {INTELLIGENCES.map((n, i) => (
               <Reveal as="li" key={n.name} delay={(i % 4) * 0.08} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-11 pb-10 text-center ${IVORY}`}>
@@ -175,7 +175,7 @@ export default function IconAcademyPage() {
           </ul>
 
           {/* Discover, develop, display */}
-          <div className="relative mt-16 max-w-[76rem] mx-auto">
+          <div className="relative mt-10 lg:mt-16 max-w-[76rem] mx-auto">
           <span className="aw-float hidden xl:block pointer-events-none absolute -left-10 2xl:-left-72 top-0 w-80 h-40" aria-hidden="true">
             <Image src="/images/icon-academy/cap-books.webp" alt="" fill sizes="300px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_88%,transparent_100%)]" />
           </span>
@@ -203,7 +203,7 @@ export default function IconAcademyPage() {
       </section>
 
       {/* The Dasavadhani Club */}
-      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-14 sm:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-14 lg:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -288,7 +288,7 @@ export default function IconAcademyPage() {
       </section>
 
       {/* Quick answers, closing line and the other initiative */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(ICON_ACADEMY_FAQS)} />
         <SparklesBg />
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
@@ -340,7 +340,7 @@ export default function IconAcademyPage() {
         </Reveal>
 
         {/* The other initiative */}
-        <Reveal delay={0.15} className="relative site-container mt-10">
+        <Reveal delay={0.15} className="relative site-container mt-8 lg:mt-10">
           <Link href="/academics/academic-initiatives/jaiho" className="group mx-auto flex max-w-3xl items-center gap-5 rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_18px_34px_-22px_rgba(120,60,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45)]">
             <span className="relative flex w-full items-center gap-5 overflow-hidden rounded-[calc(1rem-1.5px)] bg-white px-5 py-4">
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#fbeccb]/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />

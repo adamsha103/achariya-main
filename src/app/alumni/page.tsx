@@ -64,7 +64,7 @@ export default function AlumniPage() {
             <p className="-mt-1 text-center text-lg sm:text-2xl italic text-[#98141a]" style={SERIF}>From I CAN to ICON – and the journey continues.</p>
           </Reveal>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src="/images/influential/award-stage.webp" alt="An ACHARIYA student receiving an award on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our ICONs" />
             </Reveal>
@@ -81,7 +81,7 @@ export default function AlumniPage() {
           </div>
 
           {/* Alumni in numbers */}
-          <ul className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 max-w-[64rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 max-w-[64rem] mx-auto">
             {STATS.map((s, i) => (
               <Reveal as="li" key={s.label} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-10 pb-6 text-center ${IVORY}`}>
@@ -106,7 +106,7 @@ export default function AlumniPage() {
           <KitHeading eyebrow="Where Our Alumni Shine" dark>
             Achariyans in <span className={GOLD_TEXT}>Every Field</span>
           </KitHeading>
-          <ul className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-5">
+          <ul className="mt-8 lg:mt-10 grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-5">
             {FIELDS.map((f, i) => (
               <Reveal as="li" key={f.name} delay={(i % 3) * 0.1} className="rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#f0cf7a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.3),0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_34px_rgba(240,191,60,0.55)]">
                 <div className="flex h-full flex-col items-center gap-3 rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-5 sm:p-6 text-center">
@@ -125,7 +125,7 @@ export default function AlumniPage() {
           <KitHeading eyebrow="Give Back">
             Light the Way for the <em className="text-[#98141a]" style={SERIF}>Next ICONs</em>
           </KitHeading>
-          <div className="mt-10 grid md:grid-cols-3 gap-x-5 gap-y-12">
+          <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-x-5 gap-y-12">
             {GIVE_BACK.map((g, i) => (
               <Reveal key={g.title} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 ${GOLD_BORDER}`}>
                 <div className={`relative h-full rounded-[calc(1rem-1.5px)] px-5 pt-11 pb-6 text-center ${IVORY}`}>
@@ -138,7 +138,7 @@ export default function AlumniPage() {
             ))}
           </div>
 
-          <Reveal className="mt-14 grid lg:grid-cols-5 gap-8 items-center rounded-[2rem] p-[2px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#a86a05_70%,#f0cf7a_100%)] shadow-[0_30px_60px_-30px_rgba(120,60,0,0.7)]">
+          <Reveal className="mt-10 lg:mt-14 grid lg:grid-cols-5 gap-8 items-center rounded-[2rem] p-[2px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#a86a05_70%,#f0cf7a_100%)] shadow-[0_30px_60px_-30px_rgba(120,60,0,0.7)]">
             <div className="lg:col-span-5 grid lg:grid-cols-5 gap-8 items-center rounded-[calc(2rem-2px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)] p-6 sm:p-10">
               <div className="lg:col-span-2">
                 <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">Alumni Network</span>

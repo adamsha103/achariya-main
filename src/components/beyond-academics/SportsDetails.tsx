@@ -36,7 +36,7 @@ export default function SportsDetails() {
     <div className="bg-brand-light/20">
 
       {/* ── Section 1: Overview ───────────────────────────────────────── */}
-      <section className="pt-5 pb-12 container mx-auto px-6 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
+      <section className="pt-5 pb-8 lg:pb-12 container mx-auto px-6 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <Heading
             smallTag="physical excellence"
@@ -50,7 +50,7 @@ export default function SportsDetails() {
       </section>
 
       {/* ── Section 2: Academies Grid ─────────────────────────────────── */}
-      <section className="pt-5 pb-12 container mx-auto px-6">
+      <section className="pt-5 pb-8 lg:pb-12 container mx-auto px-6">
         <Heading
           smallTag="specialized training"
           title="Our Sports Academies"
@@ -58,7 +58,7 @@ export default function SportsDetails() {
           align="center"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8 lg:mt-12">
           {sportsAcademies.map((academy, idx) => (
             <div
               key={idx}
@@ -97,7 +97,7 @@ export default function SportsDetails() {
       </section>
 
       {/* ── Section 3: Vision & Achievements ───────────────────────────── */}
-      <section className="pt-5 pb-12 bg-white dark:bg-brand-dark border-t border-brand-dark/5 dark:border-white/5">
+      <section className="pt-5 pb-8 lg:pb-12 bg-white dark:bg-brand-dark border-t border-brand-dark/5 dark:border-white/5">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -140,7 +140,7 @@ export default function SportsDetails() {
         </div>
       </section>
 
-      <section className="pt-5 pb-12 container px-4 sm:px-6 mx-auto">
+      <section className="pt-5 pb-8 lg:pb-12 container px-4 sm:px-6 mx-auto">
         <SportsGallery/>
       </section>
     </div>

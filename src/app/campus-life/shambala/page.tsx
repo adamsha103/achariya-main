@@ -2,6 +2,7 @@ import { HappyShambalaDetails, HappyShambalaIntro, Shambala, ShambalaHeroDecor }
 import PremiumHero from "@/components/ui/PremiumHero";
 import { SinglePageShell } from "@/components/ui/SubPageShell";
 import JsonLd from "@/components/seo/JsonLd";
+import VideoSchema from "@/components/seo/VideoSchema";
 import { eventSchema, faqSchema, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -27,8 +28,9 @@ export default function ShambalaPage() {
       trail={[{"name":"Campus Life","path":"/campus-life"},{"name":"Shambala","path":"/campus-life/shambala"}]}
       hero={<PremiumHero title="Shambala" subtitle="Oneness Meditation" decor={<ShambalaHeroDecor />} photoClassName="sh-kenburns" />}
     >
-      <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "Join Arawindhan Ji and thousands of seekers for the Maha Shambala initiation, collective Oneness Meditation and spiritual awakening.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "/images/shambala/maha-shambala-2026-poster.webp" })} />
+      <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "Join Dr. J. Arawindhan and thousands of seekers for the Maha Shambala initiation, collective Oneness Meditation and spiritual awakening.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "/images/shambala/maha-shambala-2026-poster.webp" })} />
       <JsonLd data={faqSchema(SHAMBALA_FAQS)} />
+      <VideoSchema page="/campus-life/shambala" />
       <HappyShambalaIntro />
       <Shambala />
       <HappyShambalaDetails />

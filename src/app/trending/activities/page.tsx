@@ -108,7 +108,7 @@ export default function ActivitiesPage() {
         </div>
 
         {/* Activities Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 lg:mt-12">
           {filteredActs.map((act) => (
             <div
               key={act.id}

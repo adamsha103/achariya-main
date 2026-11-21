@@ -130,7 +130,7 @@ export default function CommunityGallery() {
         <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 font-bold leading-tight" style={SERIF}>Our Social Service <span className={GOLD_TEXT}>Footprints</span></h2>
         <Diamond dark />
       </div>
-      <div className="mt-10" />
+      <div className="mt-8 lg:mt-10" />
 
       {/* True Masonry Grid — CSS columns with variable image heights */}
       <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4">

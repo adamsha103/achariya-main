@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import citations from "@/assets/images/bg/citaion-banner.webp";
 import beyondAcademics from "@/assets/images/bg/Beyond-academy-banner.webp";
 import counselling from "@/assets/images/bg/College-Partners.webp";
-import campusGate from "@/assets/images/bg/thumbnail.webp";
+import campusGate from "@/assets/images/campus/campus-golden-hour.webp";
 import college from "@/assets/images/campus/Achariya-College.webp";
 import asmCampus from "@/assets/images/campus/ASM-VL1.webp";
 import auditorium from "@/assets/images/campus/maxresdefault-3.webp";
@@ -85,7 +85,7 @@ export const PAGE_BANNERS = {
   "/campus-life/infrastructure/our-campuses": { photo: "/images/infrastructure/banner-our-campuses.webp", photoPosition: "object-[50%_50%]" },
 
   "/blogs": { photo: studentsStudying, photoPosition: "object-[50%_30%]" },
-  "/contact": { photo: campusGate, photoPosition: "object-[50%_60%]" },
+  "/contact": { photo: campusGate, photoPosition: "object-[50%_35%]" },
   "/help-desk": { photo: counselling },
   "/study-materials": { photo: libraryReading, photoPosition: "object-[50%_55%]" },
 

@@ -11,6 +11,7 @@ import ScrollReveal from "@/components/home/ScrollReveal";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL, organizationSchema } from "@/lib/seo";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
+import { pageSerif } from "@/components/about/PageHero";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -66,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${museo.variable} h-full antialiased`}
+      className={`${poppins.variable} ${museo.variable} ${pageSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>

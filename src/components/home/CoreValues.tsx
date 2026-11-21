@@ -116,7 +116,7 @@ export default function CoreValuesSection() {
               <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">WOW Schooling</span>
               <span className="h-[2px] w-10 rounded-full bg-brand-red" />
             </div>
-            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1.5 font-heading font-black uppercase min-[400px]:text-[1.75rem] leading-tight tracking-tight text-[#14183a]">
+            <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-1.5 font-bold min-[400px]:text-[1.75rem] leading-tight tracking-tight text-[#14183a]">
               <span className="text-brand-red">ACHARIYA</span> Core Values
             </h2>
             <div className="mt-1.5 flex items-center gap-1" aria-hidden="true">
@@ -148,7 +148,7 @@ export default function CoreValuesSection() {
                       <h4 className="font-heading font-black uppercase text-[12px] sm:text-[13px] tracking-wide" style={{ color: TEXT_TONE[item.title] ?? item.color }}>
                         {item.title}
                       </h4>
-                      <p className="text-[11.5px] sm:text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
+                      <p className="text-[13px] sm:text-sm text-slate-600 mt-0.5 leading-snug">{item.description}</p>
                     </div>
                   </div>
                 );

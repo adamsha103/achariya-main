@@ -13,7 +13,7 @@ const PHILOSOPHY = [
 
 // TODO: replace the 2005, 2010 and 2020 text with confirmed milestones from ACHARIYA.
 const TIMELINE = [
-  { when: "2000", icon: Flag, text: "Dr. Arawindhan Ji begins building a future-ready, value-driven education ecosystem." },
+  { when: "2000", icon: Flag, text: "Dr. J. Arawindhan begins building a future-ready, value-driven education ecosystem." },
   { when: "2005", icon: Sprout, text: "Early years spent building strong foundations in academics and values." },
   { when: "2010", icon: Landmark, text: "ACHARIYA grows as a network of schools and institutions." },
   { when: "2015", icon: HandHeart, text: "Programmes like WOW Parenting and Heguru strengthen our holistic ecosystem." },
@@ -29,7 +29,7 @@ function Heading({ first, accent, sub, dark = false }: { first: string; accent: 
       className="text-center"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, ease: EASE }}
     >
       <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide ${dark ? "text-white" : "text-[#14183a]"}`}>
@@ -45,7 +45,7 @@ export function LeadershipPhilosophy() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Leadership philosophy */}
-      <section className="pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
+      <section className="pt-5 pb-8 lg:pt-6 lg:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
         <div className="site-container">
           <Heading first="Leadership" accent="Philosophy" sub="A people-centric, future-focused approach to education, rooted in timeless values." />
           <div className="mt-9 grid md:grid-cols-3 gap-5">
@@ -55,7 +55,7 @@ export function LeadershipPhilosophy() {
                 className="group relative flex items-start gap-5 rounded-2xl bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] border border-[#e6cf9a] p-5 sm:p-6 shadow-[0_18px_40px_-26px_rgba(120,80,0,0.55)] transition-[box-shadow,border-color] duration-300 hover:border-[#d4a437] hover:shadow-[0_26px_50px_-24px_rgba(120,80,0,0.7)]"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.65, delay: i * 0.18, ease: EASE }}
               >
                 <span className="legacy-float relative w-[84px] h-[84px] shrink-0 flex items-center justify-center" style={{ animationDelay: `${i * 0.7}s` }}>
@@ -144,7 +144,7 @@ export function LegacyTimeline() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-14 bg-[#2a0f6b] bg-[url(/images/legacy-violet-bg.webp)] bg-cover bg-center lg:bg-fixed">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[#2a0f6b] bg-[url(/images/legacy-violet-bg.webp)] bg-cover bg-center lg:bg-fixed">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <TimelineSideDecor />

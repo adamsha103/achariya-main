@@ -84,7 +84,7 @@ function Chips({ items }: { items: string[] }) {
 
 export function InfrastructureIntro() {
   return (
-    <section className={`py-8 sm:py-10 ${CREAM}`}>
+    <section className={`py-8 lg:py-10 ${CREAM}`}>
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="State-of-the-Art Campuses" align="left">
@@ -138,7 +138,7 @@ export function Campuses() {
             Green. <em className="text-[#98141a]" style={SERIF}>Serene.</em> Secure.
           </KitHeading>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src={main.src} alt={main.alt} sizes="(min-width: 1024px) 560px, 92vw" />
               <div className="mt-4 grid grid-cols-2 gap-4">
@@ -168,7 +168,7 @@ export function Campuses() {
           </div>
 
           {/* What every campus has */}
-          <div className="mt-14 grid md:grid-cols-2 gap-x-5 gap-y-12 max-w-[72rem] mx-auto">
+          <div className="mt-10 lg:mt-14 grid md:grid-cols-2 gap-x-5 gap-y-12 max-w-[72rem] mx-auto">
             {CAMPUS_SPACES.map((c, i) => (
               <Reveal key={c.text} from={i ? "right" : "left"} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_24px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-6 pt-11 pb-10 text-center ${IVORY}`}>
@@ -224,7 +224,7 @@ export function Campuses() {
             </ul>
           </Reveal>
 
-          <div className="mt-12 max-w-[76rem] mx-auto">
+          <div className="mt-8 lg:mt-12 max-w-[76rem] mx-auto">
             <h3 className="flex items-center gap-3 font-bold text-xl sm:text-2xl" style={SERIF}>
               <RedMedal icon={MapPin} size="w-10 h-10" iconSize={17} /> <span className={GOLD_TEXT}>Our Puducherry Campuses</span>
             </h3>
@@ -233,7 +233,7 @@ export function Campuses() {
                 <PhotoBox key={photo.src} photo={photo} className="aspect-[4/3] ring-2 ring-[#e8b531]/70" />
               ))}
             </div>
-            <h3 className="mt-10 flex items-center gap-3 font-bold text-xl sm:text-2xl" style={SERIF}>
+            <h3 className="mt-8 lg:mt-10 flex items-center gap-3 font-bold text-xl sm:text-2xl" style={SERIF}>
               <RedMedal icon={MapPin} size="w-10 h-10" iconSize={17} /> <span className={GOLD_TEXT}>Across South India</span>
             </h3>
             <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
@@ -284,7 +284,7 @@ export function ThinkRooms() {
   const OUTCOME_ICONS = [Brain, Scale, MessagesSquare];
   return (
     <>
-      <section id="think-rooms" className="relative overflow-hidden pt-10 pb-12 sm:pt-12 sm:pb-14 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section id="think-rooms" className="relative overflow-hidden pt-8 pb-8 lg:pt-12 lg:pb-14 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
           <defs>
@@ -364,7 +364,7 @@ export function ThinkRooms() {
                 <strong className="font-bold text-[#e0761a]">Orange Hat</strong>, the seventh hat that is ACHARIYA&apos;s own
                 addition – building higher-order thinking, clear reasoning and confident expression.
               </p>
-              <ul className="mt-10 grid sm:grid-cols-3 gap-x-4 gap-y-10">
+              <ul className="mt-8 lg:mt-10 grid sm:grid-cols-3 gap-x-4 gap-y-10">
                 {THINK_OUTCOMES.map((o, i) => {
                   const Icon = OUTCOME_ICONS[i];
                   return (
@@ -390,7 +390,7 @@ export function ThinkRooms() {
       </section>
 
       {/* The seven hats */}
-      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-14 sm:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-14 lg:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
             <linearGradient id="tr-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.3" stopColor="#d9a21b" /><stop offset="0.6" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
@@ -439,7 +439,7 @@ export function ThinkRooms() {
               <span className="h-[2px] w-24 sm:w-36 bg-gradient-to-l from-transparent to-[#e8b531]" />
             </span>
           </Reveal>
-          <ul className="mt-10 grid grid-cols-4 sm:grid-cols-7 gap-3 sm:gap-4 max-w-[64rem] mx-auto">
+          <ul className="mt-8 lg:mt-10 grid grid-cols-4 sm:grid-cols-7 gap-3 sm:gap-4 max-w-[64rem] mx-auto">
             {THINKING_HATS.map((hat, i) => {
               const own = hat.name === "Orange";
               return (
@@ -459,7 +459,7 @@ export function ThinkRooms() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-12 sm:pt-14 pb-12 sm:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-14 pb-8 lg:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(THINK_ROOM_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="tr-q" />
@@ -525,7 +525,7 @@ export function ThinkRooms() {
 
 export function Labs() {
   return (
-    <section id="labs" className={`py-10 sm:py-14 scroll-mt-36 ${CREAM}`}>
+    <section id="labs" className={`py-8 lg:py-14 scroll-mt-36 ${CREAM}`}>
       <div className="site-container space-y-10 sm:space-y-14">
         <div>
           <SectionHeading label="Hands-On Learning">
@@ -571,7 +571,7 @@ export function Auditorium() {
             A Stage for <em className="text-[#98141a]" style={SERIF}>Every ICON</em>
           </KitHeading>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src={stage.src} alt={stage.alt} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
@@ -587,7 +587,7 @@ export function Auditorium() {
           </div>
 
           {/* What the auditorium hosts */}
-          <ul className="mt-16 grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-12 max-w-[72rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-12 max-w-[72rem] mx-auto">
             {AUDITORIUM_EVENTS.map((e, i) => (
               <Reveal as="li" key={e.name} delay={i * 0.07} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER} ${i === 4 ? "col-span-2 md:col-span-1" : ""}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-3 pt-11 pb-9 text-center ${IVORY}`}>
@@ -637,7 +637,7 @@ export function Auditorium() {
             ))}
           </ul>
           {/* Moments from the auditorium */}
-          <ul className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-[76rem] mx-auto">
+          <ul className="mt-8 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-[76rem] mx-auto">
             {gallery.map((p, i) => (
               <Reveal as="li" key={p.src} delay={i * 0.06}>
                 <PhotoBox photo={p} className="aspect-[4/3] ring-2 ring-[#e8b531]/70" />
@@ -697,7 +697,7 @@ export function CentreOfExcellence() {
   );
   return (
     <>
-      <section id="centre-of-excellence" className="relative overflow-hidden pt-10 pb-12 sm:pt-12 sm:pb-14 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section id="centre-of-excellence" className="relative overflow-hidden pt-8 pb-8 lg:pt-12 lg:pb-14 scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
           <defs>
@@ -747,7 +747,7 @@ export function CentreOfExcellence() {
             </span>
           </Reveal>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
             {/* The main room in a gold frame, with two more photos below */}
             <Reveal from="left">
               <div className="group rounded-[1.4rem] p-[3px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_26px_50px_-24px_rgba(120,60,0,0.7)]">
@@ -780,7 +780,7 @@ export function CentreOfExcellence() {
                 Centre of Excellence exists for exactly this.
               </p>
               <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
-                It documents the value-based practices envisioned by <strong className="font-bold text-[#98141a]">Dr. J. Arawindhan Ji</strong>,
+                It documents the value-based practices envisioned by <strong className="font-bold text-[#98141a]">Dr. J. Arawindhan</strong>,
                 trains every member of the ACHARIYA family in them, and certifies that they are lived – from the classroom to the
                 campus gate.
               </p>
@@ -807,7 +807,7 @@ export function CentreOfExcellence() {
       </section>
 
       {/* Knowledge and Skill Matrix, and training for every level */}
-      <section className="relative overflow-hidden pt-14 pb-14 sm:pt-16 sm:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-10 pb-10 lg:pt-16 lg:pb-16 text-white bg-[radial-gradient(ellipse_at_50%_30%,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10 sm:h-14" aria-hidden="true">
           <defs>
@@ -884,7 +884,7 @@ export function CentreOfExcellence() {
       </section>
 
       {/* Six engines of excellence, and the library of ACHARIYA works */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[linear-gradient(180deg,#fffdf9_0%,#fdf8ef_100%)]">
+      <section className="relative overflow-hidden py-8 lg:py-14 bg-[linear-gradient(180deg,#fffdf9_0%,#fdf8ef_100%)]">
         <SparklesBg />
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-28">
@@ -896,7 +896,7 @@ export function CentreOfExcellence() {
             </h2>
             {diamond}
           </Reveal>
-          <ul className="mt-14 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-12 max-w-[72rem] mx-auto">
+          <ul className="mt-10 lg:mt-14 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-12 max-w-[72rem] mx-auto">
             {COE_ENGINES.map((e, i) => (
               <Reveal as="li" key={e.name} delay={(i % 6) * 0.07} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-3 pt-11 pb-6 text-center ${IVORY}`}>
@@ -910,7 +910,7 @@ export function CentreOfExcellence() {
             ))}
           </ul>
 
-          <Reveal className="mt-16 text-center">
+          <Reveal className="mt-10 lg:mt-16 text-center">
             <span className="flex items-center justify-center gap-4 text-[#d99a1c]" aria-hidden="true">
               <span className="h-[2px] w-20 sm:w-40 bg-gradient-to-r from-transparent to-[#c9962c]" />
               <BookOpen size={34} strokeWidth={1.6} className="fill-[#f6c945]/50" />
@@ -922,7 +922,7 @@ export function CentreOfExcellence() {
           </Reveal>
 
           {/* The books, with the globe and the cap beside them */}
-          <div className="relative mt-10 max-w-[64rem] mx-auto">
+          <div className="relative mt-8 lg:mt-10 max-w-[64rem] mx-auto">
             <span className="aw-float hidden xl:block pointer-events-none absolute -left-72 top-1/2 -mt-32 w-64 h-64" aria-hidden="true">
               <Image src="/images/infrastructure/coe-globe-books.webp" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [clip-path:inset(0_0_0_24%)] [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
             </span>
@@ -974,7 +974,7 @@ export function CentreOfExcellence() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-8 sm:pt-10 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-10 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(CENTRE_OF_EXCELLENCE_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="ce-q" />
@@ -1030,7 +1030,7 @@ export function CentreOfExcellence() {
 
 export function SportsInfrastructure() {
   return (
-    <section id="sports-infrastructure" className={`py-10 sm:py-14 scroll-mt-36 ${NAVY}`}>
+    <section id="sports-infrastructure" className={`py-8 lg:py-14 scroll-mt-36 ${NAVY}`}>
       <div className="site-container">
         <SectionHeading label="Courts & Fields" dark>
           Sports <span className="text-[#f0cf7a]">Infrastructure</span>
@@ -1071,7 +1071,7 @@ export function HealthAndSafety() {
           Health, Food <em className="text-[#98141a]" style={SERIF}>&amp; Safety</em>
         </KitHeading>
 
-        <div className="mt-10 max-w-[74rem] mx-auto space-y-6">
+        <div className="mt-8 lg:mt-10 max-w-[74rem] mx-auto space-y-6">
           <GoldCard from="left" className="grid lg:grid-cols-2 gap-6 items-center">
             <GoldPhoto src={HEALTH_PHOTO.src} alt={HEALTH_PHOTO.alt} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 90vw" />
             <div>
@@ -1132,7 +1132,7 @@ export function SchoolTransport() {
         <KitHeading eyebrow="Safe Journeys" dark>
           School <span className={GOLD_TEXT}>Transport</span>
         </KitHeading>
-        <div className="mt-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-[74rem] mx-auto">
+        <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center max-w-[74rem] mx-auto">
           <Reveal from="left" className="flex flex-col gap-3">
             <GoldPhoto src={main.src} alt={main.alt} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 45vw, 94vw" />
             <div className="grid grid-cols-2 gap-3">
@@ -1159,7 +1159,7 @@ export function Residential() {
         <KitHeading eyebrow="A Home Away from Home">
           Residential <em className="text-[#98141a]" style={SERIF}>Facilities</em>
         </KitHeading>
-        <div className="mt-10 max-w-[76rem] mx-auto">
+        <div className="mt-8 lg:mt-10 max-w-[76rem] mx-auto">
           <Reveal><Mosaic photos={HOSTEL_PHOTOS} /></Reveal>
           <div className="mt-4 grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             {RESIDENTIAL_FACILITIES.map((photo, i) => (
@@ -1185,7 +1185,7 @@ export function Residential() {
 
 export function InfrastructureCTA() {
   return (
-    <section className={`relative overflow-hidden py-10 sm:py-12 ${MAROON}`}>
+    <section className={`relative overflow-hidden py-8 lg:py-12 ${MAROON}`}>
       <CtaDecor />
       <div className="relative site-container text-center">
         <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">

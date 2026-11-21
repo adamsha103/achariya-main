@@ -29,7 +29,7 @@ const WowMethodology = () => {
 
   const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
-    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-[80rem] mx-auto">
         <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-5">
           <span className="flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#98141a]">

@@ -26,7 +26,7 @@ function Reveal({ children, delay = 0, className = "", from }: { children: React
       className={className}
       initial={from ? { opacity: 0, x: from === "left" ? -80 : 80 } : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.6, delay, ease: EASE }}
     >
       {children}
@@ -196,7 +196,7 @@ export default function Journey25() {
   return (
     <MotionConfig reducedMotion="user">
       {/* ── Prologue ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-16 sm:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-14 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         <Sparkles />
         {/* Gold silk swooshes, gently swaying */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
@@ -232,7 +232,7 @@ export default function Journey25() {
             <div className="legacy-float relative rounded-[1.75rem] p-[5px] bg-[linear-gradient(145deg,#fff6c4_0%,#e8b531_30%,#a86a05_55%,#f6dc8f_80%,#c9962c_100%)] shadow-[0_0_40px_rgba(240,191,60,0.55),0_30px_60px_-30px_rgba(120,75,0,0.9)]">
               <div className="relative overflow-hidden rounded-[1.45rem] ring-1 ring-[#fff0b8]">
                 <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" aria-hidden="true" />
-                <Image src={coverPhoto} alt="Golden Transformation, Soul Evolution Path: Dr. J. Arawindhan Ji as a child and today" className="w-full h-auto [filter:brightness(1.1)_saturate(1.35)_contrast(1.05)]" sizes="(min-width: 1024px) 400px, 90vw" />
+                <Image src={coverPhoto} alt="Golden Transformation, Soul Evolution Path: Dr. J. Arawindhan as a child and today" className="w-full h-auto [filter:brightness(1.1)_saturate(1.35)_contrast(1.05)]" sizes="(min-width: 1024px) 400px, 90vw" />
               </div>
             </div>
             {/* Since 2000 badge */}
@@ -269,7 +269,7 @@ export default function Journey25() {
               </p>
             </Reveal>
             <Reveal delay={0.2}>
-              <blockquote className="relative mt-10 sm:ml-6 rounded-2xl bg-[linear-gradient(100deg,#5a0a10_0%,#7a0f14_35%,#98141a_70%,#7a0f14_100%)] px-8 sm:px-12 pt-6 pb-5 shadow-[0_22px_40px_-20px_rgba(90,10,16,0.9)] ring-1 ring-[#e8b531]/40">
+              <blockquote className="relative mt-8 lg:mt-10 sm:ml-6 rounded-2xl bg-[linear-gradient(100deg,#5a0a10_0%,#7a0f14_35%,#98141a_70%,#7a0f14_100%)] px-8 sm:px-12 pt-6 pb-5 shadow-[0_22px_40px_-20px_rgba(90,10,16,0.9)] ring-1 ring-[#e8b531]/40">
                 {/* Gold quote medallion on the top-left edge */}
                 <span className="absolute -top-5 -left-3 sm:-left-6 flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff3b0,#e8b531_55%,#a86a05_100%)] ring-2 ring-[#fff0b8] text-[#5a0a10] shadow-[0_0_16px_rgba(240,191,60,0.7)]">
                   <Quote size={20} className="fill-current rotate-180" aria-hidden="true" />
@@ -329,7 +329,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 1. Ten phases ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 bg-[radial-gradient(ellipse_at_50%_20%,#2c3184_0%,#1c1f63_45%,#11133f_100%)] text-white">
+      <section className="relative overflow-hidden pt-8 lg:pt-12 bg-[radial-gradient(ellipse_at_50%_20%,#2c3184_0%,#1c1f63_45%,#11133f_100%)] text-white">
         {/* Glossy gold ribbons in all four corners */}
         <CornerRibbon className="top-0 left-0" />
         <CornerRibbon className="top-0 right-0 -scale-x-100" delay={-2} />
@@ -399,7 +399,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 2. One parent, four children ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-24 w-full h-72" fill="none" aria-hidden="true">
@@ -448,7 +448,7 @@ export default function Journey25() {
                           <Icon size={24} aria-hidden="true" />
                         </span>
                         <span className="mt-3 block text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#c9962c]">{c.order}</span>
-                        <span className="block text-5xl font-bold leading-tight text-[#98141a] lining-nums" style={SERIF}>{c.value}</span>
+                        <span className="block text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-[#98141a] lining-nums" style={SERIF}>{c.value}</span>
                         <span className="block text-lg font-bold text-[#14183a]" style={SERIF}>{c.label}</span>
                         <p className="mt-2 text-[13px] text-slate-600 leading-relaxed">{c.text}</p>
                       </span>
@@ -464,7 +464,7 @@ export default function Journey25() {
         </div>
 
         {/* First child: colleges, with a student photo */}
-        <div id="child-1" className="relative mt-16 scroll-mt-32">
+        <div id="child-1" className="relative mt-10 lg:mt-16 scroll-mt-32">
           <div className="site-container">
             <div className="relative lg:pl-[150px]">
             <div className="relative rounded-[2rem] bg-[linear-gradient(100deg,#fbf0d8_0%,#fffaf0_45%,#fff7e6_100%)] ring-1 ring-[#f0e2c0] shadow-[0_24px_50px_-34px_rgba(120,80,0,0.8)] lg:min-h-[330px] lg:pl-[230px] flex items-center">
@@ -499,7 +499,7 @@ export default function Journey25() {
 
         {/* Second child: a full-width navy band. The campus building fills the bottom-left, the heading sits over its sky,
             and the cards sit to the right. Gold ribbons, stars and sparks give it the same finish as the other chapters. */}
-        <div id="child-2" className="relative mt-16 scroll-mt-32 overflow-hidden bg-[radial-gradient(ellipse_at_70%_0%,#3a2f86_0%,#232067_45%,#15134a_100%)] text-white">
+        <div id="child-2" className="relative mt-10 lg:mt-16 scroll-mt-32 overflow-hidden bg-[radial-gradient(ellipse_at_70%_0%,#3a2f86_0%,#232067_45%,#15134a_100%)] text-white">
           <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
           <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
           {/* Premium finish: gold corner ribbons, drifting sparks and twinkling stars */}
@@ -535,7 +535,7 @@ export default function Journey25() {
                   <div className="group relative overflow-hidden rounded-xl p-[1px] bg-[linear-gradient(160deg,#f6dc8f_0%,rgba(232,196,106,0.35)_40%,rgba(232,196,106,0.15)_100%)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)]">
                     <div className="relative h-full rounded-[11px] bg-[linear-gradient(160deg,rgba(60,52,140,0.9)_0%,rgba(28,26,90,0.95)_100%)] px-3.5 pt-3 pb-3.5 backdrop-blur-[2px]">
                       <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 0.9}s` }} aria-hidden="true" />
-                      <span className="block text-3xl font-bold leading-none text-[#f0cf7a] lining-nums drop-shadow-[0_0_10px_rgba(240,207,122,0.45)]" style={SERIF}><CountUp value={s.count} /></span>
+                      <span className="block text-2xl sm:text-3xl font-bold leading-none text-[#f0cf7a] lining-nums drop-shadow-[0_0_10px_rgba(240,207,122,0.45)]" style={SERIF}><CountUp value={s.count} /></span>
                       <span className="mt-1.5 block text-[13px] font-bold leading-snug">{s.name}</span>
                       <p className="mt-1 text-[10.5px] text-white/75 leading-snug">{s.where}</p>
                     </div>
@@ -635,7 +635,7 @@ export default function Journey25() {
                       <div className="relative h-full rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#a3191f_0%,#7a0f14_100%)] px-4 pt-5 pb-5 text-center">
                         <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 0.9}s` }} aria-hidden="true" />
                         <Icon className="mx-auto text-[#f6dc8f] transition-transform duration-500 group-hover:scale-110" size={28} strokeWidth={1.8} aria-hidden="true" />
-                        <span className="mt-2 block text-4xl font-bold leading-none text-[#f6dc8f] lining-nums drop-shadow-[0_0_12px_rgba(246,220,143,0.45)]" style={SERIF}><CountUp value={it.count} /></span>
+                        <span className="mt-2 block text-2xl sm:text-3xl lg:text-4xl font-bold leading-none text-[#f6dc8f] lining-nums drop-shadow-[0_0_12px_rgba(246,220,143,0.45)]" style={SERIF}><CountUp value={it.count} /></span>
                         <span className="mt-2 block text-[13.5px] font-bold leading-snug">{it.name}</span>
                         <span className="mx-auto mt-2.5 block h-[2px] w-10 rounded-full bg-[#e8b531] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
                         <p className="mt-2.5 text-[11.5px] text-white/80 leading-relaxed [overflow-wrap:anywhere]">{it.examples}</p>
@@ -650,7 +650,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 3. Credentials wall ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 500" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-10 w-full h-80" fill="none" aria-hidden="true">
@@ -677,7 +677,7 @@ export default function Journey25() {
           </Reveal>
 
           {/* Headline numbers: cream cards with a gold medallion sitting on the top edge */}
-          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="mt-10 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {HEADLINE.map((h, i) => (
               <Reveal key={h.label} delay={i * 0.08}>
                 <div className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,#e8c46a_30%,#fff6dc_55%,#d9a520_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.45)]">
@@ -696,7 +696,7 @@ export default function Journey25() {
           <p className="mt-5 text-center text-xs sm:text-sm text-slate-600">Of the 600+ world records, 222 are Guinness &amp; World Records earned through open and blindfolded activities. Students have also produced 310+ national achievements.</p>
 
           {/* Achievement pyramid in a maroon panel */}
-          <Reveal className="mt-10">
+          <Reveal className="mt-8 lg:mt-10">
             <div className="relative overflow-hidden rounded-[2rem] p-[2px] bg-[linear-gradient(150deg,#f6dc8f_0%,#e8c46a_35%,#a86a05_65%,#f6dc8f_100%)] shadow-[0_30px_60px_-30px_rgba(122,15,20,0.9)]">
               <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#8a1218_45%,#5a0a10_100%)] px-4 sm:px-8 pt-8 pb-10 text-white">
                 {/* Gold glow and swooshes */}
@@ -718,7 +718,7 @@ export default function Journey25() {
                         style={{ width: `min(100%, ${46 + i * 7.5}%)` }}
                         initial={{ opacity: 0, scaleX: 0.6 }}
                         whileInView={{ opacity: 1, scaleX: 1 }}
-                        viewport={{ once: true, amount: 0.6 }}
+                        viewport={{ once: true, amount: 0.1 }}
                         transition={{ duration: 0.5, delay: i * 0.06, ease: EASE }}
                       >
                         {i === 0 && (
@@ -747,7 +747,7 @@ export default function Journey25() {
                 <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[radial-gradient(ellipse_at_50%_0%,#fffdf6_0%,#ffffff_60%,#fdf6e6_100%)] p-6 sm:p-8 text-[#14183a]">
                   <span className="flex items-center gap-3">
                     <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff3b0,#e8b531_55%,#a86a05_100%)] text-[#7a0f14] shadow-md"><Award size={22} aria-hidden="true" /></span>
-                    <h3 className="font-bold text-xl sm:text-2xl" style={SERIF}>Personal Recognition — <span className="text-[#98141a]">Dr. J. Arawindhan Ji</span></h3>
+                    <h3 className="font-bold text-xl sm:text-2xl" style={SERIF}>Personal Recognition — <span className="text-[#98141a]">Dr. J. Arawindhan</span></h3>
                   </span>
                   <ul className="mt-5 grid sm:grid-cols-2 gap-x-4 gap-y-3">
                     {PERSONAL_AWARDS.map((aw) => (
@@ -795,7 +795,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 4. Beyond borders & 5. System ── */}
-      <section className="relative overflow-hidden pt-6 sm:pt-8 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+      <section className="relative overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
         <Sparkles />
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}
@@ -886,7 +886,7 @@ export default function Journey25() {
       </section>
 
       {/* ── 6. Shambala & the next chapter ── */}
-      <section className="relative overflow-hidden pt-10 sm:pt-14 pb-8 bg-[radial-gradient(ellipse_at_50%_0%,#2f2a7a_0%,#1d1a4f_45%,#120f36_100%)] text-white">
+      <section className="relative overflow-hidden pt-8 lg:pt-14 pb-8 bg-[radial-gradient(ellipse_at_50%_0%,#2f2a7a_0%,#1d1a4f_45%,#120f36_100%)] text-white">
         {/* Gold silk swooshes */}
         <svg viewBox="0 0 1440 300" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 bottom-0 w-full h-56" fill="none" aria-hidden="true">
           <path d="M-20 250C300 120 700 280 1000 170S1300 60 1460 120" stroke="#f6dc8f" strokeOpacity="0.5" strokeWidth="2.5" />
@@ -944,8 +944,8 @@ export default function Journey25() {
             </div>
           </Reveal>
         </div>
-        <p className="relative site-container mt-10 text-center text-xs text-white/50">
-          All frameworks, programmes and terminology herein are conceived by Dr. J. Arawindhan Ji and are the intellectual property of the ACHARIYA Group. © Dr. J. Arawindhan. All rights reserved.
+        <p className="relative site-container mt-8 lg:mt-10 text-center text-xs text-white/50">
+          All frameworks, programmes and terminology herein are conceived by Dr. J. Arawindhan and are the intellectual property of the ACHARIYA Group. © Dr. J. Arawindhan. All rights reserved.
         </p>
       </section>
     </MotionConfig>

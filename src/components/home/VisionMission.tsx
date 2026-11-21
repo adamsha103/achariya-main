@@ -25,7 +25,7 @@ export default function VisionMission() {
   return (
     <section
       id="vision-mission"
-      className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
+      className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
     >
       <div className="relative site-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Vision & Mission */}
@@ -60,7 +60,7 @@ export default function VisionMission() {
             >
               <Image
                 src={mdImage}
-                alt="Dr. J. Arawindhan Ji, Founder & Chief Mentor"
+                alt="Dr. J. Arawindhan, Founder & Chief Mentor"
                 fill
                 sizes="(min-width: 1024px) 460px, 90vw"
                 className="object-contain object-bottom rotate-2 scale-105 transition-transform duration-500 hover:scale-110"

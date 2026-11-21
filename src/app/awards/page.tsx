@@ -13,7 +13,7 @@ const PATH = "/awards";
 export const metadata = pageMeta({
   title: "Awards & Honours | The Crown of Honours | ACHARIYA",
   description:
-    "600+ World Records, 540+ National Awards, 300+ National Champions and 1,000+ State-Level Champions. The honours conferred on ACHARIYA and its Founder, Dr. J. Arawindhan Ji.",
+    "600+ World Records, 540+ National Awards, 300+ National Champions and 1,000+ State-Level Champions. The honours conferred on ACHARIYA and its Founder, Dr. J. Arawindhan.",
   path: PATH,
 });
 

@@ -99,7 +99,7 @@ export function RocketLane() {
 
 export default function AcademicsOverview() {
   return (
-    <section className="relative overflow-hidden pt-5 sm:pt-6 pb-16 sm:pb-24 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative overflow-hidden pt-5 lg:pt-6 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
 
       <div className="relative site-container grid gap-8 sm:gap-10 xl:grid-cols-[0.85fr_1.15fr] items-start">
         {/* Intro + teaching approach */}
@@ -108,7 +108,7 @@ export default function AcademicsOverview() {
             <span className="h-[2px] w-10 rounded-full bg-brand-red" />
             <span className="text-[13px] sm:text-[15px] xl:text-base text-brand-red font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em]">Academics</span>
           </div>
-          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black min-[400px]:text-3xl leading-[1.08] tracking-tight text-[#14183a]">
+          <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold min-[400px]:text-3xl leading-[1.08] tracking-tight text-[#14183a]">
             Boards, Streams &amp;
             <br />
             <span className="relative inline-block text-brand-red">

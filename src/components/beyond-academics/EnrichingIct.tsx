@@ -99,7 +99,7 @@ export default function EnrichingIct() {
             <span className="text-[#98141a]">Tradition</span> in the Heart.<br className="hidden sm:block" /> <em className="text-[#2a3270]" style={SERIF}>Technology</em> in the Hand.
           </KitHeading>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src={introPhoto} alt="ACHARIYA students learning at computers with their teacher beside them" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
@@ -164,7 +164,7 @@ export default function EnrichingIct() {
       </section>
 
       {/* The five ways it comes together */}
-      <CreamSection id="ict-ways" className="pt-16 pb-20 sm:pt-20 sm:pb-24" bottom={false}>
+      <CreamSection id="ict-ways" className="pt-10 pb-12 lg:pt-20 lg:pb-24" bottom={false}>
         <div className="site-container grid sm:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={(i % 3) * 0.08} className={`group rounded-3xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_22px_40px_-24px_rgba(120,60,0,0.65)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_0_28px_rgba(240,191,60,0.45),0_28px_50px_-24px_rgba(120,60,0,0.7)] ${f.span} ${i === 4 ? "sm:col-span-2 lg:col-span-2" : ""}`}>

@@ -23,6 +23,7 @@ import {
   Compass,
   Trophy,
   Globe,
+  type LucideIcon,
 } from "lucide-react";
 import HeroBulbGlow from "./HeroBulbGlow";
 import "./hero.css";
@@ -36,10 +37,14 @@ interface HeroProps {
   videoSrc?: string;
 }
 
-const SLIDES = [
-  { image: "/images/hero/achariya-hero-world-class-a.webp", title: "Young ACHARIYA students on their way to school", glow: { x: 0.2, y: 0.05 }, pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[18%_30%]", caption: { icon: School, label: "ACHARIYA Schools", text: "Montessori to Grade 12" } },
+// The video behind the "Watch the ACHARIYA Story" button
+const STORY_YOUTUBE = "Oblkm24FDFE";
+
+// youtube: a slide with its own video plays that when the play button is pressed; the others play the ACHARIYA story
+const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; pin: { x: number; y: number }; position: string; photoPosition: string; caption: { icon: LucideIcon; label: string; text: string }; youtube?: string }[] = [
+  { image: "/images/hero/achariya-hero-world-class-a.webp", title: "Young ACHARIYA students on their way to school", glow: { x: 0.2, y: 0.05 }, pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[18%_30%]", caption: { icon: School, label: "ACHARIYA Schools", text: "Montessori to Grade 12" }, youtube: "HMgth7KsNss" },
   { image: "/images/hero/achariya-hero-world-class-b.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" } },
-  { image: "/images/hero/achariya-hero-world-class-d.webp", title: "Engineering students at work in an ACHARIYA college lab", pin: { x: 0.6, y: 0.3 }, position: "object-[45%_40%]", photoPosition: "object-[33%_40%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" } },
+  { image: "/images/hero/achariya-hero-world-class-d.webp", title: "Engineering students at work in an ACHARIYA college lab", pin: { x: 0.6, y: 0.3 }, position: "object-[45%_40%]", photoPosition: "object-[33%_40%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" }, youtube: "i4ms71SbKIc" },
   { image: "/images/hero/achariya-hero-world-class-c.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" } },
 ];
 
@@ -79,7 +84,7 @@ function Laurel({
   const gid = `laurel-gold-${useId().replace(/:/g, "")}`;
   return (
     <div
-      className="laurel group relative w-[116px] h-[98px] flex items-center justify-center"
+      className="laurel group relative w-[116px] h-[98px] scale-[0.82] -my-2 lg:scale-[0.96] lg:-my-0.5 flex items-center justify-center"
       style={{ animationDelay: `${index * 0.6}s` }}
     >
       <svg viewBox="0 0 160 134" className="laurel-svg absolute inset-0 w-full h-full" aria-hidden="true">
@@ -125,13 +130,13 @@ function Laurel({
       </svg>
 
       <div className="relative flex flex-col items-center text-center -mt-2 transition-transform duration-500 group-hover:scale-105">
-        <Icon className="w-4 h-4 text-brand-gold mb-0.5" strokeWidth={2} />
-        <span className="font-heading font-black uppercase text-white text-[9px] leading-[1.1]">
+        <Icon className="w-[18px] h-[18px] text-brand-gold mb-0.5" strokeWidth={2} />
+        <span className="font-heading font-black uppercase text-white text-[11px] leading-[1.1]">
           {title.map((line) => (
             <span key={line} className="block">{line}</span>
           ))}
         </span>
-        <span className="mt-0.5 text-brand-gold text-[7px] font-bold uppercase tracking-[0.12em]">
+        <span className="mt-0.5 text-brand-gold text-[8.5px] font-bold uppercase tracking-[0.1em]">
           {subtitle}
         </span>
       </div>
@@ -177,10 +182,10 @@ function AnimatedBackdrop() {
 
       {/* Line icons looping in the red area either side of the badges (desktop) */}
       {LOOP_ZONES.map(({ side, icons }) => (
-        <div key={side} className={`hero-loop-zone hidden xl:block absolute bottom-4 h-[112px] w-[calc(50%-470px)] ${side}`}>
+        <div key={side} className={`hero-loop-zone hidden xl:block absolute bottom-3 h-[76px] w-[calc(50%-470px)] ${side}`}>
           {icons.map((Icon, i) => {
             const delay = (-i * LOOP_SECONDS) / icons.length;
-            const size = `clamp(22px, 3vw, ${34 + (i % 3) * 3}px)`;
+            const size = `clamp(18px, 2.2vw, ${24 + (i % 3) * 2}px)`;
             return (
               <span key={i} className="hero-loop-x" style={{ width: size, height: size, animationDelay: `${delay}s` }}>
                 {/* A quarter-loop behind the horizontal motion, which turns the two into a loop */}
@@ -290,6 +295,7 @@ export default function Hero({
 }: HeroProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [youtubeId, setYoutubeId] = useState<string | undefined>();
   const photoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -307,13 +313,14 @@ export default function Hero({
   };
 
   // On phones the photo can be off screen when "Watch Our Story" is tapped
-  const playVideo = () => {
+  const playVideo = (id?: string) => {
+    setYoutubeId(id);
     setIsVideoPlaying(true);
     photoRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
 
   return (
-    <section className="relative overflow-hidden -mt-[58px] sm:-mt-[94px] bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] pb-3 sm:pb-2 xl:flex xl:flex-col xl:min-h-[min(calc(100vh-42px),1200px)]">
+    <section className="relative overflow-hidden -mt-[58px] sm:-mt-[94px] bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] pb-3 lg:pb-2 xl:flex xl:flex-col xl:min-h-[min(calc(100vh-42px),1200px)]">
       <AnimatedBackdrop />
 
       {/* ── White hero panel (full width, curved bottom edge) ─────────── */}
@@ -377,7 +384,7 @@ export default function Hero({
           <div ref={photoRef} data-hero-photo className={`relative scroll-mt-32 ${isVideoPlaying ? "aspect-video" : "aspect-[912/470]"} rounded-3xl overflow-hidden shadow-xl xl:shadow-none xl:absolute xl:inset-0 xl:aspect-auto xl:rounded-none`}>
             <button
               type="button"
-              onClick={playVideo}
+              onClick={() => playVideo(SLIDES[activeSlide].youtube)}
               aria-label="Play our story video"
               className="absolute inset-0 cursor-pointer"
             >
@@ -397,7 +404,19 @@ export default function Hero({
             </button>
 
             {/* Our Story video fills the photo area like the slides, looping with no player controls. Shifted right on desktop to centre it beside the curve */}
-            {isVideoPlaying && (
+            {isVideoPlaying && youtubeId && (
+              // The player is sized to cover the whole photo area (like the story video), cropping the overflow, so no black bars show
+              <div className="absolute inset-0 overflow-hidden bg-black [container-type:size]">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                  title={SLIDES[activeSlide].caption.text}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)] max-w-none"
+                />
+              </div>
+            )}
+            {isVideoPlaying && !youtubeId && (
               <video
                 ref={startWithSound}
                 src={videoSrc}
@@ -466,7 +485,7 @@ export default function Hero({
 
             {/* Deep red band across the bottom-right corner, behind the thumbnails (desktop) */}
             {!isVideoPlaying && (
-              <svg className="hidden xl:block absolute right-0 bottom-0 w-[75%] h-[34%] pointer-events-none" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="hidden xl:block absolute right-0 bottom-0 w-[75%] h-[22%] pointer-events-none" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="hero-band-red" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#b3262c" />
@@ -496,7 +515,7 @@ export default function Hero({
                   return (
                     <span
                       key={slide.title}
-                      className={`absolute right-0 top-0 flex items-stretch whitespace-nowrap overflow-hidden rounded-l-xl rounded-r-[28px] bg-[linear-gradient(120deg,rgba(122,15,20,0.92)_0%,rgba(152,20,26,0.85)_60%,rgba(60,8,12,0.88)_100%)] backdrop-blur-md border border-white/15 shadow-[0_18px_36px_-14px_rgba(40,4,6,0.85)] transition-all duration-700 ${i === activeSlide ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"}`}
+                      className={`absolute right-0 top-0 flex items-stretch whitespace-nowrap overflow-hidden rounded-l-xl rounded-r-[28px] bg-[linear-gradient(120deg,rgba(122,15,20,0.94)_0%,rgba(152,20,26,0.9)_100%)] backdrop-blur-md border border-white/15 shadow-[0_12px_24px_-14px_rgba(122,15,20,0.6)] transition-all duration-700 ${i === activeSlide ? "opacity-100 translate-x-0" : "opacity-0 translate-x-6"}`}
                       aria-hidden={i !== activeSlide}
                     >
                       {/* Gold accent bar */}
@@ -545,7 +564,7 @@ export default function Hero({
           </div>
 
           {/* Thumbnail selector, out of the way while the video plays */}
-          <div className={`relative mt-3 mx-auto w-fit xl:absolute xl:mt-0 xl:bottom-[17%] xl:right-6 z-10 bg-white rounded-2xl shadow-xl p-1.5 items-center gap-1.5 ring-2 ring-[#f0cf7a]/80 ${isVideoPlaying ? "hidden" : "flex"}`}>
+          <div className={`relative mt-3 mx-auto w-fit xl:absolute xl:mt-0 xl:bottom-[17%] xl:right-6 z-10 bg-white rounded-xl shadow-xl p-1 items-center gap-1 ring-2 ring-[#f0cf7a]/80 ${isVideoPlaying ? "hidden" : "flex"}`}>
             <button
               type="button"
               onClick={() => setActiveSlide((s) => (s - 1 + SLIDES.length) % SLIDES.length)}
@@ -560,7 +579,7 @@ export default function Hero({
                 type="button"
                 onClick={() => setActiveSlide(i)}
                 aria-label={`Show ${slide.title}`}
-                className={`relative w-14 h-10 sm:w-20 sm:h-14 rounded-xl overflow-hidden cursor-pointer transition-all ${
+                className={`relative w-12 h-9 sm:w-16 sm:h-11 rounded-lg overflow-hidden cursor-pointer transition-all ${
                   i === activeSlide ? "ring-2 ring-brand-red ring-offset-1" : "opacity-80 hover:opacity-100"
                 }`}
               >
@@ -603,7 +622,7 @@ export default function Hero({
               </Link>
               <button
                 type="button"
-                onClick={playVideo}
+                onClick={() => playVideo(STORY_YOUTUBE)}
                 className="inline-flex items-center gap-2.5 bg-white border-2 border-brand-red/70 text-brand-red hover:bg-rose-50 font-bold text-sm pl-2 pr-6 py-2 rounded-full transition-colors cursor-pointer"
               >
                 <span className="w-8 h-8 rounded-full bg-brand-red flex items-center justify-center">
@@ -640,7 +659,7 @@ export default function Hero({
 
       <div className="relative site-container">
         {/* ── Trust badges ─────────────────────────────────────────────── */}
-        <div className="mt-4 sm:mt-3 text-center">
+        <div className="mt-2 text-center">
           <div className="flex items-center justify-center gap-3 sm:gap-4">
             <span className="h-px w-10 sm:w-20 bg-gradient-to-r from-transparent to-brand-gold" />
             <span className="text-[13px] sm:text-[15px] xl:text-base text-white font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em]">
@@ -648,7 +667,7 @@ export default function Hero({
             </span>
             <span className="h-px w-10 sm:w-20 bg-gradient-to-l from-transparent to-brand-gold" />
           </div>
-          <div className="mt-2 sm:mt-1 grid grid-cols-2 sm:grid-cols-4 justify-items-center max-w-4xl mx-auto gap-y-2">
+          <div className="mt-1 sm:mt-0 grid grid-cols-2 sm:grid-cols-4 justify-items-center max-w-4xl mx-auto gap-y-1">
             {TRUST_BADGES.map((badge, i) => (
               <Laurel key={badge.subtitle} {...badge} index={i} />
             ))}

@@ -47,7 +47,7 @@ export default function ActivityHighlights({
   highlights,
 }: ActivityHighlightsProps) {
   return (
-    <section className="bg-brand-light/10 dark:bg-[#111] pt-5 pb-14 border-y border-brand-dark/5 dark:border-white/5 relative overflow-hidden">
+    <section className="bg-brand-light/10 dark:bg-[#111] pt-5 pb-10 lg:pb-14 border-y border-brand-dark/5 dark:border-white/5 relative overflow-hidden">
       <div className="container px-4 sm:px-6 mx-auto">
         
         {/* Split grid layout */}

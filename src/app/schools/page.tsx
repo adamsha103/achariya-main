@@ -6,7 +6,6 @@ import CampusFinder from "@/components/home/CampusFinder";
 import SchoolsOverview from "@/components/schools/SchoolsOverview";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
-import schoolPhoto from "@/assets/images/campus/ASM-VL1.webp";
 import { campusesSchema } from "@/lib/campusSchema";
 
 const PATH = "/schools";
@@ -29,8 +28,6 @@ export default function SchoolsPage() {
         title="Schools"
         subtitle="43 schools across Puducherry and Tamil Nadu, from Montessori to Class 12."
         current="Schools"
-        photo={schoolPhoto}
-        photoPosition="object-center"
       />
       <BoardsDetail />
       <SchoolsOverview />

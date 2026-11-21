@@ -51,7 +51,7 @@ export default function LibraryPage() {
       />
 
       {/* Academics menu and contact card beside the photos and story */}
-      <CreamSection id="library" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="library" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="book" className="sg-bob left-[2%] top-[30%] w-14 h-14" delay="0s" />
         <StageArt kind="pencil" className="sg-swing left-[3%] top-[72%] w-12 h-12" delay="-1.4s" />
         <StageArt kind="bulb" className="au-glow right-[2%] top-[30%] w-14 h-14" delay="-0.6s" />
@@ -61,7 +61,7 @@ export default function LibraryPage() {
             Where Reading Becomes <em className="text-[#98141a]" style={SERIF}>a Way of Life</em>
           </KitHeading>
         </div>
-        <div className="mt-10 site-container grid gap-10 lg:gap-14 lg:grid-cols-2 items-center max-w-[76rem]">
+        <div className="mt-8 lg:mt-10 site-container grid gap-10 lg:gap-14 lg:grid-cols-2 items-center max-w-[76rem]">
           <div className="min-w-0">
             <Reveal from="left">
               <div className="relative rounded-[1.6rem] bg-white p-2 shadow-[0_26px_50px_-24px_rgba(120,60,0,0.6)] ring-1 ring-[#ecd9ae]">
@@ -101,14 +101,14 @@ export default function LibraryPage() {
       </CreamSection>
 
       {/* The three kinds of library */}
-      <CreamSection id="hubs" className="pt-14 pb-16 sm:pt-16 sm:pb-20">
+      <CreamSection id="hubs" className="pt-10 pb-10 lg:pt-16 lg:pb-20">
         <StageArt kind="school" className="sg-bob left-[3%] top-[34%] w-16 h-16" delay="0s" />
         <StageArt kind="laptop" className="aw-float right-[3%] top-[34%] w-16 h-16" delay="-1.2s" />
         <div className="site-container">
           <KitHeading eyebrow="ACHARIYA Libraries" small>
             Vibrant <em className="text-[#98141a]" style={SERIF}>Learning Hubs</em>
           </KitHeading>
-          <ul className="mt-16 grid md:grid-cols-3 gap-x-5 gap-y-14 max-w-[70rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid md:grid-cols-3 gap-x-5 gap-y-14 max-w-[70rem] mx-auto">
             {LIBRARIES.map((l, i) => (
               <Reveal as="li" key={l.title} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-6 pt-12 pb-12 text-center ${IVORY}`}>
@@ -143,7 +143,7 @@ export default function LibraryPage() {
             </h2>
             <Diamond dark />
           </Reveal>
-          <ul className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-[64rem] mx-auto">
+          <ul className="mt-8 lg:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-[64rem] mx-auto">
             {ACTIVITIES.map((a, i) => (
               <Reveal as="li" key={a.label} delay={i * 0.08} className="group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-sm sm:text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(240,191,60,0.5)]">
                 <span className="text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true">

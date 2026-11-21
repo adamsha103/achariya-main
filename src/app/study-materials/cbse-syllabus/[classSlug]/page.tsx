@@ -95,7 +95,7 @@ export default function CbseClassSyllabusPage() {
       {/* Dynamic Header Banner */}
       <BannerAndBreadCrumb title={`${syllabus.className} Syllabus`} />
 
-      <section className="container mx-auto px-6 pt-5 pb-12">
+      <section className="container mx-auto px-6 pt-5 pb-8 lg:pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* ── Left Column: Syllabus details ───────────────────────────── */}
@@ -190,7 +190,7 @@ export default function CbseClassSyllabusPage() {
             </div>
 
             {/* Marking Scheme and Assessment Pattern */}
-            <div className="bg-gradient-to-br from-brand-red to-brand-red-dark text-white rounded-3xl p-8 border border-white/10 shadow-lg space-y-6">
+            <div className="bg-gradient-to-br from-brand-red to-brand-red-dark text-white rounded-3xl p-5 sm:p-8 border border-white/10 shadow-lg space-y-6">
               <h3 className="text-xs font-heading font-black uppercase tracking-wider text-brand-yellow flex items-center gap-2">
                 <Award className="w-5 h-5 text-brand-yellow" />
                 Assessment & Examination Weightage
@@ -201,7 +201,7 @@ export default function CbseClassSyllabusPage() {
                   <span className="block text-[9px] uppercase tracking-widest text-white/60 font-mono">
                     Internal Assessment
                   </span>
-                  <span className="block text-3xl font-heading font-black text-brand-yellow mt-1">
+                  <span className="block text-2xl sm:text-3xl font-heading font-black text-brand-yellow mt-1">
                     {syllabus.markingScheme.internalAssessment}
                   </span>
                 </div>
@@ -209,7 +209,7 @@ export default function CbseClassSyllabusPage() {
                   <span className="block text-[9px] uppercase tracking-widest text-white/60 font-mono">
                     Term End Written / Theory
                   </span>
-                  <span className="block text-3xl font-heading font-black text-brand-yellow mt-1">
+                  <span className="block text-2xl sm:text-3xl font-heading font-black text-brand-yellow mt-1">
                     {syllabus.markingScheme.theoryExam}
                   </span>
                 </div>

@@ -62,7 +62,7 @@ const REASONS = [
 
 export default function WhyAchariyaReasons() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-8 sm:pt-6 sm:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
+    <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
       {/* Faint gold contour lines */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">

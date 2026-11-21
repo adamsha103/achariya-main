@@ -43,7 +43,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
 
   const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
-    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-stretch max-w-[80rem] mx-auto">
         {/* The photo in a gold frame, with a red and gold corner sweep and a floating badge */}
         <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="group relative lg:col-span-6 min-h-[320px] lg:min-h-full">

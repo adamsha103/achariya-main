@@ -48,7 +48,7 @@ export default function NotableAwards() {
   }, [active, paused, go]);
 
   return (
-    <section className="relative overflow-hidden py-10 sm:py-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
+    <section className="relative overflow-hidden py-8 lg:py-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
       <span className="pointer-events-none absolute -right-24 -top-24 w-96 h-72 rounded-full bg-[radial-gradient(ellipse,rgba(255,170,60,0.22)_0%,transparent_65%)]" aria-hidden="true" />
       {/* Satin folds and gold swooshes, matching the Eight Jewels band */}
       <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="hidden sm:block pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">

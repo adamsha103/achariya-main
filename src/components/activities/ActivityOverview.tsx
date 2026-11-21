@@ -69,7 +69,7 @@ export default function ActivityOverview({
   whyBeneficial,
 }: ActivityOverviewProps) {
   return (
-    <section className="container px-4 sm:px-6 mx-auto pt-5 pb-12 relative">
+    <section className="container px-4 sm:px-6 mx-auto pt-5 pb-8 lg:pb-12 relative">
       {/* Back button at the top-left */}
       <div className="mb-10">
         <Link
@@ -96,7 +96,7 @@ export default function ActivityOverview({
             key={idx}
             variants={cardVariants}
             whileHover={{ y: -8, scale: 1.02 }}
-            className="p-8 bg-white dark:bg-[#131313] border border-brand-dark/20 dark:border-white/5 rounded-xl relative overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand-red/5 hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 group"
+            className="p-5 sm:p-8 bg-white dark:bg-[#131313] border border-brand-dark/20 dark:border-white/5 rounded-xl relative overflow-hidden shadow-xs hover:shadow-xl hover:shadow-brand-red/5 hover:border-brand-red/20 dark:hover:border-brand-yellow/20 transition-all duration-300 group"
           >
             <div className="space-y-4">
               {/* Red circular container with custom Lucide icon inside */}

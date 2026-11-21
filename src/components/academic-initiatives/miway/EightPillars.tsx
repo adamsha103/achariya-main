@@ -75,13 +75,13 @@ const EightPillars = ({ content = {} }: EightPillarsProps) => {
 
   const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
-    <section className="pt-5 pb-12 md:pt-6 md:pb-16 w-full">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 w-full">
       <div className="container mx-auto px-6">
         <SectionHeading label={getContent("pillars_tag", "Pedagogical Foundation")} intro={getContent("pillars_subtitle", "Our learning architecture is built on eight scientifically proven methodologies.")}>
           The Eight Pillars of <span className="text-[#98141a]">MIWAY</span>
         </SectionHeading>
 
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 max-w-[80rem] mx-auto">
+        <div className="mt-10 lg:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 max-w-[80rem] mx-auto">
           {pillars.map((pillar, i) => (
             <motion.div
               key={i}

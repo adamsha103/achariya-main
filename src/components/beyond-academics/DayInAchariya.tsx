@@ -204,7 +204,7 @@ function StepCard({ step, i, active, dimmed, onHover }: { step: Step; i: number;
       style={spot}
       initial={{ opacity: 0, x: right ? 60 : -60 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
       onMouseEnter={() => onHover(i)}
       onMouseLeave={() => onHover(null)}
@@ -332,7 +332,7 @@ function DayJourney() {
   // GOAL pin is drawn 130px wide (scale 130/140); its base centre is at (70, 226) in its box
   const g = 130 / 140;
   return (
-    <div id="day-journey" className="mt-10 scroll-mt-28">
+    <div id="day-journey" className="mt-8 lg:mt-10 scroll-mt-28">
       <div ref={boardRef} className="relative mx-auto xl:w-[1080px] xl:h-[1300px]">
         <Road />
         <Reveal className="hidden xl:block absolute z-20 legacy-float" style={{ left: START_DISK.x - 72 * s, top: START_DISK.y - 192 * s, width: 200 }}>
@@ -370,7 +370,7 @@ export default function DayInAchariya() {
     <>
       {/* Intro and the journey of the day, on the maroon, navy and gold wave background (it stays still while
           scrolling on desktop, so the waves frame the screen as the roadmap passes) */}
-      <section className="relative overflow-hidden py-8 sm:py-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
+      <section className="relative overflow-hidden py-8 lg:py-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
         {/* Faint gold silk lines */}
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-0 w-full h-[600px]" fill="none" aria-hidden="true">
           <path d="M-20 420C260 300 560 520 860 380S1300 220 1460 300" stroke="#e8c46a" strokeOpacity="0.3" strokeWidth="2" />
@@ -398,7 +398,7 @@ export default function DayInAchariya() {
           <DayJourney />
 
           {/* Closing line */}
-          <Reveal className="mt-14">
+          <Reveal className="mt-10 lg:mt-14">
             <blockquote className="relative mx-auto max-w-3xl overflow-visible rounded-[2rem] bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_45%,#b3262c_100%)] px-8 sm:px-14 py-7 text-center text-white shadow-[0_24px_50px_-24px_rgba(122,15,20,0.9)] ring-2 ring-[#e8b531]/70">
               <Quote className="absolute -top-5 left-8 w-10 h-10 rotate-180 text-[#e8b531] fill-[#e8b531]" aria-hidden="true" />
               <span className="absolute inset-0 overflow-hidden rounded-[2rem] pointer-events-none" aria-hidden="true"><span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: "2s" }} /></span>
@@ -421,7 +421,7 @@ export default function DayInAchariya() {
 
       {/* Evening at the hostel: the day carries on after the GOAL, on the same wave background as the roadmap, with a
           crescent moon and stars */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center lg:bg-fixed">
+      <section className="relative overflow-hidden py-8 lg:py-14 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center lg:bg-fixed">
         {/* Thin gold rule along the top, joining this section to the roadmap above */}
         <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#e8b531] to-transparent" aria-hidden="true" />
         {/* Crescent moon with a soft glow */}
@@ -458,7 +458,7 @@ export default function DayInAchariya() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
+          <div className="mt-8 lg:mt-12 grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
             {/* Photo grid: the courtyard across the top, a room and the dormitory below it */}
             <Reveal className="relative">
               <span className="rr-halo pointer-events-none absolute -inset-4 rounded-[3rem] bg-[radial-gradient(circle,rgba(240,191,60,0.25)_0%,transparent_70%)] blur-xl" aria-hidden="true" />
@@ -521,7 +521,7 @@ export default function DayInAchariya() {
 
 export function DayCTA() {
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-10 sm:py-12">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-8 lg:py-12">
       <CtaDecor />
       <div className="relative site-container text-center">
         <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">

@@ -20,14 +20,14 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
   };
 
   return (
-    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6">
       <div className="relative flex flex-col lg:flex-row items-center gap-12 md:gap-20">
         {/* Content Side */}
         <div className="flex-1 order-2 lg:order-1">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.8 }}
           >
             <div className="text-left mb-6">
@@ -101,7 +101,7 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
               className="absolute inset-0 overflow-hidden border border-brand-dark/5 dark:border-brand-dark/40 bg-brand-light/50 dark:bg-brand-dark/20 shadow-2xl rounded-3xl z-20"
               initial={{ opacity: 0, scale: 0.96 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 1 }}
             >
               {/* Image */}

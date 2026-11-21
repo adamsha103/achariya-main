@@ -31,7 +31,7 @@ export default function AboutStory() {
   };
 
   return (
-    <section id="who-we-are" className="relative overflow-hidden pt-6 sm:pt-8 pb-10 sm:pb-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+    <section id="who-we-are" className="relative overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
       <Sparkles />
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (

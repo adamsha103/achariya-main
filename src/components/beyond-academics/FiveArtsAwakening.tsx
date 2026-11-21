@@ -44,7 +44,7 @@ export default function FiveArtsAwakening() {
           </Reveal>
 
           {/* The five medallions on a gold line, with a light travelling along it */}
-          <Reveal delay={0.15} className="relative mt-10 max-w-3xl mx-auto">
+          <Reveal delay={0.15} className="relative mt-8 lg:mt-10 max-w-3xl mx-auto">
             <span className="absolute left-[8%] right-[8%] top-1/2 h-[2px] -translate-y-1/2 bg-gradient-to-r from-transparent via-[#e8b531] to-transparent" aria-hidden="true" />
             <span className="fa-travel absolute top-1/2 left-[8%] w-3 h-3 -translate-y-1/2 rounded-full bg-[#fff4c2] shadow-[0_0_14px_4px_rgba(246,201,69,0.85)]" aria-hidden="true" />
             <ul className="relative flex items-center justify-between">
@@ -61,7 +61,7 @@ export default function FiveArtsAwakening() {
             </ul>
           </Reveal>
 
-          <div className="mt-12 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
+          <div className="mt-8 lg:mt-12 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src={introPhoto} alt="ACHARIYA students practising one of the 5 Arts" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
@@ -113,7 +113,7 @@ export default function FiveArtsAwakening() {
             <Diamond dark />
           </Reveal>
 
-          <ol className="relative mt-12 space-y-10 sm:space-y-14 max-w-[74rem] mx-auto">
+          <ol className="relative mt-8 lg:mt-12 space-y-10 sm:space-y-14 max-w-[74rem] mx-auto">
             {/* The gold spine, with a light running down it */}
             <span className="hidden md:block absolute left-1/2 top-6 bottom-6 -translate-x-1/2 w-[2px] bg-[repeating-linear-gradient(180deg,#e8b531_0_8px,transparent_8px_16px)]" aria-hidden="true" />
             <span className="fa-drop hidden md:block absolute left-1/2 top-6 -translate-x-1/2 w-3 h-3 rounded-full bg-[#fff4c2] shadow-[0_0_16px_5px_rgba(246,201,69,0.85)]" aria-hidden="true" />

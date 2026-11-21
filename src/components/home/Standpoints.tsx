@@ -92,7 +92,7 @@ export default function StandpointsWheel() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden pt-6 pb-8 sm:pt-8 sm:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <section className="relative w-full overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (
         <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -107,7 +107,7 @@ export default function StandpointsWheel() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">WOW Schooling</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#c9962c]" />
           </div>
-          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase min-[400px]:text-3xl leading-tight tracking-wide text-[#14183a]`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold min-[400px]:text-3xl leading-tight tracking-tight text-[#14183a]`}>
             ACHARIYA <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#b3262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>Values</span>
           </h2>
         </div>

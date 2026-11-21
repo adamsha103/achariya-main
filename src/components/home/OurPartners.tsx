@@ -142,7 +142,7 @@ const partners = [
 
 export default function OurPartners() {
   return (
-    <section id="our-partners" className="pt-5 pb-8 md:pt-6 md:pb-16 bg-transparent scroll-mt-20 overflow-hidden">
+    <section id="our-partners" className="pt-5 pb-8 lg:pt-6 lg:pb-16 bg-transparent scroll-mt-20 overflow-hidden">
       <div className="site-container">
       <div className="text-center">
         <div className="flex items-center justify-center gap-3">
@@ -150,7 +150,7 @@ export default function OurPartners() {
           <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Global Collaborations</span>
           <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
         </div>
-        <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2.5 sm:mt-3 font-heading font-black uppercase min-[400px]:text-3xl tracking-tight text-[#14183a]">
+        <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2.5 sm:mt-3 font-bold min-[400px]:text-3xl tracking-tight text-[#14183a]">
           Our Placement <span className="text-brand-red">Partners</span>
         </h2>
         <p className="mt-2.5 sm:mt-4 max-w-3xl mx-auto text-[13.5px] sm:text-base text-slate-700">
@@ -168,7 +168,7 @@ export default function OurPartners() {
       </div>
       
       {/* Two rows of logos scrolling in opposite directions; pause on hover */}
-      <div className="mt-10 space-y-4">
+      <div className="mt-8 lg:mt-10 space-y-4">
         {[partners.slice(0, Math.ceil(partners.length / 2)), partners.slice(Math.ceil(partners.length / 2))].map((row, r) => (
           <div key={r} className="eg-row overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
             <div className={"eg-track flex w-max gap-4 md:gap-6 " + (r % 2 ? "eg-right" : "eg-left")} style={{ animationDuration: "200s" }}>

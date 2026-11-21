@@ -48,13 +48,13 @@ function Bullets({ items, dark = false }: { items: string[]; dark?: boolean }) {
 
 export default function ResidentialSchools() {
   return (
-    <section id="residential-schools" className={`founder-page ${pageSerif.variable} py-10 sm:py-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36`}>
+    <section id="residential-schools" className={`founder-page ${pageSerif.variable} py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-36`}>
       <div className="site-container">
         <SectionHeading label="Boarding at ACHARIYA">
           Residential <span className="text-[#98141a]">Schools</span>
         </SectionHeading>
 
-        <div className="mt-10 grid lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+        <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-6 lg:gap-10 items-center">
           <ul className="grid sm:grid-cols-2 gap-3">
             {SCHOOLS.map(([name, place]) => (
               <li key={name} className="flex items-start gap-3 rounded-2xl bg-white ring-1 ring-[#ecdfc6] p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:ring-[#c9962c]">

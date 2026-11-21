@@ -68,7 +68,7 @@ const ROAD_PATH = Array.from({ length: 101 }, (_, i) => `${i === 0 ? "M" : "L"}$
 
 export function WowIntro() {
   return (
-    <CreamSection id="wow-0" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+    <CreamSection id="wow-0" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
       <StageArt kind="brain" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
       <StageArt kind="bulb" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
       <StageArt kind="star" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -104,7 +104,7 @@ export function ThreeCPractices() {
         <SectionHeading label="ACHARIYA's" dark intro="A behavioural system to understand, align and execute.">
           3C <span className="text-[#f0cf7a]">Practices</span>
         </SectionHeading>
-        <div className="mt-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-3 flex justify-center">
             <span className="cur-glow w-32 h-32 sm:w-44 sm:h-44 rounded-full flex items-center justify-center bg-[radial-gradient(circle_at_35%_28%,#d43a40,#98141a_60%,#7a0f14_100%)] ring-4 ring-[#e8b531] font-bold text-6xl sm:text-7xl lining-nums" style={{ fontFamily: "var(--font-founder), serif" }}>
               3C
@@ -136,7 +136,7 @@ export function ThreeCPractices() {
 
 export function ThreeDEducation() {
   return (
-    <CreamSection id="three-d" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+    <CreamSection id="three-d" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
       <StageArt kind="compass" className="sg-swing left-[3%] top-[18%] w-16 h-16" delay="0s" />
       <StageArt kind="lotus" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
       <StageArt kind="gear" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -145,7 +145,7 @@ export function ThreeDEducation() {
         <SectionHeading label="ACHARIYA's">
           3D <span className="text-[#98141a]">Education</span>
         </SectionHeading>
-        <div className="mt-10 grid md:grid-cols-3 gap-5">
+        <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-5">
           {THREE_D.map((d) => (
             <div key={d.word} className="group relative overflow-hidden rounded-3xl bg-white ring-1 ring-[#ecdfc6] p-6 sm:p-8 text-center shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
               <span className="absolute -right-3 -top-8 font-bold text-[9rem] leading-none text-[#fbf3e2]" style={{ fontFamily: "var(--font-founder), serif" }} aria-hidden="true">D</span>
@@ -182,7 +182,7 @@ function CompareColumn({ title, items, tone }: { title: string; items: string[];
 
 export function LifeBlueprint() {
   return (
-    <CreamSection id="life-blueprint" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+    <CreamSection id="life-blueprint" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
       <StageArt kind="gear" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
       <StageArt kind="book" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
       <StageArt kind="cap" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -191,7 +191,7 @@ export function LifeBlueprint() {
         <SectionHeading label="Life Blueprint" intro="ICAN to ICON: doing things out of happiness.">
           Career vs. <span className="text-[#98141a]">Life Calling</span>
         </SectionHeading>
-        <div className="mt-10 grid md:grid-cols-2 gap-5">
+        <div className="mt-8 lg:mt-10 grid md:grid-cols-2 gap-5">
           <CompareColumn title="Career" items={CAREER} tone="bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)]" />
           <CompareColumn title="Life Calling" items={CALLING} tone="bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_45%,#7a0f14_100%)]" />
         </div>
@@ -239,14 +239,14 @@ export function EnergyToExpression() {
             </span>
           ))}
         </div>
-        <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-2">
+        <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-2">
           <FlowStep icon={Zap} title="Energy" />
           <ArrowRight size={30} className="cur-nudge shrink-0 rotate-90 sm:rotate-0 text-[#f2cf63]" aria-hidden="true" />
           <FlowStep icon={Brain} title="Mind & Perception" note="As Filters" />
           <ArrowRight size={30} className="cur-nudge shrink-0 rotate-90 sm:rotate-0 text-[#f2cf63]" aria-hidden="true" />
           <FlowStep icon={Smile} title="Expression" />
         </div>
-        <div className="mt-10 max-w-2xl mx-auto">
+        <div className="mt-8 lg:mt-10 max-w-2xl mx-auto">
           <h3 className="text-center font-bold uppercase text-sm tracking-[0.18em] text-[#f2cf63]">Result In</h3>
           <ol className="mt-4 space-y-2.5">
             {CIRCUITS.map((circuit, i) => (
@@ -263,7 +263,7 @@ export function EnergyToExpression() {
 
 export function WowJourney() {
   return (
-    <CreamSection id="journey" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+    <CreamSection id="journey" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
       <style>{`
         .wj-dash { animation: wjDash 1.6s linear infinite; }
         @keyframes wjDash { to { stroke-dashoffset: -48; } }
@@ -281,7 +281,7 @@ export function WowJourney() {
         </SectionHeading>
 
         {/* Winding road on wide screens */}
-        <div className="hidden lg:block mt-10">
+        <div className="hidden lg:block mt-8 lg:mt-10">
           <div className="relative w-full aspect-[1200/460]">
             {/* The three domains as soft bands behind the road */}
             <div className="absolute inset-0 grid grid-cols-[42fr_28fr_30fr] gap-0 rounded-3xl overflow-hidden" aria-hidden="true">
@@ -373,7 +373,7 @@ export function WowJourney() {
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-8 lg:mt-10 text-center">
           <Link href="/campus-life/five-arts" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-6 py-3 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_10px_20px_-10px_rgba(110,11,16,0.8)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(240,191,60,0.5)]">
             Explore the Top 5 Arts <ChevronRight size={16} className="text-[#f6c945]" aria-hidden="true" />
           </Link>

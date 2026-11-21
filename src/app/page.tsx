@@ -8,9 +8,7 @@ import AcademicsOverview, { RocketLane } from "@/components/home/AcademicsOvervi
 import HolisticAndBeyond from "@/components/home/HolisticAndBeyond";
 import ChiefMentorMessage from "@/components/home/ChiefMentorMessage";
 import AchievementsHighlights from "@/components/home/AchievementsHighlights";
-import OurCampuses from "@/components/home/OurCampuses";
 import StudentsJourney from "@/components/home/StudentsJourney";
-import EventGallery from "@/components/home/EventGallery";
 // Existing sections, kept after the brief sections
 import WondersOfTheWorld from "@/components/home/WondersOfTheWorld";
 import StandpointsWheel from "@/components/home/Standpoints";
@@ -21,6 +19,7 @@ import ConnectSection from "@/components/home/ConnectSection";
 import BrandLogos from "@/components/home/BrandLogos";
 import FiveArts from "@/components/home/FiveArtsShowcase";
 import JsonLd from "@/components/seo/JsonLd";
+import VideoSchema from "@/components/seo/VideoSchema";
 import { campusesSchema } from "@/lib/campusSchema";
 import { HOME_FAQS } from "@/data/pageFaqs";
 import { faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
@@ -39,6 +38,7 @@ export default function Home() {
     <main className="flex-1 flex flex-col">
       <JsonLd data={faqSchema(HOME_FAQS)} />
       <JsonLd data={campusesSchema()} />
+      <VideoSchema page="/" />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: "/", about: ["Schools in Puducherry", "Schools in Tamil Nadu", "CBSE, ICSE and State Board schools", "Colleges"] })} />
       <Hero
         title="ACHARIYA World Class Education"
@@ -72,14 +72,12 @@ export default function Home() {
       {/* Founder & Chief Mentor (follows the proof above) */}
 
       {/* Proof: achievements, campuses, testimonials, events */}
-      <EventGallery />
       <AchievementsHighlights />
       <StandpointsWheel />
       <CoreValuesSection />
       <StudentsJourney />
 
       {/* Existing sections */}
-      <OurCampuses />
       <WondersOfTheWorld />
       <OurPartners />
       <Faq />

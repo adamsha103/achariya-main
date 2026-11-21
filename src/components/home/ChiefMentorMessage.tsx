@@ -56,13 +56,13 @@ const ChiefMentorMessage = ({
             </span>
           </div>
           {premium ? (
-            <h2 className="mt-3 font-bold uppercase text-[1.4rem] sm:text-[2.35rem] leading-[1.15] tracking-wide text-[#14183a]">
+            <h2 className="serif-heading mt-3 font-bold text-[1.4rem] sm:text-[2.35rem] leading-[1.15] tracking-tight text-[#14183a]">
               A Heartfelt Message
               <br />
               from Our <span className="text-[#98141a]">Chief Mentor</span>
             </h2>
           ) : (
-  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black min-[400px]:text-3xl leading-[1.12] tracking-tight text-[#14183a]">
+  <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold min-[400px]:text-3xl leading-[1.12] tracking-tight text-[#14183a]">
             A Heartfelt Message from{" "}
             <br className="hidden sm:block" />
             <span className="text-brand-red">
@@ -108,7 +108,7 @@ const ChiefMentorMessage = ({
             )}
             <div>
               <span className={`${alexBrush.className} block text-[#14183a] text-[1.6rem] min-[400px]:text-[1.9rem] sm:text-4xl md:text-5xl leading-tight whitespace-nowrap`}>
-                Dr. J. Arawindhan Ji
+                Dr. J. Arawindhan
               </span>
               <span className={`block mt-1 font-bold text-[10.5px] sm:text-xs md:text-sm uppercase tracking-wider ${premium ? "text-[#98141a]" : "text-brand-red"}`}>
                 {premium ? "Founder, Chief Mentor & Managing Director" : "Founder & Chief Mentor, ACHARIYA Group"}
@@ -145,7 +145,7 @@ const ChiefMentorMessage = ({
                 <>
                   <Image
                     src={thumbnail}
-                    alt="Dr. J. Arawindhan Ji, Founder and Chief Mentor of ACHARIYA"
+                    alt="Dr. J. Arawindhan, Founder and Chief Mentor of ACHARIYA"
                     fill
                     sizes="(min-width: 1280px) 40vw, 90vw"
                     className={`object-cover ${premium ? "object-[50%_30%]" : "object-[50%_30%]"}`}
@@ -166,7 +166,7 @@ const ChiefMentorMessage = ({
             {/* Name plate */}
             <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4">
               <div>
-                <p className="font-heading font-black text-[#14183a] text-base sm:text-lg whitespace-nowrap">Dr. J. Arawindhan Ji</p>
+                <p className="font-heading font-black text-[#14183a] text-base sm:text-lg whitespace-nowrap">Dr. J. Arawindhan</p>
                 <p className="text-xs sm:text-sm text-slate-600">{premium ? "Founder, Chief Mentor & Managing Director" : "Founder & Chief Mentor"}</p>
               </div>
               <span className="h-10 w-px bg-slate-200" />

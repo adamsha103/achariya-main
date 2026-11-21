@@ -155,7 +155,7 @@ const DayAndBoardingSchools = () => {
   return (
     <section
       id="day-and-boarding-schools"
-      className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
+      className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f8_0%,#ffffff_50%,#fff4ef_100%)] scroll-mt-20"
     >
       <div className="relative site-container">
         <div className="text-center">
@@ -173,7 +173,7 @@ const DayAndBoardingSchools = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8 mt-10">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8 mt-8 lg:mt-10">
           <SchoolCard
             titleTop="ACHARIYA"
             titleBottom="Day Schools"

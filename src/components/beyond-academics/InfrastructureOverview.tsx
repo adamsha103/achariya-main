@@ -34,7 +34,7 @@ export default function InfrastructureOverview() {
             Infrastructure <em className="text-[#98141a]" style={SERIF}>&amp; Facilities</em>
           </KitHeading>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src={introPhoto} alt="Aerial view of an ACHARIYA campus" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>

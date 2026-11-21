@@ -63,13 +63,13 @@ const WowColorBooks = () => {
   const SERIF = { fontFamily: "var(--font-founder), serif" };
 
   return (
-    <section className="pt-5 pb-12 md:pt-6 md:pb-16 w-full">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 w-full">
       <div className="container mx-auto px-6">
         <SectionHeading label="Thematic Books" intro="Our curriculum is delivered through six beautifully designed, color-coded books integrated into the schedule.">
           Six Color-Coded <span className="text-[#98141a]">Books</span>
         </SectionHeading>
 
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-[76rem] mx-auto">
+        <div className="mt-8 lg:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-[76rem] mx-auto">
           {books.map((book, i) => {
             const light = book.title === "White Book" || book.title === "Golden Book" || book.title === "Yellow Book";
             return (

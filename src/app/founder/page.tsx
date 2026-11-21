@@ -6,16 +6,16 @@ import JsonLd from "@/components/seo/JsonLd";
 import { FOUNDER_ID, absoluteUrl, breadcrumbSchema, founderSchema, pageMeta } from "@/lib/seo";
 import founderPhoto from "@/assets/images/md/MD.webp";
 
-const title = "Dr. J. Arawindhan Ji, Founder & Chief Mentor | ACHARIYA";
+const title = "Dr. J. Arawindhan, Founder & Chief Mentor | ACHARIYA";
 const description =
-  "Dr. J. Arawindhan Ji is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education, and the architect of the Dasavadani curriculum.";
+  "Dr. J. Arawindhan is the Founder, Chief Mentor and Managing Director of ACHARIYA World Class Education, and the architect of the Dasavadani curriculum.";
 
 export const metadata = pageMeta({
   title,
   description,
   path: "/founder",
   type: "profile",
-  image: { url: founderPhoto.src, alt: "Dr. J. Arawindhan Ji, Founder and Chief Mentor of ACHARIYA" },
+  image: { url: founderPhoto.src, alt: "Dr. J. Arawindhan, Founder and Chief Mentor of ACHARIYA" },
 });
 
 const profileSchema = {

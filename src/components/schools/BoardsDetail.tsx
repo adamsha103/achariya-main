@@ -116,7 +116,7 @@ function Fact({ icon: Icon, title, children }: { icon: typeof BookOpen; title: s
 // The three school boards explained in depth, with a side-by-side comparison
 export default function BoardsDetail() {
   return (
-    <section className="relative bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] py-10 sm:py-12">
+    <section className="relative bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] py-8 lg:py-12">
       <div className="site-container">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">
@@ -142,7 +142,7 @@ export default function BoardsDetail() {
         </nav>
 
         {/* One detailed panel per board */}
-        <div className="mt-10 space-y-8">
+        <div className="mt-8 lg:mt-10 space-y-8">
           {BOARDS.map((b) => (
             <article key={b.id} id={b.id} className={`scroll-mt-32 overflow-hidden rounded-3xl bg-white ring-1 ${b.theme.ring} shadow-[0_26px_50px_-36px_rgba(20,24,58,0.8)]`}>
               <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)]">
@@ -201,7 +201,7 @@ export default function BoardsDetail() {
         </div>
 
         {/* Side-by-side comparison */}
-        <div className="mt-12">
+        <div className="mt-8 lg:mt-12">
           <h3 className="text-center font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>
             The Three Boards <span className="text-[#98141a]">at a Glance</span>
           </h3>

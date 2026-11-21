@@ -1,6 +1,7 @@
 import AboutHero from "@/components/about/AboutHero";
 import { pageSerif } from "@/components/about/PageHero";
 import EnrolCTA from "@/components/awards/EnrolCTA";
+import EventGallery from "@/components/home/EventGallery";
 import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import GalleryGrid, { type GalleryPhoto } from "@/components/gallery/GalleryGrid";
@@ -59,7 +60,7 @@ export default function GalleryPage() {
       <JsonLd data={imageGallerySchema({ name: "Life at ACHARIYA in Pictures", description: String(metadata.description), path: PATH, images: PHOTOS.map((p) => ({ src: p.src, caption: p.alt })) })} />
       <AboutHero label="Media" title="Gallery" subtitle="Life at ACHARIYA in Pictures" current="Gallery" photo="/images/celebrations/annual-day.webp" photoPosition="object-[50%_40%]" />
 
-      <CreamSection id="gallery" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="gallery" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         {/* Animated gold drawings in the space on both sides of the photos */}
         <StageArt kind="star" className="aw-float left-[4%] top-[10%] w-16 h-16" delay="0.0s" />
         <StageArt kind="masks" className="sg-bob left-[11%] top-[22%] w-20 h-20" delay="-0.7s" />
@@ -84,6 +85,8 @@ export default function GalleryPage() {
           </Reveal>
         </div>
       </CreamSection>
+
+      <EventGallery />
 
       <EnrolCTA />
     </main>

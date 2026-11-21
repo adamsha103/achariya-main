@@ -43,13 +43,13 @@ export function KitHeading({ children, eyebrow = "ACHARIYA", dark = false, small
       <Image src={LAUREL} alt="" width={246} height={342} className={`aw-sway hidden ${small ? "sm:block h-24" : "lg:block h-32"} pointer-events-none absolute left-0 top-2 w-auto`} aria-hidden="true" />
       <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className={`aw-sway hidden ${small ? "sm:block h-24" : "lg:block h-32"} pointer-events-none absolute right-0 top-2 w-auto -scale-x-100`} aria-hidden="true" />
       {eyebrow && (
-        <p className={`flex items-center justify-center gap-4 text-sm sm:text-base font-extrabold uppercase tracking-[0.35em] ${dark ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>
-          <span className="h-[2px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
+        <p className={`flex items-center justify-center gap-4 text-[11px] sm:text-sm lg:text-base font-extrabold uppercase tracking-[0.2em] sm:tracking-[0.35em] ${dark ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>
+          <span className="h-[2px] w-6 sm:w-14 lg:w-24 shrink-0 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
           {eyebrow}
-          <span className="h-[2px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
+          <span className="h-[2px] w-6 sm:w-14 lg:w-24 shrink-0 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
         </p>
       )}
-      <h2 className={`mt-2 font-bold leading-tight ${small ? "text-2xl sm:text-4xl" : "text-3xl sm:text-5xl lg:text-[3.2rem]"} ${dark ? "text-white" : "text-[#14183a]"}`} style={SERIF}>
+      <h2 className={`mt-2 font-bold leading-tight ${small ? "text-2xl sm:text-3xl lg:text-4xl" : "text-[1.75rem] sm:text-4xl lg:text-[3.2rem]"} ${dark ? "text-white" : "text-[#14183a]"}`} style={SERIF}>
         {children}
       </h2>
       <Diamond dark={dark} />
@@ -58,10 +58,10 @@ export function KitHeading({ children, eyebrow = "ACHARIYA", dark = false, small
 }
 
 // A cream section with red and gold corners, faint gold lines and sparkles
-export function CreamSection({ id, children, className = "pt-14 pb-20 sm:pt-16 sm:pb-28", bottom = true }: { id?: string; children: ReactNode; className?: string; bottom?: boolean }) {
+export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true }: { id?: string; children: ReactNode; className?: string; bottom?: boolean }) {
   return (
     <section id={id} className={`relative overflow-hidden scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] ${className}`}>
-      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-24 sm:h-36" aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24 lg:h-36" aria-hidden="true">
         <defs>
           <linearGradient id={`${id ?? "cs"}-red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6e0b10" /><stop offset="1" stopColor="#a8161d" /></linearGradient>
           <linearGradient id={`${id ?? "cs"}-gold`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.35" stopColor="#d9a21b" /><stop offset="0.7" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
@@ -93,7 +93,7 @@ export function CreamSection({ id, children, className = "pt-14 pb-20 sm:pt-16 s
 
 // A navy (or maroon) band with gold waves on both edges, red and gold corner ribbons, gold dots and rising sparks
 // ribbons: the red and gold ribbons in the corners (navy bands only)
-export function Band({ id, children, tone = "navy", className = "pt-20 pb-20 sm:pt-24 sm:pb-24", ribbons = true, goldCurves = false }: { id: string; children: ReactNode; tone?: "navy" | "maroon"; className?: string; ribbons?: boolean; goldCurves?: boolean }) {
+export function Band({ id, children, tone = "navy", className = "pt-12 pb-12 sm:pt-14 sm:pb-14 lg:pt-24 lg:pb-24", ribbons = true, goldCurves = false }: { id: string; children: ReactNode; tone?: "navy" | "maroon"; className?: string; ribbons?: boolean; goldCurves?: boolean }) {
   const bg = tone === "navy" ? "bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]" : "bg-[radial-gradient(ellipse_at_50%_40%,#8e1424_0%,#6e0b1a_55%,#4a0610_100%)]";
   return (
     <section id={id} className={`relative overflow-hidden scroll-mt-36 text-white ${bg} ${className}`}>
@@ -195,7 +195,7 @@ export function QuoteFlow({ id }: { id: string }) {
 // flow: flowing gold lines with light running along them on both sides of the quote
 export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }: { id: string; quote?: ReactNode; faqs?: Faq[]; title: string; icons?: FaqIcon[]; leftArt?: string; flow?: boolean }) {
   return (
-    <section className="relative overflow-hidden pt-10 sm:pt-12 pb-12 sm:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
+    <section className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
       {faqs && <JsonLd data={faqSchema(faqs)} />}
       <SparklesBg />
       {flow && <QuoteFlow id={id} />}

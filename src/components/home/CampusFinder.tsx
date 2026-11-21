@@ -148,7 +148,7 @@ export default function CampusFinder() {
       : [stream, collegeCity].filter(Boolean).join(" · ") || "All colleges";
 
   return (
-    <section id="find-campuses" className="relative overflow-hidden pt-5 sm:pt-6 pb-8 sm:pb-8 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)] scroll-mt-28">
+    <section id="find-campuses" className="relative overflow-hidden pt-5 lg:pt-6 pb-8 lg:pb-8 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)] scroll-mt-28">
       {/* Faint gold contour lines behind the content */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">
@@ -177,7 +177,7 @@ export default function CampusFinder() {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">43 Schools &amp; 3 College Streams</span>
             <span className="w-2.5 h-5 rounded-r-full border-r-[3px] border-brand-gold" aria-hidden="true" />
           </div>
-          <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-heading font-black tracking-tight text-[#14183a]">
+          <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold tracking-tight text-[#14183a]">
             Find Your{" "}
             <span className="relative inline-block text-brand-red">
               Campus
@@ -233,10 +233,12 @@ export default function CampusFinder() {
                 <FindButton loading={false} onClick={() => setPopupOpen(true)} />
               </div>
             )}
-            <p className="mt-2.5 text-center text-xs text-slate-500">
+            <p className="mt-2.5 text-center text-[13px] text-slate-500">
               {tab === "schools" && loading
                 ? "Loading campuses…"
-                : `${resultCount} ${tab === "schools" ? "school" : "college"}${resultCount === 1 ? "" : "s"} match your filters.`}
+                : (tab === "schools" ? !state && !city && !area && !board : !stream && !collegeCity)
+                  ? `Choose your location${tab === "schools" ? " or board" : ""} to find the nearest ACHARIYA ${tab === "schools" ? "school" : "college"}.`
+                  : `${resultCount} ${tab === "schools" ? "school" : "college"}${resultCount === 1 ? "" : "s"} match your filters.`}
             </p>
           </div>
         </div>
@@ -288,7 +290,7 @@ export default function CampusFinder() {
                 <h3 id="campus-results-title" className="font-heading font-black text-xl sm:text-2xl text-[#14183a]">
                   {resultCount} {tab === "schools" ? "School" : "College"}{resultCount === 1 ? "" : "s"} Found
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{filterSummary}</p>
+                <p className="text-[13px] sm:text-sm text-slate-500 mt-0.5">{filterSummary}</p>
               </div>
               <button
                 ref={closeRef}
@@ -320,17 +322,17 @@ export default function CampusFinder() {
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-[#14183a] leading-snug">{s.schoolName}</p>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-500">
                         {s.board && <span className="font-semibold text-brand-red">{s.board}</span>}
                         {TYPE_LABELS[s.type] && <span>{TYPE_LABELS[s.type]}</span>}
                         {s.classes && <span>{s.classes}</span>}
                       </p>
-                      <p className="mt-1 flex items-start gap-1.5 text-xs text-slate-500">
+                      <p className="mt-1 flex items-start gap-1.5 text-[13px] text-slate-500">
                         <MapPin size={12} className="mt-0.5 shrink-0" />
                         {s.fullAddress}
                       </p>
                       {s.phones?.[0] && (
-                        <a href={`tel:${s.phones[0].startsWith("0") ? s.phones[0] : `+91${s.phones[0]}`}`} className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-brand-red">
+                        <a href={`tel:${s.phones[0].startsWith("0") ? s.phones[0] : `+91${s.phones[0]}`}`} className="mt-1 inline-flex items-center gap-1.5 text-[13px] text-slate-500 hover:text-brand-red">
                           <Phone size={12} /> {s.phones[0]}
                         </a>
                       )}
@@ -355,7 +357,7 @@ export default function CampusFinder() {
                         {c.stream}
                       </span>
                       <p className="mt-1 font-bold text-[#14183a] leading-snug">{c.name}</p>
-                      <div className="mt-1.5 space-y-1 text-xs text-slate-500">
+                      <div className="mt-1.5 space-y-1 text-[13px] text-slate-500">
                         <p className="flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0" />{c.location}</p>
                         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           <a href={`tel:${c.phones[0].replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 hover:text-brand-red"><Phone size={12} />{c.phones[0]}</a>
@@ -374,7 +376,7 @@ export default function CampusFinder() {
             </div>
 
             <div className="px-5 sm:px-7 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 rounded-b-3xl">
-              <p className="text-xs text-slate-500">Not sure which campus suits your child?</p>
+              <p className="text-[13px] text-slate-500">Not sure which campus suits your child?</p>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-brand-gold hover:bg-[#ffe135] text-slate-900 text-sm font-bold px-5 py-2.5 transition-colors"

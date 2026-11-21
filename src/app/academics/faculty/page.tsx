@@ -67,7 +67,7 @@ export default function FacultyPage() {
       />
 
       {/* Introduction beside the photos */}
-      <section className="relative overflow-hidden pt-10 pb-10 sm:pt-10 sm:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -149,7 +149,7 @@ export default function FacultyPage() {
           </div>
 
           {/* The four points */}
-          <ul className="mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-14 max-w-[76rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-14 max-w-[76rem] mx-auto">
             {PILLARS.map((p, i) => (
               <Reveal as="li" key={p.title} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-6 pt-14 pb-14 text-center ${IVORY}`}>
@@ -175,7 +175,7 @@ export default function FacultyPage() {
       </section>
 
       {/* ACHARIYA Centre of Excellence */}
-      <section className="relative overflow-hidden pt-12 pb-12 sm:pt-14 sm:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-14 lg:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -260,7 +260,7 @@ export default function FacultyPage() {
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-10 sm:pt-12 pb-16 sm:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <JsonLd data={faqSchema(FACULTY_FAQS)} />
         <SparklesBg />
         <span className="aw-float hidden xl:block pointer-events-none absolute left-[6%] top-12 w-52 h-40" aria-hidden="true">

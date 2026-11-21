@@ -39,7 +39,7 @@ export default function BlogsPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo={blogPhoto} photoPosition="object-[50%_30%]" />
-      <CreamSection id="blog" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="blog" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="book" className="sg-bob left-[2%] top-[12%] w-16 h-16" delay="0s" />
         <StageArt kind="pencil" className="sg-swing left-[3%] top-[44%] w-12 h-12" delay="-1.2s" />
         <StageArt kind="cap" className="aw-float left-[2%] top-[76%] w-14 h-14" delay="-2s" />
@@ -50,7 +50,7 @@ export default function BlogsPage() {
           <KitHeading eyebrow="ACHARIYA Blog">
             Guidance for <em className="text-[#98141a]" style={SERIF}>Parents &amp; Students</em>
           </KitHeading>
-          <Reveal className="mt-10">
+          <Reveal className="mt-8 lg:mt-10">
             <BlogList cards={Object.fromEntries(BLOG_POSTS.map((p) => [p.slug, <BlogCard key={p.slug} post={p} />]))} />
           </Reveal>
         </div>

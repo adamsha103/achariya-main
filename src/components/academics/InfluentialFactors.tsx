@@ -142,7 +142,7 @@ function Numbered({ items, dark = false }: { items: string[]; dark?: boolean }) 
 export function EmpoweringStrategies() {
   return (
     <>
-      <CreamSection id="inf-0" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="inf-0" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
         <StageArt kind="book" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
         <StageArt kind="shield" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -176,7 +176,7 @@ export function EmpoweringStrategies() {
         </div>
       </Band>
 
-      <CreamSection id="inf-2" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="inf-2" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="Tools for Every Learner">
             Books <span className="text-[#98141a]">&amp; Charts</span>
@@ -204,7 +204,7 @@ export function EmpoweringStrategies() {
 
 export function EnrichingStrategies() {
   return (
-    <CreamSection id="inf-3" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+    <CreamSection id="inf-3" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
       <StageArt kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
       <StageArt kind="cap" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
       <StageArt kind="bulb" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -236,7 +236,7 @@ export function EnrichingStrategies() {
 export function ImpactCreation() {
   return (
     <>
-      <CreamSection id="inf-4" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="inf-4" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="bulb" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
         <StageArt kind="hockey" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
         <StageArt kind="trophy" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -277,7 +277,7 @@ export function ImpactCreation() {
         </div>
       </Band>
 
-      <CreamSection id="inf-6" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="inf-6" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="T: Talent, Time, Thoughts, Tool, Technique, Technology">
             WOW T <span className="text-[#98141a]">Upgrade</span>
@@ -287,7 +287,7 @@ export function ImpactCreation() {
             {GROWTH.map((step, i) => (
               <div key={`${step.tag}-${i}`} className={`relative ${CARD}`}>
                 <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#8f6c22]">{step.lead}</span>
-                <span className="mt-1 block font-bold text-4xl" style={{ ...SERIF, color: step.color }}>{step.tag}</span>
+                <span className="mt-1 block font-bold text-2xl sm:text-3xl lg:text-4xl" style={{ ...SERIF, color: step.color }}>{step.tag}</span>
                 <ul className="mt-2 space-y-1 text-sm font-medium text-slate-700">
                   {step.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
@@ -319,7 +319,7 @@ export function GrowthStrip() {
           {GROWTH.map((step, i) => (
             <div key={`${step.tag}-${i}`} className="rounded-3xl bg-white p-5 text-[#14183a] transition-transform duration-300 hover:-translate-y-1">
               <span className="block text-[11px] font-bold uppercase tracking-[0.16em] text-[#8f6c22]">{step.lead}</span>
-              <span className="mt-1 block font-bold text-4xl" style={{ ...SERIF, color: step.color }}>{step.tag}</span>
+              <span className="mt-1 block font-bold text-2xl sm:text-3xl lg:text-4xl" style={{ ...SERIF, color: step.color }}>{step.tag}</span>
               <ul className="mt-2 space-y-1 text-sm font-medium text-slate-700">
                 {step.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
@@ -334,7 +334,7 @@ export function GrowthStrip() {
 export function WhyAchariyaSchool() {
   return (
     <>
-      <CreamSection id="inf-8" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="inf-8" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
         <StageArt kind="cap" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
         <StageArt kind="bulb" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
@@ -367,7 +367,7 @@ export function WhyAchariyaSchool() {
           <div className="mt-8 grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
             {[{ value: 372, label: "Joined Medicine" }, { value: 1068, label: "Joined Engineering" }].map((item) => (
               <div key={item.label} className="rounded-3xl bg-white/[0.07] ring-1 ring-[#e8b531]/60 p-6 text-center">
-                <span className="block font-bold text-5xl lining-nums text-[#f0cf7a]" style={SERIF}><CountUp value={item.value} /></span>
+                <span className="block font-bold text-3xl sm:text-4xl lg:text-5xl lining-nums text-[#f0cf7a]" style={SERIF}><CountUp value={item.value} /></span>
                 <span className="mt-1 block font-bold">{item.label}</span>
                 <span className="block text-xs text-white/70">Results 2017 to 2021</span>
               </div>
@@ -386,7 +386,7 @@ export function WhyAchariyaSchool() {
         </div>
       </Band>
 
-      <CreamSection id="inf-10" className="pt-14 pb-16 sm:pt-16 sm:pb-20" bottom={false}>
+      <CreamSection id="inf-10" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="End to End Design" intro="Avadhany to Dasavadhany, with 3D growth from entry at KG to exit at Grade 12.">
             K12 Road <span className="text-[#98141a]">Map</span>

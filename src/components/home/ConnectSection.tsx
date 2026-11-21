@@ -140,7 +140,7 @@ export default function ConnectSection() {
           </div>
           <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">
             <Image src="/images/awards/laurel-left.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
-            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black leading-tight tracking-tight text-[#14183a]">
+            <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight text-[#14183a]">
               Connect with <span className="text-brand-red">ACHARIYA</span>
             </h2>
             <Image src="/images/awards/laurel-right.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />

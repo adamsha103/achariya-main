@@ -39,10 +39,10 @@ function Embers() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {STARS.map((s, i) => (
-        <span key={`s${i}`} className="sh-star" style={{ left: s.left, top: s.top, "--s": s.s, "--d": s.d, "--delay": s.delay } as CSSProperties} />
+        <span key={`s${i}`} className={`sh-star ${i % 3 ? "max-sm:hidden" : ""}`} style={{ left: s.left, top: s.top, "--s": s.s, "--d": s.d, "--delay": s.delay } as CSSProperties} />
       ))}
       {EMBERS.map((e, i) => (
-        <span key={i} className="sh-ember" style={{ left: e.left, "--s": e.s, "--d": e.d, "--delay": e.delay, "--x": e.x } as CSSProperties} />
+        <span key={i} className={`sh-ember ${i % 3 ? "max-sm:hidden" : ""}`} style={{ left: e.left, "--s": e.s, "--d": e.d, "--delay": e.delay, "--x": e.x } as CSSProperties} />
       ))}
     </div>
   );
@@ -97,16 +97,16 @@ const PILLARS: { title: string; icon: LucideIcon; text: string }[] = [
 
 export function HappyShambalaIntro() {
   return (
-    <section className={`relative overflow-hidden pt-10 sm:pt-14 ${CREAM}`}>
+    <section className={`relative overflow-hidden pt-8 lg:pt-14 ${CREAM}`}>
       <Mandala className="-left-32 top-10 w-80 h-80" />
       <Mandala className="-right-32 bottom-0 w-96 h-96" />
       <div className="site-container relative">
         <Reveal>
-          <SectionHeading label="Meditate • Celebrate • Transform" intro="Join Arawindhan Ji and thousands of seekers worldwide for the Maha Shambala initiation, collective meditation, and spiritual awakening.">
+          <SectionHeading label="Meditate • Celebrate • Transform" intro="Join Dr. J. Arawindhan and thousands of seekers worldwide for the Maha Shambala initiation, collective meditation, and spiritual awakening.">
             Happy <span className="text-[#98141a]">Shambala 2026</span>
           </SectionHeading>
         </Reveal>
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-12 sm:gap-x-5">
+        <div className="mt-10 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-12 sm:gap-x-5">
           {PILLARS.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.12}>
               <div className="group relative h-full rounded-2xl bg-[linear-gradient(180deg,#ffffff_0%,#fdf6e8_100%)] ring-1 ring-[#ecd9ad] text-center shadow-[0_22px_40px_-26px_rgba(120,60,0,0.6)] transition-all duration-500 hover:-translate-y-2 hover:ring-[#e8b531] hover:shadow-[0_0_34px_rgba(240,191,60,0.45)]">
@@ -135,7 +135,7 @@ export function HappyShambalaIntro() {
             </Reveal>
           ))}
         </div>
-        <Reveal delay={0.4} className="relative z-10 mt-10 flex flex-wrap justify-center gap-3">
+        <Reveal delay={0.4} className="relative z-10 mt-8 lg:mt-10 flex flex-wrap justify-center gap-3">
           <a href={`${DIVYA}/maala/`} target="_blank" rel="noopener noreferrer" className="sh-shine sh-btn-shine inline-flex items-center gap-2 rounded-full bg-[#14183a] px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-[0_12px_24px_-12px_rgba(20,24,58,0.8)] transition-transform duration-300 hover:-translate-y-0.5">Maala Contribution <ChevronRight size={16} /></a>
           <a href={`${DIVYA}/shambala-contribution/`} target="_blank" rel="noopener noreferrer" className="sh-shine sh-btn-shine inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#f6d77a,#e8b531_50%,#c9962c)] px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-[#14183a] shadow-[0_12px_24px_-12px_rgba(168,106,5,0.8)] transition-transform duration-300 hover:-translate-y-0.5">Shambala Contribution <ChevronRight size={16} /></a>
         </Reveal>
@@ -178,7 +178,7 @@ const ABOUT_SHAMBALA = [
 
 export function Shambala() {
   return (
-    <section className={`relative overflow-hidden py-10 sm:py-14 ${NAVY}`}>
+    <section className={`relative overflow-hidden py-8 lg:py-14 ${NAVY}`}>
       <Embers />
       <div className="pointer-events-none absolute left-1/2 top-1/3 w-[60rem] h-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(232,181,49,0.14),transparent_60%)]" aria-hidden="true" />
       <div className="site-container relative">
@@ -254,7 +254,7 @@ export function HappyShambalaDetails() {
   return (
     <>
       {/* Global Grand Event */}
-      <section className={`relative overflow-hidden py-10 sm:py-14 ${CREAM}`}>
+      <section className={`relative overflow-hidden py-8 lg:py-14 ${CREAM}`}>
         <Mandala className="-right-40 top-16 w-96 h-96" />
         <div className="site-container relative">
           <Reveal>
@@ -262,7 +262,7 @@ export function HappyShambalaDetails() {
               Global Grand Event on <span className="text-[#98141a]">Happy Shambala</span>
             </SectionHeading>
           </Reveal>
-          <div className="mt-10 grid md:grid-cols-3 gap-5 lg:gap-6">
+          <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-5 lg:gap-6">
             {ABOUT_CARDS.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.15}>
                 <article className={`group sh-shine flex h-full flex-col overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:ring-[#e8b531] hover:shadow-[0_0_40px_rgba(240,191,60,0.4)] ${CARD}`}>
@@ -285,7 +285,7 @@ export function HappyShambalaDetails() {
       </section>
 
       {/* Shambala @ ACHARIYA */}
-      <section className="relative overflow-hidden py-10 sm:py-14 bg-[#f9f1e1]">
+      <section className="relative overflow-hidden py-8 lg:py-14 bg-[#f9f1e1]">
         <div className="site-container grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           <Reveal from="left" className="lg:col-span-7">
             <div className={`h-full p-6 sm:p-8 ${CARD}`}>
@@ -316,7 +316,7 @@ export function HappyShambalaDetails() {
       </section>
 
       {/* Guidelines */}
-      <section className={`relative overflow-hidden py-10 sm:py-14 ${CREAM}`}>
+      <section className={`relative overflow-hidden py-8 lg:py-14 ${CREAM}`}>
         <Mandala className="-left-40 bottom-10 w-96 h-96" />
         <div className="site-container relative">
           <Reveal>
@@ -324,12 +324,12 @@ export function HappyShambalaDetails() {
               Oneness Meditation <span className="text-[#98141a]">Guidelines</span>
             </SectionHeading>
           </Reveal>
-          <div className="mt-10 grid lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
             <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
               {GUIDELINES.map((g, i) => (
                 <Reveal key={g.title} delay={i * 0.08}>
                   <div className="group sh-shine relative flex h-full gap-4 items-start rounded-2xl bg-white ring-1 ring-[#ecdfc6] p-5 shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)] transition-all duration-500 hover:-translate-y-1.5 hover:ring-[#e8b531] hover:shadow-[0_0_30px_rgba(240,191,60,0.35)]">
-                    <span className={`${pageSerif.className} absolute right-4 top-3 text-3xl font-bold text-[#e8b531]/20 transition-colors duration-500 group-hover:text-[#e8b531]/50`} aria-hidden="true">0{i + 1}</span>
+                    <span className={`${pageSerif.className} absolute right-4 top-3 text-2xl sm:text-3xl font-bold text-[#e8b531]/20 transition-colors duration-500 group-hover:text-[#e8b531]/50`} aria-hidden="true">0{i + 1}</span>
                     <span className="sh-wiggle w-11 h-11 shrink-0 rounded-xl flex items-center justify-center bg-[#14183a] text-[#f0cf7a] transition-colors duration-300 group-hover:bg-[#98141a]"><g.icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                     <span>
                       <span className={`${pageSerif.className} block pr-6 font-bold text-base sm:text-lg leading-snug text-[#14183a]`}>{g.title}</span>
@@ -353,7 +353,7 @@ export function HappyShambalaDetails() {
       </section>
 
       {/* Gallery */}
-      <section className={`relative overflow-hidden py-10 sm:py-14 ${NAVY}`}>
+      <section className={`relative overflow-hidden py-8 lg:py-14 ${NAVY}`}>
         <Embers />
         <div className="site-container relative">
           <Reveal>
@@ -361,7 +361,7 @@ export function HappyShambalaDetails() {
               Our <span className="sh-shimmer">Gallery</span>
             </SectionHeading>
           </Reveal>
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4">
+          <div className="mt-8 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4">
             {GALLERY.map((g, i) => (
               <Reveal key={g.src} delay={i * 0.12} className={`${g.span}`}>
                 <figure className="group sh-shine relative h-full w-full overflow-hidden rounded-2xl sm:rounded-3xl ring-1 ring-[#e8b531]/50 transition-all duration-500 hover:ring-2 hover:ring-[#e8b531] hover:shadow-[0_0_40px_rgba(232,181,49,0.4)]">
@@ -380,7 +380,7 @@ export function HappyShambalaDetails() {
       </section>
 
       {/* Testimonials */}
-      <section className={`relative overflow-hidden py-10 sm:py-14 ${CREAM}`}>
+      <section className={`relative overflow-hidden py-8 lg:py-14 ${CREAM}`}>
         <Mandala className="-right-40 -top-10 w-96 h-96" />
         <div className="site-container relative">
           <Reveal>

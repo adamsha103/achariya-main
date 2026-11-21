@@ -7,7 +7,7 @@ import { Briefcase, BrainCircuit, Rocket, CheckCircle } from "lucide-react";
 
 const IconClubs = () => {
   return (
-    <section className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6">
+    <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6">
       <div className="mb-12">
         <Heading
           smallTag="Specialized Integration"
@@ -24,7 +24,7 @@ const IconClubs = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col p-8 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
+          className="flex flex-col p-5 sm:p-8 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
         >
           <div className="absolute top-4 right-4 text-brand-red/10">
             <Briefcase size={120} strokeWidth={1} />
@@ -62,7 +62,7 @@ const IconClubs = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-col p-8 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
+          className="flex flex-col p-5 sm:p-8 rounded-2xl border border-brand-dark/5 dark:border-brand-dark/30 bg-white dark:bg-brand-dark/80 shadow-md hover:shadow-lg transition-shadow duration-300 relative overflow-hidden"
         >
           <div className="absolute top-4 right-4 text-brand-gold/10">
             <BrainCircuit size={120} strokeWidth={1} />

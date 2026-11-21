@@ -31,7 +31,7 @@ export default function WhyAchariya() {
             A Legacy of Excellence <em className="text-[#98141a]" style={SERIF}>in Education</em>
           </KitHeading>
 
-          <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start max-w-[76rem] mx-auto">
+          <div className="mt-8 lg:mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start max-w-[76rem] mx-auto">
             {/* The story */}
             <Reveal from="left" className="lg:col-span-7">
               <Story icon={Trophy}>

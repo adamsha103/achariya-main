@@ -186,7 +186,7 @@ export default function Contact() {
         <p className="-mt-1 text-center text-base sm:text-lg italic text-[#98141a]" style={SERIF}>Find your nearest campus and register your enquiry — our admissions team will reach out to you.</p>
 
         {/* The enquiry form beside the contact details */}
-        <div className="mt-10 grid lg:grid-cols-12 gap-6 items-stretch">
+        <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-6 items-stretch">
           <div className={`lg:col-span-8 ${CARD}`}>
             <div className={`${INNER} p-5 sm:p-8`}>
               <div className="flex items-center gap-4">

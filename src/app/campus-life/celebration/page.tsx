@@ -106,7 +106,7 @@ export default function CelebrationPage() {
             </ol>
           </Reveal>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src="/images/celebrations/fest-music.webp" alt="An ACHARIYA student playing the keyboard on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
@@ -171,7 +171,7 @@ export default function CelebrationPage() {
             <Diamond dark />
           </Reveal>
         </div>
-        <div className="mt-12 site-container grid sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-[80rem]">
+        <div className="mt-8 lg:mt-12 site-container grid sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-[80rem]">
           {GROUPS.map((g, i) => (
             <Reveal key={g.title} delay={i * 0.08} className="group rounded-3xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_22px_40px_-24px_rgba(120,60,0,0.65)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_0_28px_rgba(240,191,60,0.45),0_28px_50px_-24px_rgba(120,60,0,0.7)]">
               <article className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#ffffff_0%,#fffaf0_100%)] flex flex-col">

@@ -83,7 +83,7 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
   const displayItems = items || DEFAULT_ITEMS;
 
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#1f2a6e_0%,#14183a_70%)] pt-8 sm:pt-14 pb-14 sm:pb-24">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#1f2a6e_0%,#14183a_70%)] pt-8 lg:pt-14 pb-10 lg:pb-24">
       {/* Faint classroom doodles in the background */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.12] bg-cover bg-center mix-blend-luminosity"
@@ -99,7 +99,7 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
             <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#f0cf7a]">Explore Our</span>
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-l from-transparent to-[#f0cf7a]" />
           </div>
-          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold uppercase min-[400px]:text-3xl leading-tight tracking-wide text-white`}>
+          <h2 className={`text-[1.75rem] sm:text-4xl lg:text-[2.75rem] ${pageSerif.className} mt-2.5 sm:mt-3 font-bold min-[400px]:text-3xl leading-tight tracking-tight text-white`}>
             Wonders of <span className={`${pageSerif.className} bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent`}>the World</span>
           </h2>
           <p className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-base text-white/85 font-medium max-w-2xl mx-auto">

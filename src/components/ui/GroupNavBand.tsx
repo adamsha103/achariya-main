@@ -24,7 +24,7 @@ function Lotus({ className = "" }: { className?: string }) {
 export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon }: { group: SubPageGroup; page: SubPage; icons: Record<string, LucideIcon>; groupIcon: LucideIcon }) {
   const items = [{ href: group.href, label: group.label, Icon: GroupIcon, current: false }, ...group.pages.map((p) => ({ href: subHref(group, p), label: p.label, Icon: icons[p.slug], current: p.slug === page.slug }))];
   return (
-    <section className={`relative overflow-hidden pt-8 sm:pt-8 pb-14 sm:pb-20 bg-[radial-gradient(ellipse_at_50%_20%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]`}>
+    <section className={`relative overflow-hidden pt-8 lg:pt-8 pb-10 lg:pb-20 bg-[radial-gradient(ellipse_at_50%_20%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]`}>
       {/* Red and gold waves along the bottom */}
       <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-20 sm:h-32" aria-hidden="true">
         <defs>

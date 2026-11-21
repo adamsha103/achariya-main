@@ -180,7 +180,7 @@ export default function VisionMissionPage() {
       {/* Page body on the same academic certificate background as Rankings & Records; it stays still while scrolling on desktop */}
       <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
       {/* Vision and Mission cards on plain cream, without the wave background */}
-      <section className="relative pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[#fbf7f0]">
+      <section className="relative pt-5 pb-8 lg:pt-6 lg:pb-12 bg-[#fbf7f0]">
         <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
           {STATEMENTS.map((s, i) => (
             // Gold frame around a rich colour card
@@ -231,7 +231,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* Motto */}
-      <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12 text-white bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.018)_0,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_7px),radial-gradient(ellipse_at_center,#1d2760_0%,#121a48_60%,#0c1236_100%)]">
+      <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12 text-white bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.018)_0,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_7px),radial-gradient(ellipse_at_center,#1d2760_0%,#121a48_60%,#0c1236_100%)]">
         <GoldRibbon />
         <GoldRibbon flip />
         <div className="relative site-container">
@@ -246,7 +246,7 @@ export default function VisionMissionPage() {
               and to become an Achariyan.
             </p>
           </Reveal>
-          <div className="mt-12 grid md:grid-cols-3 gap-9 md:gap-6">
+          <div className="mt-8 lg:mt-12 grid md:grid-cols-3 gap-9 md:gap-6">
             {MOTTO.map((m, i) => (
               <Reveal key={m.word} delay={i * 0.12} className="h-full">
               <div
@@ -271,7 +271,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* Educational promise */}
-      <section className="relative overflow-hidden pt-5 sm:pt-6">
+      <section className="relative overflow-hidden pt-5 lg:pt-6">
         {/* Both sides: rising gold sparks, and swaying gold lines with light running along them */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden md:block pointer-events-none absolute inset-y-0 w-1/4 ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -311,7 +311,7 @@ export default function VisionMissionPage() {
               compassionate, capable and ready for the opportunities of tomorrow.
             </p>
           </Reveal>
-          <div className="mt-10 grid md:grid-cols-3 gap-9 md:gap-0">
+          <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-9 md:gap-0">
             {PROMISE.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.12} className="group relative text-center md:px-8">
                 {i > 0 && (
@@ -333,7 +333,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* What we focus on */}
-      <section className="pt-8 pb-10 sm:pt-8 sm:pb-12">
+      <section className="pt-8 pb-8 lg:pt-8 lg:pb-12">
         {/* Centre panel with the seven cards around it: three each side and the last one underneath */}
         <div className="site-container grid sm:grid-cols-2 xl:grid-cols-3 xl:auto-rows-fr gap-4 sm:gap-5">
           <Reveal className="relative overflow-hidden rounded-3xl p-[2px] sm:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:row-span-2 bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)]">
@@ -344,7 +344,7 @@ export default function VisionMissionPage() {
               {/* Gold medal with a slowly turning ring */}
               <span className="relative w-28 h-28 flex items-center justify-center" aria-hidden="true">
                 <span className="cv-spin absolute inset-0 rounded-full border-2 border-dashed border-[#f0cf7a]/70" />
-                <span className="w-[88px] h-[88px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#7a0f14] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.7)] flex items-center justify-center font-bold text-6xl leading-none lining-nums" style={{ fontFamily: "var(--font-founder), serif" }}>
+                <span className="w-[88px] h-[88px] rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#7a0f14] shadow-[0_12px_22px_-8px_rgba(0,0,0,0.7)] flex items-center justify-center font-bold text-4xl sm:text-5xl lg:text-6xl leading-none lining-nums" style={{ fontFamily: "var(--font-founder), serif" }}>
                   7
                 </span>
               </span>
@@ -385,7 +385,7 @@ export default function VisionMissionPage() {
       </section>
 
       {/* How we bring the vision to life */}
-      <section className="relative overflow-hidden pt-5 pb-10 sm:pt-6 sm:pb-12">
+      <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12">
         {/* Fine gold contour lines in the upper corners */}
         {[false, true].map((flip) => (
           <svg
@@ -411,7 +411,7 @@ export default function VisionMissionPage() {
               compassionate individuals.
             </p>
           </Reveal>
-          <ol className="mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-14">
+          <ol className="mt-10 lg:mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-14">
             {STEPS.map((s, i) => (
               <Reveal
                 as="li"

@@ -56,7 +56,7 @@ export default function CareersPage() {
             <p className="-mt-1 text-center text-lg sm:text-2xl italic text-[#98141a]" style={SERIF}>ACHARIYA does not offer jobs. It offers a purpose.</p>
           </Reveal>
 
-          <div className="mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
+          <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
               <GoldPhoto src={facultyPhoto} alt="An ACHARIYA campus building with gardens in front" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
@@ -79,7 +79,7 @@ export default function CareersPage() {
           </div>
 
           {/* What we look for */}
-          <ul className="mt-16 grid sm:grid-cols-3 gap-x-5 gap-y-12 max-w-[64rem] mx-auto">
+          <ul className="mt-10 lg:mt-16 grid sm:grid-cols-3 gap-x-5 gap-y-12 max-w-[64rem] mx-auto">
             {QUALITIES.map((q, i) => (
               <Reveal as="li" key={q.name} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-11 pb-6 text-center ${IVORY}`}>

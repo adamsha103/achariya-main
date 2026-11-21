@@ -138,6 +138,12 @@ h6 {
   font-family: var(--font-museo), serif;
 }
 
+/* Home page section headings: one serif style, including the coloured words inside them */
+.serif-heading,
+.serif-heading span {
+  font-family: var(--font-founder), Georgia, serif;
+}
+
 .clip-path-triangle {
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
@@ -1896,3 +1902,10 @@ h6 {
   h1, h2, h3, h4, p, li { overflow-wrap: break-word; }
 }
 html { overflow-x: clip; }
+
+/* ACHARIYA in Numbers: the icon tiles bob gently and a gold ring pulses out from each */
+.num-bob { animation: numBob 3.6s ease-in-out infinite; }
+@keyframes numBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.num-ring { border: 2px solid rgba(236, 200, 115, 0.9); animation: numRing 3s ease-out infinite; pointer-events: none; }
+@keyframes numRing { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .num-bob, .num-ring { animation: none; } .num-ring { display: none; } }

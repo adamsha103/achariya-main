@@ -142,7 +142,7 @@ export const FOUNDER_ID = `${SITE_URL}/founder#person`;
 export const founderSchema = {
   "@type": "Person",
   "@id": FOUNDER_ID,
-  name: "Dr. J. Arawindhan Ji",
+  name: "Dr. J. Arawindhan",
   jobTitle: "Founder, Chief Mentor and Managing Director",
   url: absoluteUrl("/founder"),
   worksFor: { "@id": ORG_ID },

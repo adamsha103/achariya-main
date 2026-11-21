@@ -96,7 +96,7 @@ function MapFilters({
               className={`pointer-events-auto inline-flex items-center gap-1 sm:gap-1.5 rounded-full px-2 py-1 sm:px-2.5 text-[10.5px] sm:text-xs font-bold transition-colors duration-200 cursor-pointer ${on ? CHIP_ON : "text-[#14183a] hover:bg-[#fdf4e1]"}`}
             >
               <Image src={l.icon} alt="" width={15} height={20} className="w-3 h-4 sm:w-[15px] sm:h-5" /> {l.label}
-              <span className="font-semibold opacity-70">{matches(l.value, region).length}</span>
+              {region && <span className="font-semibold opacity-70">{matches(l.value, region).length}</span>}
             </button>
           );
         })}
@@ -117,7 +117,7 @@ function MapFilters({
           }}
           className={`${CHIP} ${!type && !region ? CHIP_ON : CHIP_OFF}`}
         >
-          <LocateFixed className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> All Campuses <span className="font-semibold opacity-70">{CAMPUSES.length}</span>
+          <LocateFixed className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> All Campuses
         </button>
         {REGIONS.map((r) => (
           <button
@@ -145,7 +145,9 @@ function PinDrop() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        container.querySelectorAll<HTMLElement>(".achariya-pin").forEach((pin, i) => pin.style.setProperty("--pin-delay", `${i * 70}ms`));
+        const pins = container.querySelectorAll<HTMLElement>(".achariya-pin");
+        const step = Math.min(70, 1000 / Math.max(pins.length, 1));
+        pins.forEach((pin, i) => pin.style.setProperty("--pin-delay", `${Math.round(i * step)}ms`));
         container.classList.add("map-pins-drop");
       },
       { threshold: 0.3 }

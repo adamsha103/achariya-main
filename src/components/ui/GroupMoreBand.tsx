@@ -31,7 +31,7 @@ export default function GroupMoreBand({ group, page, icons }: { group: SubPageGr
   const nextLink = next ? { href: subHref(group, next), label: next.label, tag: "Next" } : { href: group.href, label: group.label, tag: "Back to" };
 
   return (
-    <section className="relative overflow-hidden pt-10 sm:pt-12 pb-10 sm:pb-12 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+    <section className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-12 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
       {/* Campus sketch on the left */}
       <span className="hidden xl:block pointer-events-none absolute left-0 top-14 w-[26rem] h-56 opacity-60" aria-hidden="true">
         <Image src="/images/faculty/campus-sketch-cream.webp" alt="" fill sizes="420px" className={SKETCH} />
@@ -79,7 +79,7 @@ export default function GroupMoreBand({ group, page, icons }: { group: SubPageGr
         </div>
 
         {/* Previous and next */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 max-w-[72rem] mx-auto">
+        <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 max-w-[72rem] mx-auto">
           <Link href={prevLink.href} className={`${pill} w-full`}>
             <span className={inner}>
               <span className={arrow} aria-hidden="true"><ChevronLeft size={18} strokeWidth={2.5} /></span>

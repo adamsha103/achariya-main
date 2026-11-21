@@ -46,7 +46,7 @@ const ACCOLADES: { title: string; note: string; icon: LucideIcon }[] = [
 export function RankingsAndRecords() {
   return (
     <>
-      <section className={`py-8 sm:py-12 ${CREAM}`}>
+      <section className={`py-8 lg:py-12 ${CREAM}`}>
         <div className="site-container">
           <SectionHeading label="Recognition">
             Rankings <span className="text-[#98141a]">&amp; Records</span>
@@ -64,7 +64,7 @@ export function RankingsAndRecords() {
           </div>
         </div>
       </section>
-      <section className={`py-10 sm:py-12 bg-[#f9f1e1]`}>
+      <section className={`py-8 lg:py-12 bg-[#f9f1e1]`}>
         <div className="site-container">
           <SectionHeading label="Moments of Pride">
             Awards <span className="text-[#98141a]">&amp; Blindfolded Records</span>
@@ -122,12 +122,12 @@ const COLLEGES: { name: string; short: string; photo: string; alt: string; icon:
 
 export function CoursesOffered() {
   return (
-    <section className={`py-8 sm:py-12 ${CREAM}`}>
+    <section className={`py-8 lg:py-12 ${CREAM}`}>
       <div className="site-container">
         <SectionHeading label="Continue as an Achariyan" intro="On completion of schooling, our students have a wide range of opportunities to continue their higher education as an Achariyan at our place, exploring their potential towards excellence.">
           Courses <span className="text-[#98141a]">Offered</span>
         </SectionHeading>
-        <div className="mt-10 space-y-8">
+        <div className="mt-8 lg:mt-10 space-y-8">
           {COLLEGES.map((college, i) => (
             <article key={college.short} className={`grid lg:grid-cols-2 gap-6 items-center ${CARD}`}>
               <Photo src={college.photo} alt={college.alt} className={`aspect-[3/2] ${i % 2 ? "lg:order-last" : ""}`} />
@@ -162,7 +162,7 @@ const INSTITUTIONS = [
 
 export function OurInstitutions() {
   return (
-    <section className={`py-8 sm:py-12 ${CREAM}`}>
+    <section className={`py-8 lg:py-12 ${CREAM}`}>
       <div className="site-container grid lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-4 text-center">
           <Photo src={img("proud-achariyan")} alt="A smiling ACHARIYA student with a hand on the heart" className="aspect-[4/5] max-w-[340px] mx-auto" sizes="(min-width: 1024px) 30vw, 80vw" />
@@ -209,7 +209,7 @@ const CAMPUS_PHOTOS = [
 export function InstitutionsShowcase() {
   return (
     <>
-      <section className={`py-8 sm:py-10 ${NAVY}`}>
+      <section className={`py-8 lg:py-10 ${NAVY}`}>
         <div className="site-container grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[{ v: "43", t: "Schools" }, { v: "12,000+", t: "Students" }, { v: "1,000+", t: "Educators and Professionals" }, { v: "2000", t: "Our Journey Began" }].map((s) => (
             <div key={s.t} className="rounded-2xl bg-white/[0.07] ring-1 ring-[#e8b531]/60 px-3 py-5 text-center">
@@ -219,7 +219,7 @@ export function InstitutionsShowcase() {
           ))}
         </div>
       </section>
-      <section className={`py-8 sm:py-12 ${CREAM}`}>
+      <section className={`py-8 lg:py-12 ${CREAM}`}>
         <div className="site-container">
           <SectionHeading label="Where Achariyans Learn">
             Our <span className="text-[#98141a]">Campuses</span>
@@ -265,7 +265,7 @@ export function AcademicRules() {
         <SectionHeading label="For Parents & Students">
           Academic Rules <span className="text-[#98141a]">&amp; Regulations</span>
         </SectionHeading>
-        <ol className="relative z-10 mt-10 grid lg:grid-cols-2 gap-4 max-w-[76rem] mx-auto">
+        <ol className="relative z-10 mt-8 lg:mt-10 grid lg:grid-cols-2 gap-4 max-w-[76rem] mx-auto">
           {RULES.map((rule, i) => (
             <Reveal as="li" key={rule} delay={(i % 6) * 0.05} className={`group rounded-2xl p-[1.5px] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
               <span className={`flex h-full gap-4 items-start rounded-[calc(1rem-1.5px)] p-4 sm:p-5 ${IVORY}`}>
@@ -283,7 +283,7 @@ export function AcademicRules() {
 // ── On the Celebrations page ──
 export function CelebrationHighlights() {
   return (
-    <section className={`founder-page ${pageSerif.variable} py-8 sm:py-10 ${MAROON}`}>
+    <section className={`founder-page ${pageSerif.variable} py-8 lg:py-10 ${MAROON}`}>
       <div className="site-container grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div className="lg:col-span-5">
           <SectionHeading label="Celebration" dark align="left">
@@ -310,7 +310,7 @@ const PYRAMID = ["Enterprise", "Entrepreneurship", "Self-Employment", "Employmen
 
 export function JaihoEntrepreneurSchool() {
   return (
-    <section className={`founder-page ${pageSerif.variable} py-8 sm:py-12 ${MAROON}`}>
+    <section className={`founder-page ${pageSerif.variable} py-8 lg:py-12 ${MAROON}`}>
       <div className="site-container grid lg:grid-cols-2 gap-8 items-center">
         <div>
           <SectionHeading label="Creative Entrepreneur School" dark align="left">

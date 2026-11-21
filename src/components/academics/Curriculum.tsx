@@ -431,7 +431,7 @@ export default function Curriculum() {
   ];
 
   return (
-    <section id="curriculum" className="pt-5 pb-12 md:pt-6 md:pb-16 container mx-auto px-6 scroll-mt-20">
+    <section id="curriculum" className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6 scroll-mt-20">
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">

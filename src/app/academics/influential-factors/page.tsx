@@ -23,7 +23,7 @@ export default function InfluentialFactorsPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: GROUP.label, path: GROUP.href }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Influential Factors" subtitle="Proactive Support, Constant Progression" />
-      <CreamSection id="inf-intro" className="pt-14 pb-16 sm:pt-16 sm:pb-20">
+      <CreamSection id="inf-intro" className="pt-10 pb-10 lg:pt-16 lg:pb-20">
         <div className="site-container">
           <SectionHeading label="Influential Factors" intro="To build proactive support and accelerate constant progression.">
             Strategies That <span className="text-[#98141a]">Create Impact</span>

@@ -41,10 +41,10 @@ export default function SchoolsOverview() {
   return (
     <>
       {/* Numbers */}
-      <section className="bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] pt-10 sm:pt-12">
+      <section className="bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] pt-8 lg:pt-12">
         <div className="site-container">
           <Heading kicker="Since 2000" first="Schools That Grow" accent="Every Child" sub="ACHARIYA schools see every child as a future icon. Each campus teaches to a child's multiple intelligences, from the first Montessori day to the Class 12 board exams." />
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="mt-8 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { v: "43", l: "Schools", icon: School },
               { v: "12,000+", l: "Students", icon: GraduationCap },
@@ -62,10 +62,10 @@ export default function SchoolsOverview() {
       </section>
 
       {/* School families */}
-      <section className="bg-[#f9f1e1] py-10 sm:py-12">
+      <section className="bg-[#f9f1e1] py-8 lg:py-12">
         <div className="site-container">
           <Heading kicker="Our School Family" first="Four Names," accent="One Promise" />
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {BRANDS.map((b) => (
               <article key={b.name} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_22px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
                 <span className="relative block aspect-[4/3] overflow-hidden bg-[#14183a]">
@@ -84,13 +84,13 @@ export default function SchoolsOverview() {
       </section>
 
       {/* Stages */}
-      <section className="bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-10 sm:py-12 text-white">
+      <section className="bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-8 lg:py-12 text-white">
         <div className="site-container">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#f0cf7a]">From I CAN to ICON</span>
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">Every Stage of <span className="text-[#f0cf7a]">School Life</span></h2>
           </div>
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="mt-8 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STAGES.map((s, i) => (
               <article key={s.title} className="group overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#e3b64a]">
                 <span className="relative block aspect-[4/3] overflow-hidden">

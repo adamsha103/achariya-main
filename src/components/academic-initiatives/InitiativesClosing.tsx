@@ -10,7 +10,7 @@ const SERIF = { fontFamily: "var(--font-founder), serif" };
 
 export default function InitiativesClosing({ other }: { other: { title: string; text: string; href: string; logo: StaticImageData } }) {
   return (
-    <section className="py-10 sm:py-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+    <section className="py-8 lg:py-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
       <div className="site-container">
         <Reveal>
           <blockquote className="relative mx-auto max-w-3xl rounded-[2rem] bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_45%,#b3262c_100%)] px-8 sm:px-14 py-8 text-center text-white shadow-[0_24px_50px_-24px_rgba(122,15,20,0.9)] ring-2 ring-[#e8b531]/70">
@@ -24,7 +24,7 @@ export default function InitiativesClosing({ other }: { other: { title: string; 
         </Reveal>
 
         {/* The other initiative */}
-        <Reveal delay={0.2} className="mt-10">
+        <Reveal delay={0.2} className="mt-8 lg:mt-10">
           <Link href={other.href} className="group mx-auto flex max-w-3xl items-center gap-5 rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_18px_34px_-22px_rgba(120,60,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45)]">
             <span className="flex w-full items-center gap-5 rounded-[calc(1rem-1.5px)] bg-white px-5 py-4">
               <Image src={other.logo} alt="" className="h-12 sm:h-14 w-auto shrink-0 object-contain" />

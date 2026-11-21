@@ -23,7 +23,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
           <Diamond dark />
         </Reveal>
 
-        <ul className={`mt-10 grid sm:grid-cols-2 gap-5 sm:gap-6 mx-auto ${group.pages.length === 4 ? "max-w-[52rem]" : "lg:grid-cols-3 max-w-[74rem]"}`}>
+        <ul className={`mt-8 lg:mt-10 grid sm:grid-cols-2 gap-5 sm:gap-6 mx-auto ${group.pages.length === 4 ? "max-w-[52rem]" : "lg:grid-cols-3 max-w-[74rem]"}`}>
           {group.pages.map((page, i) => {
             const href = subHref(group, page);
             const photo = page.image ?? bannerFor(href)?.photo;
