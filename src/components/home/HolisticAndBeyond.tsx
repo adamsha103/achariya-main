@@ -70,7 +70,7 @@ export default function HolisticAndBeyond() {
             {HOLISTIC.map((h, i) => (
               <Link
                 key={h.title}
-                href="/why-achariya"
+                href="/testimonials"
                 className={`ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
                 <span className={`relative flex items-center gap-3 sm:gap-4 overflow-hidden rounded-[calc(1rem-1.5px)] p-3.5 sm:p-5 ${IVORY}`}>

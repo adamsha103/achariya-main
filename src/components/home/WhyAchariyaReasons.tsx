@@ -237,7 +237,7 @@ export default function WhyAchariyaReasons() {
         <div className="mt-8 flex items-center justify-center gap-4 sm:gap-6">
           <span className="hidden sm:block h-[3px] w-24 rounded-full bg-gradient-to-r from-transparent to-brand-gold" aria-hidden="true" />
           <Link
-            href="/why-achariya"
+            href="/testimonials"
             className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(140deg,#b3262c_0%,#98141a_60%,#7a0f14_100%)] text-white font-bold text-sm px-8 py-3.5 shadow-lg shadow-red-900/30 transition-all hover:-translate-y-0.5"
           >
             More Reasons to Choose ACHARIYA <ArrowRight size={16} />

@@ -402,7 +402,7 @@ const POSTS: BlogPost[] = [
       { type: "paragraph", text: "ACHARIYA's Puducherry campuses include Villianur, and our branches also serve Karaikal, Chennai, Villupuram, Tindivanam, Trichy, Erode and Coimbatore." },
       { type: "links", items: [
         { label: "See every campus on the map", href: "/contact" },
-        { label: "Why families choose ACHARIYA", href: "/why-achariya" },
+        { label: "Why families choose ACHARIYA", href: "/testimonials" },
       ] },
     ],
     faqs: [

@@ -3,7 +3,7 @@ import WhyAchariya from "@/components/WhyAchariya";
 import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
 
-const PATH = "/why-achariya";
+const PATH = "/testimonials";
 const DESCRIPTION =
   "Discover why ACHARIYA is the pioneer in 21st-century intelligence-based schooling, Multiple Intelligence (MI) methodology, and BMIT mapping in South India.";
 
@@ -16,7 +16,7 @@ export default function WhyChooseAchariyaPage() {
 function WhyChooseAchariyaPageContent() {
   return (
     <>
-      <PageSchema title="Why Choose ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Why ACHARIYA", path: "/why-achariya" }]} about={["Multiple Intelligence education","Testimonials"]} />
+      <PageSchema title="Why Choose ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Why ACHARIYA", path: "/testimonials" }]} about={["Multiple Intelligence education","Testimonials"]} />
       <WhyAchariya />
     </>
   );

@@ -1909,3 +1909,30 @@ html { overflow-x: clip; }
 .num-ring { border: 2px solid rgba(236, 200, 115, 0.9); animation: numRing 3s ease-out infinite; pointer-events: none; }
 @keyframes numRing { 0% { transform: scale(1); opacity: 0.9; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .num-bob, .num-ring { animation: none; } .num-ring { display: none; } }
+
+/* Floating medal icons (StageArt, "medal" tone): turning rim, self-drawing icon, light sweep and a circling spark */
+.sa-rim { animation: saSpin 7s linear infinite; }
+.sa-orbit { animation: saSpin 5s linear infinite; }
+.sa-icon { animation: saBreathe 4s ease-in-out infinite; }
+.sa-icon * { stroke-dasharray: 240; animation: saDraw 7s ease-in-out infinite; animation-delay: inherit; }
+.sa-shine { transform: translateX(-140%) skewX(-18deg); animation: saShine 4.5s ease-in-out infinite; }
+@keyframes saSpin { to { rotate: 360deg; } }
+@keyframes saBreathe { 0%, 100% { scale: 1; rotate: -4deg; } 50% { scale: 1.12; rotate: 4deg; } }
+@keyframes saDraw { 0% { stroke-dashoffset: 240; } 30%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -240; } }
+@keyframes saShine { 0%, 55% { transform: translateX(-140%) skewX(-18deg); } 100% { transform: translateX(340%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .sa-rim, .sa-orbit, .sa-icon, .sa-icon * { animation: none; }
+  .sa-shine { display: none; }
+}
+
+/* Moving backdrop (FlowArt): drifting light, flowing gold dashes and rising gold dust */
+.sa-orb { animation: saDrift 16s ease-in-out infinite alternate; }
+.sa-flow { stroke-dasharray: 16 22; animation: saFlow 3s linear infinite; }
+.sa-dust { opacity: 0; animation: saDust 7s ease-in-out infinite; }
+@keyframes saDrift { from { translate: -20vw 0; } to { translate: 20vw 50px; } }
+@keyframes saFlow { to { stroke-dashoffset: -76; } }
+@keyframes saDust { 0% { translate: 0 0; scale: 0.6; opacity: 0; } 20% { opacity: 0.9; } 100% { translate: 26px -170px; scale: 1.1; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .sa-orb, .sa-flow { animation: none; }
+  .sa-dust { display: none; }
+}

@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import citations from "@/assets/images/bg/citaion-banner.webp";
 import beyondAcademics from "@/assets/images/bg/Beyond-academy-banner.webp";
 import counselling from "@/assets/images/bg/College-Partners.webp";
-import campusGate from "@/assets/images/campus/campus-golden-hour.webp";
 import college from "@/assets/images/campus/Achariya-College.webp";
 import asmCampus from "@/assets/images/campus/ASM-VL1.webp";
 import auditorium from "@/assets/images/campus/maxresdefault-3.webp";
@@ -11,9 +10,7 @@ import biologyLab from "@/assets/images/labs/Lab-7.webp";
 import computerLabMentoring from "@/assets/images/labs/Lab-3.webp";
 import libraryReading from "@/assets/images/library/library-1.webp";
 import ssvCampus from "@/assets/images/campus/ssv-build.webp";
-import studentsStudying from "@/assets/images/students/Hero-career-guide-1.webp";
 import silambam from "@/assets/images/sports/art-4.webp";
-import sportsDay from "@/assets/images/sports/sports-1.webp";
 import sportsBanner from "@/assets/images/sports/Sports.webp";
 import transportFleet from "@/assets/images/transports/Transport-banner.webp";
 import communityMeeting from "@/assets/images/wow-students/Wow-12.webp";
@@ -30,7 +27,8 @@ type Banner = { photo: StaticImageData | string; photoPosition?: string };
 // One banner photo per page. A page's sub-pages share it unless they have their own entry.
 export const PAGE_BANNERS = {
   // Shifted right so his face clears the centred title; PageHero has a matching dark background
-  "/why-achariya": { photo: "/images/hero/achariya-hero-collab.webp", photoPosition: "object-[50%_35%]" },
+  "/help-desk/academic-rules": { photo: "/images/banner-academic-rules.webp", photoPosition: "object-[62%_50%]" },
+  "/testimonials": { photo: "/images/banner-testimonials.webp", photoPosition: "object-[70%_45%]" },
 
   "/academics": { photo: "/images/academics/banner-academics.webp", photoPosition: "object-[60%_40%]" },
   "/academics/academic-initiatives/icon-academy": { photo: ssvCampus, photoPosition: "object-[50%_45%]" },
@@ -56,7 +54,7 @@ export const PAGE_BANNERS = {
   "/academics/curriculum/music-arts-clubs": { photo: "/images/academics/Curriculum/banner-music-arts-clubs.webp", photoPosition: "object-[60%_40%]" },
   "/campus-life/infrastructure/think-rooms": { photo: "/images/infrastructure/banner-think-rooms.webp", photoPosition: "object-[60%_45%]" },
   "/campus-life/infrastructure/enriching-ict-labs": { photo: computerLabMentoring, photoPosition: "object-[50%_35%]" },
-  "/campus-life/infrastructure/auditorium": { photo: "/images/infrastructure/banner-auditorium.webp", photoPosition: "object-[55%_50%]" },
+  "/campus-life/infrastructure/auditorium": { photo: "/images/Media & Content/Auditorium.jpg", photoPosition: "object-[50%_50%]" },
   "/campus-life/infrastructure/centre-of-excellence": { photo: biologyLab, photoPosition: "object-[50%_60%]" },
   "/campus-life/infrastructure/sports-infrastructure": { photo: sportsBanner },
   "/campus-life/infrastructure/school-transport": { photo: transportFleet },
@@ -84,14 +82,14 @@ export const PAGE_BANNERS = {
   "/campus-life/infrastructure/health-food-safety": { photo: "/images/infrastructure/banner-health-food-safety.webp", photoPosition: "object-[55%_45%]" },
   "/campus-life/infrastructure/our-campuses": { photo: "/images/infrastructure/banner-our-campuses.webp", photoPosition: "object-[50%_50%]" },
 
-  "/blogs": { photo: studentsStudying, photoPosition: "object-[50%_30%]" },
-  "/contact": { photo: campusGate, photoPosition: "object-[50%_35%]" },
+  "/blogs": { photo: "/images/banner-blog.webp", photoPosition: "object-[62%_50%]" },
+  "/contact": { photo: "/images/banner-contact.webp", photoPosition: "object-[70%_60%]" },
   "/help-desk": { photo: counselling },
   "/study-materials": { photo: libraryReading, photoPosition: "object-[50%_55%]" },
 
   "/trending/activities": { photo: yogaDisplay, photoPosition: "object-[50%_50%]" },
   "/trending-achariya/activities": { photo: groupActivity, photoPosition: "object-[50%_12%]" },
-  "/trending-achariya/events": { photo: sportsDay, photoPosition: "object-[50%_45%]" },
+  "/trending-achariya/events": { photo: "/images/banner-news.webp", photoPosition: "object-[60%_45%]" },
 } satisfies Record<string, Banner>;
 
 // The entry for this page, or for the nearest parent page that has one

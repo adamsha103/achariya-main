@@ -10,7 +10,7 @@ import { absoluteUrl } from "@/lib/seo";
 const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/colleges", "/founder", "/visionmission", "/blogs", "/careers", "/alumni", "/contact", "/academics", "/campus-life", "/awards"];
 
 const OTHER_PAGES = [
-  "/why-achariya",
+  "/testimonials",
   "/help-desk",
   "/academics/curriculum",
   "/academics/wow-schooling",

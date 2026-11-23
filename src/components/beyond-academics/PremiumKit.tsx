@@ -58,12 +58,18 @@ export function KitHeading({ children, eyebrow = "ACHARIYA", dark = false, small
 }
 
 // A cream section with red and gold corners, faint gold lines and sparkles
-export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true }: { id?: string; children: ReactNode; className?: string; bottom?: boolean }) {
+// Corner colours: maroon (default) or royal navy, both edged in gold
+const CORNER_TONES = {
+  red: ["#6e0b10", "#a8161d"],
+  navy: ["#0f1233", "#2a2470"],
+} as const;
+
+export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true, tone = "red" }: { id?: string; children: ReactNode; className?: string; bottom?: boolean; tone?: keyof typeof CORNER_TONES }) {
   return (
     <section id={id} className={`relative overflow-hidden scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] ${className}`}>
       <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24 lg:h-36" aria-hidden="true">
         <defs>
-          <linearGradient id={`${id ?? "cs"}-red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6e0b10" /><stop offset="1" stopColor="#a8161d" /></linearGradient>
+          <linearGradient id={`${id ?? "cs"}-red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={CORNER_TONES[tone][0]} /><stop offset="1" stopColor={CORNER_TONES[tone][1]} /></linearGradient>
           <linearGradient id={`${id ?? "cs"}-gold`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.35" stopColor="#d9a21b" /><stop offset="0.7" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
         </defs>
         <path d="M0 0H330C220 30 110 70 0 140Z" fill={`url(#${id ?? "cs"}-red)`} />

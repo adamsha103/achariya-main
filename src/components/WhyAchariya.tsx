@@ -19,7 +19,7 @@ const PILLARS = [
 export default function WhyAchariya() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <AboutHero {...PAGE_BANNERS["/why-achariya"]} label="ACHARIYA" title="Why ACHARIYA" subtitle="The Choice for World Class Education" current="Why ACHARIYA" />
+      <AboutHero {...PAGE_BANNERS["/testimonials"]} label="ACHARIYA" title="Why ACHARIYA" subtitle="The Choice for World Class Education" current="Why ACHARIYA" />
 
       <CreamSection id="why-achariya">
         <StageArt kind="trophy" className="aw-float left-[2%] top-[22%] w-16 h-16" delay="0s" />

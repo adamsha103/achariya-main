@@ -23,8 +23,8 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "Admissions 2027–28 are open",
     text: "Begin your child's journey from I CAN to ICON.",
     href: "/contact",
-    image: "/images/Smiling Student at Achariya School.webp",
-    imageAlt: "A smiling ACHARIYA student",
+    image: "/images/Media & Content/01/01 Upcominga.jpg",
+    imageAlt: "Two young ACHARIYA students in school uniform, smiling with arms folded",
   },
   {
     slug: "maha-shambala-2026",
@@ -43,8 +43,8 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "ACHARIYA Multiversity",
     text: "The silver jubilee magazine on our 25-year journey.",
     href: "/about/25-year-journey",
-    image: "/images/journey-globe.webp",
-    imageAlt: "A globe marking ACHARIYA's 25-year journey",
+    image: "/images/Media & Content/01/03 Upcominga.jpg",
+    imageAlt: "Map linking Puducherry to Chennai, Erode, Coimbatore and Karaikal, marking ACHARIYA's reach",
   },
 ];
 

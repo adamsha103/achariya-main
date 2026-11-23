@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import { Mandala } from "@/components/ui/Premium";
+import { CreamSection } from "@/components/beyond-academics/PremiumKit";
 
 // Rankings & Records page, drawn to the approved design: maroon hero with a gold trophy,
 // value strip, navy panel of medal cards, stat row and a framed photo gallery.
@@ -294,8 +295,8 @@ export default function RankingsRecords() {
       </section>
 
       {/* ── Brand line and value strip ── */}
-      {/* Whole body below the hero sits on the cream, gold and navy waves background; it stays still while the page scrolls on desktop */}
-      <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
+      {/* Whole body below the hero sits on the same cream, gold-wave background as the Careers, Alumni and News pages */}
+      <CreamSection id="rr-body" className="pt-6 sm:pt-10 lg:pt-14 pb-16 sm:pb-24">
       <section className="relative overflow-hidden pt-8 lg:pt-8 pb-8 lg:pb-10">
         {/* Gold dust drifting across the band */}
         {[12, 24, 38, 62, 76, 88].map((x, i) => (
@@ -487,7 +488,7 @@ export default function RankingsRecords() {
           </div>
         </div>
       </section>
-      </div>
+      </CreamSection>
     </>
   );
 }

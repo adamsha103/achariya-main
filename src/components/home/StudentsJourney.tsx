@@ -263,7 +263,7 @@ export default function StudentsJourney() {
           )}
 
           <div className="mt-6 text-center">
-            <Link href="/why-achariya" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#ffe28a_0%,#e8b531_100%)] text-[#14183a] font-bold text-sm sm:text-base px-7 py-3 shadow-[0_14px_26px_-12px_rgba(232,181,49,0.8)] transition-all hover:-translate-y-0.5">
+            <Link href="/testimonials" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#ffe28a_0%,#e8b531_100%)] text-[#14183a] font-bold text-sm sm:text-base px-7 py-3 shadow-[0_14px_26px_-12px_rgba(232,181,49,0.8)] transition-all hover:-translate-y-0.5">
               View All Testimonials <ArrowRight size={18} />
             </Link>
           </div>

@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/chief-mentor", destination: "/founder", permanent: true },
+      { source: "/why-achariya", destination: "/testimonials", permanent: true },
       // Addresses that now follow the main menu: old links and search results keep working
       { source: "/beyond-academics/:path*", destination: "/campus-life/:path*", permanent: true },
       { source: "/academics/higher-education/courses-offered", destination: "/colleges", permanent: true },

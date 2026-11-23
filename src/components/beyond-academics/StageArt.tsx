@@ -242,9 +242,66 @@ const STAGE_ART: Record<string, ReactNode> = {
   ),
 };
 
-export function StageArt({ kind, className, delay }: { kind: string; className: string; delay: string }) {
+// Moving backdrop for the middle of a cream section: gold light drifting from side to side, ribbons of gold dashes
+// flowing across, and gold dust rising. It sits behind the content. `id` must be unique on the page.
+const DUST: [number, number][] = [[22, 16], [36, 34], [64, 12], [78, 30], [28, 56], [50, 46], [72, 60], [40, 78], [60, 84], [84, 74], [16, 88], [54, 22]];
+
+// lines={false} leaves out the flowing ribbons and keeps only the light and the dust
+export function FlowArt({ id, lines = true }: { id: string; lines?: boolean }) {
   return (
-    <span style={{ animationDelay: delay }} className={`hidden xl:block pointer-events-none absolute text-[#f6c945] drop-shadow-[0_0_10px_rgba(246,201,69,0.45)] ${className}`} aria-hidden="true">
+    <span className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <span className="sa-orb absolute left-1/2 top-[14%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.26)_0%,transparent_65%)] blur-2xl" />
+      <span className="sa-orb absolute left-1/2 top-[58%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(179,38,44,0.12)_0%,transparent_65%)] blur-2xl" style={{ animationDelay: "-8s", animationDirection: "alternate-reverse" }} />
+      {lines && <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" fill="none">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#e8b531" stopOpacity="0" /><stop offset="0.3" stopColor="#d9a21b" /><stop offset="0.7" stopColor="#f0cf7a" /><stop offset="1" stopColor="#e8b531" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {[150, 450, 750].map((y, i) => (
+          <path key={y} className="sa-flow" style={{ animationDirection: i % 2 ? "reverse" : "normal", animationDuration: `${3 + i}s` }} d={`M0 ${y}C240 ${y - 70} 480 ${y + 70} 720 ${y}S1200 ${y - 70} 1440 ${y}`} stroke={`url(#${id})`} strokeWidth="2" strokeOpacity="0.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>}
+      {DUST.map(([x, y], i) => (
+        <span key={`${x}-${y}`} className="sa-dust absolute rounded-full bg-[#e8b531] shadow-[0_0_8px_2px_rgba(232,181,49,0.6)]" style={{ left: `${x}%`, top: `${y}%`, width: i % 3 ? 4 : 6, height: i % 3 ? 4 : 6, animationDelay: `${-i * 0.9}s`, animationDuration: `${6 + (i % 4)}s` }} />
+      ))}
+    </span>
+  );
+}
+
+// Light gold reads on dark or red backgrounds; deep gold stays visible on cream ones
+const ART_TONES = {
+  light: "text-[#f6c945] drop-shadow-[0_0_10px_rgba(246,201,69,0.45)]",
+  deep: "text-[#b07d12] drop-shadow-[0_3px_8px_rgba(150,100,10,0.35)]",
+} as const;
+
+export function StageArt({ kind, className, delay, tone = "light" }: { kind: string; className: string; delay: string; tone?: keyof typeof ART_TONES | "medal" }) {
+  // Medal: the icon in maroon on an ivory disc with a gold rim, a glow and a slow pulsing ring, so it stands out on cream
+  if (tone === "medal") {
+    return (
+      <span style={{ animationDelay: delay }} className={`hidden xl:block pointer-events-none absolute ${className}`} aria-hidden="true">
+        <span className="absolute inset-0 rounded-full bg-[#e8b531]/45 animate-ping [animation-duration:3s]" style={{ animationDelay: delay }} />
+        <span className="relative block w-full h-full rounded-full overflow-hidden shadow-[0_10px_22px_-8px_rgba(120,60,0,0.55),0_0_18px_rgba(240,191,60,0.5)]">
+          {/* Gold rim with a highlight that travels round it */}
+          <span className="sa-rim absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#b57f12,#fff6c8,#e8b531,#8f6c22,#fff0a8,#e8b531,#b57f12)]" style={{ animationDelay: delay }} />
+          <span className="absolute inset-[2.5px] flex items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#fff6dd_60%,#f7e3b0_100%)] text-[#98141a]">
+            {/* The icon draws itself, rests, then draws again, while it gently breathes */}
+            <svg viewBox="0 0 64 64" className="sa-icon w-[58%] h-[58%]" style={{ animationDelay: delay }} fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+              {STAGE_ART[kind]}
+            </svg>
+            {/* Light sweeping across the disc */}
+            <span className="sa-shine absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent" style={{ animationDelay: delay }} />
+          </span>
+        </span>
+        {/* A spark circling the medal */}
+        <span className="sa-orbit absolute -inset-1.5" style={{ animationDelay: delay }}>
+          <span className="absolute left-1/2 top-0 -ml-[3px] w-1.5 h-1.5 rounded-full bg-[#f0bf3c] shadow-[0_0_8px_3px_rgba(240,191,60,0.75)]" />
+        </span>
+      </span>
+    );
+  }
+  return (
+    <span style={{ animationDelay: delay }} className={`hidden xl:block pointer-events-none absolute ${ART_TONES[tone]} ${className}`} aria-hidden="true">
       <svg viewBox="0 0 64 64" className="w-full h-full" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         {STAGE_ART[kind]}
       </svg>

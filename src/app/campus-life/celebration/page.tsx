@@ -5,7 +5,7 @@ import AboutHero from "@/components/about/AboutHero";
 import { pageSerif } from "@/components/about/PageHero";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { Band, CreamSection, Diamond, GoldPhoto, KitHeading, LAUREL, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
-import { StageArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
 import { PAGE_BANNERS } from "@/data/pageBanners";
@@ -84,10 +84,11 @@ export default function CelebrationPage() {
 
       {/* Introduction */}
       <CreamSection id="celebrations">
-        <StageArt kind="masks" className="sg-bob left-[3%] top-[28%] w-16 h-16" delay="0s" />
-        <StageArt kind="diya" className="au-glow left-[4%] top-[70%] w-16 h-16" delay="-1.2s" />
-        <StageArt kind="star" className="aw-float right-[3%] top-[28%] w-14 h-14" delay="-0.6s" />
-        <StageArt kind="notes" className="au-note right-[4%] top-[70%] w-16 h-16" delay="-1.8s" />
+        <FlowArt id="celebrations-flow" lines={false} />
+        <StageArt tone="medal" kind="masks" className="sg-bob left-[3%] top-[28%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="diya" className="au-glow left-[4%] top-[70%] w-16 h-16" delay="-1.2s" />
+        <StageArt tone="medal" kind="star" className="aw-float right-[3%] top-[28%] w-14 h-14" delay="-0.6s" />
+        <StageArt tone="medal" kind="notes" className="au-note right-[4%] top-[70%] w-16 h-16" delay="-1.8s" />
         <div className="site-container">
           <KitHeading eyebrow="Celebrations at ACHARIYA">
             We Do Not Conduct Events.<br /><em className="text-[#98141a]" style={SERIF}>We Celebrate Life.</em>

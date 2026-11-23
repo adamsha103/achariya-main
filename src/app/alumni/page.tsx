@@ -48,7 +48,7 @@ export default function AlumniPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={webPageSchema({ title: "ACHARIYA Alumni – ICONs Excelling Across the World", description: "The ACHARIYA Alumni Network: reconnect, share your story and give back.", path: PATH, about: ["Alumni", "Alumni network"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Alumni", path: PATH }])} />
-      <AboutHero label="Connect" title="Alumni" subtitle="ICONs Excelling Across the World" current="Alumni" photo="/images/celebrations/annual-day.webp" photoPosition="object-[50%_40%]" />
+      <AboutHero label="Connect" title="Alumni" subtitle="ICONs Excelling Across the World" current="Alumni" photo="/images/Media & Content/Auditorium.jpg" photoPosition="object-[50%_50%]" />
 
       {/* Introduction */}
       <CreamSection id="alumni">
@@ -66,7 +66,7 @@ export default function AlumniPage() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/influential/award-stage.webp" alt="An ACHARIYA student receiving an award on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our ICONs" />
+              <GoldPhoto src="/images/campus-life/celebrations.webp" alt="Young Achariyans celebrating with a trophy held high in front of the ACHARIYA backdrop" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our ICONs" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={GraduationCap}>

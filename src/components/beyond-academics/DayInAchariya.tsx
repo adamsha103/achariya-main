@@ -6,6 +6,8 @@ import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CtaDecor } from "@/components/ui/Premium";
 import Reveal from "@/components/ui/Reveal";
+import { CreamSection, LAUREL } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import {
   ArrowRight, BedDouble, BookOpen, CalendarDays, ChevronRight, ClipboardCheck, Dumbbell, Flower2, Home, Lightbulb, MapPin, Moon, Palette, PlayCircle, Quote, Sparkles, Trophy, Users, UtensilsCrossed, type LucideIcon,
 } from "lucide-react";
@@ -368,9 +370,18 @@ const ACTIONS: { label: string; href: string; icon: LucideIcon; style: string }[
 export default function DayInAchariya() {
   return (
     <>
-      {/* Intro and the journey of the day, on the maroon, navy and gold wave background (it stays still while
-          scrolling on desktop, so the waves frame the screen as the roadmap passes) */}
-      <section className="relative overflow-hidden py-8 lg:py-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
+      {/* Intro and the journey of the day, on the same cream section as Careers and Alumni: red and gold corners,
+          gold wave lines, sparkles and floating gold icons along the sides */}
+      <CreamSection id="day-journey" tone="navy">
+        <FlowArt id="day-journey-flow" />
+        <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[6%] w-14 h-14" delay="0s" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[30%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="bulb" className="aw-float left-[3%] top-[55%] w-14 h-14" delay="-2.4s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[80%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="compass" className="aw-float right-[3%] top-[6%] w-14 h-14" delay="-0.6s" />
+        <StageArt tone="medal" kind="notes" className="sg-bob right-[4%] top-[30%] w-14 h-14" delay="-1.8s" />
+        <StageArt tone="medal" kind="trophy" className="aw-float right-[3%] top-[55%] w-14 h-14" delay="-3s" />
+        <StageArt tone="medal" kind="checklist" className="sg-bob right-[4%] top-[80%] w-14 h-14" delay="-1.4s" />
         {/* Faint gold silk lines */}
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-0 w-full h-[600px]" fill="none" aria-hidden="true">
           <path d="M-20 420C260 300 560 520 860 380S1300 220 1460 300" stroke="#e8c46a" strokeOpacity="0.3" strokeWidth="2" />
@@ -383,7 +394,10 @@ export default function DayInAchariya() {
         ))}
 
         <div className="relative site-container">
-          <Reveal className="text-center max-w-3xl mx-auto">
+          <Reveal className="relative text-center max-w-3xl mx-auto">
+            {/* Gold laurels either side of the heading, swaying gently */}
+            <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block pointer-events-none absolute -left-28 top-1 h-32 w-auto" aria-hidden="true" />
+            <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block pointer-events-none absolute -right-28 top-1 h-32 w-auto -scale-x-100" aria-hidden="true" />
             <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.35em] text-[#98141a]">
               <span className="h-px w-8 sm:w-12 bg-[#98141a]" aria-hidden="true" />Campus Life<span className="h-px w-8 sm:w-12 bg-[#98141a]" aria-hidden="true" />
             </span>
@@ -417,13 +431,15 @@ export default function DayInAchariya() {
             ))}
           </Reveal>
         </div>
-      </section>
+      </CreamSection>
 
-      {/* Evening at the hostel: the day carries on after the GOAL, on the same wave background as the roadmap, with a
-          crescent moon and stars */}
-      <section className="relative overflow-hidden py-8 lg:py-14 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center lg:bg-fixed">
-        {/* Thin gold rule along the top, joining this section to the roadmap above */}
-        <span className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#e8b531] to-transparent" aria-hidden="true" />
+      {/* Evening at the hostel: the day carries on after the GOAL, on the same cream section as the roadmap, with a
+          crescent moon, stars and floating gold icons */}
+      <CreamSection id="day-hostel" tone="navy">
+        <FlowArt id="day-hostel-flow" />
+        <StageArt tone="medal" kind="diya" className="aw-float left-[3%] top-[24%] w-14 h-14" delay="-0.4s" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="lotus" className="sg-bob right-[4%] top-[66%] w-14 h-14" delay="-2.2s" />
         {/* Crescent moon with a soft glow */}
         <span className="legacy-float pointer-events-none absolute right-[6%] top-10 hidden md:block w-20 h-20" aria-hidden="true">
           <span className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.35)_0%,transparent_70%)] blur-md" />
@@ -443,7 +459,10 @@ export default function DayInAchariya() {
 
         <div className="relative site-container">
           {/* Heading, in the same style as the roadmap's */}
-          <Reveal className="text-center max-w-3xl mx-auto">
+          <Reveal className="relative text-center max-w-3xl mx-auto">
+            {/* Gold laurels either side of the heading, swaying gently */}
+            <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block pointer-events-none absolute -left-28 top-1 h-32 w-auto" aria-hidden="true" />
+            <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block pointer-events-none absolute -right-28 top-1 h-32 w-auto -scale-x-100" aria-hidden="true" />
             <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.35em] text-[#98141a]">
               <span className="h-px w-8 sm:w-12 bg-[#98141a]" aria-hidden="true" />
               <BedDouble size={16} aria-hidden="true" /> For Hostel Students
@@ -514,7 +533,7 @@ export default function DayInAchariya() {
             </div>
           </div>
         </div>
-      </section>
+      </CreamSection>
     </>
   );
 }

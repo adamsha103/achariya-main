@@ -4,7 +4,6 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import Reveal from "@/components/ui/Reveal";
-import blogPhoto from "@/assets/images/students/Hero-career-guide-1.webp";
 import BlogCard from "@/components/blogs/BlogCard";
 import BlogList from "@/components/blogs/BlogList";
 import JsonLd from "@/components/seo/JsonLd";
@@ -38,7 +37,7 @@ export default function BlogsPage() {
       />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
-      <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo={blogPhoto} photoPosition="object-[50%_30%]" />
+      <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo="/images/banner-blog.webp" photoPosition="object-[62%_50%]" />
       <CreamSection id="blog" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="book" className="sg-bob left-[2%] top-[12%] w-16 h-16" delay="0s" />
         <StageArt kind="pencil" className="sg-swing left-[3%] top-[44%] w-12 h-12" delay="-1.2s" />

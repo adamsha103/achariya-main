@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { LAUREL } from "@/components/beyond-academics/PremiumKit";
 import { Plus } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
@@ -5,12 +7,21 @@ import { faqSchema, type Faq } from "@/lib/seo";
 
 // Visible questions and answers, plus the matching FAQ data for search engines and AI answer tools.
 // Answers stay in the page even when closed, so they can always be read by crawlers.
-export default function QuickAnswers({ faqs, title = "Quick Answers", intro, maroon = false }: { faqs: Faq[]; title?: string; intro?: string; maroon?: boolean }) {
+// `laurels`: gold laurels either side of the heading
+// `art`: optional decorations (such as floating gold icons) placed along the sides of the section
+export default function QuickAnswers({ faqs, title = "Quick Answers", intro, maroon = false, art, laurels = false }: { faqs: Faq[]; title?: string; intro?: string; maroon?: boolean; art?: React.ReactNode; laurels?: boolean }) {
   return (
-    <section aria-label={title} className="py-8 lg:py-10 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+    <section aria-label={title} className="relative overflow-hidden py-8 lg:py-10 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
+      {art}
       <JsonLd data={faqSchema(faqs)} />
-      <div className="site-container max-w-4xl">
-        <div className="text-center">
+      <div className="relative site-container max-w-4xl">
+        <div className="relative text-center">
+          {laurels && (
+            <>
+              <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block pointer-events-none absolute -left-36 top-1 h-32 w-auto" aria-hidden="true" />
+              <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block pointer-events-none absolute -right-36 top-1 h-32 w-auto -scale-x-100" aria-hidden="true" />
+            </>
+          )}
           <div className="flex items-center justify-center gap-3" aria-hidden="true">
             <span className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent to-[#c9962c]" />
             <span className="w-2 h-2 rotate-45 bg-[#c9962c]" />

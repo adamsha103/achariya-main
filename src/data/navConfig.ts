@@ -124,7 +124,7 @@ export const navConfig: NavItem[] = [
       { label: "News", href: "/trending-achariya/events" },
       { label: "Blog", href: "/blogs" },
       // No dedicated pages yet for these two; pointing at the closest existing content
-      { label: "Testimonials", href: "/why-achariya" },
+      { label: "Testimonials", href: "/testimonials" },
       { label: "Gallery", href: "/gallery" },
     ],
   },
@@ -134,7 +134,6 @@ export const navConfig: NavItem[] = [
     label: "Connect",
     href: "/contact",
     children: [
-      { label: "Admission", href: "/contact" },
       { label: "Careers", href: "/careers" },
       { label: "Alumni", href: "/alumni" },
       { label: "Academic Rules", href: "/help-desk/academic-rules" },

@@ -33,17 +33,17 @@ function NewsCard({ item, i }: { item: NewsItem; i: number }) {
           <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
           <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(20,24,58,0.6)_100%)]" aria-hidden="true" />
           <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
-          {/* Date first */}
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#c0313a,#7a0f14)] px-3 py-1.5 text-xs sm:text-sm font-bold text-white ring-2 ring-[#f0cf7a] shadow-md">
+          {/* Date on the photo, along its bottom edge */}
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(180deg,#c0313a,#7a0f14)] px-3 py-1.5 text-xs sm:text-sm font-bold text-white ring-2 ring-[#f0cf7a] shadow-md">
             <CalendarDays size={14} className="text-[#fad000]" aria-hidden="true" /> {item.dateLabel}
           </span>
         </span>
-        <span className="relative flex-1 px-5 sm:px-6 pt-5 pb-6">
+        <span className="relative flex-1 flex flex-col px-5 sm:px-6 pt-5 pb-6">
           {/* Action next, benefit last */}
           <span className="block font-bold text-xl sm:text-2xl leading-tight text-[#14183a]" style={SERIF}>{item.headline}</span>
           <span className="mt-2.5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
           <span className="mt-3 block text-sm sm:text-base leading-relaxed text-slate-700">{item.text}</span>
-          <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-4 py-1.5 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_8px_16px_-8px_rgba(110,11,16,0.8)] transition-shadow duration-300 group-hover:shadow-[0_0_16px_rgba(240,191,60,0.55)]">
+          <span className="mt-5 self-start inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-4 py-1.5 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_8px_16px_-8px_rgba(110,11,16,0.8)] transition-shadow duration-300 group-hover:shadow-[0_0_16px_rgba(240,191,60,0.55)]">
             Find out more <ArrowRight size={15} className="text-[#f6c945] transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </span>
@@ -51,6 +51,22 @@ function NewsCard({ item, i }: { item: NewsItem; i: number }) {
     </Reveal>
   );
 }
+
+// News-page photos for the blog stories shown under Past News (the blog pages keep their own images)
+const PAST_NEWS_IMAGES: Record<string, { image: string; imageAlt: string }> = {
+  "a-day-in-achariya-life-seven-steps": {
+    image: "/images/Media & Content/01/Past News.jpg",
+    imageAlt: "An ACHARIYA student meditating on the lawn in school uniform",
+  },
+  "achariya-awards-and-honours": {
+    image: "/images/Media & Content/01/01 Past News.jpg",
+    imageAlt: "ACHARIYA students cheering together in the science lab",
+  },
+  "achariya-teachers-and-centre-of-excellence": {
+    image: "/images/Media & Content/01/03 Past News.jpg",
+    imageAlt: "An ACHARIYA teacher guiding young students at a classroom table",
+  },
+};
 
 export default function NewsPage() {
   // Until past news is added to src/data/news.ts, the Past section shows the latest stories from the blog
@@ -63,8 +79,8 @@ export default function NewsPage() {
         headline: p.title,
         text: p.description,
         href: `/blogs/${p.slug}`,
-        image: p.image,
-        imageAlt: p.imageAlt,
+        image: PAST_NEWS_IMAGES[p.slug]?.image ?? p.image,
+        imageAlt: PAST_NEWS_IMAGES[p.slug]?.imageAlt ?? p.imageAlt,
       }));
 
   return (
