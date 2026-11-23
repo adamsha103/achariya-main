@@ -247,9 +247,9 @@ const STAGE_ART: Record<string, ReactNode> = {
 const DUST: [number, number][] = [[22, 16], [36, 34], [64, 12], [78, 30], [28, 56], [50, 46], [72, 60], [40, 78], [60, 84], [84, 74], [16, 88], [54, 22]];
 
 // lines={false} leaves out the flowing ribbons and keeps only the light and the dust
-export function FlowArt({ id, lines = true }: { id: string; lines?: boolean }) {
+export function FlowArt({ id, lines = true, className = "" }: { id: string; lines?: boolean; className?: string }) {
   return (
-    <span className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <span className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
       <span className="sa-orb absolute left-1/2 top-[14%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.26)_0%,transparent_65%)] blur-2xl" />
       <span className="sa-orb absolute left-1/2 top-[58%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(179,38,44,0.12)_0%,transparent_65%)] blur-2xl" style={{ animationDelay: "-8s", animationDirection: "alternate-reverse" }} />
       {lines && <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" fill="none">

@@ -5,6 +5,7 @@ import FounderMessage from "@/components/about/FounderMessage";
 import JsonLd from "@/components/seo/JsonLd";
 import { FOUNDER_ID, absoluteUrl, breadcrumbSchema, founderSchema, pageMeta } from "@/lib/seo";
 import founderPhoto from "@/assets/images/md/MD.webp";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 
 const title = "Dr. J. Arawindhan, Founder & Chief Mentor | ACHARIYA";
 const description =
@@ -49,6 +50,7 @@ export default function FounderPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={profileSchema} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Founder & Chief Mentor", path: "/founder" }])} />
+      <ScrollEnter />
       <FounderHero />
 
       {/* Page body on a plain cream background */}

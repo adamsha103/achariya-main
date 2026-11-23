@@ -10,6 +10,8 @@ import Reveal from "@/components/ui/Reveal";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import campusImg from "@/assets/images/campus/ASM-VL1.webp";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 const VIDEO_SRC = "/videos/PhotoSlideshow.mp4";
 const KEY = "font-bold text-[#98141a]";
@@ -31,7 +33,10 @@ export default function AboutStory() {
   };
 
   return (
-    <section id="who-we-are" className="relative overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+    <section id="who-we-are" className="relative isolate overflow-hidden pt-12 lg:pt-16 pb-8 lg:pb-12 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] scroll-mt-28">
+      {/* Red corners and the moving gold backdrop, as on the other inner pages */}
+      <CreamDecor id="story-decor" bottom={false} className="-z-10" />
+      <FlowArt id="story-flow" lines={false} className="-z-10" />
       <Sparkles />
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (

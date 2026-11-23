@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart, Sprout, PersonStanding, Leaf, ArrowRight, ChevronRight, Footprints, Palette, Users, CalendarDays } from "lucide-react";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const HOLISTIC = [
   {
@@ -61,17 +67,19 @@ function SectionHeading({ tag, plain, accent, sub }: { tag: string; plain: strin
 // Holistic Education and Beyond Academics sit side by side, as the site brief suggests.
 export default function HolisticAndBeyond() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+      {/* Moving gold backdrop behind the section, as on the inner pages */}
+      <FlowArt id="holistic-flow" lines={false} className="-z-10" />
       <div className="relative site-container grid gap-10 sm:gap-12 xl:gap-0 xl:grid-cols-2">
         {/* Holistic Education */}
         <div className="xl:pr-12">
           <SectionHeading tag="Mind, body & character" plain="Holistic" accent="Education" sub="We nurture the whole child – mind, body and character – not just the marks." />
           <div className="mt-5 sm:mt-7 space-y-3 sm:space-y-4">
             {HOLISTIC.map((h, i) => (
-              <Link
+              <Link style={enterDelay(i, 1)}
                 key={h.title}
                 href="/testimonials"
-                className={`ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
+                className={`${enter(i, 1)} ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
                 <span className={`relative flex items-center gap-3 sm:gap-4 overflow-hidden rounded-[calc(1rem-1.5px)] p-3.5 sm:p-5 ${IVORY}`}>
                   <span
@@ -103,10 +111,10 @@ export default function HolisticAndBeyond() {
           <SectionHeading tag="Sports, arts, clubs & events" plain="Beyond" accent="Academics" sub="Every child discovers a passion beyond the classroom – and a stage to express it." />
           <div className="mt-5 sm:mt-7 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-3 sm:gap-4">
             {BEYOND.map((b, i) => (
-              <Link
+              <Link style={enterDelay(i, 2)}
                 key={b.label}
                 href={b.href}
-                className={`ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
+                className={`${enter(i, 2)} ll-card group block rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
                 <span className="relative block overflow-hidden rounded-[calc(1rem-1.5px)]">
                   <span className="ll-photo relative block aspect-[4/3] sm:aspect-[266/150] overflow-hidden">

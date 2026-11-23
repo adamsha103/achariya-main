@@ -27,6 +27,13 @@ import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+import ScrollEnter from "@/components/ui/ScrollEnter";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
 
 const pageTitle = "Vision & Mission | ACHARIYA World Class Education";
 const pageDescription =
@@ -168,6 +175,7 @@ export default function VisionMissionPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: pageTitle, description: pageDescription, url: absoluteUrl("/visionmission"), about: { "@id": ORG_ID } }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision & Mission", path: "/visionmission" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
+      <ScrollEnter />
       <AboutHero
         label="Purpose • Promise • Possibility"
         title="Vision & Mission"
@@ -178,13 +186,16 @@ export default function VisionMissionPage() {
 
       {/* Vision and Mission */}
       {/* Page body on the same academic certificate background as Rankings & Records; it stays still while scrolling on desktop */}
-      <div className="relative bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed">
+      <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+        {/* Moving gold backdrop behind the content, in place of the old swirl image */}
+        <CreamDecor id="vm-decor" className="-z-10" />
+        <FlowArt id="vm-flow" lines={false} className="-z-10" />
       {/* Vision and Mission cards on plain cream, without the wave background */}
-      <section className="relative pt-5 pb-8 lg:pt-6 lg:pb-12 bg-[#fbf7f0]">
+      <section className="relative pt-12 pb-8 lg:pt-20 lg:pb-12">
         <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">
           {STATEMENTS.map((s, i) => (
             // Gold frame around a rich colour card
-            <Reveal key={s.title} delay={i * 0.15}>
+            <div style={{ animationDelay: `${(i % 2) * 0.12}s` }} key={s.title} className={`${enter(i, 2)} relative rounded-3xl`}>
             <div
               className="group h-full rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_30px_55px_-28px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_38px_60px_-26px_rgba(120,80,0,0.9)]"
             >
@@ -225,7 +236,7 @@ export default function VisionMissionPage() {
                 </div>
               </article>
             </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
@@ -248,7 +259,7 @@ export default function VisionMissionPage() {
           </Reveal>
           <div className="mt-8 lg:mt-12 grid md:grid-cols-3 gap-9 md:gap-6">
             {MOTTO.map((m, i) => (
-              <Reveal key={m.word} delay={i * 0.12} className="h-full">
+              <div style={{ animationDelay: `${(i % 3) * 0.12}s` }} key={m.word} className={`${enter(i, 3)} relative h-full`}>
               <div
                 className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:-translate-y-1.5"
               >
@@ -264,7 +275,7 @@ export default function VisionMissionPage() {
                   <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 1.1}s` }} aria-hidden="true" />
                 </div>
               </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -313,7 +324,7 @@ export default function VisionMissionPage() {
           </Reveal>
           <div className="mt-8 lg:mt-10 grid md:grid-cols-3 gap-9 md:gap-0">
             {PROMISE.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.12} className="group relative text-center md:px-8">
+              <div style={{ animationDelay: `${(i % 3) * 0.12}s` }} key={p.title} className={`${enter(i, 3)} group relative text-center md:px-8`}>
                 {i > 0 && (
                   <span className="hidden md:block absolute left-0 inset-y-2 w-[2px] bg-gradient-to-b from-transparent via-[#d4a437] to-transparent" aria-hidden="true" />
                 )}
@@ -322,7 +333,7 @@ export default function VisionMissionPage() {
                 </span>
                 <h3 className="mt-4 font-bold text-xl sm:text-2xl text-[#14183a]">{p.title}</h3>
                 <p className="mt-2 max-w-xs mx-auto text-sm sm:text-[15px] text-slate-700 leading-relaxed">{p.text}</p>
-              </Reveal>
+              </div>
             ))}
           </div>
           {/* Campus illustration, blended into the page */}
@@ -359,14 +370,14 @@ export default function VisionMissionPage() {
           </Reveal>
 
           {FOCUS.map((f, i) => (
-            <Reveal
+            <div
               key={f.title}
-              delay={0.1 + i * 0.07}
               style={{
+                animationDelay: `${(i % 2) * 0.12}s`,
                 ["--accent" as string]: f.accent,
                 background: `linear-gradient(135deg, color-mix(in srgb, ${f.accent} 90%, white), ${f.accent} 50%, color-mix(in srgb, ${f.accent} 70%, black))`,
               }}
-              className={`group relative overflow-hidden rounded-2xl p-5 flex items-center gap-4 text-white shadow-[0_18px_32px_-20px_var(--accent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_40px_-18px_var(--accent)] ${f.mirror ? "xl:flex-row-reverse xl:text-right" : ""} ${f.place}`}
+              className={`${enter(i, 2)} group relative overflow-hidden rounded-2xl p-5 flex items-center gap-4 text-white shadow-[0_18px_32px_-20px_var(--accent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_26px_40px_-18px_var(--accent)] ${f.mirror ? "xl:flex-row-reverse xl:text-right" : ""} ${f.place}`}
             >
               {/* Large faint icon on the outer edge */}
               <f.icon size={120} strokeWidth={1.2} className={`pointer-events-none absolute -bottom-7 text-white/[0.12] transition-transform duration-500 group-hover:scale-110 ${f.mirror ? "-right-6 xl:right-auto xl:-left-6" : "-right-6"}`} aria-hidden="true" />
@@ -379,7 +390,7 @@ export default function VisionMissionPage() {
                 <h3 className="font-bold text-lg sm:text-xl leading-snug">{f.title}</h3>
                 <p className="mt-1 text-sm font-medium text-white/90 leading-relaxed">{f.text}</p>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
       </section>
@@ -413,11 +424,9 @@ export default function VisionMissionPage() {
           </Reveal>
           <ol className="mt-10 lg:mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-8 gap-y-14">
             {STEPS.map((s, i) => (
-              <Reveal
-                as="li"
+              <li style={{ animationDelay: `${(i % 4) * 0.12}s` }}
                 key={s.title}
-                delay={i * 0.12}
-                className="group relative rounded-3xl bg-[linear-gradient(160deg,#ffffff_0%,#fffaf2_100%)] ring-1 ring-[#f1e6d2] px-5 pt-14 pb-7 text-center shadow-[0_22px_44px_-26px_rgba(120,80,0,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#d4a437] hover:shadow-[0_30px_54px_-26px_rgba(120,80,0,0.7)]"
+                className={`${enter(i, 4)} group relative rounded-3xl bg-[linear-gradient(160deg,#ffffff_0%,#fffaf2_100%)] ring-1 ring-[#f1e6d2] px-5 pt-14 pb-7 text-center shadow-[0_22px_44px_-26px_rgba(120,80,0,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#d4a437] hover:shadow-[0_30px_54px_-26px_rgba(120,80,0,0.7)]`}
               >
                 {/* Glossy gold medallion on the card's top edge */}
                 <span className="legacy-float absolute -top-9 left-1/2 -ml-9 w-[72px] h-[72px]" style={{ animationDelay: `${i * 0.6}s` }}>
@@ -432,7 +441,7 @@ export default function VisionMissionPage() {
                     <ChevronRight size={16} strokeWidth={3} />
                   </span>
                 )}
-              </Reveal>
+              </li>
             ))}
           </ol>
         </div>
@@ -448,7 +457,7 @@ export default function VisionMissionPage() {
           <SideSparks rise={360} pace={1.3} />
         </div>
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[42%] [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-          <Image src="/images/05 Be a Part of the ACHARIYA Journey.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="42vw" className="object-cover object-[50%_60%]" />
+          <Image src="/images/infrastructure/ssv-villianur-campus.webp" alt="ACHARIYA Sri Sampourna Vidyalayam, a blue and yellow school building, seen from the front" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[55%_50%]" />
         </div>
         <Reveal className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
           <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight tracking-wide">

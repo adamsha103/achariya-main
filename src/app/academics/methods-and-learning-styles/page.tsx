@@ -4,6 +4,7 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 
 const PATH = "/academics/methods-and-learning-styles";
 
@@ -19,6 +20,7 @@ export default function MethodologyPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Methodology & Learning", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "WebPage" })} />
+      <ScrollEnter />
       <BannerAndBreadCrumb title="Methodology & Learning" />
       <Methodology />
       <EnrolCTA />

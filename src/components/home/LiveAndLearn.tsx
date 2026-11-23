@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sprout, BookOpen, Atom, GraduationCap, Building2, Baby } from "lucide-react";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 // One card per stage; school stages lead to the campus finder ("The School"),
 // the last stage to the colleges page ("The College").
@@ -60,7 +66,9 @@ const STAGES = [
 
 export default function LiveAndLearn() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+      {/* Moving gold backdrop behind the section, as on the inner pages */}
+      <FlowArt id="live-flow" lines={false} className="-z-10" />
       {/* Decorative doodles (desktop): paper plane left, graduation cap right */}
       {/* Plane and trail are one SVG that floats together; the plane sits where the trail ends */}
       <svg className="hidden xl:block pointer-events-none absolute left-[3%] top-36 w-48 ll-plane-group" viewBox="0 -10 200 120" fill="none" aria-hidden="true">
@@ -139,7 +147,7 @@ export default function LiveAndLearn() {
         {/* Stage cards */}
         <ol className="mt-6 xl:mt-0 flex flex-wrap justify-center gap-4 sm:gap-5 max-sm:max-w-sm max-sm:mx-auto">
           {STAGES.map((s, i) => (
-            <li key={s.stage} className="w-full sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-80px)/5)]">
+            <li style={enterDelay(i, 5)} key={s.stage} className={`${enter(i, 5)} w-full sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-80px)/5)]`}>
               <Link
                 href={s.href}
                 className={`ll-card group flex h-full rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}

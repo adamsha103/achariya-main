@@ -8,7 +8,14 @@ import {
 } from "lucide-react";
 import methodologyImg from "@/assets/images/methodolgy/Methodology-Learning-Styles.webp";
 import classroomImg from "@/assets/images/methodolgy/Methodology-Learning-Styles-2.webp";
-import { StageArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import SideRails from "@/components/ui/SideRails";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 // Methodology & Learning page: "The Truly Intelligent Schooling", from the ACHARIYA core content.
 // Needs .founder-page and pageSerif.variable around it for the serif headings.
@@ -214,7 +221,11 @@ export default function Methodology() {
   return (
     <MotionConfig reducedMotion="user">
       {/* ── The truly intelligent schooling ── */}
-      <section className="relative overflow-hidden pt-8 lg:pt-10 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative isolate overflow-hidden pt-12 lg:pt-16 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+        {/* Red corners, moving gold backdrop and the side lines, as on the other inner pages */}
+        <CreamDecor id="method-decor" bottom={false} className="-z-10" />
+        <FlowArt id="method-flow" lines={false} className="-z-10" />
+        <SideRails />
         {/* Gold silk swooshes behind the video and along the bottom */}
         <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
           <path d="M700 620C900 480 1100 560 1250 420S1420 240 1500 300" stroke="#e8c46a" strokeOpacity="0.45" strokeWidth="3" />
@@ -261,7 +272,8 @@ export default function Methodology() {
       </section>
 
       {/* ── X, Y, Z ── */}
-      <section className="relative overflow-hidden py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+      <section className="relative isolate overflow-hidden py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white">
+        <FlowArt id="xyz-flow" lines={false} className="-z-10" />
         <BandDecor />
         {/* Gold drawings at the sides: the academic, creative and inner intelligences */}
         <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
@@ -279,8 +291,7 @@ export default function Methodology() {
           </Reveal>
           <ol className="mt-8 lg:mt-12 grid md:grid-cols-3 gap-5 lg:gap-6">
             {XYZ.map((d, i) => (
-              <Reveal key={d.letter} delay={i * 0.12}>
-              <li className="group relative h-full overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 p-6 sm:p-7 transition-all duration-500 hover:-translate-y-2 hover:ring-[#f0cf7a] hover:bg-white/10">
+              <li key={d.letter} style={enterDelay(i, 3)} className={`${enter(i, 3)} group relative h-full overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 p-6 sm:p-7 transition-all duration-500 hover:-translate-y-2 hover:ring-[#f0cf7a] hover:bg-white/10`}>
                 <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 1.2}s` }} aria-hidden="true" />
                 <CardSparks seed={i} />
                 <div className="relative flex items-center gap-4">
@@ -296,7 +307,6 @@ export default function Methodology() {
                   <span><span className="font-bold text-[#f0cf7a]">The child gains: </span>{d.gain}</span>
                 </p>
               </li>
-              </Reveal>
             ))}
           </ol>
 
@@ -321,7 +331,10 @@ export default function Methodology() {
       </section>
 
       {/* ── ICON roles ── */}
-      <section className="relative overflow-hidden py-8 lg:py-14 bg-[#fdf8ef] bg-[url(/images/Elegant%20Maroon%20and%20Navy%20Wave%20Background.webp)] bg-cover bg-center">
+      <section className="relative isolate overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+        <CreamDecor id="roles-decor" className="-z-10" />
+        <FlowArt id="roles-flow" lines={false} className="-z-10" />
+        <SideRails />
         <div className="site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <Kicker>From I CAN to ICON</Kicker>
@@ -332,8 +345,7 @@ export default function Methodology() {
           </Reveal>
           <ol className="mt-8 lg:mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {ICON_ROLES.map((r, i) => (
-              <Reveal key={r.name} delay={i * 0.08}>
-              <li className="group relative h-full overflow-hidden rounded-2xl bg-white ring-1 ring-[#ecdcb4] p-5 text-center shadow-[0_18px_34px_-28px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
+              <li key={r.name} style={enterDelay(i, 5)} className={`${enter(i, 5)} group relative h-full overflow-hidden rounded-2xl bg-white ring-1 ring-[#ecdcb4] p-5 text-center shadow-[0_18px_34px_-28px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]`}>
                 <span className="absolute top-3 right-3 text-xs font-bold text-[#c9962c] lining-nums" style={SERIF}>0{i + 1}</span>
                 <span className="mx-auto flex items-center justify-center w-14 h-14 rounded-full bg-[radial-gradient(circle_at_35%_28%,#b3262c,#7a0f14_70%)] ring-2 ring-[#e8b531] text-[#f6dc8f] shadow-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-8deg]">
                   <r.icon size={24} aria-hidden="true" />
@@ -342,14 +354,14 @@ export default function Methodology() {
                 <p className="mt-1.5 text-[13px] text-slate-600 leading-relaxed">{r.text}</p>
                 <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#fff3c4]/70 to-transparent" style={{ animationDelay: `${i * 0.9}s` }} aria-hidden="true" />
               </li>
-              </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
       {/* ── WOW Schooling & Panchatantra ── */}
-      <section className="relative overflow-hidden py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
+      <section className="relative isolate overflow-hidden py-8 lg:py-14 bg-[radial-gradient(ellipse_at_top,#b3262c_0%,#98141a_45%,#7a0f14_100%)] text-white">
+        <FlowArt id="wow-flow" lines={false} className="-z-10" />
         <BandDecor sparkColor="#fad000" />
         {/* Gold drawings at the sides: WOW Schooling and the five layers of learning */}
         <StageArt kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
@@ -364,8 +376,8 @@ export default function Methodology() {
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">Spinning on <span className="text-[#f0cf7a]">5 to 10</span></h2>
             <p className="mt-3 text-sm sm:text-base text-white/85 leading-relaxed">WOW Schooling spins on 5 ICONs, 6 Thinking Hats + 1 (the ACHARIYA Orange Hat), 7 Habits, 8 Skillsets of Life, 9 Life Values and 10 Dasavadhani domains.</p>
             <ul className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {WOW_NUMBERS.map((w) => (
-                <li key={w.label} className="rounded-2xl bg-white/10 ring-1 ring-[#f0cf7a]/40 px-3 py-4 text-center transition-all hover:bg-white/15 hover:-translate-y-1">
+              {WOW_NUMBERS.map((w, i) => (
+                <li key={w.label} style={enterDelay(i, 3)} className={`${enter(i, 3)} rounded-2xl bg-white/10 ring-1 ring-[#f0cf7a]/40 px-3 py-4 text-center transition-all hover:bg-white/15 hover:-translate-y-1`}>
                   <span className="block text-3xl sm:text-4xl font-bold text-[#f0cf7a] lining-nums" style={SERIF}><CountUp value={w.n} /></span>
                   <span className="mt-1 block text-xs font-semibold text-white/90 leading-snug">{w.label}</span>
                 </li>
@@ -377,7 +389,7 @@ export default function Methodology() {
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight">Five <span className="text-[#f0cf7a]">Layers of Learning</span></h2>
             <ol className="mt-6 space-y-2.5">
               {PANCHATANTRA.map((l, i) => (
-                <li key={l} className="flex items-center gap-3 rounded-full bg-white pl-1.5 pr-5 py-1.5 text-[#14183a] shadow-[0_12px_24px_-16px_rgba(0,0,0,0.6)]">
+                <li key={l} style={enterDelay(i, 1)} className={`${enter(i, 1)} flex items-center gap-3 rounded-full bg-white pl-1.5 pr-5 py-1.5 text-[#14183a] shadow-[0_12px_24px_-16px_rgba(0,0,0,0.6)]`}>
                   <span className={`flex items-center justify-center w-9 h-9 rounded-full ${GOLD} text-sm font-bold`} style={SERIF}>{i + 1}</span>
                   <span className="font-bold">{l}</span>
                 </li>
@@ -391,7 +403,9 @@ export default function Methodology() {
       </section>
 
       {/* ── Labs, ownership, what parents see ── */}
-      <section className="relative overflow-hidden pt-8 lg:pt-14 pb-8 lg:pb-16 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative isolate overflow-hidden pt-8 lg:pt-14 pb-8 lg:pb-16 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+        <FlowArt id="labs-flow" lines={false} className="-z-10" />
+        <SideRails />
         {/* Gold wave along the top, matching the one along the bottom */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-10 sm:h-14 rotate-180" aria-hidden="true">
           <path d="M0 90C300 40 620 130 940 90S1300 40 1440 60V120H0Z" fill="#f0c94a" fillOpacity="0.55" />
@@ -421,8 +435,8 @@ export default function Methodology() {
             <Kicker>Built into every day</Kicker>
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold uppercase leading-tight text-[#14183a]">Labs, Habits <span className="text-[#98141a]">and Ownership</span></h2>
             <ul className="mt-6 space-y-4">
-              {PILLARS.map((p) => (
-                <li key={p.title} className="flex gap-4 rounded-2xl bg-white ring-1 ring-[#ecdcb4] p-5 shadow-[0_18px_34px_-28px_rgba(120,80,0,0.9)]">
+              {PILLARS.map((p, i) => (
+                <li key={p.title} style={enterDelay(i, 1)} className={`${enter(i, 1)} flex gap-4 rounded-2xl bg-white ring-1 ring-[#ecdcb4] p-5 shadow-[0_18px_34px_-28px_rgba(120,80,0,0.9)]`}>
                   <span className={`shrink-0 flex items-center justify-center w-12 h-12 rounded-full ${GOLD} text-[#14183a]`}><p.icon size={22} aria-hidden="true" /></span>
                   <div>
                     <h3 className="font-bold text-lg text-[#14183a]" style={SERIF}>{p.title}</h3>

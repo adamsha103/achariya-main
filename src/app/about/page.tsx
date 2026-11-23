@@ -3,6 +3,7 @@ import { GraduationCap, Users } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 
 const title = "About ACHARIYA World Class Education | Since 2000";
 const description =
@@ -16,6 +17,7 @@ export default function AboutPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: title, description, url: absoluteUrl("/about"), about: { "@id": ORG_ID } }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
+      <ScrollEnter />
       <AboutHero
         label="Discover"
         subtitle="A Legacy of Excellence in Education for Holistic Growth"

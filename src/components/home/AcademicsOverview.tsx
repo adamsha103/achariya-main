@@ -16,6 +16,12 @@ import {
 } from "lucide-react";
 import { SideSparks } from "@/components/about/SideAnimation";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const BOARDS = [
   { icon: BookOpen, name: "CBSE", desc: "The national curriculum, with consistent board toppers year after year." },
@@ -99,7 +105,9 @@ export function RocketLane() {
 
 export default function AcademicsOverview() {
   return (
-    <section className="relative overflow-hidden pt-5 lg:pt-6 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+    <section className="relative isolate overflow-hidden pt-5 lg:pt-6 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
+      {/* Moving gold backdrop behind the section, as on the inner pages */}
+      <FlowArt id="academics-flow" lines={false} className="-z-10" />
 
       <div className="relative site-container grid gap-8 sm:gap-10 xl:grid-cols-[0.85fr_1.15fr] items-start">
         {/* Intro + teaching approach */}
@@ -149,9 +157,9 @@ export default function AcademicsOverview() {
         <div className="space-y-4 sm:space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
             {BOARDS.map((b, i) => (
-              <div
+              <div style={enterDelay(i, 3)}
                 key={b.name}
-                className={`ll-card group rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
+                className={`${enter(i, 3)} ll-card group rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] ${GOLD_BORDER}`}
               >
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] p-4 sm:p-5 ${IVORY}`}>
                   <b.icon className="absolute -bottom-4 -right-4 w-20 h-20 text-[#d4a437]/20" strokeWidth={1.2} aria-hidden="true" />

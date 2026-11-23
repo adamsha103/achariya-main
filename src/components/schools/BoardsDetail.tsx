@@ -1,4 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
+import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+import SideRails from "@/components/ui/SideRails";
 import { ArrowRight, BookOpen, Check, ClipboardCheck, GraduationCap, Landmark, MapPin, Target, X } from "lucide-react";
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -116,9 +120,17 @@ function Fact({ icon: Icon, title, children }: { icon: typeof BookOpen; title: s
 // The three school boards explained in depth, with a side-by-side comparison
 export default function BoardsDetail() {
   return (
-    <section className="relative bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] py-8 lg:py-12">
+    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] pt-12 pb-16 lg:pt-16 lg:pb-24">
+      {/* Red corners, gold lines and the moving gold backdrop, as on the Colleges page */}
+      <CreamDecor id="boards-decor" className="-z-10" />
+      <FlowArt id="boards-flow" lines={false} className="-z-10" />
+      {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
+      <SideRails />
       <div className="site-container">
-        <div className="text-center max-w-3xl mx-auto">
+        <div className="relative text-center max-w-[64rem] mx-auto lg:px-32">
+          {/* Swaying gold laurels either side of the heading, as on Colleges and News */}
+          <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block h-32 w-auto pointer-events-none absolute left-0 top-0" aria-hidden="true" />
+          <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block h-32 w-auto pointer-events-none absolute right-0 top-0 -scale-x-100" aria-hidden="true" />
           <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">
             <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
             Choose the Right Board
@@ -143,8 +155,8 @@ export default function BoardsDetail() {
 
         {/* One detailed panel per board */}
         <div className="mt-8 lg:mt-10 space-y-8">
-          {BOARDS.map((b) => (
-            <article key={b.id} id={b.id} className={`scroll-mt-32 overflow-hidden rounded-3xl bg-white ring-1 ${b.theme.ring} shadow-[0_26px_50px_-36px_rgba(20,24,58,0.8)]`}>
+          {BOARDS.map((b, i) => (
+            <article key={b.id} id={b.id} className={`he-enter he-enter-${i % 2 ? 2 : 0} relative scroll-mt-32 overflow-hidden rounded-3xl bg-white ring-1 ${b.theme.ring} shadow-[0_26px_50px_-36px_rgba(20,24,58,0.8)]`}>
               <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)]">
                 {/* Board summary */}
                 <div className={`relative bg-gradient-to-br ${b.theme.badge} p-6 sm:p-8 text-white`}>
@@ -205,7 +217,7 @@ export default function BoardsDetail() {
           <h3 className="text-center font-bold text-2xl sm:text-3xl text-[#14183a]" style={SERIF}>
             The Three Boards <span className="text-[#98141a]">at a Glance</span>
           </h3>
-          <div className="mt-6 overflow-x-auto rounded-3xl ring-1 ring-[#ecdcb4] bg-white shadow-[0_20px_40px_-32px_rgba(20,24,58,0.8)]">
+          <div className="he-enter he-enter-1 relative mt-6 overflow-x-auto rounded-3xl ring-1 ring-[#ecdcb4] bg-white shadow-[0_20px_40px_-32px_rgba(20,24,58,0.8)]">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="bg-[#14183a] text-white">

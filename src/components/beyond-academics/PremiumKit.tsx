@@ -64,34 +64,45 @@ const CORNER_TONES = {
   navy: ["#0f1233", "#2a2470"],
 } as const;
 
-export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true, tone = "red" }: { id?: string; children: ReactNode; className?: string; bottom?: boolean; tone?: keyof typeof CORNER_TONES }) {
+// The cream section's look on its own: coloured corners top and bottom (the "wings"), faint gold wave lines and sparkles.
+// It fills its parent behind the content, so it can be dropped into any section that is 'relative isolate'.
+export function CreamDecor({ id, bottom = true, tone = "red", className = "" }: { id?: string; bottom?: boolean; tone?: keyof typeof CORNER_TONES; className?: string }) {
+  const k = id ?? "cs";
   return (
-    <section id={id} className={`relative overflow-hidden scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] ${className}`}>
-      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24 lg:h-36" aria-hidden="true">
+    <span className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="absolute inset-x-0 top-0 w-full h-14 sm:h-24 lg:h-36">
         <defs>
-          <linearGradient id={`${id ?? "cs"}-red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={CORNER_TONES[tone][0]} /><stop offset="1" stopColor={CORNER_TONES[tone][1]} /></linearGradient>
-          <linearGradient id={`${id ?? "cs"}-gold`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.35" stopColor="#d9a21b" /><stop offset="0.7" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
+          <linearGradient id={`${k}-red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={CORNER_TONES[tone][0]} /><stop offset="1" stopColor={CORNER_TONES[tone][1]} /></linearGradient>
+          <linearGradient id={`${k}-gold`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff0a8" /><stop offset="0.35" stopColor="#d9a21b" /><stop offset="0.7" stopColor="#fff4c2" /><stop offset="1" stopColor="#d9a21b" /></linearGradient>
         </defs>
-        <path d="M0 0H330C220 30 110 70 0 140Z" fill={`url(#${id ?? "cs"}-red)`} />
-        <path d="M0 150C110 80 230 34 370 0" fill="none" stroke={`url(#${id ?? "cs"}-gold)`} strokeWidth="7" />
-        <path d="M1440 0H1110C1220 30 1330 70 1440 140Z" fill={`url(#${id ?? "cs"}-red)`} />
-        <path d="M1440 150C1330 80 1210 34 1070 0" fill="none" stroke={`url(#${id ?? "cs"}-gold)`} strokeWidth="7" />
+        <path d="M0 0H330C220 30 110 70 0 140Z" fill={`url(#${k}-red)`} />
+        <path d="M0 150C110 80 230 34 370 0" fill="none" stroke={`url(#${k}-gold)`} strokeWidth="7" />
+        <path d="M1440 0H1110C1220 30 1330 70 1440 140Z" fill={`url(#${k}-red)`} />
+        <path d="M1440 150C1330 80 1210 34 1070 0" fill="none" stroke={`url(#${k}-gold)`} strokeWidth="7" />
       </svg>
       {bottom && (
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-16 sm:h-24" aria-hidden="true">
-          <path d="M0 40C120 110 260 150 420 160H0Z" fill={`url(#${id ?? "cs"}-red)`} />
-          <path d="M0 26C130 104 280 146 470 160" fill="none" stroke={`url(#${id ?? "cs"}-gold)`} strokeWidth="6" />
-          <path d="M1440 40C1320 110 1180 150 1020 160H1440Z" fill={`url(#${id ?? "cs"}-red)`} />
-          <path d="M1440 26C1310 104 1160 146 970 160" fill="none" stroke={`url(#${id ?? "cs"}-gold)`} strokeWidth="6" />
-          <path d="M300 160C600 128 840 128 1140 160" fill="none" stroke={`url(#${id ?? "cs"}-gold)`} strokeWidth="2" opacity="0.7" />
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 w-full h-16 sm:h-24">
+          <path d="M0 40C120 110 260 150 420 160H0Z" fill={`url(#${k}-red)`} />
+          <path d="M0 26C130 104 280 146 470 160" fill="none" stroke={`url(#${k}-gold)`} strokeWidth="6" />
+          <path d="M1440 40C1320 110 1180 150 1020 160H1440Z" fill={`url(#${k}-red)`} />
+          <path d="M1440 26C1310 104 1160 146 970 160" fill="none" stroke={`url(#${k}-gold)`} strokeWidth="6" />
+          <path d="M300 160C600 128 840 128 1140 160" fill="none" stroke={`url(#${k}-gold)`} strokeWidth="2" opacity="0.7" />
         </svg>
       )}
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="hidden md:block pointer-events-none absolute inset-0 w-full h-full opacity-60" aria-hidden="true">
-        {[0, 1, 2, 3, 4, 5].map((k) => (
-          <path key={k} d={`M0 ${520 + k * 14}C360 ${430 + k * 14} 760 ${640 + k * 14} 1440 ${470 + k * 14}`} fill="none" stroke="#e8c97a" strokeOpacity="0.35" strokeWidth="1" />
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="hidden md:block absolute inset-0 w-full h-full opacity-60">
+        {[0, 1, 2, 3, 4, 5].map((n) => (
+          <path key={n} d={`M0 ${520 + n * 14}C360 ${430 + n * 14} 760 ${640 + n * 14} 1440 ${470 + n * 14}`} fill="none" stroke="#e8c97a" strokeOpacity="0.35" strokeWidth="1" />
         ))}
       </svg>
       <SparklesBg />
+    </span>
+  );
+}
+
+export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true, tone = "red" }: { id?: string; children: ReactNode; className?: string; bottom?: boolean; tone?: keyof typeof CORNER_TONES }) {
+  return (
+    <section id={id} className={`relative isolate overflow-hidden scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] ${className}`}>
+      <CreamDecor id={id} bottom={bottom} tone={tone} />
       <div className="relative">{children}</div>
     </section>
   );

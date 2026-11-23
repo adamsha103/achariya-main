@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Trophy, Brain, School, Flower2, BarChart3, ShieldCheck, ArrowRight, GraduationCap } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const REASONS = [
   {
@@ -62,7 +68,9 @@ const REASONS = [
 
 export default function WhyAchariyaReasons() {
   return (
-    <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
+    <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
+      {/* Moving gold backdrop behind the section, as on the inner pages */}
+      <FlowArt id="why-flow" lines={false} className="-z-10" />
       {/* Faint gold contour lines */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">
@@ -83,18 +91,6 @@ export default function WhyAchariyaReasons() {
           sizes="(min-width: 1280px) 440px, 0px"
           className="w-full h-auto"
         />
-        {/* Gold ring along the photo, and the gold sweep under it */}
-        <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 460 660" fill="none">
-          <defs>
-            <linearGradient id="why-sweep" x1="0" x2="1" y1="1" y2="0">
-              <stop offset="0" stopColor="#c9971c" />
-              <stop offset="0.55" stopColor="#fad000" />
-              <stop offset="1" stopColor="#fff3b0" />
-            </linearGradient>
-          </defs>
-          <path d="M55 19A328 328 0 0 1 457 421" stroke="#fad000" strokeWidth="4" strokeLinecap="round" />
-          <path d="M0 626A322 322 0 0 0 419 497Q360 692 0 698Z" fill="url(#why-sweep)" />
-        </svg>
       </div>
 
       {/* Small animation in the space right of the cards (desktop): cap bobbing over a stack of books */}
@@ -208,9 +204,9 @@ export default function WhyAchariyaReasons() {
           {REASONS.map((r, i) => {
             const [before, after] = r.desc.split(r.mark);
             return (
-              <div
+              <div style={enterDelay(i, 3)}
                 key={r.title}
-                className={`group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white transition-all duration-300 hover:-translate-y-2 ${r.glow}`}
+                className={`${enter(i, 3)} group flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white transition-all duration-300 hover:-translate-y-2 ${r.glow}`}
               >
                 {/* Coloured header: icon, title, big number and a band of light */}
                 <div className={`relative overflow-hidden bg-gradient-to-br ${r.band} min-h-[70px] sm:min-h-[88px] flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3`}>

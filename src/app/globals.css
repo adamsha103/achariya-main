@@ -1936,3 +1936,25 @@ html { overflow-x: clip; }
   .sa-orb, .sa-flow { animation: none; }
   .sa-dust { display: none; }
 }
+
+/* Colleges page: the three college cards come in one after another when the page opens.
+   Left card swings in from the left, the middle one rises from below, the right one swings in from the right;
+   each lands with a small bounce and a flash of gold light. Only `transform` is animated, so the hover lift still works. */
+/* position: relative keeps the gold flash (::after) on the card itself, not on a parent section */
+.he-enter { position: relative; animation: heEnterUp 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) backwards; }
+.he-enter-0 { animation-name: heEnterLeft; }
+.he-enter-2 { animation-name: heEnterRight; }
+.he-enter::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(240, 191, 60, 0.7);
+  animation: heEnterFlash 1.4s ease-out backwards; animation-delay: inherit;
+}
+@keyframes heEnterLeft { from { opacity: 0; transform: translateX(-90px) rotate(-6deg) scale(0.85); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; } }
+@keyframes heEnterUp { from { opacity: 0; transform: translateY(80px) scale(0.85); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; } }
+@keyframes heEnterRight { from { opacity: 0; transform: translateX(90px) rotate(6deg) scale(0.85); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; } }
+@keyframes heEnterFlash { 0%, 55% { box-shadow: 0 0 0 0 rgba(240, 191, 60, 0); } 70% { box-shadow: 0 0 0 4px rgba(240, 191, 60, 0.75), 0 0 40px 8px rgba(240, 191, 60, 0.45); } 100% { box-shadow: 0 0 0 14px rgba(240, 191, 60, 0), 0 0 60px 20px rgba(240, 191, 60, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .he-enter, .he-enter::after { animation: none; }
+}
+/* The entrance waits, on its first frame, until ScrollEnter marks the card as in view */
+.he-enter:not(.is-in), .he-enter:not(.is-in)::after { animation-play-state: paused; }

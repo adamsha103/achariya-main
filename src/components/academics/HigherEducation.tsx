@@ -1,16 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
   Award,
   BookOpen,
   Briefcase,
   ChefHat,
-  ChevronRight,
   Cpu,
   FlaskConical,
   GraduationCap,
-  Home,
   MapPin,
   MessagesSquare,
   Phone,
@@ -19,8 +16,12 @@ import {
 } from "lucide-react";
 import { higherEducationData, type HigherEducationCollege } from "@/data/collegesData";
 import { pageSerif } from "@/components/about/PageHero";
+import AboutHero from "@/components/about/AboutHero";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 import { SideSparks } from "@/components/about/SideAnimation";
 import bannerPhoto from "@/assets/images/campus/he-banner-4.webp";
+import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 // Site colours only: each college gets one ACHARIYA accent (maroon, navy, gold) on the same cream cards. Buttons stay maroon.
 const THEME: Record<HigherEducationCollege["stream"], { icon: LucideIcon; solid: string; ink: string; tint: string; ring: string; glow: string }> = {
@@ -58,53 +59,6 @@ const HIGHLIGHTS: { icon: LucideIcon; text: string }[] = [
 ];
 
 const tel = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
-
-// Navy banner (the footer blue): title on the left, a college building on the right, a gold wave along the bottom
-function Banner() {
-  return (
-    <section className="relative overflow-hidden text-white bg-[radial-gradient(ellipse_at_top_left,#22285a_0%,#14183A_55%,#0f1230_100%)]">
-      {/* Building photo fading into the navy from the left */}
-      <div className="absolute inset-y-0 right-0 w-full md:w-[60%] md:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.35)_10%,rgba(0,0,0,0.8)_20%,#000_30%)]" aria-hidden="true">
-        <Image src={bannerPhoto} alt="" fill preload sizes="(min-width: 768px) 60vw, 100vw" className="object-cover object-[50%_20%]" />
-        <span className="absolute inset-0 max-md:bg-[linear-gradient(90deg,rgba(15,18,48,0.92)_0%,rgba(20,24,58,0.7)_100%)]" />
-      </div>
-
-      <div className="relative site-container min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] flex items-center pb-16 sm:pb-20 pt-10">
-        <div className="max-w-xl xl:-ml-12 min-[1600px]:-ml-24">
-          <div className="flex items-center gap-3">
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-[#f2cf63]">Our Institutions</span>
-            <span className="h-px w-12 bg-gradient-to-r from-[#f2cf63] to-transparent" aria-hidden="true" />
-          </div>
-          <h1 className={`${pageSerif.className} mt-3 font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight drop-shadow-lg`}>Colleges</h1>
-          <p className="mt-4 text-sm sm:text-lg text-white/90 leading-relaxed">
-            A range of UG &amp; PG programmes across Arts, Science, Engineering and Hospitality.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {higherEducationData.map((c) => (
-              <span key={c.id} className="rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur-sm px-3.5 py-1.5 text-xs sm:text-sm font-semibold">
-                {c.stream}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Gold wave into the page */}
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px w-full h-[50px] sm:h-[76px]" aria-hidden="true">
-        <defs>
-          <linearGradient id="he-gold" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#c9971c" />
-            <stop offset="0.35" stopColor="#fbe36a" />
-            <stop offset="0.7" stopColor="#d9a520" />
-            <stop offset="1" stopColor="#fff1a0" />
-          </linearGradient>
-        </defs>
-        <path d="M0 50C260 104 520 92 760 62C1000 32 1220 22 1440 46V100H0Z" fill="url(#he-gold)" />
-        <path d="M0 64C260 116 520 104 760 76C1000 46 1220 38 1440 60V100H0Z" fill="#fdf8ef" />
-      </svg>
-    </section>
-  );
-}
 
 // Either side of the content (wide screens only): rising gold sparks and a dotted gold line with a light running down it.
 
@@ -194,30 +148,34 @@ function CapToss() {
   );
 }
 
-function Breadcrumb() {
-  return (
-    <nav aria-label="Breadcrumb" className="bg-[#fdf8ef]">
-      <ol className="site-container flex flex-wrap items-center gap-1.5 pt-1 pb-3 text-xs sm:text-sm font-semibold text-[#14183a]/70">
-        <li><Link href="/" className="inline-flex items-center gap-1.5 hover:text-[#98141a]"><Home size={14} aria-hidden="true" /> Home</Link></li>
-        <li aria-hidden="true"><ChevronRight size={14} className="text-[#c9962c]" /></li>
-        <li aria-current="page" className="text-[#98141a]">Colleges</li>
-      </ol>
-    </nav>
-  );
-}
-
 export default function HigherEducation() {
   return (
     <>
-      <Banner />
-      <Breadcrumb />
+      {/* The same banner as News and the other inner pages: laurel, gold rule, dotted corner, gold swoosh and the
+          red-and-gold wave, with the breadcrumb below it */}
+      <ScrollEnter />
+      <AboutHero
+        label="Our Institutions"
+        title="Colleges"
+        subtitle="A range of UG & PG programmes across Arts, Science, Engineering and Hospitality."
+        current="Colleges"
+        photo={bannerPhoto}
+        photoPosition="object-[50%_20%]"
+        features={higherEducationData.map((c) => ({ icon: THEME[c.stream].icon, label: c.stream }))}
+      />
 
       {/* Page body on the maroon and navy wave background; it stays still while scrolling on desktop */}
-      <div className="relative overflow-hidden bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-top lg:bg-fixed pb-14 sm:pb-20">
+      <div className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] pb-14 sm:pb-20">
+        {/* Moving gold backdrop behind the content, in place of the old swirl image */}
+        <CreamDecor id="colleges-decor" tone="red" className="-z-10" />
+        <FlowArt id="colleges-flow" className="-z-10" />
         <SideDecor />
         <div className="relative site-container">
           {/* ── The three colleges at a glance ── */}
-          <div className="mt-10 sm:mt-14 text-center">
+          <div className="relative mt-10 sm:mt-14 text-center mx-auto max-w-[64rem] lg:px-32">
+            {/* Swaying gold laurels either side of the heading, as on the News page */}
+            <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block h-32 w-auto pointer-events-none absolute left-0 top-0" aria-hidden="true" />
+            <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block h-32 w-auto pointer-events-none absolute right-0 top-0 -scale-x-100" aria-hidden="true" />
             <div className="flex items-center justify-center gap-3">
               <span className="h-[2px] w-8 sm:w-12 rounded-full bg-brand-red" />
               <span className="text-[13px] sm:text-[15px] xl:text-base font-extrabold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#14183a]">Three colleges, one promise</span>
@@ -250,7 +208,8 @@ export default function HigherEducation() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${college.name} – visit the college website (opens in a new tab)`}
-                  className={`group relative flex flex-col rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_22px_40px_-28px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-2 ${theme.glow}`}
+                  style={{ animationDelay: `${i * 0.2}s` }}
+                  className={`he-enter he-enter-${i} group relative flex flex-col rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_22px_40px_-28px_rgba(120,80,0,0.8)] transition-all duration-300 hover:-translate-y-2 ${theme.glow}`}
                 >
                   <span className="relative flex flex-1 flex-col overflow-hidden rounded-[calc(1.5rem-2px)] bg-[linear-gradient(180deg,#ffffff_0%,#fdf8ef_100%)]">
                     {/* Coloured header: stream, running number and a band of light */}
@@ -302,7 +261,7 @@ export default function HigherEducation() {
                 <article
                   key={college.id}
                   id={college.href}
-                  className="scroll-mt-32 group/card relative rounded-[1.75rem] p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_30px_60px_-36px_rgba(20,24,58,0.7)] transition-shadow duration-500 hover:shadow-[0_36px_70px_-34px_rgba(20,24,58,0.8)]"
+                  className={`he-enter ${flip ? "he-enter-2" : "he-enter-0"} scroll-mt-32 group/card relative rounded-[1.75rem] p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_30px_60px_-36px_rgba(20,24,58,0.7)] transition-shadow duration-500 hover:shadow-[0_36px_70px_-34px_rgba(20,24,58,0.8)]`}
                 >
                   {/* This college's emblem in the side space: left of AASC and ASTHM, right of ACET */}
                   <CollegeEmblem icon={theme.icon} label={college.stream} side={flip ? "right" : "left"} delay={i * -2.5} />

@@ -4,6 +4,13 @@ import { useRef, useState } from "react";
 import { MotionConfig, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { BookOpenText, Flag, HandHeart, Landmark, Rocket, Sparkles, Sprout, Users } from "lucide-react";
 import SideAnimation from "./SideAnimation";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const PHILOSOPHY = [
   { icon: BookOpenText, title: "Academic Excellence", text: "A structured, systems-oriented approach to teaching, focused on measurable outcomes for every learner." },
@@ -45,18 +52,18 @@ export function LeadershipPhilosophy() {
   return (
     <MotionConfig reducedMotion="user">
       {/* Leadership philosophy */}
-      <section className="pt-5 pb-8 lg:pt-6 lg:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
+      <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+        {/* Moving gold backdrop behind the content, in place of the old swirl image */}
+        <CreamDecor id="legacy-decor" className="-z-10" />
+        <FlowArt id="legacy-flow" lines={false} className="-z-10" />
         <div className="site-container">
           <Heading first="Leadership" accent="Philosophy" sub="A people-centric, future-focused approach to education, rooted in timeless values." />
           <div className="mt-9 grid md:grid-cols-3 gap-5">
             {PHILOSOPHY.map((p, i) => (
-              <motion.div
+              <div
                 key={p.title}
-                className="group relative flex items-start gap-5 rounded-2xl bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] border border-[#e6cf9a] p-5 sm:p-6 shadow-[0_18px_40px_-26px_rgba(120,80,0,0.55)] transition-[box-shadow,border-color] duration-300 hover:border-[#d4a437] hover:shadow-[0_26px_50px_-24px_rgba(120,80,0,0.7)]"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.65, delay: i * 0.18, ease: EASE }}
+                style={enterDelay(i, 3)}
+                className={`${enter(i, 3)} group relative flex items-start gap-5 rounded-2xl bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] border border-[#e6cf9a] p-5 sm:p-6 shadow-[0_18px_40px_-26px_rgba(120,80,0,0.55)] transition-[box-shadow,border-color] duration-300 hover:border-[#d4a437] hover:shadow-[0_26px_50px_-24px_rgba(120,80,0,0.7)]`}
               >
                 <span className="legacy-float relative w-[84px] h-[84px] shrink-0 flex items-center justify-center" style={{ animationDelay: `${i * 0.7}s` }}>
                   <span className="cv-spin absolute inset-0 rounded-full border border-dashed border-[#d4a437]" aria-hidden="true" />
@@ -71,7 +78,7 @@ export function LeadershipPhilosophy() {
                   <span className="mt-1.5 block h-[2px] w-8 rounded-full bg-[#d4a437] transition-all duration-500 group-hover:w-16" />
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">{p.text}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

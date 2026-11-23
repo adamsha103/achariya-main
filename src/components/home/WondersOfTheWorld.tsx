@@ -12,6 +12,10 @@ import wow4 from "@/assets/images/students/wow4-pair.webp";
 // Import Background Image
 import wondersBg from "@/assets/images/bg/123755-bg.webp";
 import { bgImage } from "@/lib/bgImage";
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 
 export interface WondersOfTheWorldItem {
@@ -128,7 +132,7 @@ const WondersOfTheWorld = ({ items }: WondersOfTheWorldProps) => {
             const t = THEMES[i % THEMES.length];
             return (
               // Each card floats in turn; the outer wrapper is left free for the scroll entrance
-              <div key={wow.id}>
+              <div style={enterDelay(i, 4)} key={wow.id} className={enter(i, 4)}>
               <div className="wow-float h-full" style={{ animationDelay: `${i * -1.25}s` }}>
               <div
                 style={{ ["--wow-glow" as string]: t.glow }}

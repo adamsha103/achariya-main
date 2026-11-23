@@ -32,6 +32,12 @@ import { SideSparks } from "@/components/about/SideAnimation";
 import CountUp from "@/components/awards/CountUp";
 import SparklesBg from "@/components/awards/Sparkles";
 import Reveal from "@/components/ui/Reveal";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const TOPICS = [
   {
@@ -383,7 +389,8 @@ export default function AboutOverview() {
       <AboutStory />
 
       {/* What makes ACHARIYA unique */}
-      <section className="relative overflow-hidden pt-2 lg:pt-4 pb-8 lg:pb-12">
+      <section className="relative isolate overflow-hidden pt-2 lg:pt-4 pb-8 lg:pb-12">
+        <FlowArt id="unique-flow" lines={false} className="-z-10" />
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -405,7 +412,7 @@ export default function AboutOverview() {
           <div className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {TOPICS.map((topic, i) => (
               // Gold frame around a photo and a navy or maroon panel, alternating like a checkerboard
-              <Reveal key={topic.title} delay={(i % 3) * 0.1} className="h-full">
+              <div key={topic.title} style={enterDelay(i, 3)} className={`${enter(i, 3)} relative h-full`}>
               <Link
                 href={topic.href}
                 className="group block h-full rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_26px_46px_-26px_rgba(60,20,0,0.85)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_36px_56px_-24px_rgba(120,80,0,0.9)]"
@@ -441,7 +448,7 @@ export default function AboutOverview() {
                   </span>
                 </span>
               </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
           <Reveal className="mt-8 sm:mt-10 mx-auto w-fit max-w-full">
@@ -477,7 +484,7 @@ export default function AboutOverview() {
           </Reveal>
           <div className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-11 sm:gap-x-5">
             {AT_A_GLANCE.map((item, i) => (
-              <Reveal key={item.label} delay={i * 0.1} className="h-full">
+              <div key={item.label} style={enterDelay(i, 4)} className={`${enter(i, 4)} relative h-full`}>
               <div
                 className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f0cf7a_0%,#8f6c22_45%,#e3b64a_100%)] shadow-[0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-20px_rgba(232,181,49,0.45)]"
               >
@@ -493,14 +500,15 @@ export default function AboutOverview() {
                   <div className="relative mt-2.5 text-xs sm:text-sm font-medium text-white/90">{item.label}</div>
                 </div>
               </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* 25-year journey */}
-      <section id="journey" className="relative overflow-hidden pt-8 pb-8 lg:pt-8 lg:pb-12 scroll-mt-28">
+      <section id="journey" className="relative isolate overflow-hidden pt-8 pb-8 lg:pt-8 lg:pb-12 scroll-mt-28">
+        <FlowArt id="journey-flow" lines={false} className="-z-10" />
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -526,7 +534,7 @@ export default function AboutOverview() {
             {JOURNEY.map((step, i) => {
               const last = i === JOURNEY.length - 1;
               return (
-                <Reveal as="li" key={step.when} delay={i * 0.12} className="group relative flex gap-4 lg:flex-col lg:gap-0 lg:items-center lg:text-center">
+                <li key={step.when} style={enterDelay(i, 5)} className={`${enter(i, 5)} group relative flex gap-4 lg:flex-col lg:gap-0 lg:items-center lg:text-center`}>
                   <span className="relative z-10 w-14 h-14 lg:w-16 lg:h-16 shrink-0">
                     <span className="legacy-pulse absolute inset-0 rounded-full" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
                     <span className="relative w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] ring-[3px] ring-white text-[#14183a] shadow-[0_12px_22px_-8px_rgba(120,75,0,0.8)] flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
@@ -542,7 +550,7 @@ export default function AboutOverview() {
                       <p className={`mt-2 text-sm leading-relaxed ${last ? "text-white/90" : "text-slate-600"}`}>{step.desc}</p>
                     </div>
                   </div>
-                </Reveal>
+                </li>
               );
             })}
           </ol>
@@ -615,7 +623,8 @@ export default function AboutOverview() {
       </section>
 
       {/* Core values */}
-      <section className="relative overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12">
+      <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12">
+        <FlowArt id="values-flow" lines={false} className="-z-10" />
         <SparklesBg />
         <div className="relative site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
           <Reveal from="left">
@@ -702,7 +711,8 @@ export default function AboutOverview() {
       </section>
 
       {/* Global ecosystem */}
-      <section id="global" className="overflow-x-clip pt-8 lg:pt-8 pb-8 lg:pb-8 scroll-mt-28">
+      <section id="global" className="relative isolate overflow-x-clip pt-8 lg:pt-8 pb-8 lg:pb-8 scroll-mt-28">
+        <FlowArt id="global-flow" lines={false} className="-z-10" />
         <div className="site-container grid lg:grid-cols-[1fr_2.2fr] gap-8 items-center">
           <Reveal from="left">
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black uppercase leading-tight tracking-tight text-[#14183a]">
@@ -714,20 +724,20 @@ export default function AboutOverview() {
           </Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {PARTNER_COUNTRIES.map((country, i) => (
-              <Reveal key={country.name} delay={i * 0.1} className="h-full">
+              <div key={country.name} style={enterDelay(i, 4)} className={`${enter(i, 4)} relative h-full`}>
               <div className="group h-full rounded-2xl bg-white ring-1 ring-slate-100 px-3 py-5 text-center shadow-[0_18px_36px_-22px_rgba(20,24,58,0.55)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold">
                 <country.flag className="mx-auto w-14 h-14 rounded-full shadow-md ring-2 ring-white outline outline-1 outline-slate-200 transition-transform duration-300 group-hover:scale-110" />
                 <h3 className="mt-3 font-heading font-black text-sm sm:text-base text-[#14183a] leading-snug">{country.name}</h3>
                 <p className="mt-1 text-xs text-slate-600">{country.note}</p>
               </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Future Ready and Shambala */}
-      <section id="future-ready" className="overflow-x-clip pb-8 lg:pb-12 scroll-mt-28">
+      <section id="future-ready" className="relative isolate overflow-x-clip pb-8 lg:pb-12 scroll-mt-28">
         <div className="site-container grid lg:grid-cols-2 gap-5">
           <Reveal from="left" className="h-full">
           <Link

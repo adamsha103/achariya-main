@@ -3,6 +3,7 @@ import Journey25 from "@/components/about/Journey25";
 import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 
 const PATH = "/about/25-year-journey";
 
@@ -18,6 +19,7 @@ export default function JourneyPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "The 25-Year Journey", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
+      <ScrollEnter />
       <AboutHero
         label="2000 – 2025"
         title="The 25-Year Journey"

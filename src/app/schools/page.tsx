@@ -7,6 +7,7 @@ import SchoolsOverview from "@/components/schools/SchoolsOverview";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import { campusesSchema } from "@/lib/campusSchema";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 
 const PATH = "/schools";
 
@@ -23,6 +24,7 @@ export default function SchoolsPage() {
       <JsonLd data={campusesSchema("/schools")} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Schools", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
+      <ScrollEnter />
       <AboutHero
         label="Our Institutions"
         title="Schools"

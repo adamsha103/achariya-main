@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { BookOpen, GraduationCap, MapPin, School } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
+import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+import SideRails from "@/components/ui/SideRails";
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 
@@ -23,7 +26,10 @@ const STAGES = [
 
 function Heading({ kicker, first, accent, sub }: { kicker: string; first: string; accent: string; sub?: string }) {
   return (
-    <div className="text-center max-w-3xl mx-auto">
+    <div className="relative text-center max-w-[64rem] mx-auto lg:px-32">
+      {/* Swaying gold laurels either side of the heading, as on Colleges and News */}
+      <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block h-32 w-auto pointer-events-none absolute left-0 top-0" aria-hidden="true" />
+      <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block h-32 w-auto pointer-events-none absolute right-0 top-0 -scale-x-100" aria-hidden="true" />
       <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">
         <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
         {kicker}
@@ -41,7 +47,11 @@ export default function SchoolsOverview() {
   return (
     <>
       {/* Numbers */}
-      <section className="bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)] pt-8 lg:pt-12">
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] pt-12 lg:pt-16">
+        <CreamDecor id="schools-decor" bottom={false} className="-z-10" />
+        <FlowArt id="schools-flow" lines={false} className="-z-10" />
+        {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
+        <SideRails />
         <div className="site-container">
           <Heading kicker="Since 2000" first="Schools That Grow" accent="Every Child" sub="ACHARIYA schools see every child as a future icon. Each campus teaches to a child's multiple intelligences, from the first Montessori day to the Class 12 board exams." />
           <div className="mt-8 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -50,8 +60,8 @@ export default function SchoolsOverview() {
               { v: "12,000+", l: "Students", icon: GraduationCap },
               { v: "3", l: "Boards: ICSE, CBSE, State", icon: BookOpen },
               { v: "2", l: "States: Puducherry & Tamil Nadu", icon: MapPin },
-            ].map((s) => (
-              <div key={s.l} className="rounded-2xl bg-white ring-1 ring-[#ecdcb4] px-4 py-6 text-center shadow-[0_16px_30px_-24px_rgba(120,80,0,0.8)]">
+            ].map((s, i) => (
+              <div key={s.l} style={{ animationDelay: `${i * 0.12}s` }} className="he-enter he-enter-1 relative rounded-2xl bg-white ring-1 ring-[#ecdcb4] px-4 py-6 text-center shadow-[0_16px_30px_-24px_rgba(120,80,0,0.8)]">
                 <s.icon className="mx-auto text-[#c9962c]" size={26} aria-hidden="true" />
                 <span className="mt-2 block text-3xl sm:text-4xl font-bold text-[#98141a] lining-nums" style={SERIF}>{s.v}</span>
                 <span className="mt-1 block text-xs sm:text-sm font-semibold text-slate-600">{s.l}</span>
@@ -62,12 +72,15 @@ export default function SchoolsOverview() {
       </section>
 
       {/* School families */}
-      <section className="bg-[#f9f1e1] py-8 lg:py-12">
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#fffdf7_0%,#f9f1e1_100%)] py-8 lg:py-12">
+        <FlowArt id="families-flow" lines={false} className="-z-10" />
+        {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
+        <SideRails />
         <div className="site-container">
           <Heading kicker="Our School Family" first="Four Names," accent="One Promise" />
           <div className="mt-8 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {BRANDS.map((b) => (
-              <article key={b.name} className="group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_22px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]">
+            {BRANDS.map((b, i) => (
+              <article key={b.name} style={{ animationDelay: `${i * 0.15}s` }} className={`he-enter he-enter-${i === 0 ? 0 : i === 3 ? 2 : 1} relative group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#e6cf9a] shadow-[0_22px_40px_-30px_rgba(120,80,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#c9962c]`}>
                 <span className="relative block aspect-[4/3] overflow-hidden bg-[#14183a]">
                   <Image src={b.photo} alt={`${b.name} campus`} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute left-3 top-3 rounded-full bg-[#14183a]/85 px-3 py-1 text-xs font-extrabold tracking-wider text-[#f0cf7a] ring-1 ring-[#e8b531]">{b.short}</span>
@@ -84,7 +97,11 @@ export default function SchoolsOverview() {
       </section>
 
       {/* Stages */}
-      <section className="bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-8 lg:py-12 text-white">
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-8 lg:py-12 text-white">
+        {/* Moving gold light and dust on the navy */}
+        <FlowArt id="stages-flow" lines={false} className="-z-10" />
+        {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
+        <SideRails dark />
         <div className="site-container">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.25em] text-[#f0cf7a]">From I CAN to ICON</span>
@@ -92,7 +109,7 @@ export default function SchoolsOverview() {
           </div>
           <div className="mt-8 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STAGES.map((s, i) => (
-              <article key={s.title} className="group overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#e3b64a]">
+              <article key={s.title} style={{ animationDelay: `${i * 0.15}s` }} className={`he-enter he-enter-${i === 0 ? 0 : i === 3 ? 2 : 1} relative group overflow-hidden rounded-3xl bg-white/[0.06] ring-1 ring-[#e3b64a]/40 transition-all duration-300 hover:-translate-y-1.5 hover:ring-[#e3b64a]`}>
                 <span className="relative block aspect-[4/3] overflow-hidden">
                   <Image src={encodeURI(s.photo)} alt={`ACHARIYA ${s.title} students`} fill sizes="(min-width: 1024px) 24vw, (min-width: 640px) 47vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className="absolute left-3 top-3 flex items-center justify-center w-10 h-10 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] font-bold text-[#14183a]" style={SERIF}>{i + 1}</span>

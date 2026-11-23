@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { awardsList } from "@/data/awardsData";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 // A lit gallery wall: the centre frame stands forward under a spotlight, the side frames
 // turn inward in 3D, all stand on a polished gold shelf with a soft reflection. It autoplays
@@ -53,7 +54,8 @@ export default function CertificatesGallery() {
     "absolute top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#c7343a,#98141a_60%,#6e0b10)] text-white shadow-[0_10px_20px_-8px_rgba(122,15,20,0.9)] ring-2 ring-[#f0cf7a] transition-transform hover:scale-110";
 
   return (
-    <section className="relative overflow-hidden py-8 lg:py-12 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f5e8cf_100%)]">
+    <section className="relative isolate overflow-hidden py-8 lg:py-12 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f5e8cf_100%)]">
+      <FlowArt id="gallery-flow" lines={false} className="-z-10" />
       {/* Satin folds */}
       <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
         <defs>

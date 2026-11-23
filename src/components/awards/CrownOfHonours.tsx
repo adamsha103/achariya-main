@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Gem, Globe, GraduationCap, HeartHandshake, Landmark, Leaf, Lightbulb, Medal, Star as StarIcon, Trophy, UserRound, Users, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 import CountUp from "./CountUp";
 import NotableAwards from "./NotableAwards";
 import Sparkles from "./Sparkles";
@@ -151,7 +153,10 @@ export default function CrownOfHonours() {
   return (
     <>
       {/* Intro */}
-      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-10 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f7ecd6_100%)]">
+      <section className="relative isolate overflow-hidden pt-12 pb-14 lg:pt-16 lg:pb-20 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f7ecd6_100%)]">
+        {/* Red corners and the moving gold backdrop, as on Colleges and Schools */}
+        <CreamDecor id="crown-decor" className="-z-10" />
+        <FlowArt id="crown-flow" lines={false} className="-z-10" />
         <Silk />
         <Laurel className="hidden md:block left-6 lg:left-[5%] top-1/2 -translate-y-1/2" />
         <Laurel className="hidden md:block right-6 lg:right-[5%] top-1/2 -translate-y-1/2" flip />
@@ -195,7 +200,7 @@ export default function CrownOfHonours() {
           <Reveal className="text-center"><Label light>A Story Written in Numbers</Label></Reveal>
           <ul className="mt-8 lg:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-6">
             {NUMBERS.map((n, i) => (
-              <Reveal as="li" key={n.label} delay={i * 0.1} className="group relative transition-transform duration-300 hover:-translate-y-1.5">
+              <li key={n.label} style={{ animationDelay: `${(i % 4) * 0.15}s` }} className={`he-enter ${i % 4 === 0 ? "he-enter-0" : i % 4 === 3 ? "he-enter-2" : "he-enter-1"} group relative transition-transform duration-300 hover:-translate-y-1.5`}>
                 <div className="relative h-full overflow-hidden rounded-2xl bg-[linear-gradient(170deg,rgba(255,255,255,0.11)_0%,rgba(255,255,255,0.03)_100%)] ring-1 ring-white/15 backdrop-blur-sm px-4 pt-11 pb-7 text-center shadow-[0_24px_44px_-22px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:ring-[#e8b531]/60 group-hover:shadow-[0_0_30px_rgba(240,191,60,0.25)]">
                   <span className="pointer-events-none absolute top-0 inset-x-6 h-px bg-gradient-to-r from-transparent via-[#f0cf7a] to-transparent" aria-hidden="true" />
                   <span className="pointer-events-none absolute bottom-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#f2a93b] to-transparent blur-[1px]" aria-hidden="true" />
@@ -206,14 +211,15 @@ export default function CrownOfHonours() {
                 <span className="absolute z-10 -top-7 left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full bg-[#161d5a] ring-1 ring-white/15 text-[#f2c94c] shadow-[0_8px_18px_-6px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:scale-110" aria-hidden="true">
                   <n.icon size={28} strokeWidth={2.1} />
                 </span>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* Eight jewels conferred on the Founder */}
-      <section className="relative overflow-hidden pt-10 lg:pt-20 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+      <section className="relative isolate overflow-hidden pt-10 lg:pt-20 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+        <FlowArt id="jewels-flow" lines={false} className="-z-10" />
         {/* Red and gold waves along the top and bottom edges */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>
@@ -262,7 +268,7 @@ export default function CrownOfHonours() {
 
           <ol className="mt-10 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto">
             {JEWELS.map((j, i) => (
-              <Reveal as="li" key={j.award} delay={(i % 4) * 0.08} className="group relative h-full">
+              <li key={j.award} style={{ animationDelay: `${(i % 4) * 0.12}s` }} className={`he-enter ${i % 4 === 0 ? "he-enter-0" : i % 4 === 3 ? "he-enter-2" : "he-enter-1"} group relative h-full`}>
                 <div className="relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f6e3b0_0%,#e3c27a_50%,#c9962c_100%)] shadow-[0_18px_34px_-20px_rgba(150,95,0,0.6)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_26px_44px_-18px_rgba(152,20,26,0.45)] group-hover:bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_50%,#c9962c_100%)]">
                   <div className="relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(170deg,#ffffff_0%,#fffaf0_70%,#fbf1dc_100%)] px-5 pt-5 pb-7 text-center">
                     <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[400%]" aria-hidden="true" />
@@ -284,7 +290,7 @@ export default function CrownOfHonours() {
                     <p className="relative mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600" style={SERIF}>{j.by}</p>
                   </div>
                 </div>
-              </Reveal>
+              </li>
             ))}
           </ol>
           <Reveal className="mt-8 lg:mt-10 text-center">
@@ -296,7 +302,8 @@ export default function CrownOfHonours() {
       </section>
 
       {/* Honours by category */}
-      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+      <section className="relative isolate overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
+        <FlowArt id="groups-flow" lines={false} className="-z-10" />
         <Sparkles />
         {/* Gold globe on the left and the gold medal on the right */}
         <Image src="/images/awards/recognition-globe.webp" alt="" width={273} height={183} style={{ animationDelay: "-1.5s" }} className="aw-float hidden xl:block pointer-events-none absolute -left-6 top-[38%] w-[20rem] h-auto [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]" aria-hidden="true" />
@@ -325,7 +332,7 @@ export default function CrownOfHonours() {
 
           <div className="mt-10 sm:mt-12 grid md:grid-cols-2 gap-5 sm:gap-7 max-w-5xl mx-auto">
             {GROUPS.map((g, i) => (
-              <Reveal key={g.title} delay={(i % 2) * 0.12} className="group relative h-full">
+              <div key={g.title} style={{ animationDelay: `${(i % 2) * 0.15}s` }} className={`he-enter ${i % 2 ? "he-enter-2" : "he-enter-0"} group relative h-full`}>
                 <div className="relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f6e3b0_0%,#e3c27a_50%,#c9962c_100%)] shadow-[0_18px_36px_-20px_rgba(150,95,0,0.6)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_26px_44px_-18px_rgba(152,20,26,0.4)] group-hover:bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_50%,#c9962c_100%)]">
                   <div className="relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(165deg,#ffffff_0%,#fffaf0_70%,#fbf1dc_100%)] px-5 sm:px-7 pt-5 sm:pt-6 pb-12">
                     <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-[400%]" aria-hidden="true" />
@@ -357,7 +364,7 @@ export default function CrownOfHonours() {
                     </ul>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>

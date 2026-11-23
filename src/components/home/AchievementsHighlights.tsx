@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Trophy } from "luci
 import { awardsList } from "@/data/awardsData";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 // Highlighted awards for the home carousel; the full list lives on the Awards & Honours page.
 const HIGHLIGHTS = awardsList.slice(0, 10);
@@ -48,7 +49,9 @@ export default function AchievementsHighlights() {
   }, [paused, count]);
 
   return (
-    <section className="relative overflow-hidden pt-6 sm:pt-10 pb-16 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
+    <section className="relative isolate overflow-hidden pt-6 sm:pt-10 pb-16 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
+      {/* Moving gold backdrop behind the section, as on the inner pages */}
+      <FlowArt id="achieve-flow" lines={false} className="-z-10" />
       {/* Warm light from the corners */}
       <span className="pointer-events-none absolute -left-40 top-1/3 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.16),transparent)]" aria-hidden="true" />
       <span className="pointer-events-none absolute -right-40 top-1/4 w-[620px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(250,208,0,0.14),transparent)]" aria-hidden="true" />

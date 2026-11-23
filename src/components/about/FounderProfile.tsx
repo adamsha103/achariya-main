@@ -18,6 +18,13 @@ import { LeadershipPhilosophy } from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
 import AboutHero from "./AboutHero";
 import SideAnimation, { SideSparks } from "./SideAnimation";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const MAROON = "text-[#98141a]";
 
@@ -58,7 +65,10 @@ export default function FounderProfile() {
   return (
     <>
       {/* Founder profile */}
-      <section id="profile" className="relative overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12 scroll-mt-28">
+      <section id="profile" className="relative isolate overflow-hidden pt-12 pb-8 lg:pt-16 lg:pb-12 scroll-mt-28 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+        {/* Red corners and the moving gold backdrop, as on the other inner pages */}
+        <CreamDecor id="profile-decor" bottom={false} className="-z-10" />
+        <FlowArt id="profile-flow" lines={false} className="-z-10" />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -123,8 +133,8 @@ export default function FounderProfile() {
               </p>
             </div>
             <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {CREDENTIALS.map((c) => (
-                <li key={c.title} className="group flex items-center gap-2 xl:gap-3 rounded-2xl border border-[#e6cf9a] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] p-2.5 xl:p-3 shadow-[0_16px_30px_-22px_rgba(120,80,0,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a437]">
+              {CREDENTIALS.map((c, i) => (
+                <li key={c.title} style={enterDelay(i, 3)} className={`${enter(i, 3)} relative group flex items-center gap-2 xl:gap-3 rounded-2xl border border-[#e6cf9a] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] p-2.5 xl:p-3 shadow-[0_16px_30px_-22px_rgba(120,80,0,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a437]`}>
                   <span className="w-10 h-10 xl:w-12 xl:h-12 shrink-0 rounded-full p-[2px] bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)]">
                     <span className="w-full h-full rounded-full bg-[radial-gradient(circle_at_35%_28%,#27306f,#14183a_75%)] text-[#f0cf7a] flex items-center justify-center">
                       <c.icon size={22} strokeWidth={1.7} className="transition-transform duration-300 group-hover:scale-110" />
@@ -165,7 +175,10 @@ export default function FounderProfile() {
       </section>
 
       {/* Beyond the classroom */}
-      <section className="relative overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12 bg-[#fdf8ef] bg-[url(/images/visionmission/page-bg.webp)] bg-cover bg-center">
+      <section className="relative isolate overflow-hidden pt-6 pb-8 lg:pt-8 lg:pb-12 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+        {/* Moving gold backdrop behind the content, in place of the old swirl image */}
+        <CreamDecor id="founder-decor" className="-z-10" />
+        <FlowArt id="founder-flow" lines={false} className="-z-10" />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -186,12 +199,13 @@ export default function FounderProfile() {
             </h2>
           </div>
           <div className="mt-8 sm:mt-10 grid lg:grid-cols-2 gap-4 sm:gap-5">
-            {IMPACT.map((item) => (
+            {IMPACT.map((item, i) => (
               // Gold frame around a maroon figure panel and the white text panel
               <Link
                 key={item.title}
                 href={item.href}
-                className="group block rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_40px_-26px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-22px_rgba(120,80,0,0.8)]"
+                style={enterDelay(i, 2)}
+                className={`${enter(i, 2)} relative group block rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#f0cf7a_0%,#e6cf9a_45%,#c9962c_100%)] shadow-[0_20px_40px_-26px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-22px_rgba(120,80,0,0.8)]`}
               >
                 <span className="relative h-full flex flex-col sm:flex-row overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)]">
                   <span className="relative overflow-hidden sm:w-[150px] shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-1 px-4 py-4 text-center bg-[radial-gradient(ellipse_at_30%_0%,#b3262c_0%,#98141a_50%,#7a0f14_100%)] text-white">
@@ -285,7 +299,7 @@ export default function FounderProfile() {
           </div>
           <ul className="mt-8 sm:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {AWARDS.map((a, i) => (
-              <li key={a.name} className="aw-rise">
+              <li key={a.name} style={enterDelay(i, 3)} className={`${enter(i, 3)} relative`}>
                 {/* Certificate plaque: gold corner brackets grow into a full frame on hover */}
                 <div className="aw-plaque ll-lift group relative flex h-full flex-col xl:flex-row items-center gap-4 overflow-hidden rounded-xl border border-[#e3b64a]/40 bg-[linear-gradient(135deg,rgba(255,255,255,0.13)_0%,rgba(255,255,255,0.03)_100%)] p-5 text-center xl:text-left shadow-[0_22px_40px_-24px_rgba(0,0,0,0.9)]">
                   <span

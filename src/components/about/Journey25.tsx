@@ -7,13 +7,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftRight, Calendar, CircleCheck, Handshake, Landmark, Medal, Rocket, Settings, Shield, ShieldCheck, Zap, Award, BookOpen, Building2, Dumbbell, Factory, FerrisWheel, FlaskConical, HeartPulse, Utensils, ChartNoAxesCombined, Check, Crown, Flag, Flower2, Globe2, GraduationCap, Layers, Lightbulb, Mountain, Quote, Sprout, Star, Trophy, UserCog, UserRound, Users } from "lucide-react";
 import coverPhoto from "@/assets/images/md/golden-transformation.webp";
 import campusPhoto from "@/assets/images/campus/achariya-entrance.webp";
-import collegePhoto from "@/assets/images/campus/Achariya-College.webp";
 import schoolsCampus from "@/assets/images/campus/campus-courtyard-building.webp";
 import goldenCampus from "@/assets/images/campus/campus-golden-hour.webp";
 import {
   BORDERS, CHAIN, CHILDREN, COLLEGES, COUNTRIES, ENGINES, HEADLINE, INITIATIVES, JOURNEY_STATS, PERSONAL_AWARDS,
   PHASES, PYRAMID, SCHOOL_BRANDS, SCHOOL_MODELS, SECTORS, SPOTLIGHT,
 } from "@/data/journey";
+import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -35,7 +36,13 @@ function Reveal({ children, delay = 0, className = "", from }: { children: React
 }
 
 const CHILD_ICONS = [GraduationCap, Users, Building2, Lightbulb];
-const CHILD_PHOTOS = [collegePhoto, "/images/10A Our Campuses.webp", "/images/08B Explore Our Campuses.webp", "/images/Hopeful Smile at Achariya School.webp"];
+// One photo per child: college students across streams, a school campus, the enterprises, and an activity beyond the textbook
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
+const CHILD_PHOTOS = ["/images/live-learn/higher-college-2.webp", "/images/infrastructure/aklavya-campus.webp", "/images/10D Third Child.webp", "/images/thumbnails/thumb2.webp"];
+const CHILD_FOCUS = ["object-[50%_45%]", "object-[50%_60%]", "object-[50%_50%]", "object-[50%_45%]"];
 const MODEL_ICONS = [Zap, Handshake, Users];
 const HEADLINE_ICONS = ["stat-trophy-v2", "medal-star-v2", "stat-crown-v2", "medal-no1-v2"];
 const PYRAMID_ICONS = [Star, GraduationCap, Award, Trophy, Medal, Flower2, Globe2, ShieldCheck];
@@ -196,7 +203,9 @@ export default function Journey25() {
   return (
     <MotionConfig reducedMotion="user">
       {/* ── Prologue ── */}
-      <section className="relative overflow-hidden pt-8 lg:pt-14 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+      <section className="relative isolate overflow-hidden pt-8 lg:pt-14 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
+        {/* Moving gold backdrop, as on Colleges, Schools and Awards */}
+        <FlowArt id="j25-prologue-flow" lines={false} className="-z-10" />
         <Sparkles />
         {/* Gold silk swooshes, gently swaying */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
@@ -291,7 +300,7 @@ export default function Journey25() {
             {JOURNEY_STATS.map((s, i) => {
               const Icon = STAT_ICONS[i];
               return (
-                <Reveal key={s.label} delay={i * 0.06}>
+                <div key={s.label} style={enterDelay(i, 6)} className={`${enter(i, 6)} relative`}>
                   {/* Gold-edged card: gold frame, glowing medallion, light sweep, lifts and glows on hover */}
                   <div className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,#e8c46a_30%,#fff6dc_55%,#d9a520_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.45),0_28px_48px_-24px_rgba(120,80,0,0.8)]">
                     <div className="relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-[radial-gradient(ellipse_at_50%_0%,#fffdf6_0%,#ffffff_55%,#fdf6e6_100%)] px-3 pt-6 pb-5 text-center">
@@ -309,7 +318,7 @@ export default function Journey25() {
                       </span>
                     </div>
                   </div>
-                </Reveal>
+                </div>
               );
             })}
           </div>
@@ -363,7 +372,7 @@ export default function Journey25() {
               const Icon = PHASE_ICONS[i];
               const last = i === PHASES.length - 1;
               return (
-                <Reveal key={ph.avatar} delay={(i % 5) * 0.08}>
+                <div key={ph.avatar} style={enterDelay(i, 5)} className={`${enter(i, 5)} relative`}>
                   <li
                     className={`group relative h-full overflow-hidden rounded-2xl p-5 transition-all duration-500 hover:-translate-y-2 ${
                       last
@@ -382,7 +391,7 @@ export default function Journey25() {
                     <p className={`mt-2 text-sm leading-relaxed ${last ? "text-[#14183a]/85" : "text-white/80"}`}>{ph.essence}</p>
                     <span className={`mt-4 block h-[2px] w-8 rounded-full transition-all duration-500 group-hover:w-16 ${last ? "bg-[#14183a]/60" : "bg-[#e8b531]"}`} aria-hidden="true" />
                   </li>
-                </Reveal>
+                </div>
               );
             })}
           </ol>
@@ -399,7 +408,10 @@ export default function Journey25() {
       </section>
 
       {/* ── 2. One parent, four children ── */}
-      <section className="relative overflow-hidden pt-8 lg:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
+      <section className="relative isolate overflow-hidden pt-12 lg:pt-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]">
+        {/* Moving gold backdrop and red corners, as on Colleges, Schools and Awards */}
+        <CreamDecor id="j25-children-decor" bottom={false} className="-z-10" />
+        <FlowArt id="j25-children-flow" lines={false} className="-z-10" />
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-24 w-full h-72" fill="none" aria-hidden="true">
@@ -438,7 +450,7 @@ export default function Journey25() {
             {CHILDREN.map((c, i) => {
               const Icon = CHILD_ICONS[i];
               return (
-                <Reveal key={c.label} delay={i * 0.1} className="relative lg:pt-7">
+                <div key={c.label} style={enterDelay(i, 4)} className={`${enter(i, 4)} relative lg:pt-7`}>
                   <span className="hidden lg:block absolute left-1/2 top-0 h-7 w-[2px] bg-[#c9962c]" aria-hidden="true" />
                   <a href={`#child-${i + 1}`} className="group relative block h-full rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,#e8c46a_35%,#fff6dc_60%,#d9a520_100%)] shadow-[0_26px_46px_-28px_rgba(120,80,0,0.9)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.45),0_30px_50px_-26px_rgba(120,80,0,0.9)]">
                     <span className="flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-white">
@@ -453,11 +465,11 @@ export default function Journey25() {
                         <p className="mt-2 text-[13px] text-slate-600 leading-relaxed">{c.text}</p>
                       </span>
                       <span className="relative mt-auto block aspect-[16/9] overflow-hidden">
-                        <Image src={CHILD_PHOTOS[i]} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-110 [mask-image:linear-gradient(180deg,transparent_0%,#000_30%)]" />
+                        <Image src={CHILD_PHOTOS[i]} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className={`object-cover ${CHILD_FOCUS[i]} transition-transform duration-700 group-hover:scale-110 [mask-image:linear-gradient(180deg,transparent_0%,#000_30%)]`} />
                       </span>
                     </span>
                   </a>
-                </Reveal>
+                </div>
               );
             })}
           </div>
@@ -531,7 +543,7 @@ export default function Journey25() {
             {/* Brand counts: short glass cards with a gold edge, the number counting up */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 items-start">
               {SCHOOL_BRANDS.map((s, i) => (
-                <Reveal key={s.name} delay={i * 0.06}>
+                <div key={s.name} style={enterDelay(i, 5)} className={`${enter(i, 5)} relative`}>
                   <div className="group relative overflow-hidden rounded-xl p-[1px] bg-[linear-gradient(160deg,#f6dc8f_0%,rgba(232,196,106,0.35)_40%,rgba(232,196,106,0.15)_100%)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)]">
                     <div className="relative h-full rounded-[11px] bg-[linear-gradient(160deg,rgba(60,52,140,0.9)_0%,rgba(28,26,90,0.95)_100%)] px-3.5 pt-3 pb-3.5 backdrop-blur-[2px]">
                       <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 0.9}s` }} aria-hidden="true" />
@@ -540,7 +552,7 @@ export default function Journey25() {
                       <p className="mt-1 text-[10.5px] text-white/75 leading-snug">{s.where}</p>
                     </div>
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
 
@@ -549,7 +561,7 @@ export default function Journey25() {
               {SCHOOL_MODELS.map((m, i) => {
                 const Icon = MODEL_ICONS[i];
                 return (
-                  <Reveal key={m.model} delay={i * 0.1}>
+                  <div key={m.model} style={enterDelay(i, 3)} className={`${enter(i, 3)} relative`}>
                     <div className="group relative flex h-full gap-3 overflow-hidden rounded-xl bg-[linear-gradient(180deg,#ffffff_0%,#fffaf0_100%)] px-4 py-3.5 text-[#14183a] shadow-[0_18px_36px_-18px_rgba(0,0,0,0.7)] ring-1 ring-[#f0e2c0] transition-all duration-500 hover:-translate-y-1 hover:ring-[#e8b531]">
                       <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#fff3c4]/70 to-transparent" style={{ animationDelay: `${1.5 + i}s` }} aria-hidden="true" />
                       <span className="relative shrink-0 flex items-center justify-center w-10 h-10 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff3b0,#e8b531_55%,#a86a05_100%)] text-[#7a0f14] shadow-[0_6px_14px_-4px_rgba(181,127,18,0.7)] transition-transform duration-500 group-hover:rotate-[-10deg] group-hover:scale-110">
@@ -564,7 +576,7 @@ export default function Journey25() {
                         </ul>
                       </div>
                     </div>
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
@@ -584,7 +596,7 @@ export default function Journey25() {
               {SECTORS.map((s, i) => {
                 const Icon = SECTOR_ICONS[i];
                 return (
-                  <Reveal key={s.sector} delay={i * 0.08} className="h-full">
+                  <div key={s.sector} style={enterDelay(i, 4)} className={`${enter(i, 4)} relative h-full`}>
                     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-[#ecdcb4] shadow-[0_22px_40px_-26px_rgba(120,80,0,0.9)] transition-all duration-500 hover:-translate-y-2 hover:ring-[#c9962c] hover:shadow-[0_0_28px_rgba(240,191,60,0.35),0_28px_48px_-26px_rgba(120,80,0,0.9)]">
                       <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-[#fff3c4]/60 to-transparent" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
                       <div className="flex-1 px-3 pt-5 pb-4 text-center">
@@ -599,7 +611,7 @@ export default function Journey25() {
                         <Image src={`/images/${SECTOR_PHOTOS[i]}.webp`} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                       </span>
                     </div>
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
@@ -630,7 +642,7 @@ export default function Journey25() {
               {INITIATIVES.map((it, i) => {
                 const Icon = INIT_ICONS[i];
                 return (
-                  <Reveal key={it.name} delay={i * 0.08}>
+                  <div key={it.name} style={enterDelay(i, 4)} className={`${enter(i, 4)} relative`}>
                     <div className="group relative h-full overflow-hidden rounded-2xl p-[1.5px] bg-[linear-gradient(160deg,#f6dc8f_0%,rgba(246,220,143,0.35)_45%,#e8b531_100%)] shadow-[0_22px_40px_-24px_rgba(0,0,0,0.8)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(246,220,143,0.45)]">
                       <div className="relative h-full rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#a3191f_0%,#7a0f14_100%)] px-4 pt-5 pb-5 text-center">
                         <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 0.9}s` }} aria-hidden="true" />
@@ -641,7 +653,7 @@ export default function Journey25() {
                         <p className="mt-2.5 text-[11.5px] text-white/80 leading-relaxed [overflow-wrap:anywhere]">{it.examples}</p>
                       </div>
                     </div>
-                  </Reveal>
+                  </div>
                 );
               })}
             </div>
@@ -650,7 +662,10 @@ export default function Journey25() {
       </section>
 
       {/* ── 3. Credentials wall ── */}
-      <section className="relative overflow-hidden pt-8 lg:pt-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+      <section className="relative isolate overflow-hidden pt-12 lg:pt-20 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+        {/* Moving gold backdrop and red corners, as on Colleges, Schools and Awards */}
+        <CreamDecor id="j25-honours-decor" bottom={false} className="-z-10" />
+        <FlowArt id="j25-honours-flow" lines={false} className="-z-10" />
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 500" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-10 w-full h-80" fill="none" aria-hidden="true">
@@ -679,7 +694,7 @@ export default function Journey25() {
           {/* Headline numbers: cream cards with a gold medallion sitting on the top edge */}
           <div className="mt-10 lg:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {HEADLINE.map((h, i) => (
-              <Reveal key={h.label} delay={i * 0.08}>
+              <div key={h.label} style={enterDelay(i, 4)} className={`${enter(i, 4)} relative`}>
                 <div className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(150deg,#f6dc8f_0%,#e8c46a_30%,#fff6dc_55%,#d9a520_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.45)]">
                   <div className="relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] bg-[radial-gradient(ellipse_at_50%_0%,#fffdf6_0%,#ffffff_55%,#fdf6e6_100%)] px-3 pt-9 pb-5 text-center">
                     <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#fff3c4]/70 to-transparent" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true" />
@@ -690,7 +705,7 @@ export default function Journey25() {
                     <Image src={`/images/rankings/${HEADLINE_ICONS[i]}.webp`} alt="" width={144} height={108} className="h-7 w-auto" />
                   </span>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
           <p className="mt-5 text-center text-xs sm:text-sm text-slate-600">Of the 600+ world records, 222 are Guinness &amp; World Records earned through open and blindfolded activities. Students have also produced 310+ national achievements.</p>
@@ -795,7 +810,9 @@ export default function Journey25() {
       </section>
 
       {/* ── 4. Beyond borders & 5. System ── */}
-      <section className="relative overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+      <section className="relative isolate overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
+        {/* Moving gold backdrop, as on Colleges, Schools and Awards */}
+        <FlowArt id="j25-world-flow" lines={false} className="-z-10" />
         <Sparkles />
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}
@@ -845,7 +862,7 @@ export default function Journey25() {
               {CHAIN.map((c, i) => {
                 const Icon = CHAIN_ICONS[i];
                 return (
-                  <Reveal key={c.step} delay={i * 0.08}>
+                  <div key={c.step} style={enterDelay(i, 1)} className={`${enter(i, 1)} relative`}>
                     <li className="group flex items-center gap-3">
                       <span className="shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff3b0,#e8b531_55%,#a86a05_100%)] font-bold text-[#14183a] shadow-md transition-transform duration-500 group-hover:scale-110">{i + 1}</span>
                       <span className="relative flex-1 flex items-center gap-3 overflow-hidden rounded-full bg-[linear-gradient(90deg,#1c2258_0%,#14183a_100%)] ring-1 ring-[#e8b531]/50 pl-2.5 pr-5 py-2 text-white shadow-[0_12px_24px_-16px_rgba(20,24,58,0.9)] transition-all duration-300 group-hover:ring-[#f6dc8f]">
@@ -855,7 +872,7 @@ export default function Journey25() {
                         <span className="ml-auto flex items-center gap-3 text-xs text-white/80"><span className="h-4 w-px bg-white/30" aria-hidden="true" />{c.by}</span>
                       </span>
                     </li>
-                  </Reveal>
+                  </div>
                 );
               })}
             </ol>

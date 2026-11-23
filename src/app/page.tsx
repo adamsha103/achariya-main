@@ -23,6 +23,7 @@ import VideoSchema from "@/components/seo/VideoSchema";
 import { campusesSchema } from "@/lib/campusSchema";
 import { HOME_FAQS } from "@/data/pageFaqs";
 import { faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 
 export const metadata = pageMeta({
   title: "ACHARIYA | Schools & Colleges in Puducherry & Tamil Nadu",
@@ -40,6 +41,7 @@ export default function Home() {
       <JsonLd data={campusesSchema()} />
       <VideoSchema page="/" />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: "/", about: ["Schools in Puducherry", "Schools in Tamil Nadu", "CBSE, ICSE and State Board schools", "Colleges"] })} />
+      <ScrollEnter />
       <Hero
         title="ACHARIYA World Class Education"
         subtitle="Admissions open for the academic year 2027–28. Empowering Minds. Enriching Lives."
