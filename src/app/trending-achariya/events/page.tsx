@@ -55,15 +55,15 @@ function NewsCard({ item, i }: { item: NewsItem; i: number }) {
 // News-page photos for the blog stories shown under Past News (the blog pages keep their own images)
 const PAST_NEWS_IMAGES: Record<string, { image: string; imageAlt: string }> = {
   "a-day-in-achariya-life-seven-steps": {
-    image: "/images/Media & Content/01/Past News.jpg",
+    image: "/images/Media & Content/01/Past News.webp",
     imageAlt: "An ACHARIYA student meditating on the lawn in school uniform",
   },
   "achariya-awards-and-honours": {
-    image: "/images/Media & Content/01/01 Past News.jpg",
+    image: "/images/Media & Content/01/01 Past News.webp",
     imageAlt: "ACHARIYA students cheering together in the science lab",
   },
   "achariya-teachers-and-centre-of-excellence": {
-    image: "/images/Media & Content/01/03 Past News.jpg",
+    image: "/images/Media & Content/01/03 Past News.webp",
     imageAlt: "An ACHARIYA teacher guiding young students at a classroom table",
   },
 };

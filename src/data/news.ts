@@ -23,7 +23,7 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "Admissions 2027–28 are open",
     text: "Begin your child's journey from I CAN to ICON.",
     href: "/contact",
-    image: "/images/Media & Content/01/01 Upcominga.jpg",
+    image: "/images/Media & Content/01/01 Upcominga.webp",
     imageAlt: "Two young ACHARIYA students in school uniform, smiling with arms folded",
   },
   {
@@ -43,7 +43,7 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "ACHARIYA Multiversity",
     text: "The silver jubilee magazine on our 25-year journey.",
     href: "/about/25-year-journey",
-    image: "/images/Media & Content/01/03 Upcominga.jpg",
+    image: "/images/Media & Content/01/03 Upcominga.webp",
     imageAlt: "Map linking Puducherry to Chennai, Erode, Coimbatore and Karaikal, marking ACHARIYA's reach",
   },
 ];

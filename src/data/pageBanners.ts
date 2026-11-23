@@ -54,7 +54,7 @@ export const PAGE_BANNERS = {
   "/academics/curriculum/music-arts-clubs": { photo: "/images/academics/Curriculum/banner-music-arts-clubs.webp", photoPosition: "object-[60%_40%]" },
   "/campus-life/infrastructure/think-rooms": { photo: "/images/infrastructure/banner-think-rooms.webp", photoPosition: "object-[60%_45%]" },
   "/campus-life/infrastructure/enriching-ict-labs": { photo: computerLabMentoring, photoPosition: "object-[50%_35%]" },
-  "/campus-life/infrastructure/auditorium": { photo: "/images/Media & Content/Auditorium.jpg", photoPosition: "object-[50%_50%]" },
+  "/campus-life/infrastructure/auditorium": { photo: "/images/Media & Content/Auditorium.webp", photoPosition: "object-[50%_50%]" },
   "/campus-life/infrastructure/centre-of-excellence": { photo: biologyLab, photoPosition: "object-[50%_60%]" },
   "/campus-life/infrastructure/sports-infrastructure": { photo: sportsBanner },
   "/campus-life/infrastructure/school-transport": { photo: transportFleet },
