@@ -50,6 +50,10 @@ export default function NotableAwards() {
   return (
     <section className="relative overflow-hidden py-8 lg:py-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
       <span className="pointer-events-none absolute -right-24 -top-24 w-96 h-72 rounded-full bg-[radial-gradient(ellipse,rgba(255,170,60,0.22)_0%,transparent_65%)]" aria-hidden="true" />
+      {/* Gold dots rising through the section, as in the numbers band above */}
+      {[4, 11, 18, 26, 34, 42, 50, 58, 66, 74, 82, 89, 96].map((x, i) => (
+        <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 4 + (i % 3) * 2, height: 4 + (i % 3) * 2, animationDelay: `${-i * 0.9}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
+      ))}
       {/* Satin folds and gold swooshes, matching the Eight Jewels band */}
       <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="hidden sm:block pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
         <defs>
@@ -127,7 +131,7 @@ export default function NotableAwards() {
 
         <div className="mt-6 flex justify-center gap-2">
           {ITEMS.map((item, i) => (
-            <button key={item.title} type="button" onClick={() => go(i)} aria-label={`Show ${item.title}`} className={`h-2 rounded-full transition-all ${i === active ? "w-7 bg-[#f6c945]" : "w-2 bg-white/35 hover:bg-white/60"}`} />
+            <button key={item.title} type="button" onClick={() => go(i)} aria-label={`Show ${item.title}`} style={{ animationDelay: `${i * 0.18}s` }} className={`na-dot relative h-2 overflow-hidden rounded-full transition-all duration-500 ${i === active ? "na-dot-on w-9 bg-white/30" : "w-2 bg-white/35 hover:bg-white/70 hover:scale-125"}`}>{i === active && <span key={active} className={`na-dot-fill absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#f6c945,#fff1a8)] ${paused ? "na-paused" : ""}`} />}</button>
           ))}
         </div>
       </div>

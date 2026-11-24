@@ -50,8 +50,8 @@ const WowOverview = () => {
         {/* Right Side: Stretched Image */}
         <CardReveal from="right" float={false} delay={0.1} className="lg:col-span-5 relative w-full h-full min-h-[320px] lg:min-h-full rounded-2xl overflow-hidden shadow-md">
           <Image
-            src="/images/wow-in-me-smile.webp"
-            alt="A smiling ACHARIYA student looking up, in front of the school"
+            src="/images/initiatives/wow-in-me-coming-soon.webp"
+            alt="Photo coming soon"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-center"

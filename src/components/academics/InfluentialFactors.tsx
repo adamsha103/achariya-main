@@ -5,10 +5,6 @@ import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import CountUp from "@/components/ui/CountUp";
-import footballPhoto from "@/assets/images/sports/sports-2.webp";
-import sportsMeetPhoto from "@/assets/images/sports/sports-1.webp";
-import highJumpPhoto from "@/assets/images/sports/sports-4.webp";
-import archeryPhoto from "@/assets/images/sports/sports-12.webp";
 
 // Content from pages 47 to 53 of the ACHARIYA prospectus
 
@@ -51,10 +47,10 @@ const MULTI_SPORT_LIST = [
 
 const SPORT_PHOTOS = [
   { src: img("card-enriching-strategies"), alt: "ACHARIYA students playing hockey on a green field" },
-  { src: footballPhoto, alt: "An ACHARIYA student striking a football" },
-  { src: sportsMeetPhoto, alt: "Young students racing on the stadium track at an annual sports meet" },
-  { src: highJumpPhoto, alt: "An ACHARIYA student clearing the bar in the high jump" },
-  { src: archeryPhoto, alt: "Three ACHARIYA students practising archery" },
+  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
+  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
+  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
+  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
 ];
 
 const WOW_PETALS = [
@@ -229,7 +225,7 @@ export function EnrichingStrategies() {
         </div>
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 lg:h-[460px]">
           {SPORT_PHOTOS.map((photo, i) => (
-            <Photo key={photo.alt} src={photo.src} alt={photo.alt} className={i === 0 ? "col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"} sizes={i === 0 ? "(min-width: 1024px) 50vw, 94vw" : "(min-width: 1024px) 25vw, 47vw"} />
+            <Photo key={i} src={photo.src} alt={photo.alt} className={i === 0 ? "col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"} sizes={i === 0 ? "(min-width: 1024px) 50vw, 94vw" : "(min-width: 1024px) 25vw, 47vw"} />
           ))}
         </div>
       </div>

@@ -157,6 +157,10 @@ export default function CrownOfHonours() {
         {/* Red corners and the moving gold backdrop, as on Colleges and Schools */}
         <CreamDecor id="crown-decor" className="-z-10" />
         <FlowArt id="crown-flow" lines={false} className="-z-10" />
+        {/* Gold dots rising through the section, as in the numbers band below */}
+        {[5, 14, 23, 33, 44, 56, 67, 77, 86, 95].map((x, i) => (
+          <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#e8b531] shadow-[0_0_10px_3px_rgba(232,181,49,0.6)]" style={{ left: `${x}%`, width: 5 + (i % 3) * 2, height: 5 + (i % 3) * 2, animationDelay: `${-i * 1.1}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
+        ))}
         {/* Animated gold medals down both sides, as on the Academics pages */}
         <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
         <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
@@ -198,8 +202,8 @@ export default function CrownOfHonours() {
       <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-12 text-white bg-[radial-gradient(ellipse_at_50%_0%,#26307a_0%,#161d5a_50%,#0d1240_100%)]">
         <span className="pointer-events-none absolute -right-20 -bottom-24 w-96 h-60 rounded-full bg-[radial-gradient(ellipse,rgba(255,170,60,0.35)_0%,transparent_65%)]" aria-hidden="true" />
         <span className="pointer-events-none absolute -left-24 -top-24 w-80 h-60 rounded-full bg-[radial-gradient(ellipse,rgba(120,140,255,0.18)_0%,transparent_65%)]" aria-hidden="true" />
-        {[8, 24, 42, 60, 78, 92].map((x, i) => (
-          <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.5}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
+        {[4, 11, 18, 26, 34, 42, 50, 58, 66, 74, 82, 89, 96].map((x, i) => (
+          <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 4 + (i % 3) * 2, height: 4 + (i % 3) * 2, animationDelay: `${-i * 0.9}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
         ))}
         <div className="relative site-container">
           <Reveal className="text-center"><Label light>A Story Written in Numbers</Label></Reveal>

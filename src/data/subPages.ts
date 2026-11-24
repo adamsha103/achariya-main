@@ -40,11 +40,11 @@ export const WOW_GROUP: SubPageGroup = {
   href: "/academics/wow-schooling",
   main: ACADEMICS,
   pages: [
-    { slug: "3c-practices", label: "3C Practices", text: "ACHARIYA's 3C Practices are a behavioural system to understand, align and execute, across WOW Levels 1, 2 and 3.", image: "/images/wow-schooling/card-3c-practices.webp" },
-    { slug: "3d-education", label: "3D Education", text: "3D Education combines digital learning outside the classroom, direct learning inside it, and delivery of outcomes through activities.", image: "/images/wow-schooling/card-3d-education.webp" },
-    { slug: "life-blueprint", label: "Life Blueprint", text: "Career vs. Life Calling: how the ACHARIYA Life Blueprint takes a child from ICAN to ICON. Plan your career, prepare for your calling.", image: "/images/wow-schooling/card-life-blueprint.webp" },
-    { slug: "energy-to-expression", label: "Energy to Expression", text: "Expression begins with energy. See how energy passes through mind and perception to become expression at ACHARIYA.", image: "/images/wow-schooling/card-energy-to-expression.webp" },
-    { slug: "wow-journey", label: "The WOW Journey", text: "The road every WOW School student travels from KG to Grade 12, from Avadhany to Dasavadhany, through the Knowing, Doing and Being domains.", image: "/images/wow-schooling/card-wow-journey.webp" },
+    { slug: "3c-practices", label: "3C Practices", text: "ACHARIYA's 3C Practices are a behavioural system to understand, align and execute, across WOW Levels 1, 2 and 3.", image: "/images/wow-schooling/wow-intro-coming-soon.webp" },
+    { slug: "3d-education", label: "3D Education", text: "3D Education combines digital learning outside the classroom, direct learning inside it, and delivery of outcomes through activities.", image: "/images/wow-schooling/wow-intro-coming-soon.webp" },
+    { slug: "life-blueprint", label: "Life Blueprint", text: "Career vs. Life Calling: how the ACHARIYA Life Blueprint takes a child from ICAN to ICON. Plan your career, prepare for your calling.", image: "/images/wow-schooling/wow-intro-coming-soon.webp" },
+    { slug: "energy-to-expression", label: "Energy to Expression", text: "Expression begins with energy. See how energy passes through mind and perception to become expression at ACHARIYA.", image: "/images/wow-schooling/wow-intro-coming-soon.webp" },
+    { slug: "wow-journey", label: "The WOW Journey", text: "The road every WOW School student travels from KG to Grade 12, from Avadhany to Dasavadhany, through the Knowing, Doing and Being domains.", image: "/images/wow-schooling/wow-intro-coming-soon.webp" },
   ],
 };
 
@@ -73,7 +73,7 @@ export const INFLUENTIAL_GROUP: SubPageGroup = {
     { slug: "empowering-strategies", label: "Empowering Strategies", text: "WOW @ Home activities, Six Thinking Hats and the books and charts that build proactive support for every Achariyan.", image: "/images/influential/card-empowering-strategies.webp", moreImage: "/images/influential/more-empowering-strategies.webp" },
     { slug: "enriching-strategies", label: "Enriching Strategies", text: "Fitness and skill assessments, sports meets, tournaments, coaching camps and sports scholarships at ACHARIYA.", image: "/images/influential/card-enriching-strategies.webp", moreImage: "/images/influential/more-enriching-strategies.webp" },
     { slug: "impact-creation", label: "Impact Creation", text: "How ACHARIYA creates impact: WOW in Me through WOW Schooling, the WOW in Me formula and the WOW T Upgrade.", image: "/images/influential/card-impact-creation.webp", moreImage: "/images/influential/more-impact-creation.webp" },
-    { slug: "why-achariya-school", label: "Why ACHARIYA School?", text: "National achievements, world records, NEET and JEE results, the K12 road map and education supplements at ACHARIYA.", image: "/images/influential/card-why-achariya-school.webp", moreImage: "/images/influential/more-why-achariya-school.webp" },
+    { slug: "why-achariya-school", label: "Why ACHARIYA School?", text: "National achievements, world records, NEET and JEE results, the K12 road map and education supplements at ACHARIYA.", image: "/images/influential/card-why-coming-soon.webp", moreImage: "/images/influential/more-why-achariya-school.webp" },
   ],
 };
 

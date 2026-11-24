@@ -3,10 +3,6 @@ import {
   Activity, Award, BarChart, Binary, BookOpen, Brain, Briefcase, Compass, Fingerprint, Globe, GraduationCap, Hand, Heart, HeartPulse,
   Palette, Smile, Sparkles, Target, Trees, Users, Zap, type LucideIcon,
 } from "lucide-react";
-import montessoriPhoto from "@/assets/images/students/THE_School-1.webp";
-import primaryPhoto from "@/assets/images/students/Primary.webp";
-import upperPrimaryPhoto from "@/assets/images/labs/Lab-2.webp";
-import higherSecondaryPhoto from "@/assets/images/academics/Academis-Overview.webp";
 
 // Content for the Curriculum page. The 5 H, CBSE, ICSE / ISC, sports and arts wording comes from the ACHARIYA prospectus.
 
@@ -71,9 +67,9 @@ export const STAGES: Stage[] = [
       { title: "Creativity & Expression", text: "Encourages imagination, music, movement and artistic expression.", icon: Palette },
       { title: "Environmental & Cultural", text: "Builds awareness of nature, diversity and sustainable living.", icon: Trees },
     ],
-    photo: montessoriPhoto,
-    alt: "Four young ACHARIYA Montessori children sitting together outdoors",
-    position: "object-[30%_50%]",
+    photo: "/images/curriculum/stage-montessori-coming-soon.webp",
+    alt: "Photo coming soon",
+    position: "object-center",
   },
   {
     id: "primary",
@@ -94,9 +90,9 @@ export const STAGES: Stage[] = [
       { title: "Creativity & Wellness", text: "Art, music, dance, sports, yoga and health awareness.", icon: Sparkles },
       { title: "Environment & Expression", text: "Language enrichment, discussion, debate and public speaking.", icon: Compass },
     ],
-    photo: primaryPhoto,
-    alt: "A smiling ACHARIYA primary student in a classroom",
-    position: "object-[50%_18%]",
+    photo: "/images/curriculum/stage-primary-coming-soon.webp",
+    alt: "Photo coming soon",
+    position: "object-center",
   },
   {
     id: "upper-primary",
@@ -115,9 +111,9 @@ export const STAGES: Stage[] = [
       { title: "Skill & Development", text: "Life skills, digital literacy and personality grooming.", icon: Zap },
       { title: "Holistic Growth & Wellness", text: "Physical fitness, mental well-being and emotional balance.", icon: Activity },
     ],
-    photo: upperPrimaryPhoto,
-    alt: "ACHARIYA students standing with the robot they built in the lab",
-    position: "object-[50%_30%]",
+    photo: "/images/curriculum/stage-upper-primary-coming-soon.webp",
+    alt: "Photo coming soon",
+    position: "object-center",
   },
   {
     id: "secondary",
@@ -133,8 +129,8 @@ export const STAGES: Stage[] = [
     semesters: ["First Semester: April to September", "Second Semester: October to March"],
     domainsTitle: "Beyond the Syllabus",
     domains: SENIOR_DOMAINS,
-    photo: "/images/curriculum/cbse-students.webp",
-    alt: "ACHARIYA secondary students walking together beside a school bus",
+    photo: "/images/curriculum/stage-secondary-coming-soon.webp",
+    alt: "Photo coming soon",
     position: "object-center",
   },
   {
@@ -150,8 +146,8 @@ export const STAGES: Stage[] = [
     subjects: ["English", "Language II (Tamil / Hindi / French)", "Physics", "Chemistry", "Mathematics", "Computer Science", "Biology", "Economics", "Commerce", "Accountancy", "Business Studies", "Information Practice", "Technology (according to the choice of the student)"],
     domainsTitle: "Beyond the Syllabus",
     domains: SENIOR_DOMAINS,
-    photo: higherSecondaryPhoto,
-    alt: "ACHARIYA higher secondary students studying together with a laptop",
+    photo: "/images/curriculum/stage-higher-secondary-coming-soon.webp",
+    alt: "Photo coming soon",
     position: "object-center",
   },
 ];

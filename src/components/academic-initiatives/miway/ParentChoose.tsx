@@ -7,7 +7,6 @@ import { Brain, Heart, Globe2 } from 'lucide-react';
 import Image from "next/image";
 
 // Import custom image for the left side
-import whyChooseImage from "@/assets/images/students/Why-achariya.webp";
 
 interface ParentChooseProps {
   content?: Record<string, string>;
@@ -50,7 +49,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
         <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="group relative lg:col-span-6 min-h-[320px] lg:min-h-full">
           <span className="absolute -inset-3 rounded-[2rem] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] opacity-80 -rotate-2" aria-hidden="true" />
           <div className="relative h-full min-h-[320px] overflow-hidden rounded-[1.6rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)]">
-            <Image src={whyChooseImage} alt="Why Choose MIWAY" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center transition-transform duration-[1500ms] group-hover:scale-105" />
+            <Image src="/images/initiatives/miway-coming-soon.webp" alt="Photo coming soon" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center transition-transform duration-[1500ms] group-hover:scale-105" />
             <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
             <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute right-0 bottom-0 w-3/5 h-16" aria-hidden="true">
               <path d="M200 0C150 30 90 50 0 60H200Z" fill="#98141a" />

@@ -34,7 +34,7 @@ export default function AcademicInitiativesPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Academic Initiatives", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
-      <AboutHero photo="/images/Collaborative Learning on Campus.webp" photoPosition="object-[50%_30%]" label="Academics" title="Academic Initiatives" subtitle="Change-makers, Choice-makers and Chance-makers" trail={[{ label: "Academics", href: "/academics" }]} current="Academic Initiatives" />
+      <AboutHero photo="/images/initiatives/banner-initiatives-coming-soon.webp" photoPosition="object-[60%_50%]" label="Academics" title="Academic Initiatives" subtitle="Change-makers, Choice-makers and Chance-makers" trail={[{ label: "Academics", href: "/academics" }]} current="Academic Initiatives" />
       {/* The four initiatives with their logos */}
       <CreamSection flow id="initiatives-intro">
         <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />

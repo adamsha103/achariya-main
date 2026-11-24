@@ -62,7 +62,6 @@ const PHOTOS: GalleryPhoto[] = [
   p("/images/infrastructure/think-room-1.webp", "Think Room", "Learning"),
   p("/images/infrastructure/ict-1.webp", "ICT Lab", "Learning"),
   p("/images/library/library-students-reading.webp", "Library", "Learning", "Students reading at long tables in an ACHARIYA library"),
-  p("/images/curriculum/music-veena.webp", "Music Class", "Learning"),
   p("/images/drive/img-6936.webp", "Kalam's World Record Attempt", "Learning", "ACHARIYA students taking part in the Kalam's World Record attempt"),
   p("/images/drive/img-7024.webp", "Blindfolded Cup Stacking", "Learning", "A blindfolded student behind a tall pyramid of cups"),
   p("/images/drive/img-7107.webp", "Seed Art", "Learning", "A young child beside a large Santa Claus artwork"),

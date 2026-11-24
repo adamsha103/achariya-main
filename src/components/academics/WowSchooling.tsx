@@ -4,7 +4,6 @@ import { ArrowRight, BadgeCheck, Brain, ChevronRight, Flag, Hand, Lightbulb, Map
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
-import wowDrawingPhoto from "@/assets/images/wow-students/Wow-3.webp";
 
 // Content from pages 21 to 24 of the ACHARIYA prospectus
 
@@ -86,7 +85,7 @@ export function WowIntro() {
         </div>
         <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src={wowDrawingPhoto} alt="ACHARIYA students drawing blindfolded during a WOW activity on campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="/images/wow-schooling/wow-intro-coming-soon.webp" alt="Photo coming soon" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </div>
