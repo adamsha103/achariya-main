@@ -20,15 +20,11 @@ import sports11 from "@/assets/images/sports/sports-11.webp";
 import sports12 from "@/assets/images/sports/sports-12.webp";
 import sports13 from "@/assets/images/sports/sports-13.webp";
 import sportsMain from "@/assets/images/sports/Sports.webp";
-import art2 from "@/assets/images/sports/art-2.webp";
-import art3 from "@/assets/images/sports/art-3.webp";
-import art4 from "@/assets/images/sports/art-4.webp";
 import hp3 from "@/assets/images/sports/hp3.webp";
 
 const sportsImages = [
   sports1, sports2, sports3, sports4, sports5, sports6, sports7, sports8,
-  sports9, sports10, sports11, sports12, sports13, sportsMain, art2, art3,
-  art4, hp3
+  sports9, sports10, sports11, sports12, sports13, sportsMain, hp3
 ];
 
 interface GalleryItem {

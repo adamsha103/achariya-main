@@ -24,6 +24,8 @@ export default function CommunityServicePage() {
         subtitle="Raising Compassionate and Active Citizens"
         trail={[{ label: "Campus Life", href: "/campus-life" }]}
         current="Community Service"
+        photo="/images/drive/photo-080a0883.webp"
+        photoPosition="object-[50%_60%]"
       />
       <CommunityService />
       <CommunityGallery />

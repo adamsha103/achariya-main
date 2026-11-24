@@ -1,10 +1,14 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Sparkles } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import CountUp from "@/components/ui/CountUp";
+import footballPhoto from "@/assets/images/sports/sports-2.webp";
+import sportsMeetPhoto from "@/assets/images/sports/sports-1.webp";
+import highJumpPhoto from "@/assets/images/sports/sports-4.webp";
+import archeryPhoto from "@/assets/images/sports/sports-12.webp";
 
 // Content from pages 47 to 53 of the ACHARIYA prospectus
 
@@ -46,11 +50,11 @@ const MULTI_SPORT_LIST = [
 ];
 
 const SPORT_PHOTOS = [
-  { src: img("hockey"), alt: "ACHARIYA students playing hockey on a green field" },
-  { src: img("football"), alt: "ACHARIYA students playing football" },
-  { src: img("sports-meet"), alt: "Young students marching in at an annual sports meet" },
-  { src: img("human-pyramid"), alt: "Students forming a human pyramid at the stadium" },
-  { src: img("archery"), alt: "Three ACHARIYA students practising archery" },
+  { src: img("card-enriching-strategies"), alt: "ACHARIYA students playing hockey on a green field" },
+  { src: footballPhoto, alt: "An ACHARIYA student striking a football" },
+  { src: sportsMeetPhoto, alt: "Young students racing on the stadium track at an annual sports meet" },
+  { src: highJumpPhoto, alt: "An ACHARIYA student clearing the bar in the high jump" },
+  { src: archeryPhoto, alt: "Three ACHARIYA students practising archery" },
 ];
 
 const WOW_PETALS = [
@@ -96,7 +100,7 @@ const ROAD_MAP = [
 
 const SUPPLEMENTS = ["Students Anthem", "ICON Practices", "Divya Vidya", "Dhivya Drishty", "Kingdom Concepts", "Top 12 WOW Books", "WOW @ Home", "WOW @ School", "LIFT Design"];
 
-function Photo({ src, alt, className = "", sizes = "(min-width: 1024px) 30vw, 47vw" }: { src: string; alt: string; className?: string; sizes?: string }) {
+function Photo({ src, alt, className = "", sizes = "(min-width: 1024px) 30vw, 47vw" }: { src: string | StaticImageData; alt: string; className?: string; sizes?: string }) {
   return (
     <figure className={`group relative overflow-hidden rounded-2xl bg-[#14183a] ring-1 ring-[#c9962c]/50 shadow-[0_18px_32px_-22px_rgba(60,30,0,0.8)] ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} className="object-cover transition-transform duration-700 group-hover:scale-105" />
@@ -142,11 +146,11 @@ function Numbered({ items, dark = false }: { items: string[]; dark?: boolean }) 
 export function EmpoweringStrategies() {
   return (
     <>
-      <CreamSection id="inf-0" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-        <StageArt kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="book" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-        <StageArt kind="shield" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-        <StageArt kind="star" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <CreamSection flow id="inf-0" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt tone="medal" kind="shield" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt tone="medal" kind="star" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="Learning Continues at Home">
             WOW @ Home <span className="text-[#98141a]">Activities</span>
@@ -156,10 +160,10 @@ export function EmpoweringStrategies() {
       </CreamSection>
 
       <Band id="inf-1">
-        <StageArt kind="shield" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="star" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-        <StageArt kind="badge" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-        <StageArt kind="checklist" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+        <StageArt tone="medal" kind="shield" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt tone="medal" kind="badge" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt tone="medal" kind="checklist" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="Decision Making" dark intro="Six Thinking Hats is a powerful technique for decision-making that includes different points of view. It allows emotion and uncertainty to be brought into what might normally be a purely rational process, and it opens up the opportunity for creativity within decision making.">
             My Six <span className="text-[#f0cf7a]">Thinking Hats</span>
@@ -176,7 +180,7 @@ export function EmpoweringStrategies() {
         </div>
       </Band>
 
-      <CreamSection id="inf-2" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <CreamSection flow id="inf-2" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="Tools for Every Learner">
             Books <span className="text-[#98141a]">&amp; Charts</span>
@@ -204,11 +208,11 @@ export function EmpoweringStrategies() {
 
 export function EnrichingStrategies() {
   return (
-    <CreamSection id="inf-3" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-      <StageArt kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="cap" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="bulb" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="hockey" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+    <CreamSection flow id="inf-3" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <StageArt tone="medal" kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="cap" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="bulb" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="hockey" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Enriching Strategies">
           Fitness, Skills <span className="text-[#98141a]">&amp; Competition</span>
@@ -225,7 +229,7 @@ export function EnrichingStrategies() {
         </div>
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 lg:h-[460px]">
           {SPORT_PHOTOS.map((photo, i) => (
-            <Photo key={photo.src} src={photo.src} alt={photo.alt} className={i === 0 ? "col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"} sizes={i === 0 ? "(min-width: 1024px) 50vw, 94vw" : "(min-width: 1024px) 25vw, 47vw"} />
+            <Photo key={photo.alt} src={photo.src} alt={photo.alt} className={i === 0 ? "col-span-2 lg:row-span-2 aspect-[3/2] lg:aspect-auto" : "aspect-[4/3] lg:aspect-auto"} sizes={i === 0 ? "(min-width: 1024px) 50vw, 94vw" : "(min-width: 1024px) 25vw, 47vw"} />
           ))}
         </div>
       </div>
@@ -236,11 +240,11 @@ export function EnrichingStrategies() {
 export function ImpactCreation() {
   return (
     <>
-      <CreamSection id="inf-4" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-        <StageArt kind="bulb" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="hockey" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-        <StageArt kind="trophy" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-        <StageArt kind="book" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <CreamSection flow id="inf-4" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+        <StageArt tone="medal" kind="bulb" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="hockey" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt tone="medal" kind="trophy" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="How We Do" intro="WOW in Me through WOW Schooling. Excellence through ELITE expressions.">
             WOW <span className="text-[#98141a]">Schooling</span>
@@ -260,10 +264,10 @@ export function ImpactCreation() {
       </CreamSection>
 
       <Band id="inf-5">
-        <StageArt kind="trophy" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="book" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-        <StageArt kind="shield" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-        <StageArt kind="star" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+        <StageArt tone="medal" kind="trophy" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="book" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt tone="medal" kind="shield" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt tone="medal" kind="star" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container text-center">
           <SectionHeading label="The Formula" dark>
             &ldquo;WOW in Me&rdquo; <span className="text-[#f2cf63]">Formula</span>
@@ -277,7 +281,7 @@ export function ImpactCreation() {
         </div>
       </Band>
 
-      <CreamSection id="inf-6" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <CreamSection flow id="inf-6" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="T: Talent, Time, Thoughts, Tool, Technique, Technology">
             WOW T <span className="text-[#98141a]">Upgrade</span>
@@ -307,10 +311,10 @@ export function ImpactCreation() {
 export function GrowthStrip() {
   return (
     <Band id="inf-7">
-      <StageArt kind="badge" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="checklist" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="football" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="cap" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <StageArt tone="medal" kind="badge" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="checklist" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="football" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="cap" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="WOW T Upgrade" dark>
           3D Growth <span className="text-[#f2cf63]">Through</span>
@@ -334,11 +338,11 @@ export function GrowthStrip() {
 export function WhyAchariyaSchool() {
   return (
     <>
-      <CreamSection id="inf-8" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-        <StageArt kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="cap" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-        <StageArt kind="bulb" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-        <StageArt kind="hockey" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <CreamSection flow id="inf-8" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+        <StageArt tone="medal" kind="football" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt tone="medal" kind="bulb" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt tone="medal" kind="hockey" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="As Recorded in the 2022 Prospectus">
             Why ACHARIYA <span className="text-[#98141a]">School?</span>
@@ -356,10 +360,10 @@ export function WhyAchariyaSchool() {
       </CreamSection>
 
       <Band id="inf-9">
-        <StageArt kind="bulb" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="hockey" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-        <StageArt kind="trophy" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-        <StageArt kind="book" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="hockey" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+        <StageArt tone="medal" kind="trophy" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
         <div className="site-container">
           <SectionHeading label="NEET / JEE, Since 2017" dark>
             Top <span className="text-[#f0cf7a]">Results</span>
@@ -386,7 +390,7 @@ export function WhyAchariyaSchool() {
         </div>
       </Band>
 
-      <CreamSection id="inf-10" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <CreamSection flow id="inf-10" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <div className="site-container">
           <SectionHeading label="End to End Design" intro="Avadhany to Dasavadhany, with 3D growth from entry at KG to exit at Grade 12.">
             K12 Road <span className="text-[#98141a]">Map</span>

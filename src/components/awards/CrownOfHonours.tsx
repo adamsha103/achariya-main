@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Award, Gem, Globe, GraduationCap, HeartHandshake, Landmark, Leaf, Lightbulb, Medal, Star as StarIcon, Trophy, UserRound, Users, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import CountUp from "./CountUp";
 import NotableAwards from "./NotableAwards";
 import Sparkles from "./Sparkles";
@@ -157,6 +157,11 @@ export default function CrownOfHonours() {
         {/* Red corners and the moving gold backdrop, as on Colleges and Schools */}
         <CreamDecor id="crown-decor" className="-z-10" />
         <FlowArt id="crown-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <Silk />
         <Laurel className="hidden md:block left-6 lg:left-[5%] top-1/2 -translate-y-1/2" />
         <Laurel className="hidden md:block right-6 lg:right-[5%] top-1/2 -translate-y-1/2" flip />
@@ -220,6 +225,11 @@ export default function CrownOfHonours() {
       {/* Eight jewels conferred on the Founder */}
       <section className="relative isolate overflow-hidden pt-10 lg:pt-20 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
         <FlowArt id="jewels-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="badge" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="shield" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         {/* Red and gold waves along the top and bottom edges */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>
@@ -304,6 +314,11 @@ export default function CrownOfHonours() {
       {/* Honours by category */}
       <section className="relative isolate overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_50%,#f6ead2_100%)]">
         <FlowArt id="groups-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="school" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="compass" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="diya" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="brain" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <Sparkles />
         {/* Gold globe on the left and the gold medal on the right */}
         <Image src="/images/awards/recognition-globe.webp" alt="" width={273} height={183} style={{ animationDelay: "-1.5s" }} className="aw-float hidden xl:block pointer-events-none absolute -left-6 top-[38%] w-[20rem] h-auto [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]" aria-hidden="true" />

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { BookOpen, GraduationCap, MapPin, School } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import SideRails from "@/components/ui/SideRails";
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -50,6 +50,9 @@ export default function SchoolsOverview() {
       <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] pt-12 lg:pt-16">
         <CreamDecor id="schools-decor" bottom={false} className="-z-10" />
         <FlowArt id="schools-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="school" className="aw-float left-[3%] top-[35%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob right-[3%] top-[35%] w-16 h-16" delay="-1.2s" />
         {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
         <SideRails />
         <div className="site-container">
@@ -74,6 +77,9 @@ export default function SchoolsOverview() {
       {/* School families */}
       <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_50%_40%,#fffdf7_0%,#f9f1e1_100%)] py-8 lg:py-12">
         <FlowArt id="families-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="book" className="aw-float left-[3%] top-[35%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[35%] w-16 h-16" delay="-1.2s" />
         {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
         <SideRails />
         <div className="site-container">
@@ -100,6 +106,9 @@ export default function SchoolsOverview() {
       <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)] py-8 lg:py-12 text-white">
         {/* Moving gold light and dust on the navy */}
         <FlowArt id="stages-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="blocks" className="aw-float left-[3%] top-[35%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="badge" className="sg-bob right-[3%] top-[35%] w-16 h-16" delay="-1.2s" />
         {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
         <SideRails dark />
         <div className="site-container">

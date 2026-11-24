@@ -1,3 +1,4 @@
+import CardReveal from "@/components/ui/CardReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Building2, Compass, GraduationCap, Handshake, Lightbulb, MessagesSquare, Quote, Rocket, School, Sprout, Target, TrendingUp, Trophy } from "lucide-react";
@@ -142,7 +143,7 @@ export default function JaihoPage() {
           {/* J A I H O */}
           <ul className="mt-10 lg:mt-16 grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-12 sm:gap-x-5 max-w-[68rem] mx-auto">
             {LETTERS.map((l, i) => (
-              <Reveal as="li" key={l.letter} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER} ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}>
+              <CardReveal as="li" key={l.letter} delay={i * 0.12} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER} ${i === 4 ? "col-span-2 sm:col-span-1" : ""}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-11 pb-10 text-center ${IVORY}`}>
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
                   <span className="pointer-events-none absolute -right-2 -bottom-6 text-[96px] font-bold leading-none text-[#c9962c]/[0.12] select-none" style={SERIF} aria-hidden="true">{l.letter}</span>
@@ -160,7 +161,7 @@ export default function JaihoPage() {
                 <span className={`absolute z-10 -top-7 left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full ring-4 transition-transform duration-700 group-hover:rotate-[360deg] ${RED_MEDAL}`} aria-hidden="true">
                   <l.icon size={24} strokeWidth={1.9} />
                 </span>
-              </Reveal>
+              </CardReveal>
             ))}
           </ul>
         </div>
@@ -210,16 +211,16 @@ export default function JaihoPage() {
         </svg>
         <span className="hidden lg:block pointer-events-none absolute left-0 bottom-0 w-[38%] h-40 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_20%_100%,#000_10%,transparent_65%)] opacity-50" aria-hidden="true" />
         <span className="hidden lg:block pointer-events-none absolute right-0 top-0 w-[30%] h-32 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_90%_0%,#000_10%,transparent_65%)] opacity-40" aria-hidden="true" />
-        <StageArt kind="bulb" className="hidden xl:block au-glow left-[3%] top-[20%] w-14 h-14" delay="0s" />
-        <StageArt kind="chip" className="hidden xl:block ce-spin left-[4%] top-[66%] w-12 h-12" delay="0s" />
-        <StageArt kind="badge" className="hidden xl:block aw-float right-[3%] top-[20%] w-14 h-14" delay="-0.8s" />
-        <StageArt kind="laptop" className="hidden xl:block sg-bob right-[3%] top-[62%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="bulb" className="hidden xl:block au-glow left-[3%] top-[20%] w-14 h-14" delay="0s" />
+        <StageArt tone="medal" kind="chip" className="hidden xl:block ce-spin left-[4%] top-[66%] w-12 h-12" delay="0s" />
+        <StageArt tone="medal" kind="badge" className="hidden xl:block aw-float right-[3%] top-[20%] w-14 h-14" delay="-0.8s" />
+        <StageArt tone="medal" kind="laptop" className="hidden xl:block sg-bob right-[3%] top-[62%] w-14 h-14" delay="-1.6s" />
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
           <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.5}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
         ))}
         <div className="relative site-container grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-[80rem] mx-auto">
           {STAGES.map((s, i) => (
-            <Reveal key={s.title} from={i === 0 ? "left" : "right"} delay={i * 0.12} className="group rounded-3xl border-[1.5px] border-[#f0c35a] shadow-[0_0_26px_rgba(240,191,60,0.3),inset_0_0_18px_rgba(240,191,60,0.12)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_32px_rgba(240,191,60,0.45)]">
+            <CardReveal key={s.title} float={false} from={i === 0 ? "left" : "right"} delay={i * 0.12} className="group rounded-3xl border-[1.5px] border-[#f0c35a] shadow-[0_0_26px_rgba(240,191,60,0.3),inset_0_0_18px_rgba(240,191,60,0.12)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_32px_rgba(240,191,60,0.45)]">
               <div className="relative h-full overflow-hidden rounded-3xl flex flex-col">
                 <div className="relative aspect-[1380/872] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)]">
                   <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(min-width: 1024px) 620px, 92vw" className={`object-cover ${s.photo.pos} transition-transform duration-[1500ms] group-hover:scale-105`} />
@@ -241,18 +242,18 @@ export default function JaihoPage() {
                 </span>
                 <p className="relative mt-4 sm:min-h-[3rem] text-sm sm:text-base leading-6 text-white/85">{s.text}</p>
                 <ul className="relative mt-4 space-y-3">
-                  {s.points.map((p) => (
-                    <li key={p.label} className="flex items-center gap-3 min-h-[3.25rem] sm:min-h-[3.6rem] rounded-full border border-[#e3b64a]/50 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-sm sm:text-[15px] leading-snug font-semibold transition-colors hover:bg-white/[0.12] hover:border-[#f0cf7a]">
+                  {s.points.map((p, k) => (
+                    <CardReveal as="li" key={p.label} float={false} delay={0.3 + k * 0.1} className="flex items-center gap-3 min-h-[3.25rem] sm:min-h-[3.6rem] rounded-full border border-[#e3b64a]/50 bg-white/[0.06] py-1.5 pl-1.5 pr-4 text-sm sm:text-[15px] leading-snug font-semibold transition-colors hover:bg-white/[0.12] hover:border-[#f0cf7a]">
                       <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)] text-[#14183a] shrink-0">
                         <p.icon size={16} aria-hidden="true" />
                       </span>
                       {p.label}
-                    </li>
+                    </CardReveal>
                   ))}
                 </ul>
                 </div>
               </div>
-            </Reveal>
+            </CardReveal>
           ))}
         </div>
       </section>
@@ -310,7 +311,7 @@ export default function JaihoPage() {
         </Reveal>
 
         {/* The other initiative */}
-        <Reveal delay={0.15} className="relative site-container mt-8 lg:mt-10">
+        <CardReveal delay={0.15} className="relative site-container mt-8 lg:mt-10">
           <Link href="/academics/academic-initiatives/icon-academy" className="group mx-auto flex max-w-3xl items-center gap-5 rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_18px_34px_-22px_rgba(120,60,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45)]">
             <span className="relative flex w-full items-center gap-5 overflow-hidden rounded-[calc(1rem-1.5px)] bg-white px-5 py-4">
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#fbeccb]/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
@@ -325,7 +326,7 @@ export default function JaihoPage() {
               </span>
             </span>
           </Link>
-        </Reveal>
+        </CardReveal>
       </section>
       <GroupMoreBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "jaiho")!} icons={INITIATIVE_ICONS} />
     </main>

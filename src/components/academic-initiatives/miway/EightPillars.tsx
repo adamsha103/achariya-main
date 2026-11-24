@@ -1,7 +1,7 @@
 "use client";
 
+import CardReveal from "@/components/ui/CardReveal";
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Brain, Target, Lightbulb, Layers, Zap, Globe, Infinity, Sparkles } from 'lucide-react';
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 
@@ -83,12 +83,9 @@ const EightPillars = ({ content = {} }: EightPillarsProps) => {
 
         <div className="mt-10 lg:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 max-w-[80rem] mx-auto">
           {pillars.map((pillar, i) => (
-            <motion.div
+            <CardReveal
               key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: (i % 4) * 0.08 }}
+              delay={(i % 4) * 0.12}
               className="group relative h-full rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.5),0_28px_50px_-24px_rgba(120,80,0,0.75)]"
             >
               <div className="relative h-full flex flex-col overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] px-6 pt-12 pb-12 text-center">
@@ -110,7 +107,7 @@ const EightPillars = ({ content = {} }: EightPillarsProps) => {
               <span className={`absolute z-20 -top-8 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-full ${pillar.bgColor} text-white ring-[3px] ring-[#f0cf7a] shadow-[0_0_0_4px_#fffdf8,0_10px_18px_-6px_rgba(0,0,0,0.5)] transition-transform duration-700 group-hover:rotate-[360deg] group-hover:scale-110`}>
                 <pillar.icon size={27} strokeWidth={1.8} />
               </span>
-            </motion.div>
+            </CardReveal>
           ))}
         </div>
       </div>

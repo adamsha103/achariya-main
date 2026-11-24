@@ -14,11 +14,11 @@ export default function StageTabs() {
   const [changed, setChanged] = useState(false);
 
   return (
-    <CreamSection id="stages">
-      <StageArt kind="blocks" className="aw-float left-[3%] top-[24%] w-14 h-14" delay="0s" />
-      <StageArt kind="abacus" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.2s" />
-      <StageArt kind="cap" className="aw-float right-[3%] top-[24%] w-16 h-16" delay="-0.6s" />
-      <StageArt kind="book" className="sg-bob right-[4%] top-[66%] w-14 h-14" delay="-1.8s" />
+    <CreamSection flow id="stages">
+      <StageArt tone="medal" kind="blocks" className="aw-float left-[3%] top-[24%] w-14 h-14" delay="0s" />
+      <StageArt tone="medal" kind="abacus" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.2s" />
+      <StageArt tone="medal" kind="cap" className="aw-float right-[3%] top-[24%] w-16 h-16" delay="-0.6s" />
+      <StageArt tone="medal" kind="book" className="sg-bob right-[4%] top-[66%] w-14 h-14" delay="-1.8s" />
       <div className="site-container">
         <SectionHeading label="Empowering Curriculum" intro="A carefully designed academic pathway from the formative years to career readiness. Choose a stage to see what your child learns.">
           Learning at <span className="text-[#98141a]">Every Stage</span>

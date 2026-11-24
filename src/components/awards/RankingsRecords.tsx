@@ -5,6 +5,8 @@ import { ChevronRight, Home } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import { Mandala } from "@/components/ui/Premium";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
+import Reveal from "@/components/ui/Reveal";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 // Rankings & Records page, drawn to the approved design: maroon hero with a gold trophy,
 // value strip, navy panel of medal cards, stat row and a framed photo gallery.
@@ -89,13 +91,13 @@ const STATS: { img: string; value: string; label: string }[] = [
 ];
 
 // Each photo has a short caption that slides up on hover
-const PHOTOS = [
-  { name: "award-stage", caption: "World Record Certificate", tag: "Record", alt: "An ACHARIYA student receiving a world record certificate on stage" },
-  { name: "blindfold-chess", caption: "Blindfolded Chess", tag: "Record", alt: "Students playing chess blindfolded" },
-  { name: "blindfold-cups", caption: "Blindfolded Cup Stacking", tag: "Record", alt: "A blindfolded student stacking cups" },
-  { name: "scholarship-cheque", caption: "Scholarship Celebration", tag: "Award", alt: "ACHARIYA students on stage holding a large cheque" },
-  { name: "swachh-award", caption: "Swachh Vidyalaya Puraskar", tag: "Award", alt: "An ACHARIYA student and the Chief Mentor receiving the Swachh Vidyalaya Puraskar" },
-  { name: "british-council", caption: "British Council ISA", tag: "Award", alt: "ACHARIYA staff at the British Council International School Award" },
+const PHOTOS: { name: string; src?: string; caption: string; tag: string; alt: string }[] = [
+  { name: "record-08a", caption: "Student Achievers", tag: "Award", alt: "ACHARIYA students with their medals and certificates, with their teachers" },
+  { name: "record-08b", caption: "ACHARIYA Accreditation Award", tag: "Award", alt: "The ACHARIYA team on stage with an award plaque" },
+  { name: "record-08c", caption: "World Record Certificate", tag: "Record", alt: "An ACHARIYA student receiving a world record certificate on stage" },
+  { name: "record-08d", caption: "Blindfolded Chess", tag: "Record", alt: "A blindfolded ACHARIYA student playing chess" },
+  { name: "record-08e", caption: "Cfore School Rankings Award", tag: "Award", alt: "ACHARIYA receiving an award at the Cfore School Rankings ceremony" },
+  { name: "record-08f", caption: "Blindfolded Cup Stacking", tag: "Record", alt: "A blindfolded ACHARIYA student stacking cups" },
 ];
 
 // Round gold medallion for an icon: a slowly turning gold ring, a cream face, a light sweep and a soft glow
@@ -297,6 +299,8 @@ export default function RankingsRecords() {
       {/* ── Brand line and value strip ── */}
       {/* Whole body below the hero sits on the same cream, gold-wave background as the Careers, Alumni and News pages */}
       <CreamSection id="rr-body" className="pt-6 sm:pt-10 lg:pt-14 pb-16 sm:pb-24">
+        {/* Moving light and gold dust behind the content, and animated gold medals down both sides (as on A Day in ACHARIYA Life) */}
+        <FlowArt id="rr-body-flow" lines={false} />
       <section className="relative overflow-hidden pt-8 lg:pt-8 pb-8 lg:pb-10">
         {/* Gold dust drifting across the band */}
         {[12, 24, 38, 62, 76, 88].map((x, i) => (
@@ -456,12 +460,14 @@ export default function RankingsRecords() {
           <Heading label="Moments of pride" title="Awards" accent="& Blindfolded Records" />
           <div className="mt-9 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {PHOTOS.map((ph, i) => (
+              // Each card rises into view in turn, then bobs gently, out of step with its neighbours
+              <Reveal key={ph.name} delay={(i % 3) * 0.12}>
+              <div className="rr-float" style={{ animationDelay: `${-i * 0.7}s` }}>
               <figure
-                key={ph.name}
                 className={`group relative rounded-2xl p-[2px] ${GOLD} shadow-[0_22px_40px_-24px_rgba(60,30,0,0.85)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_32px_50px_-22px_rgba(181,127,18,0.7)]`}
               >
                 <span className="relative block aspect-[3/2] overflow-hidden rounded-[calc(1rem-2px)] bg-[#14183a]">
-                  <Image src={`/images/influential/${ph.name}.webp`} alt={ph.alt} fill sizes="(min-width: 1024px) 30vw, 47vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
+                  <Image src={ph.src ?? `/images/influential/${ph.name}.webp`} alt={ph.alt} fill sizes="(min-width: 1024px) 30vw, 47vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
                   {/* Light sweep */}
                   <span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/40 to-transparent" style={{ animationDelay: `${i * 1.3}s` }} aria-hidden="true" />
                   {/* Navy wash from the bottom that deepens on hover */}
@@ -484,6 +490,8 @@ export default function RankingsRecords() {
                   <path className="why-star" style={{ animationDelay: `${i * 0.5}s` }} d="M0-9Q0 0 9 0 0 0 0 9 0 0-9 0 0 0 0-9Z" fill="#e8b531" />
                 </svg>
               </figure>
+              </div>
+              </Reveal>
             ))}
           </div>
         </div>

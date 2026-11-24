@@ -32,12 +32,12 @@ export default function CurriculumPage() {
         icons={CURRICULUM_ICONS}
         art={
           <>
-            <StageArt kind="cap" className="aw-float left-[3%] top-[12%] w-20 h-20" delay="0s" />
-            <StageArt kind="book" className="sg-bob left-[5%] top-[40%] w-16 h-16" delay="-1.2s" />
-            <StageArt kind="pencil" className="sg-swing left-[3%] top-[68%] w-16 h-16" delay="-2s" />
-            <StageArt kind="bulb" className="au-glow right-[4%] top-[12%] w-16 h-16" delay="0s" />
-            <StageArt kind="notes" className="au-note right-[3%] top-[40%] w-16 h-16" delay="-1s" />
-            <StageArt kind="abacus" className="sg-bob right-[5%] top-[68%] w-16 h-16" delay="-1.8s" />
+            <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[12%] w-20 h-20" delay="0s" />
+            <StageArt tone="medal" kind="book" className="sg-bob left-[5%] top-[40%] w-16 h-16" delay="-1.2s" />
+            <StageArt tone="medal" kind="pencil" className="sg-swing left-[3%] top-[68%] w-16 h-16" delay="-2s" />
+            <StageArt tone="medal" kind="bulb" className="au-glow right-[4%] top-[12%] w-16 h-16" delay="0s" />
+            <StageArt tone="medal" kind="notes" className="au-note right-[3%] top-[40%] w-16 h-16" delay="-1s" />
+            <StageArt tone="medal" kind="abacus" className="sg-bob right-[5%] top-[68%] w-16 h-16" delay="-1.8s" />
           </>
         }
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Curriculum</span></>}

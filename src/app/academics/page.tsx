@@ -28,12 +28,12 @@ const ACADEMICS_GROUP: SubPageGroup = {
   href: PATH,
   main: { label: "Academics", href: PATH },
   pages: [
-    { slug: "methods-and-learning-styles", label: "Methodology & Learning", text: "The Truly Intelligent Schooling: BMIT brain-map profiling and the ACHARIYA XYZ – 3D Method awaken academic, creative and inner intelligence." },
-    { slug: "curriculum", label: "Curriculum", text: "Stage-wise programmes from Preschool to High School, preparing students for logical and creative problem-solving." },
-    { slug: "wow-schooling", label: "WOW Schooling", text: "3C Practices, 3D Education, the ICAN to ICON Life Blueprint, Energy to Expression and the journey from KG to Grade 12." },
-    { slug: "influential-factors", label: "Influential Factors", text: "Empowering and enriching strategies, impact creation and results that build proactive support and constant progression." },
-    { slug: "faculty", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
-    { slug: "library", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
+    { slug: "methods-and-learning-styles", image: "/images/academics/card-methodology.webp", label: "Methodology & Learning", text: "The Truly Intelligent Schooling: BMIT brain-map profiling and the ACHARIYA XYZ – 3D Method awaken academic, creative and inner intelligence." },
+    { slug: "curriculum", image: "/images/academics/card-curriculum.webp", label: "Curriculum", text: "Stage-wise programmes from Preschool to High School, preparing students for logical and creative problem-solving." },
+    { slug: "wow-schooling", image: "/images/academics/card-wow-schooling.webp", label: "WOW Schooling", text: "3C Practices, 3D Education, the ICAN to ICON Life Blueprint, Energy to Expression and the journey from KG to Grade 12." },
+    { slug: "influential-factors", image: "/images/academics/card-influential-factors.webp", label: "Influential Factors", text: "Empowering and enriching strategies, impact creation and results that build proactive support and constant progression." },
+    { slug: "faculty", image: "/images/academics/card-faculty.webp", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
+    { slug: "library", image: "/images/academics/card-library.webp", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
     { slug: "advanced-laboratories", label: "Advanced Laboratories", text: "Science, computer and innovation labs where learning is hands-on." },
     { slug: "academic-initiatives/icon-academy", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
     { slug: "academic-initiatives/jaiho", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
@@ -63,7 +63,7 @@ export default function AcademicsPage() {
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Academics" subtitle="Building Confident & Skilled Learners" />
 
-      <CreamSection id="academics-intro">
+      <CreamSection flow id="academics-intro">
         <div className="site-container grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           <Reveal className="lg:col-span-7">
             <SectionHeading label="Academic Core" align="left">
@@ -92,14 +92,14 @@ export default function AcademicsPage() {
         icons={ICONS}
         art={
           <>
-            <StageArt kind="cap" className="aw-float left-[3%] top-[10%] w-20 h-20" delay="0s" />
-            <StageArt kind="book" className="sg-bob left-[5%] top-[35%] w-16 h-16" delay="-1.2s" />
-            <StageArt kind="pencil" className="sg-swing left-[3%] top-[60%] w-16 h-16" delay="-2s" />
-            <StageArt kind="abacus" className="sg-bob left-[5%] top-[85%] w-16 h-16" delay="-0.8s" />
-            <StageArt kind="bulb" className="au-glow right-[4%] top-[10%] w-16 h-16" delay="0s" />
-            <StageArt kind="notes" className="au-note right-[3%] top-[35%] w-16 h-16" delay="-1s" />
-            <StageArt kind="star" className="aw-float right-[5%] top-[60%] w-16 h-16" delay="-1.8s" />
-            <StageArt kind="trophy" className="aw-float right-[3%] top-[85%] w-16 h-16" delay="-2.4s" />
+            <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[10%] w-20 h-20" delay="0s" />
+            <StageArt tone="medal" kind="book" className="sg-bob left-[5%] top-[35%] w-16 h-16" delay="-1.2s" />
+            <StageArt tone="medal" kind="pencil" className="sg-swing left-[3%] top-[60%] w-16 h-16" delay="-2s" />
+            <StageArt tone="medal" kind="abacus" className="sg-bob left-[5%] top-[85%] w-16 h-16" delay="-0.8s" />
+            <StageArt tone="medal" kind="bulb" className="au-glow right-[4%] top-[10%] w-16 h-16" delay="0s" />
+            <StageArt tone="medal" kind="notes" className="au-note right-[3%] top-[35%] w-16 h-16" delay="-1s" />
+            <StageArt tone="medal" kind="star" className="aw-float right-[5%] top-[60%] w-16 h-16" delay="-1.8s" />
+            <StageArt tone="medal" kind="trophy" className="aw-float right-[3%] top-[85%] w-16 h-16" delay="-2.4s" />
           </>
         }
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}

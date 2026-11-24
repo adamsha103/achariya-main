@@ -3,7 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { CreamSection, GoldPhoto, KitHeading, RedMedal, SERIF, Story } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
-import serviceImg from "@/assets/images/students/Beyond-academy.webp";
+const serviceImg = "/images/drive/photo-4-3.webp";
 
 const PILLARS = [
   { title: "Social Empathy", text: "Inculcating civic responsibility and support for local communities.", icon: Heart },
@@ -29,7 +29,7 @@ export default function CommunityService() {
         <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
           <Reveal from="left">
             <div className="relative">
-              <GoldPhoto src={serviceImg} alt="ACHARIYA Community Service" aspect="aspect-[4/3]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src={serviceImg} alt="ACHARIYA cadets in uniform with their officers" aspect="aspect-[4/3]" sizes="(min-width: 1024px) 560px, 92vw" />
               <span className="pointer-events-none absolute inset-x-[3px] bottom-[3px] rounded-b-[1.2rem] bg-gradient-to-t from-[#14183a]/85 via-[#14183a]/30 to-transparent px-5 pt-14 pb-4 text-white">
                 <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#f6c945]">Social Responsibility</span>
                 <span className="block font-bold text-base sm:text-lg leading-snug" style={SERIF}>Enriching Lives, Empowering Minds</span>

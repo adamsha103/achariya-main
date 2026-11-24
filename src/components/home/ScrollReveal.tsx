@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { hasStrongMotion } from "@/lib/strongMotion";
 
 // Longest entrance on a card, including the Our Campuses curve and medal
 const CLEANUP_MS = 1700;
@@ -29,10 +30,28 @@ function collect(parent: Element, depth = 0): { el: HTMLElement; order: number }
 export default function ScrollReveal() {
   const pathname = usePathname();
 
+  // Smooth scrolling: animations inside a section that is off screen wait (.anim-off in globals.css),
+  // so the browser only animates what can be seen. They carry on as the section nears the screen.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const parts = Array.from(document.querySelectorAll("main section, main [data-anim]"));
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.target.classList.toggle("anim-off", !entry.isIntersecting)),
+      { rootMargin: "150px 0px 150px 0px" }
+    );
+    parts.forEach((part) => observer.observe(part));
+    return () => {
+      observer.disconnect();
+      parts.forEach((part) => part.classList.remove("anim-off"));
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const stagger = window.matchMedia("(min-width: 640px)").matches ? 90 : 0;
+    // Campus Life, Media and Connect pages use the stronger, swinging entrance (reveal-card in globals.css)
+    const run = hasStrongMotion(pathname) ? "reveal-card" : "reveal-in";
     const timers: number[] = [];
     const items: { el: Element; wait: string; run: string }[] = [];
     const isBelowScreen = (el: Element) => el.getBoundingClientRect().top >= window.innerHeight;
@@ -47,7 +66,7 @@ export default function ScrollReveal() {
         collect(container, getComputedStyle(container).display === "grid" ? 1 : 0).forEach(({ el, order }) => {
           if (!isBelowScreen(el)) return;
           el.style.setProperty("--reveal-delay", `${Math.min(order, 5) * stagger}ms`);
-          items.push({ el, wait: "reveal-wait", run: "reveal-in" });
+          items.push({ el, wait: "reveal-wait", run });
         });
       });
       section.querySelectorAll(":scope > svg.inset-x-0.bottom-0, :scope svg[data-wave]").forEach((wave) => {

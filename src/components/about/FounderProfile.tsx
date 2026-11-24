@@ -19,7 +19,7 @@ import AwardEmblem, { type EmblemType } from "./AwardEmblems";
 import AboutHero from "./AboutHero";
 import SideAnimation, { SideSparks } from "./SideAnimation";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -57,7 +57,7 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
 export function FounderHero() {
-  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" />;
+  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" photo="/images/banner-founder.webp" photoPosition="object-[80%_30%]" />;
 }
 
 // Full profile of the Founder, from the "Founder & Chief Mentor" content document.
@@ -69,6 +69,11 @@ export default function FounderProfile() {
         {/* Red corners and the moving gold backdrop, as on the other inner pages */}
         <CreamDecor id="profile-decor" bottom={false} className="-z-10" />
         <FlowArt id="profile-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">
@@ -179,6 +184,11 @@ export default function FounderProfile() {
         {/* Moving gold backdrop behind the content, in place of the old swirl image */}
         <CreamDecor id="founder-decor" className="-z-10" />
         <FlowArt id="founder-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="badge" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="shield" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
           <div key={String(flip)} className={`hidden min-[1400px]:block pointer-events-none absolute inset-y-0 w-[calc((100%-var(--site-width))/2)] overflow-hidden ${flip ? "right-0 -scale-x-100" : "left-0"}`} aria-hidden="true">

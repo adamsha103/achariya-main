@@ -1,3 +1,4 @@
+import { pageSerif } from "@/components/about/PageHero";
 import Laboratories from "@/components/home/Laboratories";
 import PageSchema from "@/components/seo/PageSchema";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
@@ -11,7 +12,7 @@ export const metadata = pageMeta({ title: "Advanced Laboratories | Physics, Chem
 
 export default function AdvancedLaboratoriesPage() {
   return (
-    <div>
+    <div className={pageSerif.variable}>
       <PageSchema title="Advanced Laboratories at ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Academics", path: "/academics" }, { name: "Advanced Laboratories", path: PATH }]} about={["Science laboratories", "Computer laboratory", "STEM education"]} />
       <BannerAndBreadCrumb title=" Our Advanced Labs" />
       <Laboratories />

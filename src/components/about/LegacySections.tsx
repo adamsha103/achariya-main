@@ -5,7 +5,7 @@ import { MotionConfig, motion, useMotionValueEvent, useScroll } from "framer-mot
 import { BookOpenText, Flag, HandHeart, Landmark, Rocket, Sparkles, Sprout, Users } from "lucide-react";
 import SideAnimation from "./SideAnimation";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -56,6 +56,11 @@ export function LeadershipPhilosophy() {
         {/* Moving gold backdrop behind the content, in place of the old swirl image */}
         <CreamDecor id="legacy-decor" className="-z-10" />
         <FlowArt id="legacy-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <div className="site-container">
           <Heading first="Leadership" accent="Philosophy" sub="A people-centric, future-focused approach to education, rooted in timeless values." />
           <div className="mt-9 grid md:grid-cols-3 gap-5">

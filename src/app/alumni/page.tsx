@@ -1,8 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Briefcase, CalendarHeart, Globe2, GraduationCap, HandHeart, Lightbulb, Megaphone, Mic, School, Sparkles, Users } from "lucide-react";
+import { Briefcase, CalendarHeart, Globe2, GraduationCap, HandHeart, Lightbulb, Megaphone, Mic, School, Sparkles, Users } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
 import { pageSerif } from "@/components/about/PageHero";
-import AlumniForm from "@/components/alumni/AlumniForm";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { Band, CreamSection, GoldPhoto, KitHeading, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
@@ -66,7 +64,7 @@ export default function AlumniPage() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/campus-life/celebrations.webp" alt="Young Achariyans celebrating with a trophy held high in front of the ACHARIYA backdrop" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our ICONs" />
+              <GoldPhoto src="/images/alumni-campus.webp" alt="The entrance and gardens of an ACHARIYA campus" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our Campus" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={GraduationCap}>
@@ -137,20 +135,6 @@ export default function AlumniPage() {
               </Reveal>
             ))}
           </div>
-
-          <Reveal className="mt-10 lg:mt-14 grid lg:grid-cols-5 gap-8 items-center rounded-[2rem] p-[2px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#a86a05_70%,#f0cf7a_100%)] shadow-[0_30px_60px_-30px_rgba(120,60,0,0.7)]">
-            <div className="lg:col-span-5 grid lg:grid-cols-5 gap-8 items-center rounded-[calc(2rem-2px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)] p-6 sm:p-10">
-              <div className="lg:col-span-2">
-                <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#c9962c]">Alumni Network</span>
-                <h2 className="mt-2 font-bold text-[1.75rem] sm:text-4xl leading-tight text-[#14183a]" style={SERIF}>Reconnect with <span className="text-[#98141a]">ACHARIYA</span></h2>
-                <p className="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">Register once to hear about reunions, mentoring and ways to give back. Tell us your story – we would love to celebrate it.</p>
-                <Link href="/contact" className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-[#98141a] hover:text-[#14183a] transition-colors">
-                  Or contact us directly <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-              <div className="lg:col-span-3"><AlumniForm /></div>
-            </div>
-          </Reveal>
         </div>
       </CreamSection>
 

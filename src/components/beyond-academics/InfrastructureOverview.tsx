@@ -7,7 +7,6 @@ import { CreamSection, GOLD_TEXT, GoldPhoto, KitHeading, QuoteFaq, RedMedal, SER
 import { PILLARS } from "@/data/infrastructure";
 import { INFRASTRUCTURE_GROUP as GROUP } from "@/data/subPages";
 import { INFRASTRUCTURE_FAQS } from "@/data/pageFaqs";
-import introPhoto from "@/assets/images/campus/TT-Building.webp";
 
 // The Infrastructure & Facilities overview page, in the same style as its nine pages
 
@@ -36,7 +35,7 @@ export default function InfrastructureOverview() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src={introPhoto} alt="Aerial view of an ACHARIYA campus" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src="/images/drive/erode.webp" alt="The ACHARIYA Erode campus with its pink round entrance building" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={School}>

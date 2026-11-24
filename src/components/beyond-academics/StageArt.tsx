@@ -249,9 +249,9 @@ const DUST: [number, number][] = [[22, 16], [36, 34], [64, 12], [78, 30], [28, 5
 // lines={false} leaves out the flowing ribbons and keeps only the light and the dust
 export function FlowArt({ id, lines = true, className = "" }: { id: string; lines?: boolean; className?: string }) {
   return (
-    <span className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <span className="sa-orb absolute left-1/2 top-[14%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.26)_0%,transparent_65%)] blur-2xl" />
-      <span className="sa-orb absolute left-1/2 top-[58%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(179,38,44,0.12)_0%,transparent_65%)] blur-2xl" style={{ animationDelay: "-8s", animationDirection: "alternate-reverse" }} />
+    <span data-anim className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
+      <span className="sa-orb absolute left-1/2 top-[14%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.26)_0%,transparent_65%)]" />
+      <span className="sa-orb absolute left-1/2 top-[58%] -ml-56 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(179,38,44,0.12)_0%,transparent_65%)]" style={{ animationDelay: "-8s", animationDirection: "alternate-reverse" }} />
       {lines && <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" fill="none">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
@@ -279,13 +279,13 @@ export function StageArt({ kind, className, delay, tone = "light" }: { kind: str
   // Medal: the icon in maroon on an ivory disc with a gold rim, a glow and a slow pulsing ring, so it stands out on cream
   if (tone === "medal") {
     return (
-      <span style={{ animationDelay: delay }} className={`hidden xl:block pointer-events-none absolute ${className}`} aria-hidden="true">
+      <span style={{ animationDelay: delay }} data-anim className={`hidden xl:block pointer-events-none absolute ${className}`} aria-hidden="true">
         <span className="absolute inset-0 rounded-full bg-[#e8b531]/45 animate-ping [animation-duration:3s]" style={{ animationDelay: delay }} />
         <span className="relative block w-full h-full rounded-full overflow-hidden shadow-[0_10px_22px_-8px_rgba(120,60,0,0.55),0_0_18px_rgba(240,191,60,0.5)]">
           {/* Gold rim with a highlight that travels round it */}
           <span className="sa-rim absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#b57f12,#fff6c8,#e8b531,#8f6c22,#fff0a8,#e8b531,#b57f12)]" style={{ animationDelay: delay }} />
           <span className="absolute inset-[2.5px] flex items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#fff6dd_60%,#f7e3b0_100%)] text-[#98141a]">
-            {/* The icon draws itself, rests, then draws again, while it gently breathes */}
+            {/* The icon draws itself once, then gently breathes */}
             <svg viewBox="0 0 64 64" className="sa-icon w-[58%] h-[58%]" style={{ animationDelay: delay }} fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
               {STAGE_ART[kind]}
             </svg>
@@ -301,7 +301,7 @@ export function StageArt({ kind, className, delay, tone = "light" }: { kind: str
     );
   }
   return (
-    <span style={{ animationDelay: delay }} className={`hidden xl:block pointer-events-none absolute ${ART_TONES[tone]} ${className}`} aria-hidden="true">
+    <span style={{ animationDelay: delay }} data-anim className={`hidden xl:block pointer-events-none absolute ${ART_TONES[tone]} ${className}`} aria-hidden="true">
       <svg viewBox="0 0 64 64" className="w-full h-full" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         {STAGE_ART[kind]}
       </svg>

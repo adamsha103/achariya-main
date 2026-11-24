@@ -32,7 +32,7 @@ import { SideSparks } from "@/components/about/SideAnimation";
 import CountUp from "@/components/awards/CountUp";
 import SparklesBg from "@/components/awards/Sparkles";
 import Reveal from "@/components/ui/Reveal";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -391,6 +391,11 @@ export default function AboutOverview() {
       {/* What makes ACHARIYA unique */}
       <section className="relative isolate overflow-hidden pt-2 lg:pt-4 pb-8 lg:pb-12">
         <FlowArt id="unique-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -509,6 +514,11 @@ export default function AboutOverview() {
       {/* 25-year journey */}
       <section id="journey" className="relative isolate overflow-hidden pt-8 pb-8 lg:pt-8 lg:pb-12 scroll-mt-28">
         <FlowArt id="journey-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="badge" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="shield" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <SparklesBg />
         {/* Stars and sparks in the space on both sides */}
         {[false, true].map((flip) => (
@@ -625,6 +635,11 @@ export default function AboutOverview() {
       {/* Core values */}
       <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-12">
         <FlowArt id="values-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="school" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="compass" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="diya" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="brain" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <SparklesBg />
         <div className="relative site-container grid xl:grid-cols-[1fr_3fr] gap-8 xl:gap-10 items-center">
           <Reveal from="left">
@@ -713,6 +728,11 @@ export default function AboutOverview() {
       {/* Global ecosystem */}
       <section id="global" className="relative isolate overflow-x-clip pt-8 lg:pt-8 pb-8 lg:pb-8 scroll-mt-28">
         <FlowArt id="global-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="tree" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="notes" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="pencil" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="laptop" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <div className="site-container grid lg:grid-cols-[1fr_2.2fr] gap-8 items-center">
           <Reveal from="left">
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-heading font-black uppercase leading-tight tracking-tight text-[#14183a]">

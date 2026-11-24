@@ -11,16 +11,6 @@ import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import {
   ArrowRight, BedDouble, BookOpen, CalendarDays, ChevronRight, ClipboardCheck, Dumbbell, Flower2, Home, Lightbulb, MapPin, Moon, Palette, PlayCircle, Quote, Sparkles, Trophy, Users, UtensilsCrossed, type LucideIcon,
 } from "lucide-react";
-import meditationPhoto from "@/assets/images/art-elements/medi.webp";
-import assemblyPhoto from "@/assets/images/wow-students/Wow-12.webp";
-import classroomPhoto from "@/assets/images/labs/Lab-4.webp";
-import thinkLabPhoto from "@/assets/images/labs/Lab-2.webp";
-import artsPhoto from "@/assets/images/sports/art-4.webp";
-import expressPhoto from "@/assets/images/wow-students/Wow-1.webp";
-import reflectPhoto from "@/assets/images/library/library-1.webp";
-import hostelPhoto from "@/assets/images/hostel/Hostel-1.webp";
-import hostelRoomPhoto from "@/assets/images/hostel/Hostel-3.webp";
-import hostelDormPhoto from "@/assets/images/hostel/Hostel-5.webp";
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 const GOLD = "bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_45%,#a86a05_100%)]";
@@ -29,7 +19,7 @@ type Step = {
   title: [string, string]; // navy part, then the maroon part
   text: string;
   icon: LucideIcon;
-  photo: StaticImageData;
+  photo: StaticImageData | string;
   alt: string;
   link?: { label: string; href: string };
 };
@@ -40,55 +30,55 @@ const STEPS: Step[] = [
     title: ["Arrive and", "Align"],
     text: "The day opens with Golden Smile Meditation. A calm mind is a focused mind, and it is the survival of the focused.",
     icon: Flower2,
-    photo: meditationPhoto,
-    alt: "Golden Smile Meditation at ACHARIYA",
+    photo: "/images/day/step-1-morning-prayer.webp",
+    alt: "ACHARIYA students standing with folded hands at the start of the school day",
     link: { label: "Our methodology", href: "/academics/methods-and-learning-styles" },
   },
   {
     title: ["Assemble and", "Affirm"],
     text: "Assembly, the Students' Anthem and WOW Practices set the intention for the day: I Can Do – You Can Do – We Can Do.",
     icon: Users,
-    photo: assemblyPhoto,
-    alt: "ACHARIYA students gathered together at the morning assembly",
+    photo: "/images/day/step-2-assembly.webp",
+    alt: "ACHARIYA students standing in rows at the morning assembly",
   },
   {
     title: ["Learn with", "Power Teaching"],
     text: "Concept-first classes in 3D Learning (digital, direct and task-based), so that no child merely memorises.",
     icon: BookOpen,
-    photo: classroomPhoto,
-    alt: "A teacher writing on a smart board in an ACHARIYA classroom",
+    photo: "/images/day/step-3-task-learning.webp",
+    alt: "A young ACHARIYA child fitting coloured shapes into a learning board",
     link: { label: "Our curriculum", href: "/academics/curriculum" },
   },
   {
     title: ["Think and", "Thinker"],
     text: "Think Labs, ICON Labs and Innovation Labs turn questions into ideas, and ideas into projects.",
     icon: Lightbulb,
-    photo: thinkLabPhoto,
-    alt: "ACHARIYA students building a robot in the innovation lab",
+    photo: "/images/day/step-4-thinking-hats.webp",
+    alt: "Three ACHARIYA students behind a row of coloured thinking caps",
     link: { label: "Our advanced labs", href: "/academics/advanced-laboratories" },
   },
   {
     title: ["Move and", "Master"],
     text: "The 5 Arts and the sports hours strengthen the body and awaken the Mahashakthi within.",
     icon: Dumbbell,
-    photo: artsPhoto,
-    alt: "Two students practising Silambam with long sticks on the school lawn",
+    photo: "/images/day/step-5-archery.webp",
+    alt: "An ACHARIYA student drawing a bow at archery practice on the school lawn",
     link: { label: "Explore the 5 Arts", href: "/campus-life/five-arts" },
   },
   {
     title: ["Express and", "Excel"],
     text: "ICON Academy, JAIHO tasks and club hours give every child a stage of their own.",
     icon: Palette,
-    photo: expressPhoto,
-    alt: "ACHARIYA students taking part in a group activity",
+    photo: "/images/day/step-6-dance.webp",
+    alt: "An ACHARIYA student performing a classical dance",
     link: { label: "ICON Academy", href: "/academics/academic-initiatives/icon-academy" },
   },
   {
     title: ["Reflect and", "Record"],
     text: "The day closes with My Habit-o-Meter and the Smart Goal Sheet. Learning then continues at home, because SCHOOL + HOME = Complete CHILD Development.",
     icon: ClipboardCheck,
-    photo: reflectPhoto,
-    alt: "Students reading and studying together at tables in the school library",
+    photo: "/images/day/step-7-record-sheets.webp",
+    alt: "Three young ACHARIYA students at a table with their record sheets",
   },
 ];
 
@@ -102,9 +92,9 @@ const EVENING: { title: string; text: string; icon: LucideIcon; time: string }[]
 
 // Hostel photos for the Evening at the Hostel grid: the courtyard first (shown wide), then a room and the dormitory
 const HOSTEL_PHOTOS = [
-  { photo: hostelPhoto, label: "The Courtyard", alt: "ACHARIYA hostel building around a central courtyard" },
-  { photo: hostelRoomPhoto, label: "Rooms", alt: "A tidy hostel room with beds, a wardrobe and a study chair" },
-  { photo: hostelDormPhoto, label: "Dormitory", alt: "A bright hostel dormitory with rows of bunk beds" },
+  { photo: "/images/day/hostel-courtyard.webp", label: "The Courtyard", alt: "ACHARIYA hostel building around a central courtyard" },
+  { photo: "/images/day/hostel-room.webp", label: "Rooms", alt: "A tidy hostel room with beds, a wardrobe and a study chair" },
+  { photo: "/images/day/hostel-dormitory.webp", label: "Dormitory", alt: "A bright hostel dormitory with rows of bunk beds" },
 ];
 
 // The roadmap on wide screens (xl and up) is laid out on a fixed 1080 x 1250 board, as in the design:
@@ -373,7 +363,7 @@ export default function DayInAchariya() {
       {/* Intro and the journey of the day, on the same cream section as Careers and Alumni: red and gold corners,
           gold wave lines, sparkles and floating gold icons along the sides */}
       <CreamSection id="day-journey" tone="navy">
-        <FlowArt id="day-journey-flow" />
+        <FlowArt id="day-journey-flow" className="overflow-visible!" />
         <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[6%] w-14 h-14" delay="0s" />
         <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[30%] w-14 h-14" delay="-1.2s" />
         <StageArt tone="medal" kind="bulb" className="aw-float left-[3%] top-[55%] w-14 h-14" delay="-2.4s" />
@@ -436,7 +426,7 @@ export default function DayInAchariya() {
       {/* Evening at the hostel: the day carries on after the GOAL, on the same cream section as the roadmap, with a
           crescent moon, stars and floating gold icons */}
       <CreamSection id="day-hostel" tone="navy">
-        <FlowArt id="day-hostel-flow" />
+        <FlowArt id="day-hostel-flow" className="overflow-visible!" />
         <StageArt tone="medal" kind="diya" className="aw-float left-[3%] top-[24%] w-14 h-14" delay="-0.4s" />
         <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
         <StageArt tone="medal" kind="lotus" className="sg-bob right-[4%] top-[66%] w-14 h-14" delay="-2.2s" />
@@ -485,7 +475,7 @@ export default function DayInAchariya() {
                 {HOSTEL_PHOTOS.map((p, i) => (
                   <li key={p.label} className={`group rounded-2xl p-[2.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_22px_40px_-22px_rgba(80,40,0,0.7)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45),0_26px_44px_-22px_rgba(80,40,0,0.75)] ${i === 0 ? "col-span-2" : ""}`}>
                     <div className={`relative overflow-hidden rounded-[calc(1rem-2.5px)] ${i === 0 ? "aspect-[16/8]" : "aspect-[4/3]"}`}>
-                      <Image src={p.photo} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 560px, 92vw" : "(min-width: 1024px) 280px, 46vw"} className="object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
+                      <Image src={p.photo} alt={p.alt} fill sizes={i === 0 ? "(min-width: 1024px) 800px, 100vw" : "(min-width: 1024px) 420px, 50vw"} className="object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
                       <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,24,58,0)_50%,rgba(20,24,58,0.6)_100%)]" aria-hidden="true" />
                       <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
                       {i === 0 && (

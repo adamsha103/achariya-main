@@ -11,7 +11,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import campusImg from "@/assets/images/campus/ASM-VL1.webp";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 const VIDEO_SRC = "/videos/PhotoSlideshow.mp4";
 const KEY = "font-bold text-[#98141a]";
@@ -37,6 +37,11 @@ export default function AboutStory() {
       {/* Red corners and the moving gold backdrop, as on the other inner pages */}
       <CreamDecor id="story-decor" bottom={false} className="-z-10" />
       <FlowArt id="story-flow" lines={false} className="-z-10" />
+      {/* Animated gold medals down both sides, as on the Academics pages */}
+      <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+      <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+      <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
       <Sparkles />
       {/* Stars and sparks in the space on both sides */}
       {[false, true].map((flip) => (

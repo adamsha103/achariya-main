@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sprout, BookOpen, Atom, GraduationCap, Building2, Baby } from "lucide-react";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -69,6 +69,9 @@ export default function LiveAndLearn() {
     <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
       {/* Moving gold backdrop behind the section, as on the inner pages */}
       <FlowArt id="live-flow" lines={false} className="-z-10" />
+      {/* Animated gold medals at both sides, as on the inner pages */}
+      <StageArt tone="medal" kind="book" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[30%] w-16 h-16" delay="-1.2s" />
       {/* Decorative doodles (desktop): paper plane left, graduation cap right */}
       {/* Plane and trail are one SVG that floats together; the plane sits where the trail ends */}
       <svg className="hidden xl:block pointer-events-none absolute left-[3%] top-36 w-48 ll-plane-group" viewBox="0 -10 200 120" fill="none" aria-hidden="true">

@@ -1,3 +1,4 @@
+import CardReveal from "@/components/ui/CardReveal";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
             const photo = page.image ?? bannerFor(href)?.photo;
             const Icon = icons[page.slug];
             return (
-              <Reveal as="li" key={page.slug} delay={(i % 3) * 0.08}>
+              <CardReveal as="li" key={page.slug} from={group.pages.length === 4 ? (i % 2 ? "right" : "left") : "up"} delay={(i % 3) * 0.12}>
                 <Link href={href} className="group block h-full rounded-3xl p-[2px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_0_22px_rgba(240,191,60,0.3),0_22px_40px_-24px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_34px_rgba(240,191,60,0.6),0_22px_40px_-24px_rgba(0,0,0,0.8)]">
                   <span className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-2px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)]">
                     {/* A band of light crossing the card on hover */}
@@ -83,7 +84,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
                     </svg>
                   </span>
                 </Link>
-              </Reveal>
+              </CardReveal>
             );
           })}
         </ul>

@@ -5,7 +5,6 @@ import {
   Auditorium, Campuses, CentreOfExcellence, HealthAndSafety, InfrastructureCTA, Residential, SchoolTransport, ThinkRooms,
 } from "@/components/beyond-academics/Infrastructure";
 import Hostel from "@/components/beyond-academics/Hostel";
-import HostelGallery from "@/components/beyond-academics/HostelGallery";
 import ResidentialSchools from "@/components/beyond-academics/ResidentialSchools";
 import EnrichingIct from "@/components/beyond-academics/EnrichingIct";
 import SportsFields from "@/components/beyond-academics/SportsFields";
@@ -54,9 +53,6 @@ const SECTIONS: Record<string, ComponentType> = {
         <Hostel />
       </div>
       <ResidentialSchools />
-      <div className="py-8 bg-white">
-        <HostelGallery />
-      </div>
     </>
   ),
 };

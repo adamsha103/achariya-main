@@ -42,27 +42,27 @@ const GROUPS: Group[] = [
     icon: Sparkles,
     title: "Festivals",
     items: ["Vinayaka Chaturthi", "Krishna Jayanthi", "Dussehra with Vidya Arambam"],
-    photos: [{ src: "/images/celebrations/national-days.webp", alt: "An ACHARIYA student painting Lord Vinayaka" }],
+    photos: [{ src: "/images/celebrations/card-krishna-jayanthi.webp", alt: "Two young ACHARIYA children dressed as Krishna and Radha for Krishna Jayanthi" }],
     link: { label: "Heritage festivals", href: "/campus-life/celebration/heritage-festivals" },
   },
   {
     icon: Flag,
     title: "National Pride",
     items: ["Independence Day celebrations on every campus"],
-    photos: [{ src: "/images/influential/sports-meet.webp", alt: "ACHARIYA students marching with flags" }],
+    photos: [{ src: "/images/celebrations/card-cadets-parade.webp", alt: "ACHARIYA cadets in uniform lined up in front of the ACHARIYA emblem" }],
     link: { label: "National days", href: "/campus-life/celebration/patriotic-national-days" },
   },
   {
     icon: HeartHandshake,
     title: "Family",
     items: ["Grandparents' Day", "The Healthy Baby Contest"],
-    photos: [{ src: "/images/celebrations/fest-visit.webp", alt: "Families and guests with ACHARIYA students at a school event" }],
+    photos: [{ src: "/images/celebrations/card-family-hug.webp", alt: "A little child hugging a teacher during a family celebration at ACHARIYA" }],
   },
   {
     icon: Flame,
     title: "Energy",
     items: ["The Annual Sports Meet", "5 Arts showcases"],
-    photos: [{ src: "/images/celebrations/sports-day.webp", alt: "ACHARIYA students racing at the Annual Sports Meet" }],
+    photos: [{ src: "/images/celebrations/card-ground-games.webp", alt: "ACHARIYA students playing a traditional pole game on the school ground" }],
     link: { label: "The 5 Arts", href: "/campus-life/five-arts" },
   },
 ];
@@ -84,7 +84,7 @@ export default function CelebrationPage() {
 
       {/* Introduction */}
       <CreamSection id="celebrations">
-        <FlowArt id="celebrations-flow" lines={false} />
+        <FlowArt id="celebrations-flow" lines={false} className="overflow-visible!" />
         <StageArt tone="medal" kind="masks" className="sg-bob left-[3%] top-[28%] w-16 h-16" delay="0s" />
         <StageArt tone="medal" kind="diya" className="au-glow left-[4%] top-[70%] w-16 h-16" delay="-1.2s" />
         <StageArt tone="medal" kind="star" className="aw-float right-[3%] top-[28%] w-14 h-14" delay="-0.6s" />
@@ -109,7 +109,7 @@ export default function CelebrationPage() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/celebrations/fest-music.webp" alt="An ACHARIYA student playing the keyboard on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src="/images/celebrations/intro-prize-giving.webp" alt="An ACHARIYA student receiving a prize on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={PartyPopper}>
@@ -134,7 +134,7 @@ export default function CelebrationPage() {
 
       {/* Maha Shambala */}
       <section className="relative overflow-hidden text-white border-y-4 border-[#e8b531] shadow-[0_0_30px_rgba(240,191,60,0.35)]">
-        <Image src="/images/shambala/maha-shambala.webp" alt="Thousands of lamps lit by the ACHARIYA family at Maha Shambala" fill sizes="100vw" className="object-cover" />
+        <Image src="/images/shambala/shambala-candles.webp" alt="Hands holding up lit lamps in the dark at a group meditation" fill sizes="100vw" className="object-cover object-[50%_52%]" />
         <span className="absolute inset-0 bg-[linear-gradient(100deg,rgba(14,17,48,0.92)_0%,rgba(20,24,58,0.78)_45%,rgba(122,15,20,0.45)_100%)]" aria-hidden="true" />
         <div className="relative site-container py-14 sm:py-20">
           <Reveal className="max-w-2xl">

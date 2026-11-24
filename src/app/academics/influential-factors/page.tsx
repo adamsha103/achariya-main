@@ -23,7 +23,7 @@ export default function InfluentialFactorsPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: GROUP.label, path: GROUP.href }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Influential Factors" subtitle="Proactive Support, Constant Progression" />
-      <CreamSection id="inf-intro" className="pt-10 pb-10 lg:pt-16 lg:pb-20">
+      <CreamSection flow id="inf-intro" className="pt-10 pb-10 lg:pt-16 lg:pb-20">
         <div className="site-container">
           <SectionHeading label="Influential Factors" intro="To build proactive support and accelerate constant progression.">
             Strategies That <span className="text-[#98141a]">Create Impact</span>
@@ -37,12 +37,12 @@ export default function InfluentialFactorsPage() {
         title={<>Explore <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Influential Factors</span></>}
         art={
           <>
-            <StageArt kind="trophy" className="aw-float left-[3%] top-[14%] w-16 h-16" delay="0s" />
-            <StageArt kind="book" className="sg-bob left-[5%] top-[50%] w-16 h-16" delay="-1.2s" />
-            <StageArt kind="star" className="aw-float left-[3%] top-[80%] w-14 h-14" delay="-2s" />
-            <StageArt kind="badge" className="aw-float right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
-            <StageArt kind="checklist" className="sg-bob right-[3%] top-[50%] w-16 h-16" delay="-1.8s" />
-            <StageArt kind="shield" className="aw-float right-[5%] top-[80%] w-14 h-14" delay="-2.4s" />
+            <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[14%] w-16 h-16" delay="0s" />
+            <StageArt tone="medal" kind="book" className="sg-bob left-[5%] top-[50%] w-16 h-16" delay="-1.2s" />
+            <StageArt tone="medal" kind="star" className="aw-float left-[3%] top-[80%] w-14 h-14" delay="-2s" />
+            <StageArt tone="medal" kind="badge" className="aw-float right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
+            <StageArt tone="medal" kind="checklist" className="sg-bob right-[3%] top-[50%] w-16 h-16" delay="-1.8s" />
+            <StageArt tone="medal" kind="shield" className="aw-float right-[5%] top-[80%] w-14 h-14" delay="-2.4s" />
           </>
         }
       />

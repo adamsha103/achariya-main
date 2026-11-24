@@ -6,8 +6,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BookOpenText, Brain, Check, Eye, Fingerprint, FlaskConical, Gauge, Heart, Home, Lightbulb, Palette, Play, Quote, Rocket, Sparkles, Target, Users, Zap,
 } from "lucide-react";
-import methodologyImg from "@/assets/images/methodolgy/Methodology-Learning-Styles.webp";
-import classroomImg from "@/assets/images/methodolgy/Methodology-Learning-Styles-2.webp";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
 import SideRails from "@/components/ui/SideRails";
@@ -146,7 +144,7 @@ function MethodVideo() {
       <video
         ref={ref}
         className="block w-full aspect-[16/10] object-cover"
-        poster={methodologyImg.src}
+        poster="/images/methodology/video-cover-blocks.webp"
         controls
         playsInline
         preload="metadata"
@@ -276,12 +274,12 @@ export default function Methodology() {
         <FlowArt id="xyz-flow" lines={false} className="-z-10" />
         <BandDecor />
         {/* Gold drawings at the sides: the academic, creative and inner intelligences */}
-        <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
-        <StageArt kind="brain" className="aw-float left-[5%] top-[44%] w-16 h-16" delay="-1.2s" />
-        <StageArt kind="abacus" className="sg-bob left-[3%] top-[74%] w-14 h-14" delay="-2s" />
-        <StageArt kind="notes" className="au-note right-[4%] top-[16%] w-16 h-16" delay="-0.5s" />
-        <StageArt kind="lotus" className="sg-bob right-[3%] top-[46%] w-16 h-16" delay="-1.6s" />
-        <StageArt kind="bulb" className="au-glow right-[5%] top-[74%] w-14 h-14" delay="-2.4s" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="brain" className="aw-float left-[5%] top-[44%] w-16 h-16" delay="-1.2s" />
+        <StageArt tone="medal" kind="abacus" className="sg-bob left-[3%] top-[74%] w-14 h-14" delay="-2s" />
+        <StageArt tone="medal" kind="notes" className="au-note right-[4%] top-[16%] w-16 h-16" delay="-0.5s" />
+        <StageArt tone="medal" kind="lotus" className="sg-bob right-[3%] top-[46%] w-16 h-16" delay="-1.6s" />
+        <StageArt tone="medal" kind="bulb" className="au-glow right-[5%] top-[74%] w-14 h-14" delay="-2.4s" />
         <div className="relative z-10 site-container">
           <Reveal className="text-center max-w-3xl mx-auto">
             <Kicker dark>The XYZ – 3D Method</Kicker>
@@ -364,12 +362,12 @@ export default function Methodology() {
         <FlowArt id="wow-flow" lines={false} className="-z-10" />
         <BandDecor sparkColor="#fad000" />
         {/* Gold drawings at the sides: WOW Schooling and the five layers of learning */}
-        <StageArt kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
-        <StageArt kind="puzzle" className="ce-spin left-[4%] top-[48%] w-12 h-12" delay="0s" />
-        <StageArt kind="school" className="sg-bob left-[3%] top-[76%] w-16 h-16" delay="-1.6s" />
-        <StageArt kind="cap" className="aw-float right-[3%] top-[16%] w-16 h-16" delay="-0.8s" />
-        <StageArt kind="checklist" className="sg-bob right-[4%] top-[48%] w-14 h-14" delay="-1.2s" />
-        <StageArt kind="badge" className="aw-float right-[3%] top-[76%] w-14 h-14" delay="-2.2s" />
+        <StageArt tone="medal" kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
+        <StageArt tone="medal" kind="puzzle" className="ce-spin left-[4%] top-[48%] w-12 h-12" delay="0s" />
+        <StageArt tone="medal" kind="school" className="sg-bob left-[3%] top-[76%] w-16 h-16" delay="-1.6s" />
+        <StageArt tone="medal" kind="cap" className="aw-float right-[3%] top-[16%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="checklist" className="sg-bob right-[4%] top-[48%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="badge" className="aw-float right-[3%] top-[76%] w-14 h-14" delay="-2.2s" />
         <div className="relative z-10 site-container grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           <Reveal>
             <Kicker dark>WOW Schooling</Kicker>
@@ -427,7 +425,7 @@ export default function Methodology() {
             <span className={`absolute -inset-3 rounded-[2rem] ${GOLD} opacity-80 rotate-2`} aria-hidden="true" />
             <div className="legacy-float relative overflow-hidden rounded-[1.75rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)]" style={{ animationDelay: "-2s" }}>
               <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" style={{ animationDelay: "3s" }} aria-hidden="true" />
-              <Image src={classroomImg} alt="ACHARIYA students at work in a lab" className="w-full h-auto object-cover aspect-[4/3]" sizes="(min-width: 1024px) 440px, 90vw" />
+              <Image src="/images/methodology/physics-lab.webp" alt="An ACHARIYA physics lab with apparatus on the benches and a green board" width={1600} height={1067} className="w-full h-auto object-cover aspect-[4/3]" sizes="(min-width: 1024px) 440px, 90vw" />
             </div>
             <GoldBurst className="-top-16 -left-14 sm:-left-[72px] -scale-x-100" />
           </Reveal>

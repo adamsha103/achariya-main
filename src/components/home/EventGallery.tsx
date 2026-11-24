@@ -134,16 +134,6 @@ export default function EventGallery() {
         ))}
       </div>
 
-      <div className="site-container">
-        <div className="mt-6 sm:mt-8 text-center">
-          <Link
-            href="/trending-achariya/activities"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-bold text-[13px] sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 transition-colors"
-          >
-            View Full Gallery <ArrowRight size={16} />
-          </Link>
-        </div>
-      </div>
 
       {/* Lightbox */}
       {current && (

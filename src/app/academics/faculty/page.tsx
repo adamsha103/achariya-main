@@ -11,6 +11,8 @@ import { PAGE_BANNERS } from "@/data/pageBanners";
 import FaqAccordion from "@/components/awards/FaqAccordion";
 import { FACULTY_FAQS } from "@/data/pageFaqs";
 import JsonLd from "@/components/seo/JsonLd";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 import { breadcrumbSchema, faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
 
 // Content from the ACHARIYA core content, "4. Faculty", and nothing else
@@ -23,16 +25,18 @@ export const metadata = pageMeta({
 });
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (.he-enter in globals.css, started by ScrollEnter)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
 const LAUREL = "/images/rankings/laurel-left-v2.webp";
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
 
 // Photos showing teachers come first, then the laboratories
 const SLIDES = [
-  { src: "/images/faculty/Faculty.webp", alt: "Faculty mentors guiding students in an ACHARIYA computer lab" },
   { src: "/images/faculty/computer-lab-mentoring.webp", alt: "Faculty guiding learners in a computer lab" },
   { src: "/images/faculty/computer-lab-class.webp", alt: "Teacher supervising students working on computers" },
-  { src: "/images/faculty/biology-lab.webp", alt: "Biology laboratory with microscopes and specimens" },
   { src: "/images/faculty/science-lab.webp", alt: "Science laboratory with glassware on the benches" },
   { src: "/images/faculty/physics-lab.webp", alt: "Physics laboratory with apparatus and a green board" },
 ];
@@ -57,6 +61,7 @@ export default function FacultyPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={webPageSchema({ title: "Faculty – Mentors Who Empower, Enliven and Enrich", description: "1,000+ faculty members in a class ratio of 20 students to 1 teacher, trained and certified by the ACHARIYA Centre of Excellence.", path: "/academics/faculty", about: ["Teachers","Teacher training","Student–teacher ratio"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Faculty", path: "/academics/faculty" }])} />
+      <ScrollEnter />
       <AboutHero
         {...PAGE_BANNERS["/academics/faculty"]}
         label="Academics"
@@ -67,7 +72,8 @@ export default function FacultyPage() {
       />
 
       {/* Introduction beside the photos */}
-      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+      <section className="relative isolate overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
+        <FlowArt id="faculty-flow-1" lines={false} className="-z-10" />
         {/* Red corners with gold arcs at the top */}
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-28 sm:h-40" aria-hidden="true">
           <defs>
@@ -151,7 +157,7 @@ export default function FacultyPage() {
           {/* The four points */}
           <ul className="mt-10 lg:mt-16 grid sm:grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-14 max-w-[76rem] mx-auto">
             {PILLARS.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
+              <li key={p.title} style={enterDelay(i, 4)} className={`${enter(i, 4)} group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-6 pt-14 pb-14 text-center ${IVORY}`}>
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
                   <h3 className="relative font-bold text-lg sm:text-xl leading-snug text-[#14183a]" style={SERIF}>{p.title}</h3>
@@ -168,14 +174,15 @@ export default function FacultyPage() {
                 <span className={`absolute z-10 -top-8 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-full ring-4 transition-transform duration-700 group-hover:rotate-[360deg] ${RED_MEDAL}`} aria-hidden="true">
                   <p.icon size={28} strokeWidth={1.9} />
                 </span>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* ACHARIYA Centre of Excellence */}
-      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-14 lg:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+      <section className="relative isolate overflow-hidden pt-8 pb-8 lg:pt-14 lg:pb-14 text-white bg-[radial-gradient(ellipse_at_top,#2a3270_0%,#14183a_60%,#0e1130_100%)]">
+        <FlowArt id="faculty-flow-2" lines={false} className="-z-10" />
         {/* Gold waves on the top and bottom edges */}
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 w-full h-8 sm:h-12" aria-hidden="true">
           <defs>
@@ -248,19 +255,20 @@ export default function FacultyPage() {
           </Reveal>
           <ul className="mt-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-[56rem] mx-auto">
             {AREAS.map((a, i) => (
-              <Reveal as="li" key={a.label} delay={i * 0.08} className="group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-sm sm:text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#f0cf7a] hover:shadow-[0_0_24px_rgba(240,191,60,0.3)]">
+              <li key={a.label} style={enterDelay(i, 5)} className={`${enter(i, 5)} group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-sm sm:text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#f0cf7a] hover:shadow-[0_0_24px_rgba(240,191,60,0.3)]`}>
                 <span className="text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true">
                   <a.icon size={42} strokeWidth={1.5} />
                 </span>
                 {a.label}
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* Closing line and quick answers */}
-      <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+      <section className="relative isolate overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
+        <FlowArt id="faculty-flow-3" lines={false} className="-z-10" />
         <JsonLd data={faqSchema(FACULTY_FAQS)} />
         <SparklesBg />
         <span className="aw-float hidden xl:block pointer-events-none absolute left-[6%] top-12 w-52 h-40" aria-hidden="true">
@@ -310,9 +318,9 @@ export default function FacultyPage() {
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
             </h2>
           </Reveal>
-          <Reveal className="mt-7">
-            <FaqAccordion faqs={FACULTY_FAQS} />
-          </Reveal>
+          <div className="mt-7">
+            <FaqAccordion faqs={FACULTY_FAQS} enter />
+          </div>
         </div>
       </section>
     </main>

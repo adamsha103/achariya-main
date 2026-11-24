@@ -1,11 +1,18 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Heading from "@/components/ui/Heading";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import { Sparkles, Palette, School, Bed, Navigation, Heart, Dumbbell, Gift, ArrowRight, Sunrise } from "lucide-react";
+import { ArrowRight, Bed, Dumbbell, Gift, Heart, Navigation, Palette, School, Sunrise } from "lucide-react";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import { CreamSection, KitHeading, RedMedal } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import PageSchema from "@/components/seo/PageSchema";
+import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+import CardReveal from "@/components/ui/CardReveal";
+import Reveal from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
+import fiveArtsPhoto from "@/assets/images/sports/art-3.webp";
+import communityPhoto from "@/assets/images/wow-students/Wow-12.webp";
 
 const PATH = "/campus-life";
 const DESCRIPTION =
@@ -13,133 +20,122 @@ const DESCRIPTION =
 
 export const metadata = pageMeta({ title: "Campus Life | ACHARIYA World Class Education", description: DESCRIPTION, path: PATH });
 
+const SERIF = { fontFamily: "var(--font-founder), serif" };
+
 const cards = [
   {
     title: "A Day in ACHARIYA Life",
     desc: "Follow a typical school day, from the morning bus and meditation to classes, sports, the 5 Arts and the evening at the hostel.",
     href: "/campus-life/a-day-in-achariya-life",
-    icon: <Sunrise className="w-6 h-6 text-amber-500" />,
+    icon: Sunrise,
     image: "/images/campus-life/day-in-achariya-life.webp",
   },
   {
     title: "Sports & Athletics",
     desc: "State-of-the-art training, professional coaching, fitness curricula, and championships in cricket, football, and track.",
     href: "/campus-life/infrastructure/sports-infrastructure",
-    icon: <Dumbbell className="w-6 h-6 text-brand-red" />,
+    icon: Dumbbell,
     image: "/images/campus-life/sports-athletics.webp",
   },
   {
     title: "5 Arts Curriculum",
     desc: "Nurturing balanced hemispheres through Meditation, Mallakhamb, Yoga, Silambam and Chess as part of daily schooling.",
     href: "/campus-life/five-arts",
-    icon: <Palette className="w-6 h-6 text-brand-magenta" />,
-    image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=600&auto=format&fit=crop",
+    icon: Palette,
+    image: fiveArtsPhoto,
   },
   {
     title: "School Infrastructure",
     desc: "Modern campus spaces, science & robotics labs, smart workspaces, and libraries designed to support learning stages.",
     href: "/campus-life/infrastructure",
-    icon: <School className="w-6 h-6 text-brand-gold" />,
+    icon: School,
     image: "/images/campus-life/infrastructure.webp",
   },
   {
     title: "Hostel Facilities",
     desc: "Safe, healthy, and premium student residences offering personal mentoring, healthy nutrition, and study guidance.",
     href: "/campus-life/infrastructure/residential-facilities",
-    icon: <Bed className="w-6 h-6 text-emerald-500" />,
+    icon: Bed,
     image: "/images/campus-life/hostel.webp",
   },
   {
     title: "Transport System",
     desc: "Secure, GPS-tracked bus networks covering major regions with trained drivers and dynamic safety protocols.",
     href: "/campus-life/infrastructure/school-transport",
-    icon: <Navigation className="w-6 h-6 text-blue-500" />,
+    icon: Navigation,
     image: "/images/campus-life/transport.webp",
   },
   {
     title: "Community Service",
     desc: "Instilling social leadership and empathy through community campaigns, charity collections, and nature activities.",
     href: "/campus-life/community-service",
-    icon: <Heart className="w-6 h-6 text-rose-500" />,
-    image: "https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=600&auto=format&fit=crop",
+    icon: Heart,
+    image: communityPhoto,
   },
   {
     title: "School Celebrations",
     desc: "Vibrant student life filled with ACHARIYA Days, sports meets, cultural fests, and musical performances.",
     href: "/campus-life/celebration",
-    icon: <Gift className="w-6 h-6 text-indigo-500" />,
+    icon: Gift,
     image: "/images/campus-life/celebrations.webp",
   },
 ];
 
 export default function BeyondAcademicsPage() {
   return (
-    <main className="flex-1 flex flex-col bg-brand-light/20 dark:bg-brand-dark/95">
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <PageSchema title="Campus Life" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Campus Life", path: "/campus-life" }]} type="CollectionPage" about={["Campus life","Co-curricular activities"]} />
-      {/* Banner */}
       <BannerAndBreadCrumb title="Campus Life" />
 
-      {/* Overview Intro */}
-      <section className="pt-5 pb-8 lg:pb-12 bg-white dark:bg-brand-dark rounded-b-3xl shadow-sm border-b border-brand-dark/5 dark:border-white/5">
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6">
-          <Heading
-            smallTag="holistic development"
-            title="Nurturing Mind, Body & Spirit"
-            align="center"
-          />
-          <p className="font-sans text-brand-dark/70 dark:text-brand-light/75 leading-relaxed text-base">
-            ACHARIYA education goes beyond classroom instructions. We focus on building leadership, empathy, creative skills, and competitive strength, preparing students to lead lives of choice and abundance. Explore our specialized activities and facilities below.
-          </p>
+      {/* Introduction and the eight parts of campus life, in the same cream-and-gold design as the other section pages */}
+      <CreamSection id="campus-life">
+        <StageArt kind="lotus" className="aw-float left-[3%] top-[10%] w-16 h-16" delay="0s" />
+        <StageArt kind="football" className="sg-bob left-[4%] top-[42%] w-14 h-14" delay="-1.2s" />
+        <StageArt kind="masks" className="aw-float left-[3%] top-[74%] w-16 h-16" delay="-2.2s" />
+        <StageArt kind="trophy" className="sg-bob right-[3%] top-[10%] w-16 h-16" delay="-0.6s" />
+        <StageArt kind="school" className="aw-float right-[4%] top-[42%] w-14 h-14" delay="-1.8s" />
+        <StageArt kind="bus" className="sg-bob right-[3%] top-[74%] w-16 h-16" delay="-2.8s" />
+        <div className="site-container">
+          <KitHeading eyebrow="Holistic Development">
+            Nurturing Mind, Body <em className="text-[#98141a]" style={SERIF}>&amp; Spirit</em>
+          </KitHeading>
+          <Reveal delay={0.1}>
+            <p className="mx-auto mt-5 max-w-3xl text-center text-base sm:text-lg leading-relaxed text-slate-700">
+              ACHARIYA education goes beyond classroom instructions. We focus on building leadership, empathy, creative skills, and competitive strength, preparing students to lead lives of choice and abundance. Explore our specialized activities and facilities below.
+            </p>
+          </Reveal>
+
+          <ul className="mt-10 lg:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8max-w-[80rem] mx-auto">
+            {cards.map((card, i) => (
+              <CardReveal as="li" key={card.href} delay={(i % 4) * 0.12}>
+                <Link href={card.href} className={`group relative block h-full rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+                  <span className={`relative flex h-full flex-col overflow-hidden rounded-[calc(1rem-1.5px)] ${IVORY}`}>
+                    <span className="relative block aspect-[16/10] overflow-hidden">
+                      <Image src={card.image} alt="" fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#14183a]/70 to-transparent" aria-hidden="true" />
+                      {/* Light sweeping across the photo */}
+                      <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" style={{ animationDelay: `${i * 1.2}s` }} aria-hidden="true" />
+                    </span>
+                    <span className="relative flex flex-1 flex-col items-center px-5 pt-11 pb-10 text-center">
+                      {/* The medal sits on the line between photo and text, so it never covers a face in the photo */}
+                      <span className="absolute z-10 -top-7 left-1/2 -translate-x-1/2"><RedMedal icon={card.icon} spin /></span>
+                      <span className="font-bold text-xl leading-snug text-[#14183a]" style={SERIF}>{card.title}</span>
+                      <span className="mt-2 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
+                      <span className="mt-3 flex-1 text-sm leading-relaxed text-slate-700">{card.desc}</span>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#98141a]">Explore <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                    </span>
+                    <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-6" aria-hidden="true">
+                      <path d="M0 52C100 50 200 34 300 6V60H0Z" fill="#e8b531" fillOpacity="0.8" />
+                      <path d="M60 60C150 54 230 40 300 22V60Z" fill="#98141a" />
+                    </svg>
+                  </span>
+                </Link>
+              </CardReveal>
+            ))}
+          </ul>
         </div>
-      </section>
-
-      {/* Cards List Grid */}
-      <section className="pt-5 pb-8 lg:pb-12 container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {cards.map((card, idx) => (
-            <div
-              key={idx}
-              className="group bg-white dark:bg-[#1a1a1a] border border-brand-dark/5 dark:border-white/5 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
-            >
-              {/* Cover Image */}
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 33vw"
-                />
-                <div className="absolute top-4 left-4 z-10 w-10 h-10 rounded-xl bg-white/95 dark:bg-[#1a1a1a]/95 flex items-center justify-center shadow-md">
-                  {card.icon}
-                </div>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h3 className="font-heading font-black text-brand-dark dark:text-white uppercase text-base tracking-wide leading-tight group-hover:text-brand-red dark:group-hover:text-brand-yellow transition-colors duration-200">
-                    {card.title}
-                  </h3>
-                  <p className="font-sans text-xs md:text-sm text-brand-dark/65 dark:text-brand-light/65 leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-brand-dark/5 dark:border-white/5">
-                  <Link
-                    href={card.href}
-                    className="inline-flex items-center gap-1.5 font-sans font-bold text-xs uppercase text-brand-red dark:text-brand-yellow hover:translate-x-1 transition-transform duration-200"
-                  >
-                    Explore Details
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      </CreamSection>
+      <EnrolCTA />
     </main>
   );
 }

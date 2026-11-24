@@ -1,3 +1,4 @@
+import CardReveal from "@/components/ui/CardReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Quote, type LucideIcon } from "lucide-react";
@@ -78,8 +79,8 @@ export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon 
         {/* The pages of the group */}
         <nav aria-label={`${group.label} pages`} className="mt-7 sm:mt-9 mx-auto max-w-[82rem]">
           <ul className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
-            {items.map(({ href, label, Icon, current }) => (
-              <li key={href} className={`relative w-[calc(50%-0.4rem)] sm:w-[7.5rem] ${current ? "z-10" : ""}`}>
+            {items.map(({ href, label, Icon, current }, i) => (
+              <CardReveal as="li" key={href} float={false} delay={i * 0.1} className={`relative w-[calc(50%-0.4rem)] sm:w-[7.5rem] ${current ? "z-10" : ""}`}>
                 <Link
                   href={href}
                   aria-current={current ? "page" : undefined}
@@ -95,7 +96,7 @@ export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon 
                     </span>
                   )}
                 </Link>
-              </li>
+              </CardReveal>
             ))}
           </ul>
         </nav>

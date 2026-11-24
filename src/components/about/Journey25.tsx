@@ -14,7 +14,7 @@ import {
   PHASES, PYRAMID, SCHOOL_BRANDS, SCHOOL_MODELS, SECTORS, SPOTLIGHT,
 } from "@/data/journey";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -206,6 +206,11 @@ export default function Journey25() {
       <section className="relative isolate overflow-hidden pt-8 lg:pt-14 pb-10 lg:pb-24 bg-[linear-gradient(180deg,#fffdf8_0%,#fdf6e8_55%,#f8ecd4_100%)]">
         {/* Moving gold backdrop, as on Colleges, Schools and Awards */}
         <FlowArt id="j25-prologue-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <Sparkles />
         {/* Gold silk swooshes, gently swaying */}
         <svg viewBox="0 0 1440 700" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
@@ -412,6 +417,11 @@ export default function Journey25() {
         {/* Moving gold backdrop and red corners, as on Colleges, Schools and Awards */}
         <CreamDecor id="j25-children-decor" bottom={false} className="-z-10" />
         <FlowArt id="j25-children-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="badge" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="shield" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-24 w-full h-72" fill="none" aria-hidden="true">
@@ -465,7 +475,7 @@ export default function Journey25() {
                         <p className="mt-2 text-[13px] text-slate-600 leading-relaxed">{c.text}</p>
                       </span>
                       <span className="relative mt-auto block aspect-[16/9] overflow-hidden">
-                        <Image src={CHILD_PHOTOS[i]} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className={`object-cover ${CHILD_FOCUS[i]} transition-transform duration-700 group-hover:scale-110 [mask-image:linear-gradient(180deg,transparent_0%,#000_30%)]`} />
+                        <Image src={CHILD_PHOTOS[i]} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className={`object-cover ${CHILD_FOCUS[i]} transition-transform duration-700 group-hover:scale-110 [mask-image:linear-gradient(180deg,transparent_0%,#000_14%)]`} />
                       </span>
                     </span>
                   </a>
@@ -666,6 +676,11 @@ export default function Journey25() {
         {/* Moving gold backdrop and red corners, as on Colleges, Schools and Awards */}
         <CreamDecor id="j25-honours-decor" bottom={false} className="-z-10" />
         <FlowArt id="j25-honours-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="school" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="compass" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="diya" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="brain" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <Sparkles />
         {/* Gold silk lines */}
         <svg viewBox="0 0 1440 500" preserveAspectRatio="none" className="growth-wave pointer-events-none absolute inset-x-0 top-10 w-full h-80" fill="none" aria-hidden="true">
@@ -813,6 +828,11 @@ export default function Journey25() {
       <section className="relative isolate overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_60%,#f8ecd4_100%)]">
         {/* Moving gold backdrop, as on Colleges, Schools and Awards */}
         <FlowArt id="j25-world-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="tree" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="notes" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="pencil" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="laptop" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
         <Sparkles />
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}

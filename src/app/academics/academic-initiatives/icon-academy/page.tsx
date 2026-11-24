@@ -1,3 +1,4 @@
+import CardReveal from "@/components/ui/CardReveal";
 import Image from "next/image";
 import Link from "next/link";
 import { Activity, ArrowRight, BookOpenText, Brain, Calculator, Eye, Leaf, MessagesSquare, Music, PersonStanding, Quote, Search, Shapes, Sparkle, Sprout, Trophy, UserRound, Users } from "lucide-react";
@@ -122,7 +123,7 @@ export default function IconAcademyPage() {
           </Reveal>
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center max-w-[76rem] mx-auto">
-            <Reveal from="left">
+            <CardReveal from="left">
               <div className="group relative rounded-[1.6rem] bg-white p-2 shadow-[0_26px_50px_-24px_rgba(120,60,0,0.6)] ring-1 ring-[#ecd9ae]">
                 <div className="relative aspect-[10/3] overflow-hidden rounded-[1.2rem]">
                   <Image src="/images/05 Be a Part of the ACHARIYA Journey.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="(min-width: 1024px) 580px, 92vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
@@ -134,7 +135,7 @@ export default function IconAcademyPage() {
                   <path d="M200 20C160 42 110 56 50 60" fill="none" stroke="#fff0a8" strokeWidth="1.5" />
                 </svg>
               </div>
-            </Reveal>
+            </CardReveal>
             <Reveal from="right" delay={0.1} className="relative border-l-[2px] border-[#e8b531] pl-12 sm:pl-16">
               <span className="absolute -left-[38px] top-0 flex items-center justify-center w-[4.75rem] h-[4.75rem] rounded-full bg-[radial-gradient(circle_at_50%_35%,#fffdf6_0%,#fbeccb_60%,#f0d391_100%)] ring-[3px] ring-[#e8b531] text-[#7a0f14] shadow-[0_6px_14px_-6px_rgba(150,95,0,0.8)]" aria-hidden="true">
                 <Sparkle size={34} strokeWidth={1.8} />
@@ -154,7 +155,7 @@ export default function IconAcademyPage() {
           {/* The eight intelligences */}
           <ul className="mt-10 lg:mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-12 sm:gap-x-5 max-w-[76rem] mx-auto">
             {INTELLIGENCES.map((n, i) => (
-              <Reveal as="li" key={n.name} delay={(i % 4) * 0.08} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
+              <CardReveal as="li" key={n.name} delay={(i % 4) * 0.12} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-11 pb-10 text-center ${IVORY}`}>
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
                   <h3 className="relative font-bold text-base sm:text-lg leading-snug text-[#14183a]" style={SERIF}>{n.name}</h3>
@@ -170,7 +171,7 @@ export default function IconAcademyPage() {
                 <span className={`absolute z-10 -top-7 left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-full ring-4 transition-transform duration-700 group-hover:rotate-[360deg] ${RED_MEDAL}`} aria-hidden="true">
                   <n.icon size={24} strokeWidth={1.9} />
                 </span>
-              </Reveal>
+              </CardReveal>
             ))}
           </ul>
 
@@ -184,7 +185,7 @@ export default function IconAcademyPage() {
           </span>
           <div className="relative flex flex-wrap items-start justify-center gap-3 sm:gap-8">
             {PATHWAY.map((s, i) => (
-              <Reveal key={s.word} delay={i * 0.15} className="flex items-start gap-3 sm:gap-6">
+              <CardReveal key={s.word} delay={i * 0.2} className="flex items-start gap-3 sm:gap-6">
                 <span className="flex flex-col items-center gap-2 text-center">
                   <span style={{ animationDelay: `${-i * 1.2}s` }} className={`aw-float flex items-center justify-center w-20 h-20 rounded-full ring-4 ${RED_MEDAL}`} aria-hidden="true">
                     <s.icon size={32} strokeWidth={1.8} />
@@ -195,7 +196,7 @@ export default function IconAcademyPage() {
                 {i < PATHWAY.length - 1 && (
                   <ArrowRight className="mt-7 w-8 h-8 sm:w-12 sm:h-12 text-[#e8b531]" strokeWidth={2} aria-hidden="true" />
                 )}
-              </Reveal>
+              </CardReveal>
             ))}
           </div>
           </div>
@@ -246,10 +247,10 @@ export default function IconAcademyPage() {
         </svg>
         <span className="hidden lg:block pointer-events-none absolute left-0 bottom-0 w-[38%] h-40 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_20%_100%,#000_10%,transparent_65%)] opacity-50" aria-hidden="true" />
         <span className="hidden lg:block pointer-events-none absolute right-0 top-0 w-[30%] h-32 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_90%_0%,#000_10%,transparent_65%)] opacity-40" aria-hidden="true" />
-        <StageArt kind="brain" className="hidden xl:block aw-float left-[5%] top-[22%] w-16 h-16" delay="0s" />
-        <StageArt kind="puzzle" className="hidden xl:block ce-spin left-[8%] top-[62%] w-12 h-12" delay="0s" />
-        <StageArt kind="thought" className="hidden xl:block au-note right-[6%] top-[24%] w-16 h-16" delay="-1s" />
-        <StageArt kind="star" className="hidden xl:block aw-float right-[9%] top-[64%] w-12 h-12" delay="-2s" />
+        <StageArt tone="medal" kind="brain" className="hidden xl:block aw-float left-[5%] top-[22%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="puzzle" className="hidden xl:block ce-spin left-[8%] top-[62%] w-12 h-12" delay="0s" />
+        <StageArt tone="medal" kind="thought" className="hidden xl:block au-note right-[6%] top-[24%] w-16 h-16" delay="-1s" />
+        <StageArt tone="medal" kind="star" className="hidden xl:block aw-float right-[9%] top-[64%] w-12 h-12" delay="-2s" />
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
           <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.5}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
         ))}
@@ -276,12 +277,12 @@ export default function IconAcademyPage() {
           </Reveal>
           <ul className="mt-9 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-[40rem] mx-auto">
             {DASAVADHANI.map((d, i) => (
-              <Reveal as="li" key={d.label} delay={i * 0.1} className="group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#f0cf7a] hover:shadow-[0_0_24px_rgba(240,191,60,0.3)]">
+              <CardReveal as="li" key={d.label} delay={i * 0.12} className="group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#f0cf7a] hover:shadow-[0_0_24px_rgba(240,191,60,0.3)]">
                 <span className="text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true">
                   <d.icon size={42} strokeWidth={1.5} />
                 </span>
                 {d.label}
-              </Reveal>
+              </CardReveal>
             ))}
           </ul>
         </div>
@@ -340,7 +341,7 @@ export default function IconAcademyPage() {
         </Reveal>
 
         {/* The other initiative */}
-        <Reveal delay={0.15} className="relative site-container mt-8 lg:mt-10">
+        <CardReveal delay={0.15} className="relative site-container mt-8 lg:mt-10">
           <Link href="/academics/academic-initiatives/jaiho" className="group mx-auto flex max-w-3xl items-center gap-5 rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_18px_34px_-22px_rgba(120,60,0,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45)]">
             <span className="relative flex w-full items-center gap-5 overflow-hidden rounded-[calc(1rem-1.5px)] bg-white px-5 py-4">
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#fbeccb]/80 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
@@ -355,7 +356,7 @@ export default function IconAcademyPage() {
               </span>
             </span>
           </Link>
-        </Reveal>
+        </CardReveal>
       </section>
       <GroupMoreBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "icon-academy")!} icons={INITIATIVE_ICONS} />
     </main>

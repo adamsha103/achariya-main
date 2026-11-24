@@ -6,13 +6,14 @@ import Link from "next/link";
 import { Scale, School, Presentation, GraduationCap, Users, Landmark } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
-import goldenHourCampus from "@/assets/images/campus/campus-golden-hour.webp";
 
 // Campus photos that slide across behind the stat cards
 const SLIDES = [
-  { src: campusPhoto, position: "object-[50%_30%] lg:object-[50%_50%]" },
-  { src: goldenHourCampus, position: "object-[50%_45%]" },
-  { src: "/images/infrastructure/asm-villianur-campus.webp", position: "object-[50%_45%]" },];
+  { src: campusPhoto, position: "object-[50%_30%] lg:object-[50%_78%]" },
+  { src: "/images/home/numbers-campus-a.webp", position: "object-top lg:object-[50%_-50px]" },
+  { src: "/images/home/numbers-campus-b.webp", position: "object-top" },
+  { src: "/images/home/numbers-campus-c.webp", position: "object-top" },
+];
 
 // Edit the figures here. `end` is the number that counts up; prefix/suffix wrap it.
 // TODO: confirm the student–teacher ratio and alumni count with ACHARIYA before launch.
@@ -28,7 +29,7 @@ const NUMBERS = [
 const DURATION = 1800;
 
 // The photo fades softly into the white page at its top edge
-const EDGE_MASK_IMAGE = "linear-gradient(180deg, transparent 0%, #000 14%)";
+const EDGE_MASK_IMAGE = "linear-gradient(180deg, transparent 0%, #000 7%)";
 const EDGE_MASK = { maskImage: EDGE_MASK_IMAGE, WebkitMaskImage: EDGE_MASK_IMAGE };
 
 export function CountUp({ end, start }: { end: number; start: boolean }) {
@@ -113,7 +114,7 @@ export default function AchariyaInNumbers() {
   return (
     <section className="relative overflow-hidden pt-6 lg:pt-8 pb-8 lg:pb-12 bg-white">
       {/* Campus photos below the heading, sliding across on their own and fading softly into the white page at the top and bottom */}
-      <div className="absolute inset-x-0 top-[245px] sm:top-[220px] lg:top-[226px] h-[280px] sm:h-[400px] lg:h-[480px] overflow-hidden" style={EDGE_MASK} aria-hidden="true">
+      <div className="absolute inset-x-0 top-[245px] sm:top-[220px] lg:top-[226px] h-[280px] sm:h-[400px] lg:h-[540px] overflow-hidden" style={EDGE_MASK} aria-hidden="true">
         <div
           className={`flex h-full ${animate ? "transition-transform duration-[1200ms] ease-[cubic-bezier(0.65,0,0.35,1)]" : ""}`}
           style={{ transform: `translateX(-${slide * 100}%)` }}
@@ -168,7 +169,7 @@ export default function AchariyaInNumbers() {
         </div>
 
         {/* Stat cards: the icon tile sits on the top edge of each card */}
-        <div ref={ref} data-no-reveal className="mt-[285px] sm:mt-[340px] lg:mt-[356px] flex flex-wrap justify-center gap-x-3 sm:gap-x-5 gap-y-9 sm:gap-y-12">
+        <div ref={ref} data-no-reveal className="mt-[285px] sm:mt-[340px] lg:mt-[410px] flex flex-wrap justify-center gap-x-3 sm:gap-x-5 gap-y-9 sm:gap-y-12">
           {NUMBERS.map((n, i) => (
             <div
               key={n.label}

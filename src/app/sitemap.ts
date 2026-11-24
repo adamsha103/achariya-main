@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
-import { activitiesData } from "@/data/activitiesData";
 import { BLOG_POSTS } from "@/data/blogs";
 import celebrationsData from "@/data/celebrationsData.json";
-import { cbseSyllabusData } from "@/data/cbseSyllabusData";
 import { allSubPageHrefs } from "@/data/subPages";
 import { videoEmbedUrl, videoThumb, videosFor } from "@/data/videos";
 import { absoluteUrl } from "@/lib/seo";
@@ -29,16 +27,12 @@ const OTHER_PAGES = [
   "/campus-life/infrastructure",
   "/campus-life/community-service",
   "/campus-life/celebration",
-  "/trending-achariya/activities",
-  "/trending-achariya/events",
   "/gallery",
 ];
 
-// Pages built from data: each celebration, activity and CBSE syllabus class
+// Pages built from data: each celebration
 const DATA_PAGES = [
   ...(celebrationsData as { slug: string }[]).map((c) => `/campus-life/celebration/${c.slug}`),
-  ...activitiesData.map((a) => `/trending-achariya/activities/${a.slug}`),
-  ...Object.keys(cbseSyllabusData).map((slug) => `/study-materials/cbse-syllabus/${slug}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

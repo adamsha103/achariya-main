@@ -610,17 +610,17 @@ h6 {
 .reveal-wait .ll-badge {
   transform: scale(0);
 }
-.reveal-in .ll-photo {
+:is(.reveal-in, .reveal-card) .ll-photo {
   animation: llPhotoIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms) both;
 }
-.reveal-in .ll-photo img {
+:is(.reveal-in, .reveal-card) .ll-photo img {
   animation: llPhotoZoom 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms) both;
 }
-.reveal-in .ll-bar {
+:is(.reveal-in, .reveal-card) .ll-bar {
   transform-origin: left;
   animation: llBarIn 0.6s ease-out calc(var(--reveal-delay, 0ms) + 500ms) both;
 }
-.reveal-in .ll-badge {
+:is(.reveal-in, .reveal-card) .ll-badge {
   animation: llBadgeIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 700ms) both;
 }
 @keyframes llPhotoIn {
@@ -1133,10 +1133,10 @@ h6 {
 .reveal-wait .oc-medal {
   transform: scale(0);
 }
-.reveal-in .oc-curve {
+:is(.reveal-in, .reveal-card) .oc-curve {
   animation: ocCurve 0.7s ease-out calc(var(--reveal-delay, 0ms) + 250ms) both;
 }
-.reveal-in .oc-medal {
+:is(.reveal-in, .reveal-card) .oc-medal {
   animation: ocMedal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 600ms) both;
 }
 @keyframes ocCurve {
@@ -1199,14 +1199,14 @@ h6 {
 }
 
 /* Holistic Education: icons move on hover, and once as the section appears for touch screens */
-.group:hover .hol-heart, .reveal-in .hol-heart {
+.group:hover .hol-heart, :is(.reveal-in, .reveal-card) .hol-heart {
   animation: holHeart 1.1s ease-in-out;
 }
-.group:hover .hol-grow, .reveal-in .hol-grow {
+.group:hover .hol-grow, :is(.reveal-in, .reveal-card) .hol-grow {
   transform-origin: 50% 100%;
   animation: holGrow 1.1s ease-out;
 }
-.group:hover .hol-stretch, .reveal-in .hol-stretch {
+.group:hover .hol-stretch, :is(.reveal-in, .reveal-card) .hol-stretch {
   transform-origin: 50% 100%;
   animation: holStretch 1.1s ease-in-out;
 }
@@ -1399,7 +1399,7 @@ h6 {
   .cur-orbit {
     animation: curOrbit 14s linear infinite;
   }
-  .reveal-in .cur-chip {
+  :is(.reveal-in, .reveal-card) .cur-chip {
     animation: curPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--reveal-delay, 0ms) + 200ms + var(--i, 0) * 45ms) both;
   }
   .cur-panel {
@@ -1914,11 +1914,12 @@ html { overflow-x: clip; }
 .sa-rim { animation: saSpin 7s linear infinite; }
 .sa-orbit { animation: saSpin 5s linear infinite; }
 .sa-icon { animation: saBreathe 4s ease-in-out infinite; }
-.sa-icon * { stroke-dasharray: 240; animation: saDraw 7s ease-in-out infinite; animation-delay: inherit; }
+/* The icon draws itself once, when its section comes on screen (animations wait while a section is off screen, see .anim-off) */
+.sa-icon * { stroke-dasharray: 240; animation: saDraw 2.4s ease-out both; }
 .sa-shine { transform: translateX(-140%) skewX(-18deg); animation: saShine 4.5s ease-in-out infinite; }
 @keyframes saSpin { to { rotate: 360deg; } }
 @keyframes saBreathe { 0%, 100% { scale: 1; rotate: -4deg; } 50% { scale: 1.12; rotate: 4deg; } }
-@keyframes saDraw { 0% { stroke-dashoffset: 240; } 30%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -240; } }
+@keyframes saDraw { from { stroke-dashoffset: 240; } to { stroke-dashoffset: 0; } }
 @keyframes saShine { 0%, 55% { transform: translateX(-140%) skewX(-18deg); } 100% { transform: translateX(340%) skewX(-18deg); } }
 @media (prefers-reduced-motion: reduce) {
   .sa-rim, .sa-orbit, .sa-icon, .sa-icon * { animation: none; }
@@ -1944,17 +1945,58 @@ html { overflow-x: clip; }
 .he-enter { position: relative; animation: heEnterUp 0.9s cubic-bezier(0.22, 1.2, 0.36, 1) backwards; }
 .he-enter-0 { animation-name: heEnterLeft; }
 .he-enter-2 { animation-name: heEnterRight; }
-.he-enter::after {
+/* Only on elements with their own rounded corners: on a plain wrapper it would draw a square frame round the card */
+.he-enter[class*="rounded"]::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   box-shadow: 0 0 0 0 rgba(240, 191, 60, 0.7);
   animation: heEnterFlash 1.4s ease-out backwards; animation-delay: inherit;
 }
-@keyframes heEnterLeft { from { opacity: 0; transform: translateX(-90px) rotate(-6deg) scale(0.85); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; } }
-@keyframes heEnterUp { from { opacity: 0; transform: translateY(80px) scale(0.85); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; } }
-@keyframes heEnterRight { from { opacity: 0; transform: translateX(90px) rotate(6deg) scale(0.85); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; } }
+@keyframes heEnterLeft { from { opacity: 0; transform: translateX(-90px) rotate(-6deg) scale(0.85); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes heEnterUp { from { opacity: 0; transform: translateY(80px) scale(0.85); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes heEnterRight { from { opacity: 0; transform: translateX(90px) rotate(6deg) scale(0.85); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes heEnterFlash { 0%, 55% { box-shadow: 0 0 0 0 rgba(240, 191, 60, 0); } 70% { box-shadow: 0 0 0 4px rgba(240, 191, 60, 0.75), 0 0 40px 8px rgba(240, 191, 60, 0.45); } 100% { box-shadow: 0 0 0 14px rgba(240, 191, 60, 0), 0 0 60px 20px rgba(240, 191, 60, 0); } }
 @media (prefers-reduced-motion: reduce) {
   .he-enter, .he-enter::after { animation: none; }
 }
 /* The entrance waits, on its first frame, until ScrollEnter marks the card as in view */
 .he-enter:not(.is-in), .he-enter:not(.is-in)::after { animation-play-state: paused; }
+
+/* Cards that swing into place on scroll, then bob (CardReveal) */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* animation: none, because the page-opening text animation would otherwise hold the first cards visible */
+  .card-in[data-shown="false"] { opacity: 0; animation: none; }
+  .card-in[data-shown="true"] { animation: cardInUp 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) var(--card-delay, 0s) backwards; }
+  .card-in-left[data-shown="true"] { animation-name: cardInLeft; }
+  .card-in-right[data-shown="true"] { animation-name: cardInRight; }
+  /* The bob starts once the entrance has finished */
+  .card-in-float[data-shown="true"] {
+    animation: cardInUp 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) var(--card-delay, 0s) backwards, cardBob 4.4s ease-in-out calc(var(--card-delay, 0s) + 1s) infinite;
+  }
+  .card-in-left.card-in-float[data-shown="true"] { animation-name: cardInLeft, cardBob; }
+  .card-in-right.card-in-float[data-shown="true"] { animation-name: cardInRight, cardBob; }
+}
+@keyframes cardInUp {
+  0% { opacity: 0; transform: perspective(1100px) translateY(90px) rotateX(-28deg) scale(0.8); }
+  65% { opacity: 1; transform: perspective(1100px) translateY(-12px) rotateX(5deg) scale(1.03); }
+  100% { opacity: 1; transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); }
+}
+@keyframes cardInLeft {
+  0% { opacity: 0; transform: perspective(1100px) translateX(-90px) rotateY(28deg) scale(0.85); }
+  65% { opacity: 1; transform: perspective(1100px) translateX(10px) rotateY(-4deg) scale(1.02); }
+  100% { opacity: 1; transform: perspective(1100px) translateX(0) rotateY(0deg) scale(1); }
+}
+@keyframes cardInRight {
+  0% { opacity: 0; transform: perspective(1100px) translateX(90px) rotateY(-28deg) scale(0.85); }
+  65% { opacity: 1; transform: perspective(1100px) translateX(-10px) rotateY(4deg) scale(1.02); }
+  100% { opacity: 1; transform: perspective(1100px) translateX(0) rotateY(0deg) scale(1); }
+}
+@keyframes cardBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* Campus Life, Media and Connect pages: blocks marked by ScrollReveal swing in like the cards do */
+.reveal-card { animation: cardInUp 0.95s cubic-bezier(0.2, 0.9, 0.25, 1) var(--reveal-delay, 0ms) both; }
+@media (prefers-reduced-motion: reduce) { .reveal-card { animation: none; } }
+
+/* Smooth scrolling: every animation inside a section that is off screen waits, so the browser only animates what can be seen
+   (ScrollReveal adds and removes .anim-off as sections leave and enter the screen) */
+.anim-off, .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
+

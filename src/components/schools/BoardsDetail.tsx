@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import SideRails from "@/components/ui/SideRails";
 import { ArrowRight, BookOpen, Check, ClipboardCheck, GraduationCap, Landmark, MapPin, Target, X } from "lucide-react";
 
@@ -126,6 +126,13 @@ export default function BoardsDetail() {
       <FlowArt id="boards-flow" lines={false} className="-z-10" />
       {/* Dotted gold side lines with a running light and rising sparks, as on Colleges */}
       <SideRails />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="school" className="aw-float left-[3%] top-[12%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[45%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="pencil" className="aw-float left-[3%] top-[78%] w-16 h-16" delay="-2.4s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob right-[3%] top-[12%] w-16 h-16" delay="-0.6s" />
+        <StageArt tone="medal" kind="bulb" className="aw-float right-[4%] top-[45%] w-14 h-14" delay="-1.8s" />
+        <StageArt tone="medal" kind="badge" className="sg-bob right-[3%] top-[78%] w-16 h-16" delay="-3s" />
       <div className="site-container">
         <div className="relative text-center max-w-[64rem] mx-auto lg:px-32">
           {/* Swaying gold laurels either side of the heading, as on Colleges and News */}

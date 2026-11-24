@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Heart, Sprout, PersonStanding, Leaf, ArrowRight, ChevronRight, Footprints, Palette, Users, CalendarDays } from "lucide-react";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -36,7 +36,7 @@ const NAVY_BAND = "from-[#27306f]/95 to-[#14183a]/95";
 const BEYOND = [
   { img: "/images/beyond/sports-2.webp", pos: "object-[50%_40%]", icon: Footprints, label: "Sports", href: "/campus-life/infrastructure/sports-infrastructure", band: MAROON_BAND },
   { img: "/images/beyond/arts-2.webp", pos: "object-[62%_40%]", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
-  { img: "/images/beyond/clubs-2.webp", pos: "object-[48%_40%]", icon: Users, label: "Clubs", href: "/trending-achariya/activities", band: NAVY_BAND },
+  { img: "/images/beyond/clubs-2.webp", pos: "object-[48%_40%]", icon: Users, label: "Clubs", href: "/campus-life", band: NAVY_BAND },
   { img: "/images/beyond/events-2.webp", pos: "object-[55%_40%]", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
 ];
 
@@ -70,6 +70,9 @@ export default function HolisticAndBeyond() {
     <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-14 bg-[linear-gradient(180deg,#fff7f3_0%,#ffffff_50%,#fff4ef_100%)]">
       {/* Moving gold backdrop behind the section, as on the inner pages */}
       <FlowArt id="holistic-flow" lines={false} className="-z-10" />
+      {/* Animated gold medals at both sides, as on the inner pages */}
+      <StageArt tone="medal" kind="lotus" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="badge" className="sg-bob right-[3%] top-[30%] w-16 h-16" delay="-1.2s" />
       <div className="relative site-container grid gap-10 sm:gap-12 xl:gap-0 xl:grid-cols-2">
         {/* Holistic Education */}
         <div className="xl:pr-12">

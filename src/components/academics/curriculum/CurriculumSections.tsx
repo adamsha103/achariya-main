@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, Music, Paintbrush, Trophy, UsersRound, type LucideIcon } from "lucide-react";
-import montessoriPoster from "@/assets/images/banners-and-poster/New-International-Montessori-Poster-08-02.webp";
 import { CLUBS, HPE_HUB, HPE_OBJECTIVES, HPE_OUTCOMES, ICSE_STATS, MUSIC_DANCE, SPORTS, SPORTS_LEARNING, SPORTS_OBJECTIVES } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";
 import { Band, CreamSection, RedMedal } from "@/components/beyond-academics/PremiumKit";
@@ -39,7 +38,7 @@ function Chips({ items, dark = false }: { items: string[]; dark?: boolean }) {
 
 export function CurriculumIntro() {
   return (
-    <CreamSection id="cur-intro">
+    <CreamSection flow id="cur-intro">
       <div className="site-container grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         <div className="lg:col-span-7">
           <SectionHeading label="Academic Curriculum" align="left">
@@ -55,7 +54,7 @@ export function CurriculumIntro() {
         </div>
         <GoldFrame className="lg:col-span-5 w-full max-w-[440px] mx-auto">
           <div className="relative aspect-square overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src={montessoriPoster} alt="Enroll a child in the truly intelligent school poster" fill preload sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="/images/academics/Curriculum/nurturing-excellence-all-stages.webp" alt="ACHARIYA students of every stage, from pre-primary to college, on campus" fill preload sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </GoldFrame>
       </div>
@@ -66,10 +65,10 @@ export function CurriculumIntro() {
 export function IcseCampus() {
   return (
     <Band id="icse" tone="maroon">
-      <StageArt kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
-      <StageArt kind="cap" className="aw-float left-[4%] top-[66%] w-16 h-16" delay="-1.4s" />
-      <StageArt kind="pencil" className="sg-swing right-[4%] top-[16%] w-14 h-14" delay="-0.6s" />
-      <StageArt kind="abacus" className="sg-bob right-[3%] top-[66%] w-14 h-14" delay="-2s" />
+      <StageArt tone="medal" kind="book" className="sg-bob left-[3%] top-[16%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="cap" className="aw-float left-[4%] top-[66%] w-16 h-16" delay="-1.4s" />
+      <StageArt tone="medal" kind="pencil" className="sg-swing right-[4%] top-[16%] w-14 h-14" delay="-0.6s" />
+      <StageArt tone="medal" kind="abacus" className="sg-bob right-[3%] top-[66%] w-14 h-14" delay="-2s" />
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="Empowering Curriculum" dark align="left">
@@ -117,11 +116,11 @@ const hubPoint = (i: number) => {
 
 export function PhysicalEducation() {
   return (
-    <CreamSection id="physical-education">
-      <StageArt kind="shield" className="aw-float left-[3%] top-[30%] w-14 h-14" delay="0s" />
-      <StageArt kind="football" className="sg-roll left-[4%] top-[70%] w-14 h-14" delay="-1s" />
-      <StageArt kind="aid" className="sg-bob right-[3%] top-[30%] w-14 h-14" delay="-0.5s" />
-      <StageArt kind="trophy" className="aw-float right-[4%] top-[70%] w-14 h-14" delay="-1.8s" />
+    <CreamSection flow id="physical-education">
+      <StageArt tone="medal" kind="shield" className="aw-float left-[3%] top-[30%] w-14 h-14" delay="0s" />
+      <StageArt tone="medal" kind="football" className="sg-roll left-[4%] top-[70%] w-14 h-14" delay="-1s" />
+      <StageArt tone="medal" kind="aid" className="sg-bob right-[3%] top-[30%] w-14 h-14" delay="-0.5s" />
+      <StageArt tone="medal" kind="trophy" className="aw-float right-[4%] top-[70%] w-14 h-14" delay="-1.8s" />
       <div className="site-container">
         <SectionHeading label="Enriching Curriculum">
           Health &amp; <span className="text-[#98141a]">Physical Education</span>
@@ -170,10 +169,10 @@ export function PhysicalEducation() {
 export function MultiSport() {
   return (
     <Band id="sports">
-      <StageArt kind="football" className="sg-roll left-[3%] top-[14%] w-16 h-16" delay="0s" />
-      <StageArt kind="trophy" className="aw-float left-[4%] top-[62%] w-16 h-16" delay="-1.5s" />
-      <StageArt kind="basketball" className="sg-bounce right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
-      <StageArt kind="hockey" className="sg-swing right-[4%] top-[60%] w-20 h-20" delay="-1s" />
+      <StageArt tone="medal" kind="football" className="sg-roll left-[3%] top-[14%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="trophy" className="aw-float left-[4%] top-[62%] w-16 h-16" delay="-1.5s" />
+      <StageArt tone="medal" kind="basketball" className="sg-bounce right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
+      <StageArt tone="medal" kind="hockey" className="sg-swing right-[4%] top-[60%] w-20 h-20" delay="-1s" />
       <div className="site-container">
         <SectionHeading label="Enriching Curriculum" dark>
           Multi Sport <span className="text-[#f0cf7a]">Activities</span>
@@ -223,11 +222,11 @@ function ArtCard({ icon: Icon, title, children }: { icon: LucideIcon; title: str
 
 export function ArtsAndClubs() {
   return (
-    <CreamSection id="arts">
-      <StageArt kind="notes" className="au-note left-[3%] top-[26%] w-16 h-16" delay="0s" />
-      <StageArt kind="masks" className="sg-bob left-[4%] top-[66%] w-16 h-16" delay="-1.4s" />
-      <StageArt kind="pencil" className="sg-swing right-[4%] top-[26%] w-14 h-14" delay="-0.6s" />
-      <StageArt kind="notes" className="au-note right-[3%] top-[66%] w-14 h-14" delay="-2.2s" />
+    <CreamSection flow id="arts">
+      <StageArt tone="medal" kind="notes" className="au-note left-[3%] top-[26%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="masks" className="sg-bob left-[4%] top-[66%] w-16 h-16" delay="-1.4s" />
+      <StageArt tone="medal" kind="pencil" className="sg-swing right-[4%] top-[26%] w-14 h-14" delay="-0.6s" />
+      <StageArt tone="medal" kind="notes" className="au-note right-[3%] top-[66%] w-14 h-14" delay="-2.2s" />
       <div className="site-container">
         <SectionHeading label="Enriching Curriculum">
           Music, Arts <span className="text-[#98141a]">&amp; Clubs</span>

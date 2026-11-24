@@ -4,7 +4,8 @@ import React, { useState, useMemo, useEffect } from "react";
 import dynamic from "next/dynamic";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
-import { StageArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import CardReveal from "@/components/ui/CardReveal";
 import AdmissionForm from "@/components/home/AdmissionForm";
 // Import SVGs as static assets from the src/assets/images folder
 import Image from "next/image";
@@ -173,12 +174,14 @@ export default function Contact() {
 
   return (
     <CreamSection id="contact">
-      <StageArt kind="pin" className="cp-drop left-[2%] top-[14%] w-14 h-14" delay="0s" />
-      <StageArt kind="school" className="sg-bob left-[2%] top-[48%] w-16 h-16" delay="-1.2s" />
-      <StageArt kind="compass" className="ce-spin left-[3%] top-[80%] w-14 h-14" delay="0s" />
-      <StageArt kind="cap" className="aw-float right-[2%] top-[14%] w-16 h-16" delay="-0.6s" />
-      <StageArt kind="pin" className="cp-drop right-[3%] top-[48%] w-14 h-14" delay="-1.6s" />
-      <StageArt kind="star" className="aw-float right-[2%] top-[80%] w-14 h-14" delay="-2.2s" />
+      {/* Moving light and gold dust behind the content, and animated gold medals down both sides (as on A Day in ACHARIYA Life) */}
+      <FlowArt id="contact-flow" lines={false} />
+      <StageArt tone="medal" kind="pin" className="cp-drop left-[2%] top-[14%] w-14 h-14" delay="0s" />
+      <StageArt tone="medal" kind="school" className="sg-bob left-[2%] top-[48%] w-16 h-16" delay="-1.2s" />
+      <StageArt tone="medal" kind="compass" className="ce-spin left-[3%] top-[80%] w-14 h-14" delay="0s" />
+      <StageArt tone="medal" kind="cap" className="aw-float right-[2%] top-[14%] w-16 h-16" delay="-0.6s" />
+      <StageArt tone="medal" kind="pin" className="cp-drop right-[3%] top-[48%] w-14 h-14" delay="-1.6s" />
+      <StageArt tone="medal" kind="star" className="aw-float right-[2%] top-[80%] w-14 h-14" delay="-2.2s" />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <KitHeading eyebrow="Admissions 2027–28">
           Connect With <em className="text-[#98141a]" style={SERIF}>ACHARIYA</em>
@@ -187,7 +190,7 @@ export default function Contact() {
 
         {/* The enquiry form beside the contact details */}
         <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-6 items-stretch">
-          <div className={`lg:col-span-8 ${CARD}`}>
+          <CardReveal from="left" float={false} className={`lg:col-span-8 ${CARD}`}>
             <div className={`${INNER} p-5 sm:p-8`}>
               <div className="flex items-center gap-4">
                 <span className={`${MEDAL} w-14 h-14`} aria-hidden="true"><GraduationCap size={26} strokeWidth={1.8} /></span>
@@ -199,9 +202,9 @@ export default function Contact() {
               <span className="mt-4 mb-5 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2 h-2 rotate-45 bg-[#c9962c]" /></span>
               <AdmissionForm sourcePage="contact" compact hideHeading wide />
             </div>
-          </div>
+          </CardReveal>
 
-          <div className={`lg:col-span-4 ${CARD}`}>
+          <CardReveal from="right" float={false} delay={0.15} className={`lg:col-span-4 ${CARD}`}>
             <div className={`${INNER} p-6 sm:p-7 flex flex-col justify-between gap-6`}>
               <div className="flex items-center gap-3">
                 <span className={`${MEDAL} w-12 h-12`} aria-hidden="true"><Phone size={20} strokeWidth={1.9} /></span>
@@ -245,11 +248,11 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </CardReveal>
         </div>
 
         {/* Find our campuses */}
-        <div className={`mt-8 ${CARD}`}>
+        <CardReveal float={false} className={`mt-8 ${CARD}`}>
           <div className={`${INNER} grid lg:grid-cols-12 gap-6 items-center p-5 sm:p-7`}>
             <div className="lg:col-span-4">
               <div className="flex items-center gap-4">
@@ -265,7 +268,7 @@ export default function Contact() {
               <AchariyaMap />
             </div>
           </div>
-        </div>
+        </CardReveal>
       </div>
     </CreamSection>
   );

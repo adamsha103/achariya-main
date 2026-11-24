@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Trophy, Brain, School, Flower2, BarChart3, ShieldCheck, ArrowRight, GraduationCap } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -71,6 +71,9 @@ export default function WhyAchariyaReasons() {
     <section className="relative isolate overflow-hidden pt-5 pb-8 lg:pt-6 lg:pb-10 bg-[linear-gradient(180deg,#fffaf3_0%,#fffdf9_50%,#fff8ee_100%)]">
       {/* Moving gold backdrop behind the section, as on the inner pages */}
       <FlowArt id="why-flow" lines={false} className="-z-10" />
+      {/* Animated gold medals at both sides, as on the inner pages */}
+      <StageArt tone="medal" kind="school" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="cap" className="sg-bob right-[3%] top-[30%] w-16 h-16" delay="-1.2s" />
       {/* Faint gold contour lines */}
       <svg className="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none" stroke="#e3b64a" strokeWidth="1" aria-hidden="true">
         <g opacity="0.3">

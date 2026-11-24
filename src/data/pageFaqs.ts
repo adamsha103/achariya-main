@@ -395,7 +395,7 @@ export const ALUMNI_FAQS: Faq[] = [
   },
   {
     question: "How do I register as an ACHARIYA alumnus?",
-    answer: "Fill in the Join the Alumni Network form on this page with your name, batch and school or college, or contact us at hello@achariya.org.",
+    answer: "Write to us at hello@achariya.org with your name, batch and school or college, or reach us through the Contact Us page.",
   },
   {
     question: "How can alumni give back to ACHARIYA?",

@@ -1,205 +1,128 @@
-"use client";
-
-import React, { use } from "react";
-import celebrationsData from "@/data/celebrationsData.json";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import Heading from "@/components/ui/Heading";
-import bannerBg from "@/assets/images/bg/New-banner-BG.webp";
-import { Calendar, CheckCircle2, Award, Loader2 } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowLeft, CalendarDays, CheckCircle2, Sparkles } from "lucide-react";
+import AboutHero from "@/components/about/AboutHero";
+import { pageSerif } from "@/components/about/PageHero";
+import EnrolCTA from "@/components/awards/EnrolCTA";
+import { CreamSection, GOLD_FRAME, GoldPhoto, KitHeading, RedMedal, SERIF } from "@/components/beyond-academics/PremiumKit";
+import { StageArt } from "@/components/beyond-academics/StageArt";
+import PageSchema from "@/components/seo/PageSchema";
+import Reveal from "@/components/ui/Reveal";
+import celebrationsData from "@/data/celebrationsData.json";
+import { pageMeta } from "@/lib/seo";
 
-// Import sports images to use for the gallery fallback as requested
-import sports1 from "@/assets/images/sports/sports-1.webp";
-import sports2 from "@/assets/images/sports/sports-2.webp";
-import sports3 from "@/assets/images/sports/sports-3.webp";
-import sports4 from "@/assets/images/sports/sports-4.webp";
-import sports5 from "@/assets/images/sports/sports-5.webp";
-import sports6 from "@/assets/images/sports/sports-6.webp";
-import sports7 from "@/assets/images/sports/sports-7.webp";
-import sports8 from "@/assets/images/sports/sports-8.webp";
-import sports9 from "@/assets/images/sports/sports-9.webp";
-import sports10 from "@/assets/images/sports/sports-10.webp";
-import sports11 from "@/assets/images/sports/sports-11.webp";
-import sports12 from "@/assets/images/sports/sports-12.webp";
-import sports13 from "@/assets/images/sports/sports-13.webp";
-import sportsMain from "@/assets/images/sports/Sports.webp";
-import art2 from "@/assets/images/sports/art-2.webp";
-import art3 from "@/assets/images/sports/art-3.webp";
-import art4 from "@/assets/images/sports/art-4.webp";
-import hp3 from "@/assets/images/sports/hp3.webp";
+type Fest = { slug: string; title: string; desc: string; inDepthDesc: string; date: string; highlights: string[]; image: string; gallery: string[] };
+type Props = { params: Promise<{ slug: string }> };
 
-const fallbackGallery = [
-  sports1, sports2, sports3, sports4, sports5, sports6, sports7, sports8,
-  sports9, sports10, sports11, sports12, sports13, sportsMain, art2, art3,
-  art4, hp3
-];
+const FESTS = celebrationsData as Fest[];
+const getFest = (slug: string) => FESTS.find((f) => f.slug === slug);
 
-const heightClasses = [
-  "h-48",   // short
-  "h-64",   // medium-short
-  "h-80",   // medium-tall
-  "h-56",   // medium
-];
+// Only the celebrations in the data file exist; any other address is a real 404
+export const dynamicParams = false;
+export const generateStaticParams = () => FESTS.map((f) => ({ slug: f.slug }));
 
-function getHeightClass(index: number): string {
-  const pattern = [2, 0, 3, 1, 3, 2, 0, 1, 2, 3, 1, 0, 3, 1, 2, 0];
-  return heightClasses[pattern[index % pattern.length]];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const fest = getFest((await params).slug);
+  if (!fest) return {};
+  return pageMeta({ title: `${fest.title} | Celebrations at ACHARIYA`, description: fest.desc, path: `/campus-life/celebration/${fest.slug}`, image: { url: fest.image, alt: fest.title } });
 }
 
-interface CelebrationFest {
-  id: number;
-  slug: string;
-  title: string;
-  desc: string;
-  inDepthDesc: string;
-  date: string;
-  highlights: string[];
-  image: string;
-  iconName: string;
-  gallery: string[];
-}
+// Photo shapes for the gallery, so the grid has a varied rhythm
+const ASPECTS = ["aspect-[4/3]", "aspect-[3/2]", "aspect-[4/3]", "aspect-[16/10]"];
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
+export default async function CelebrationDetailPage({ params }: Props) {
+  const fest = getFest((await params).slug);
+  if (!fest) notFound();
 
-export default function SingleFestDetailsPage({ params }: PageProps) {
-  const resolvedParams = use(params);
-  const { slug } = resolvedParams;
-
-  const fest = (celebrationsData as unknown as CelebrationFest[]).find((c) => c.slug === slug) ?? null;
-  const loading = false;
-  const error = "";
-
-  if (loading) {
-    return (
-      <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95 min-h-[60vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-brand-red animate-spin" />
-      </main>
-    );
-  }
-
-  if (error || !fest) {
-    return (
-      <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95 min-h-[60vh] flex flex-col items-center justify-center p-6 space-y-4">
-        <div className="text-center font-sans text-brand-dark/60 dark:text-white/60">
-          {error || "Celebration not found"}
-        </div>
-        <Link
-          href="/campus-life/celebration"
-          className="px-6 py-3 bg-brand-red text-white hover:bg-brand-red-dark font-sans font-bold text-xs uppercase tracking-wider rounded-xl shadow transition duration-200"
-        >
-          Back to Celebrations
-        </Link>
-      </main>
-    );
-  }
-
-  const galleryImagesToUse = fest.gallery && fest.gallery.length > 0 ? fest.gallery : fallbackGallery;
+  const path = `/campus-life/celebration/${fest.slug}`;
+  // The banner already shows the main photo, so the gallery shows the others
+  const others = fest.gallery.filter((src) => src !== fest.image);
+  const [lead, ...gallery] = others.length ? others : [fest.image];
 
   return (
-    <main className="flex-1 bg-brand-light/20 dark:bg-brand-dark/95">
-      {/* Banner */}
-      <BannerAndBreadCrumb title={fest.title} img={fest.image} />
+    <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <PageSchema title={fest.title} description={fest.desc} path={path} crumbs={[{ name: "Campus Life", path: "/campus-life" }, { name: "Celebration", path: "/campus-life/celebration" }, { name: fest.title, path }]} about={["School celebrations", fest.title]} />
+      <AboutHero
+        label="Celebrations"
+        title={fest.title}
+        subtitle={fest.date}
+        trail={[{ label: "Campus Life", href: "/campus-life" }, { label: "Celebration", href: "/campus-life/celebration" }]}
+        current={fest.title}
+        photo={fest.image}
+        photoPosition="object-[50%_35%]"
+      />
 
-      {/* ── Section 1: Minimal Details Section ──────────────────────── */}
-      <section className="pt-5 pb-8 lg:pb-12 bg-white dark:bg-brand-dark scroll-mt-20">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Content column: Copy & description */}
-            <div className="lg:col-span-7 space-y-6">
-              <Heading
-                smallTag="Festival Overview"
-                title={fest.title}
-                tagColor="text-brand-red dark:text-brand-yellow"
-                titleColor="text-brand-dark dark:text-white"
-                align="left"
-              />
+      {/* About the celebration: photo and text on the left, date and highlights on the right */}
+      <CreamSection id="celebration" flow>
+        <StageArt tone="medal" kind="star" className="aw-float left-[3%] top-[16%] w-14 h-14" delay="0s" />
+        <StageArt tone="medal" kind="masks" className="sg-bob left-[4%] top-[62%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="trophy" className="sg-bob right-[3%] top-[16%] w-14 h-14" delay="-0.6s" />
+        <StageArt tone="medal" kind="lotus" className="aw-float right-[4%] top-[62%] w-14 h-14" delay="-1.8s" />
+        <div className="site-container">
+          <KitHeading eyebrow="Festival Overview">
+            {fest.title.split(" ").slice(0, -1).join(" ")} <em className="text-[#98141a]" style={SERIF}>{fest.title.split(" ").slice(-1)}</em>
+          </KitHeading>
+          <Reveal delay={0.1}>
+            <p className="mx-auto mt-4 max-w-3xl text-center text-lg sm:text-xl italic text-[#98141a]" style={SERIF}>{fest.desc}</p>
+          </Reveal>
 
-              <div className="space-y-4 text-brand-dark/70 dark:text-brand-light/75 font-medium leading-relaxed text-sm md:text-base break-words">
-                <p>{fest.inDepthDesc}</p>
-              </div>
+          <div className="mt-8 lg:mt-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start max-w-[78rem] mx-auto">
+            <Reveal from="left" className="lg:col-span-7">
+              <GoldPhoto src={lead} alt={`${fest.title} at ACHARIYA`} aspect="aspect-[16/10]" sizes="(min-width: 1024px) 700px, 92vw" label={fest.date} />
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-700">{fest.inDepthDesc}</p>
+              <Link href="/campus-life/celebration" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#98141a] px-6 py-3 text-sm font-bold text-[#fbe7b0] ring-1 ring-[#e8b531] transition hover:bg-[#7d0f14]">
+                <ArrowLeft size={16} aria-hidden="true" /> All Celebrations
+              </Link>
+            </Reveal>
 
-              <div className="pt-4">
-                <Link
-                  href="/campus-life/celebration"
-                  className="inline-flex items-center justify-center bg-brand-red text-white hover:bg-brand-red-dark font-sans font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-xl shadow transition duration-200"
-                >
-                  Back to Celebrations
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Meta Column: Dates and Highlights Card */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-brand-red to-brand-red-dark text-white rounded-3xl p-5 sm:p-8 border border-white/10 shadow-lg space-y-6">
-              {/* Event Schedule Info */}
-              <div className="flex items-center gap-4 pb-4 border-b border-white/15">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                  <Calendar className="w-6 h-6 text-brand-yellow" />
+            <Reveal from="right" delay={0.15} className="lg:col-span-5">
+              <div className={`rounded-[1.4rem] p-[2px] ${GOLD_FRAME} shadow-[0_22px_40px_-22px_rgba(120,60,0,0.7)]`}>
+                <div className="rounded-[calc(1.4rem-2px)] bg-[linear-gradient(160deg,#fffdf6_0%,#fbf1dc_100%)] p-6 sm:p-8">
+                  <div className="flex items-center gap-4 border-b border-[#e8b531]/50 pb-5">
+                    <RedMedal icon={CalendarDays} />
+                    <div>
+                      <span className="block text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#98141a]">When</span>
+                      <span className="block text-xl font-bold text-[#14183a]" style={SERIF}>{fest.date}</span>
+                    </div>
+                  </div>
+                  <h2 className="mt-5 flex items-center gap-2 text-lg font-bold text-[#14183a]" style={SERIF}>
+                    <Sparkles size={18} className="text-[#c9962c]" aria-hidden="true" /> Key Highlights
+                  </h2>
+                  <ul className="mt-4 space-y-3.5">
+                    {fest.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-3 text-[15px] leading-relaxed text-slate-700">
+                        <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[#98141a]" aria-hidden="true" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div>
-                  <span className="block text-[10px] uppercase font-mono tracking-widest text-white/60">
-                    Schedule Details
-                  </span>
-                  <h4 className="font-heading font-black text-md md:text-lg text-white">
-                    {fest.date}
-                  </h4>
-                </div>
               </div>
-
-              {/* Event Highlights list */}
-              <div className="space-y-4">
-                <h4 className="font-heading font-black text-sm uppercase tracking-wider text-brand-yellow flex items-center gap-2">
-                  <Award className="w-5 h-5 text-brand-yellow" />
-                  Key Event Highlights
-                </h4>
-                <ul className="space-y-3.5">
-                  {(fest.highlights || []).map((highlight, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-3 text-sm text-brand-light font-medium"
-                    >
-                      <CheckCircle2 className="w-5 h-5 text-brand-yellow mt-0.5 flex-shrink-0" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </div>
-      </section>
+      </CreamSection>
 
-      {/* ── Section 2: Fest Gallery (Masonry Grid) ───────────────────── */}
-      <section className="pt-5 pb-8 lg:pb-12 container mx-auto px-6 bg-transparent border-t border-brand-dark/5 dark:border-white/10">
-        <Heading
-          smallTag="Visual Memories"
-          title="Fest Gallery"
-          align="center"
-        />
-
-        <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 mt-8 lg:mt-12">
-          {galleryImagesToUse.map((img, index) => (
-            <div
-              key={index}
-              className="break-inside-avoid mb-4 group relative rounded-md overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer"
-            >
-              <div className={`relative w-full ${getHeightClass(index)} overflow-hidden`}>
-                <Image
-                  src={img}
-                  alt={`${fest.title} Memory ${index + 1}`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-colors duration-300" />
-              </div>
+      {gallery.length > 0 && (
+        <CreamSection id="fest-gallery" flow>
+          <StageArt tone="medal" kind="badge" className="aw-float left-[3%] top-[30%] w-14 h-14" delay="0s" />
+          <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[30%] w-14 h-14" delay="-0.8s" />
+          <div className="site-container">
+            <KitHeading eyebrow="Visual Memories" small>
+              Fest <em className="text-[#98141a]" style={SERIF}>Gallery</em>
+            </KitHeading>
+            <div className="mt-8 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[78rem] mx-auto items-start">
+              {gallery.map((src, i) => (
+                <Reveal key={src} delay={(i % 3) * 0.12}>
+                  <GoldPhoto src={src} alt={`${fest.title} at ACHARIYA, photo ${i + 2}`} aspect={ASPECTS[i % ASPECTS.length]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw" />
+                </Reveal>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </CreamSection>
+      )}
+      <EnrolCTA />
     </main>
   );
 }

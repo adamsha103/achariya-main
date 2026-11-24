@@ -46,6 +46,7 @@ const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; p
   { image: "/images/hero/achariya-hero-world-class-b.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" } },
   { image: "/images/hero/achariya-hero-world-class-d.webp", title: "Engineering students at work in an ACHARIYA college lab", pin: { x: 0.6, y: 0.3 }, position: "object-[45%_40%]", photoPosition: "object-[33%_40%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" }, youtube: "i4ms71SbKIc" },
   { image: "/images/hero/achariya-hero-world-class-c.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" } },
+  { image: "/images/hero/achariya-hero-world-class-e.webp", title: "An ACHARIYA college student studying on campus", pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[30%_30%]", caption: { icon: Rocket, label: "World Class Education", text: "Future-Ready Learning" } },
 ];
 
 const STATS = [
@@ -376,6 +377,35 @@ export default function Hero({
             <p className="font-bold text-base sm:text-xl text-[#14183a]">
               Empowering Minds. Enriching Lives.
             </p>
+
+            {/* Admissions notice: a maroon badge in the same style as the photo captions, leading to the enquiry page */}
+            <Link
+              href="/contact"
+              className="hero-adm-zoom group relative inline-flex items-stretch overflow-hidden rounded-l-xl rounded-r-[28px] bg-[linear-gradient(120deg,#7a0f14_0%,#98141a_100%)] border border-[#e8b531]/50 text-left shadow-[0_14px_26px_-14px_rgba(122,15,20,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_22px_rgba(250,208,0,0.45)]"
+            >
+              {/* Band of light passing across, as on the Admissions button in the menu */}
+              <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent" aria-hidden="true" />
+              {/* Gold accent bar */}
+              <span className="w-1.5 bg-[linear-gradient(180deg,#fff1a8_0%,#fad000_50%,#c98500_100%)]" aria-hidden="true" />
+              <span className="flex items-center gap-3 pl-3 pr-5 py-2.5">
+                <span className="flex items-center justify-center w-10 h-10 rotate-45 rounded-lg bg-[linear-gradient(145deg,#fff1a8_0%,#fad000_50%,#d48f00_100%)] shadow-[0_0_14px_rgba(250,208,0,0.45)]" aria-hidden="true">
+                  <GraduationCap size={18} strokeWidth={2.2} className="-rotate-45 text-[#7a0f14]" />
+                </span>
+                <span className="leading-tight">
+                  <span className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#fad000]">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#fad000] opacity-70" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#fad000]" />
+                    </span>
+                    Admissions Open
+                  </span>
+                  <span className="block text-sm sm:text-base font-bold text-white">Academic Year 2027&ndash;28</span>
+                  {/* Gold line that grows in under the text, as on the photo captions */}
+                  <span className="hero-adm-line block mt-1 h-[2px] rounded-full bg-[linear-gradient(90deg,#fad000,transparent)]" aria-hidden="true" />
+                </span>
+                <ArrowRight size={16} className="ml-1 stroke-[2.5] text-[#fad000] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </Link>
           </div>
         </div>
 

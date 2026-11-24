@@ -14,8 +14,11 @@ const nextConfig: NextConfig = {
       { source: "/campus-life/hostel/residential-schools", destination: "/campus-life/infrastructure/residential-facilities", permanent: true },
       { source: "/campus-life/transport", destination: "/campus-life/infrastructure/school-transport", permanent: true },
       { source: "/academics/curriculam", destination: "/academics/curriculum", permanent: true },
-      // Breadcrumbs link to these parent addresses, which have no page of their own yet
-      { source: "/trending-achariya", destination: "/trending-achariya/events", permanent: false },
+      // The Trending ACHARIYA pages (News and Activities) were removed; old links land on Campus Life
+      { source: "/trending-achariya", destination: "/campus-life", permanent: false },
+      { source: "/trending-achariya/:path*", destination: "/campus-life", permanent: false },
+      // The Study Materials (CBSE syllabus) pages were removed; old links land on Curriculum
+      { source: "/study-materials/:path*", destination: "/academics/curriculum", permanent: false },
     ];
   },
   images: {

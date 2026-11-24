@@ -19,9 +19,8 @@ import { pageSerif } from "@/components/about/PageHero";
 import AboutHero from "@/components/about/AboutHero";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 import { SideSparks } from "@/components/about/SideAnimation";
-import bannerPhoto from "@/assets/images/campus/he-banner-4.webp";
 import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 
 // Site colours only: each college gets one ACHARIYA accent (maroon, navy, gold) on the same cream cards. Buttons stay maroon.
 const THEME: Record<HigherEducationCollege["stream"], { icon: LucideIcon; solid: string; ink: string; tint: string; ring: string; glow: string }> = {
@@ -159,8 +158,8 @@ export default function HigherEducation() {
         title="Colleges"
         subtitle="A range of UG & PG programmes across Arts, Science, Engineering and Hospitality."
         current="Colleges"
-        photo={bannerPhoto}
-        photoPosition="object-[50%_20%]"
+        photo="/images/banner-colleges.webp"
+        photoPosition="object-[70%_50%]"
         features={higherEducationData.map((c) => ({ icon: THEME[c.stream].icon, label: c.stream }))}
       />
 
@@ -170,6 +169,13 @@ export default function HigherEducation() {
         <CreamDecor id="colleges-decor" tone="red" className="-z-10" />
         <FlowArt id="colleges-flow" className="-z-10" />
         <SideDecor />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[12%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[4%] top-[45%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="laptop" className="aw-float left-[3%] top-[78%] w-16 h-16" delay="-2.4s" />
+        <StageArt tone="medal" kind="trophy" className="sg-bob right-[3%] top-[12%] w-16 h-16" delay="-0.6s" />
+        <StageArt tone="medal" kind="compass" className="aw-float right-[4%] top-[45%] w-14 h-14" delay="-1.8s" />
+        <StageArt tone="medal" kind="bulb" className="sg-bob right-[3%] top-[78%] w-16 h-16" delay="-3s" />
         <div className="relative site-container">
           {/* ── The three colleges at a glance ── */}
           <div className="relative mt-10 sm:mt-14 text-center mx-auto max-w-[64rem] lg:px-32">
@@ -284,7 +290,7 @@ export default function HigherEducation() {
                           <div className="group relative aspect-square overflow-hidden rounded-2xl ring-2 ring-white bg-[#14183a] shadow-[0_24px_44px_-24px_rgba(20,24,58,0.8)]">
                             <Image
                               src={college.poster}
-                              alt={`${college.name} admissions poster`}
+                              alt={`Students of ${college.name}`}
                               fill
                               sizes="(min-width: 768px) 40vw, 100vw"
                               className="object-cover transition-transform duration-700 group-hover:scale-105"

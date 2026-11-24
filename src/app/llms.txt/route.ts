@@ -33,7 +33,6 @@ ${link("Enriching & ICT Labs", "/campus-life/infrastructure/enriching-ict-labs",
 ${link("Our Campuses", "/campus-life/infrastructure/our-campuses", "campuses in Puducherry, Chennai, Coimbatore, Karaikal, Villupuram, Tindivanam, Trichy, Erode, Perundurai, Tirupur and Dharmapuri")}
 ${link("5 Arts", "/campus-life/five-arts", "Meditation, Mallakhamb, Yoga, Silambam and Chess, practised from pre-primary to Grade 12")}
 ${link("Celebrations & Events", "/campus-life/celebration", "Maha Shambala on 21 December 2026 in Puducherry, festivals, national days and family days")}
-${link("News", "/trending-achariya/events", "Admissions 2027–28, Maha Shambala 2026 and ACHARIYA Multiversity")}
 ${link("Careers", "/careers", "careers in teaching, administration and campus services")}
 
 ## Schools, colleges and academics

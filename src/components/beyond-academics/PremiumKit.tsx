@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { MessagesSquare, Quote, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 import SparklesBg from "@/components/awards/Sparkles";
 import FaqAccordion, { type FaqIcon } from "@/components/awards/FaqAccordion";
 import JsonLd from "@/components/seo/JsonLd";
@@ -99,10 +100,12 @@ export function CreamDecor({ id, bottom = true, tone = "red", className = "" }: 
   );
 }
 
-export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true, tone = "red" }: { id?: string; children: ReactNode; className?: string; bottom?: boolean; tone?: keyof typeof CORNER_TONES }) {
+export function CreamSection({ id, children, className = "pt-10 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-28", bottom = true, tone = "red", flow = false }: { id?: string; children: ReactNode; className?: string; bottom?: boolean; tone?: keyof typeof CORNER_TONES; flow?: boolean }) {
   return (
     <section id={id} className={`relative isolate overflow-hidden scroll-mt-36 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)] ${className}`}>
       <CreamDecor id={id} bottom={bottom} tone={tone} />
+      {/* flow: a drifting gold glow and rising gold dust behind the content */}
+      {flow && <FlowArt id={`${id}-flow`} lines={false} />}
       <div className="relative">{children}</div>
     </section>
   );

@@ -1,17 +1,18 @@
 "use client";
 
+import CardReveal from "@/components/ui/CardReveal";
+import Reveal from "@/components/ui/Reveal";
 import React from "react";
 import Heading from "@/components/ui/Heading";
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
-import wowOverviewImg from "@/assets/images/students/Why-achariya.webp";
 
 const WowOverview = () => {
   return (
     <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left Side: Content */}
-        <div className="lg:col-span-7 space-y-6">
+        <Reveal from="left" className="lg:col-span-7 space-y-6">
           <Heading
             smallTag="Life Skills Curriculum"
             title="WOW in Me Programme"
@@ -44,18 +45,18 @@ const WowOverview = () => {
               <span>Communication Mechanics</span>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right Side: Stretched Image */}
-        <div className="lg:col-span-5 relative w-full h-full min-h-[320px] lg:min-h-full rounded-2xl overflow-hidden shadow-md">
+        <CardReveal from="right" float={false} delay={0.1} className="lg:col-span-5 relative w-full h-full min-h-[320px] lg:min-h-full rounded-2xl overflow-hidden shadow-md">
           <Image
-            src={wowOverviewImg}
-            alt="Life Skills Activities"
+            src="/images/wow-in-me-smile.webp"
+            alt="A smiling ACHARIYA student looking up, in front of the school"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             className="object-cover object-center"
           />
-        </div>
+        </CardReveal>
       </div>
     </section>
   );

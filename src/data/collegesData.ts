@@ -3,8 +3,6 @@ import acet from "@/assets/images/achariya-schools-and-collages/ACET - Cropped.w
 import aasc from "@/assets/images/achariya-schools-and-collages/AASC - Cropped.webp";
 import acchm from "@/assets/images/achariya-schools-and-collages/ACHM - Cropped.webp";
 import acetposter from "@/assets/images/achariya-schools-and-collages/acet-poster.webp";
-import aascposter from "@/assets/images/achariya-schools-and-collages/aasc-poster.webp";
-import aachmposter from "@/assets/images/achariya-schools-and-collages/acchm-poster.webp";
 
 export interface HigherEducationCollege {
   id: string;
@@ -32,7 +30,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     city: "Puducherry",
     href: "aasc",
     logo: aasc,
-    poster: aascposter,
+    poster: "/images/colleges-aasc-students.webp",
     tagline:
       "Unlocking intellectual potential through diverse academic programmes.",
     smallDesc:
@@ -70,7 +68,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     city: "Puducherry",
     logo: acchm,
     href: "acchm",
-    poster: aachmposter,
+    poster: "/images/colleges-asthm-students.webp",
     tagline: "Shaping leaders for the global hospitality and tourism industry.",
     smallDesc:
       "Providing top-tier practical culinary and hospitality training with modern kitchens and domestic & international placements.",

@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, Brain, ChevronRight, Flag, Hand, Lightbulb, Map
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
+import wowDrawingPhoto from "@/assets/images/wow-students/Wow-3.webp";
 
 // Content from pages 21 to 24 of the ACHARIYA prospectus
 
@@ -68,11 +69,11 @@ const ROAD_PATH = Array.from({ length: 101 }, (_, i) => `${i === 0 ? "M" : "L"}$
 
 export function WowIntro() {
   return (
-    <CreamSection id="wow-0" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-      <StageArt kind="brain" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="bulb" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="star" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="puzzle" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+    <CreamSection flow id="wow-0" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <StageArt tone="medal" kind="brain" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="bulb" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="star" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="puzzle" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div>
           <SectionHeading label="WOW School" align="left">
@@ -85,7 +86,7 @@ export function WowIntro() {
         </div>
         <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/blog/students-learning-together.webp" alt="ACHARIYA students learning together around a laptop on campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src={wowDrawingPhoto} alt="ACHARIYA students drawing blindfolded during a WOW activity on campus" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </div>
@@ -96,10 +97,10 @@ export function WowIntro() {
 export function ThreeCPractices() {
   return (
     <Band id="three-c">
-      <StageArt kind="star" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="puzzle" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="compass" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="lotus" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <StageArt tone="medal" kind="star" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="puzzle" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="compass" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="lotus" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="ACHARIYA's" dark intro="A behavioural system to understand, align and execute.">
           3C <span className="text-[#f0cf7a]">Practices</span>
@@ -136,11 +137,11 @@ export function ThreeCPractices() {
 
 export function ThreeDEducation() {
   return (
-    <CreamSection id="three-d" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-      <StageArt kind="compass" className="sg-swing left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="lotus" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="gear" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="book" className="sg-bob right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+    <CreamSection flow id="three-d" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <StageArt tone="medal" kind="compass" className="sg-swing left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="lotus" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="gear" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="book" className="sg-bob right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="ACHARIYA's">
           3D <span className="text-[#98141a]">Education</span>
@@ -182,11 +183,11 @@ function CompareColumn({ title, items, tone }: { title: string; items: string[];
 
 export function LifeBlueprint() {
   return (
-    <CreamSection id="life-blueprint" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-      <StageArt kind="gear" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="book" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="cap" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="thought" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+    <CreamSection flow id="life-blueprint" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+      <StageArt tone="medal" kind="gear" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="book" className="aw-float left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="cap" className="sg-bob right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="thought" className="sg-swing right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Life Blueprint" intro="ICAN to ICON: doing things out of happiness.">
           Career vs. <span className="text-[#98141a]">Life Calling</span>
@@ -224,10 +225,10 @@ function FlowStep({ icon: Icon, title, note }: { icon: LucideIcon; title: string
 export function EnergyToExpression() {
   return (
     <Band id="energy">
-      <StageArt kind="cap" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="thought" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="brain" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="bulb" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="thought" className="sg-bob left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="brain" className="sg-swing right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="bulb" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Expression Begins with Energy" dark>
           Energy to <span className="text-[#f2cf63]">Expression</span>
@@ -263,7 +264,7 @@ export function EnergyToExpression() {
 
 export function WowJourney() {
   return (
-    <CreamSection id="journey" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
+    <CreamSection flow id="journey" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
       <style>{`
         .wj-dash { animation: wjDash 1.6s linear infinite; }
         @keyframes wjDash { to { stroke-dashoffset: -48; } }
@@ -271,10 +272,10 @@ export function WowJourney() {
         @keyframes wjPulse { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .wj-dash, .wj-pulse { animation: none; } }
       `}</style>
-      <StageArt kind="brain" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt kind="bulb" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
-      <StageArt kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
-      <StageArt kind="puzzle" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
+      <StageArt tone="medal" kind="brain" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+      <StageArt tone="medal" kind="bulb" className="sg-swing left-[4%] top-[64%] w-14 h-14" delay="-1.4s" />
+      <StageArt tone="medal" kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.7s" />
+      <StageArt tone="medal" kind="puzzle" className="aw-float right-[3%] top-[64%] w-16 h-16" delay="-2s" />
       <div className="site-container">
         <SectionHeading label="Avadhany to Dasavadhany" intro="The road every WOW School student travels from KG to Grade 12, showing a visible learning curve.">
           The WOW <span className="text-[#98141a]">Journey</span>

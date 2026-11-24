@@ -28,7 +28,7 @@ import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
-import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
@@ -190,6 +190,11 @@ export default function VisionMissionPage() {
         {/* Moving gold backdrop behind the content, in place of the old swirl image */}
         <CreamDecor id="vm-decor" className="-z-10" />
         <FlowArt id="vm-flow" lines={false} className="-z-10" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
+        <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
+        <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
       {/* Vision and Mission cards on plain cream, without the wave background */}
       <section className="relative pt-12 pb-8 lg:pt-20 lg:pb-12">
         <div className="site-container grid lg:grid-cols-2 gap-6 lg:gap-8">

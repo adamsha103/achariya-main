@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Heading from "@/components/ui/Heading";
+import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 import Link from "next/link";
 
 // ─── Lab data ───
@@ -145,23 +147,34 @@ function LabCard({ lab }: { lab: LabItem }) {
 // ─── Main Section ───
 export default function Laboratories() {
   return (
-    <section
-      id="laboratories"
-      className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6 scroll-mt-20"
-    >
-      <Heading
-        smallTag="State-of-the-Art Facilities"
-        title="Our Laboratories"
-        subtitle="Every ACHARIYA campus is equipped with world class specialised laboratories, empowering students to learn through discovery, experimentation, and innovation."
-        align="center"
-      />
+    <CreamSection id="laboratories" className="pt-10 pb-20 lg:pt-16 lg:pb-32">
+      {/* Moving gold backdrop and scroll-in cards, as on the Library and Faculty pages */}
+      <FlowArt id="labs-flow" lines={false} className="-z-10 overflow-visible!" />
+        {/* Animated gold medals down both sides, as on the Academics pages */}
+        <StageArt tone="medal" kind="chip" className="aw-float left-[3%] top-[12%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="robot" className="sg-bob left-[4%] top-[45%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="gear" className="aw-float left-[3%] top-[78%] w-16 h-16" delay="-2.4s" />
+        <StageArt tone="medal" kind="laptop" className="sg-bob right-[3%] top-[12%] w-16 h-16" delay="-0.6s" />
+        <StageArt tone="medal" kind="bulb" className="aw-float right-[4%] top-[45%] w-14 h-14" delay="-1.8s" />
+        <StageArt tone="medal" kind="brain" className="sg-bob right-[3%] top-[78%] w-16 h-16" delay="-3s" />
+      <ScrollEnter />
+      <div className="container mx-auto px-6">
+        <KitHeading eyebrow="State-of-the-Art Facilities">
+          Our <em className="text-[#98141a]" style={SERIF}>Laboratories</em>
+        </KitHeading>
+        <p className="mt-4 mx-auto max-w-4xl text-center text-sm sm:text-base text-slate-700 leading-relaxed">
+          Every ACHARIYA campus is equipped with world class specialised laboratories, empowering students to learn through discovery, experimentation, and innovation.
+        </p>
 
-      {/* Uniform 2-column grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-8 lg:mt-10">
-        {labs.map((lab) => (
-          <LabCard key={lab.id} lab={lab} />
-        ))}
+        {/* Uniform 2-column grid: the left card swings in from the left, the right one from the right */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 mt-8 lg:mt-10">
+          {labs.map((lab, i) => (
+            <div key={lab.id} className={`he-enter ${i % 2 ? "he-enter-2" : "he-enter-0"} rounded-2xl`} style={{ animationDelay: `${(i % 2) * 0.12}s` }}>
+              <LabCard lab={lab} />
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
+    </CreamSection>
   );
 }

@@ -31,9 +31,12 @@ export default function AboutHero({
   features = [],
   decor,
   photoClassName = "",
+  longTitle = false,
 }: {
   decor?: ReactNode;
   photoClassName?: string;
+  // A long headline (such as a blog post title): smaller, in normal case, so it fits in two or three lines
+  longTitle?: boolean;
   label?: string;
   title?: string;
   subtitle?: string;
@@ -90,7 +93,7 @@ export default function AboutHero({
                 ))}
               </svg>
               <div className="min-w-0">
-            <h1 className={`${pageSerif.className} rr-title mt-2 font-bold uppercase text-[1.7rem] sm:text-[2.5rem] lg:text-6xl leading-tight tracking-wide bg-[linear-gradient(100deg,#ffffff_0%,#ffffff_38%,#fff3c4_46%,#f0bf3c_50%,#fff3c4_54%,#ffffff_62%,#ffffff_100%)] bg-[length:250%_100%] bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]`} style={{ animationDelay: "0.1s" }}>
+            <h1 className={`${pageSerif.className} rr-title mt-2 font-bold ${longTitle ? "text-2xl sm:text-3xl lg:text-[2.6rem] leading-snug" : "uppercase text-[1.7rem] sm:text-[2.5rem] lg:text-6xl leading-tight tracking-wide"} bg-[linear-gradient(100deg,#ffffff_0%,#ffffff_38%,#fff3c4_46%,#f0bf3c_50%,#fff3c4_54%,#ffffff_62%,#ffffff_100%)] bg-[length:250%_100%] bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]`} style={{ animationDelay: "0.1s" }}>
               {title}
             </h1>
             <span className="rr-rise rr-line mt-4 block h-[2px] w-16 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c]" style={{ animationDelay: "0.25s" }} aria-hidden="true" />

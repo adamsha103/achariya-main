@@ -1,5 +1,6 @@
 "use client";
 
+import CardReveal from "@/components/ui/CardReveal";
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Heart, Globe2 } from 'lucide-react';
@@ -80,7 +81,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
           </div>
 
           {reasons.map((reason, i) => (
-            <motion.div key={i} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.12 }}
+            <CardReveal key={i} from="right" delay={i * 0.14}
               className="group relative rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_18px_32px_-22px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_26px_rgba(240,191,60,0.45)]">
               <div className="relative flex items-start gap-5 overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] p-5 sm:p-6">
                 <span className="pointer-events-none absolute inset-y-0 left-0 w-0 bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] transition-all duration-700 ease-out group-hover:w-full" aria-hidden="true" />
@@ -94,7 +95,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-white/90">{reason.desc}</p>
                 </div>
               </div>
-            </motion.div>
+            </CardReveal>
           ))}
         </div>
       </div>

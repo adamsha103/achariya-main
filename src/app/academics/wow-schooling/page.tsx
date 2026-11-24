@@ -33,12 +33,12 @@ export default function WowSchoolingPage() {
         title={<>Explore <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">WOW Schooling</span></>}
         art={
           <>
-            <StageArt kind="star" className="aw-float left-[3%] top-[14%] w-16 h-16" delay="0s" />
-            <StageArt kind="brain" className="sg-bob left-[5%] top-[46%] w-16 h-16" delay="-1.2s" />
-            <StageArt kind="compass" className="ce-spin left-[3%] top-[74%] w-16 h-16" delay="0s" />
-            <StageArt kind="bulb" className="au-glow right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
-            <StageArt kind="lotus" className="sg-bob right-[3%] top-[46%] w-16 h-16" delay="-1.8s" />
-            <StageArt kind="cap" className="aw-float right-[5%] top-[74%] w-16 h-16" delay="-2.4s" />
+            <StageArt tone="medal" kind="star" className="aw-float left-[3%] top-[14%] w-16 h-16" delay="0s" />
+            <StageArt tone="medal" kind="brain" className="sg-bob left-[5%] top-[46%] w-16 h-16" delay="-1.2s" />
+            <StageArt tone="medal" kind="compass" className="ce-spin left-[3%] top-[74%] w-16 h-16" delay="0s" />
+            <StageArt tone="medal" kind="bulb" className="au-glow right-[4%] top-[14%] w-16 h-16" delay="-0.6s" />
+            <StageArt tone="medal" kind="lotus" className="sg-bob right-[3%] top-[46%] w-16 h-16" delay="-1.8s" />
+            <StageArt tone="medal" kind="cap" className="aw-float right-[5%] top-[74%] w-16 h-16" delay="-2.4s" />
           </>
         }
       />

@@ -6,30 +6,17 @@ import { Band, Diamond, GOLD_TEXT, LAUREL, SERIF } from "@/components/beyond-aca
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { Award } from "lucide-react";
 
-// Import all sports images to assign to community gallery for now
-import sports1 from "@/assets/images/sports/sports-1.webp";
-import sports2 from "@/assets/images/sports/sports-2.webp";
-import sports3 from "@/assets/images/sports/sports-3.webp";
-import sports4 from "@/assets/images/sports/sports-4.webp";
-import sports5 from "@/assets/images/sports/sports-5.webp";
-import sports6 from "@/assets/images/sports/sports-6.webp";
-import sports7 from "@/assets/images/sports/sports-7.webp";
-import sports8 from "@/assets/images/sports/sports-8.webp";
-import sports9 from "@/assets/images/sports/sports-9.webp";
-import sports10 from "@/assets/images/sports/sports-10.webp";
-import sports11 from "@/assets/images/sports/sports-11.webp";
-import sports12 from "@/assets/images/sports/sports-12.webp";
-import sports13 from "@/assets/images/sports/sports-13.webp";
-import sportsMain from "@/assets/images/sports/Sports.webp";
-import art2 from "@/assets/images/sports/art-2.webp";
-import art3 from "@/assets/images/sports/art-3.webp";
-import art4 from "@/assets/images/sports/art-4.webp";
-import hp3 from "@/assets/images/sports/hp3.webp";
-
+// Real photos of ACHARIYA students in the community, in the same order as the list below
 const sportsImages = [
-  sports1, sports2, sports3, sports4, sports5, sports6, sports7, sports8,
-  sports9, sports10, sports11, sports12, sports13, sportsMain, art2, art3,
-  art4, hp3
+  "/images/drive/road-safety-talk.webp",
+  "/images/drive/img-5507.webp",
+  "/images/drive/img-5488.webp",
+  "/images/drive/img-7653.webp",
+  "/images/drive/img-7033-1.webp",
+  "/images/drive/img-6923.webp",
+  "/images/drive/img-8113.webp",
+  "/images/drive/auditorium-audience.webp",
+  "/images/drive/photo-4.webp",
 ];
 
 interface GalleryItem {
@@ -40,66 +27,15 @@ interface GalleryItem {
 }
 
 const galleryData: GalleryItem[] = [
-  {
-    id: 1,
-    name: "Tree Plantation Drive",
-    title: "Green environment campaign",
-    category: "Environment"
-  },
-  {
-    id: 2,
-    name: "Beach Clean-up Campaign",
-    title: "Eco conservation activities",
-    category: "Environment"
-  },
-  {
-    id: 3,
-    name: "Local Literacy Programme",
-    title: "Educating underpriviliged children",
-    category: "Education"
-  },
-  {
-    id: 4,
-    name: "Food Donation Drives",
-    title: "Nurturing local communities",
-    category: "Charity"
-  },
-  {
-    id: 5,
-    name: "Road Safety Campaigns",
-    title: "Spreading public awareness",
-    category: "Awareness"
-  },
-  {
-    id: 6,
-    name: "Senior Citizen Support Visits",
-    title: "Empathy and care initiatives",
-    category: "Social Care"
-  },
-  {
-    id: 7,
-    name: "Health and Hygiene Seminars",
-    title: "Spreading medical hygiene tips",
-    category: "Awareness"
-  },
-  {
-    id: 8,
-    name: "Plastic Free Campus Drives",
-    title: "Saying no to single use plastics",
-    category: "Environment"
-  },
-  {
-    id: 9,
-    name: "Animal Welfare Drives",
-    title: "Helping local shelters",
-    category: "Charity"
-  },
-  {
-    id: 10,
-    name: "Cloth Donation Drives",
-    title: "Providing winter blankets & apparel",
-    category: "Charity"
-  }
+  { id: 1, name: "Road Safety Awareness", title: "Safe drive, stay alive", category: "Awareness" },
+  { id: 2, name: "Adopt a Homeless Pet", title: "Save a life campaign art", category: "Animal Welfare" },
+  { id: 3, name: "Equality and Diversity", title: "A message made by students", category: "Awareness" },
+  { id: 4, name: "Educate Your Child", title: "Campaign mosaic by students", category: "Education" },
+  { id: 5, name: "Our Green Earth", title: "Children with their Earth artwork", category: "Environment" },
+  { id: 6, name: "Campus Awareness Rally", title: "Students gathered with banners", category: "Awareness" },
+  { id: 7, name: "Nature Painting Banner", title: "A long hand-painted wildlife banner", category: "Environment" },
+  { id: 8, name: "Awareness Seminars", title: "Students at a campus session", category: "Awareness" },
+  { id: 9, name: "National Day Parade", title: "Cadets honoured at the parade", category: "Service" },
 ];
 
 // Assign a height class to each card for varied masonry effect — cycles through 4 sizes
@@ -133,7 +69,7 @@ export default function CommunityGallery() {
       <div className="mt-8 lg:mt-10" />
 
       {/* True Masonry Grid — CSS columns with variable image heights */}
-      <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4">
+      <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-3 gap-4">
         {galleryData.map((item, index) => (
           <div
             key={item.id}

@@ -1,7 +1,7 @@
 "use client";
 
+import CardReveal from "@/components/ui/CardReveal";
 import React from "react";
-import { motion } from "framer-motion";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { BookOpen } from "lucide-react";
 
@@ -73,7 +73,7 @@ const WowColorBooks = () => {
           {books.map((book, i) => {
             const light = book.title === "White Book" || book.title === "Golden Book" || book.title === "Yellow Book";
             return (
-              <motion.div key={i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
+              <CardReveal key={i} delay={(i % 3) * 0.12}
                 className="group rounded-2xl p-[1.5px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#c9962c_65%,#f0cf7a_100%)] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(240,191,60,0.5),0_28px_50px_-24px_rgba(120,80,0,0.75)]">
                 <div className="relative flex h-full gap-5 overflow-hidden rounded-[calc(1rem-1.5px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] p-5 sm:p-6">
                   <span className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-1000 group-hover:translate-x-[520%]" aria-hidden="true" />
@@ -94,7 +94,7 @@ const WowColorBooks = () => {
                     <p className="mt-3 text-sm leading-relaxed text-slate-600">{book.desc}</p>
                   </div>
                 </div>
-              </motion.div>
+              </CardReveal>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import CardReveal from "@/components/ui/CardReveal";
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Quote, Star, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -138,7 +139,7 @@ const Testimonials = ({ content = {} }: TestimonialsProps) => {
           </div>
         </div>
 
-        <div className="relative overflow-hidden -mx-4">
+        <CardReveal float={false} className="relative overflow-hidden -mx-4">
           <motion.div
             className="flex"
             animate={{ x: `-${currentIndex * (100 / itemsVisible)}%` }}
@@ -195,7 +196,7 @@ const Testimonials = ({ content = {} }: TestimonialsProps) => {
               </div>
             ))}
           </motion.div>
-        </div>
+        </CardReveal>
       </div>
     </section>
   );

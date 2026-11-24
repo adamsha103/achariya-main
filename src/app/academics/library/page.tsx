@@ -5,7 +5,8 @@ import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import Reveal from "@/components/ui/Reveal";
 import AboutHero from "@/components/about/AboutHero";
 import { Band, CreamSection, Diamond, GOLD_TEXT, KitHeading, LAUREL, RedMedal, SERIF } from "@/components/beyond-academics/PremiumKit";
-import { StageArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import ScrollEnter from "@/components/ui/ScrollEnter";
 import PhotoSlider from "@/components/academics/PhotoSlider";
 import { pageSerif } from "@/components/about/PageHero";
 import { PAGE_BANNERS } from "@/data/pageBanners";
@@ -18,8 +19,13 @@ const DESCRIPTION =
 
 export const metadata = pageMeta({ title: "Library | ACHARIYA World Class Education", description: DESCRIPTION, path: PATH });
 
+// Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
+// the ones between rise from below (.he-enter in globals.css, started by ScrollEnter)
+const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
+const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
+
 const SLIDES = [
-  { src: "/images/library/library-students-reading-new.webp", alt: "Students reading at long tables in an ACHARIYA library" },
+  { src: "/images/library/library-bookshelves.webp", alt: "Rows of white bookshelves filled with books in a library" },
   { src: "/images/library/library-reading-room-new.webp", alt: "Library reading room with bookshelves, tables and stacks of books" },
 ];
 
@@ -41,6 +47,7 @@ export default function LibraryPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <PageSchema title="Library" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Academics", path: "/academics" }, { name: "Library", path: "/academics/library" }]} about={["School library","Digital library"]} />
+      <ScrollEnter />
       <AboutHero
         {...PAGE_BANNERS["/academics/library"]}
         label="Read • Reflect • Relate"
@@ -52,10 +59,11 @@ export default function LibraryPage() {
 
       {/* Academics menu and contact card beside the photos and story */}
       <CreamSection id="library" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
-        <StageArt kind="book" className="sg-bob left-[2%] top-[30%] w-14 h-14" delay="0s" />
-        <StageArt kind="pencil" className="sg-swing left-[3%] top-[72%] w-12 h-12" delay="-1.4s" />
-        <StageArt kind="bulb" className="au-glow right-[2%] top-[30%] w-14 h-14" delay="-0.6s" />
-        <StageArt kind="cap" className="aw-float right-[3%] top-[72%] w-14 h-14" delay="-2s" />
+        <FlowArt id="library-flow" lines={false} className="-z-10 overflow-visible!" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[2%] top-[30%] w-14 h-14" delay="0s" />
+        <StageArt tone="medal" kind="pencil" className="sg-swing left-[3%] top-[72%] w-12 h-12" delay="-1.4s" />
+        <StageArt tone="medal" kind="bulb" className="au-glow right-[2%] top-[30%] w-14 h-14" delay="-0.6s" />
+        <StageArt tone="medal" kind="cap" className="aw-float right-[3%] top-[72%] w-14 h-14" delay="-2s" />
         <div className="site-container">
           <KitHeading eyebrow="Read • Reflect • Relate">
             Where Reading Becomes <em className="text-[#98141a]" style={SERIF}>a Way of Life</em>
@@ -76,12 +84,12 @@ export default function LibraryPage() {
             {/* The three kinds of library at a glance */}
             <ul className="mt-6 grid grid-cols-3 gap-3">
               {LIBRARIES.map((l, i) => (
-                <Reveal as="li" key={l.title} delay={0.15 + i * 0.08} className={`group rounded-2xl p-[1.5px] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+                <li key={l.title} style={enterDelay(i, 3)} className={`${enter(i, 3)} group rounded-2xl p-[1.5px] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
                   <span className={`flex h-full flex-col items-center gap-2 rounded-[calc(1rem-1.5px)] px-2 py-4 text-center ${IVORY}`}>
                     <RedMedal icon={l.icon} size="w-11 h-11" iconSize={19} spin />
                     <span className="text-xs sm:text-sm font-bold text-[#14183a]">{l.title}</span>
                   </span>
-                </Reveal>
+                </li>
               ))}
             </ul>
           </div>
@@ -102,15 +110,16 @@ export default function LibraryPage() {
 
       {/* The three kinds of library */}
       <CreamSection id="hubs" className="pt-10 pb-10 lg:pt-16 lg:pb-20">
-        <StageArt kind="school" className="sg-bob left-[3%] top-[34%] w-16 h-16" delay="0s" />
-        <StageArt kind="laptop" className="aw-float right-[3%] top-[34%] w-16 h-16" delay="-1.2s" />
+        <FlowArt id="hubs-flow" lines={false} className="-z-10 overflow-visible!" />
+        <StageArt tone="medal" kind="school" className="sg-bob left-[3%] top-[34%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="laptop" className="aw-float right-[3%] top-[34%] w-16 h-16" delay="-1.2s" />
         <div className="site-container">
           <KitHeading eyebrow="ACHARIYA Libraries" small>
             Vibrant <em className="text-[#98141a]" style={SERIF}>Learning Hubs</em>
           </KitHeading>
           <ul className="mt-10 lg:mt-16 grid md:grid-cols-3 gap-x-5 gap-y-14 max-w-[70rem] mx-auto">
             {LIBRARIES.map((l, i) => (
-              <Reveal as="li" key={l.title} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
+              <li key={l.title} style={enterDelay(i, 3)} className={`${enter(i, 3)} group relative rounded-2xl p-[1.5px] shadow-[0_22px_40px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4)] ${GOLD_BORDER}`}>
                 <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-6 pt-12 pb-12 text-center ${IVORY}`}>
                   <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/90 to-transparent" style={{ animationDelay: `${i * 1.4}s` }} aria-hidden="true" />
                   <h3 className="relative font-bold text-xl sm:text-2xl text-[#14183a]" style={SERIF}>{l.title}</h3>
@@ -122,7 +131,7 @@ export default function LibraryPage() {
                   </svg>
                 </div>
                 <span className="absolute z-10 -top-8 left-1/2 -translate-x-1/2"><RedMedal icon={l.icon} size="w-16 h-16" iconSize={28} spin /></span>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
@@ -130,11 +139,12 @@ export default function LibraryPage() {
 
       {/* Reading as a shared experience */}
       <Band id="reading">
-        <StageArt kind="book" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
-        <StageArt kind="thought" className="au-note left-[4%] top-[62%] w-14 h-14" delay="-1.2s" />
-        <StageArt kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.6s" />
-        <StageArt kind="bulb" className="au-glow right-[3%] top-[60%] w-16 h-16" delay="-1.8s" />
-        <div className="site-container">
+        <FlowArt id="reading-flow" lines={false} className="overflow-visible!" />
+        <StageArt tone="medal" kind="book" className="sg-bob left-[3%] top-[18%] w-16 h-16" delay="0s" />
+        <StageArt tone="medal" kind="thought" className="au-note left-[4%] top-[62%] w-14 h-14" delay="-1.2s" />
+        <StageArt tone="medal" kind="star" className="aw-float right-[4%] top-[18%] w-14 h-14" delay="-0.6s" />
+        <StageArt tone="medal" kind="bulb" className="au-glow right-[3%] top-[60%] w-16 h-16" delay="-1.8s" />
+        <div className="relative site-container">
           <Reveal className="relative text-center max-w-[52rem] mx-auto sm:px-24">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 -top-2 h-24 w-auto" aria-hidden="true" />
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 -top-2 h-24 w-auto -scale-x-100" aria-hidden="true" />
@@ -145,12 +155,12 @@ export default function LibraryPage() {
           </Reveal>
           <ul className="mt-8 lg:mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 max-w-[64rem] mx-auto">
             {ACTIVITIES.map((a, i) => (
-              <Reveal as="li" key={a.label} delay={i * 0.08} className="group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-sm sm:text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(240,191,60,0.5)]">
+              <li key={a.label} style={enterDelay(i, 5)} className={`${enter(i, 5)} group flex flex-col items-center gap-3 rounded-2xl border-[1.5px] border-[#f0c35a] shadow-[0_0_22px_rgba(240,191,60,0.35),inset_0_0_18px_rgba(240,191,60,0.15)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)] px-3 py-5 text-center text-sm sm:text-base font-bold leading-snug text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_28px_rgba(240,191,60,0.5)]`}>
                 <span className="text-[#f6c945] drop-shadow-[0_0_8px_rgba(246,201,69,0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" aria-hidden="true">
                   <a.icon size={40} strokeWidth={1.5} />
                 </span>
                 {a.label}
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import CardReveal from "@/components/ui/CardReveal";
 import React, { useEffect, useState } from "react";
 import {
   BookText,
@@ -105,7 +106,8 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
   const card = (dim: (typeof dimensions)[number], i: number, right: boolean) => {
     const on = active === i;
     return (
-      <div key={i} onMouseEnter={() => point(i)} onMouseLeave={release}
+      <CardReveal key={i} from={right ? "right" : "left"} delay={(i % 5) * 0.12}>
+      <div onMouseEnter={() => point(i)} onMouseLeave={release}
         className={`group rounded-2xl p-[1.5px] transition-all duration-500 ${on ? "bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.5)] lg:-translate-y-0.5" : "bg-[linear-gradient(145deg,#f0dcae_0%,#e6cf9a_50%,#d9b45a_100%)] shadow-[0_14px_26px_-20px_rgba(120,80,0,0.6)]"}`}>
         <div className={`relative overflow-hidden flex items-center gap-4 rounded-[calc(1rem-1.5px)] px-4 py-4 ${right ? "" : "lg:flex-row-reverse lg:text-right"} ${on ? "bg-[radial-gradient(ellipse_at_20%_0%,#b3262c_0%,#98141a_55%,#7a0f14_100%)]" : "bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)]"}`}>
           {on && <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" aria-hidden="true" />}
@@ -118,6 +120,7 @@ const TenDimensions = ({ content = {} }: TenDimensionsProps) => {
           </span>
         </div>
       </div>
+      </CardReveal>
     );
   };
 

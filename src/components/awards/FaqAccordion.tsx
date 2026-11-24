@@ -39,8 +39,9 @@ function LaurelTrophy() {
 }
 
 // icons: an optional icon name for each question, in place of the default ones
+// enter: the questions come in from alternate sides as they scroll into view; the page must include <ScrollEnter />
 // chevron: an arrow that turns, in place of the plus that turns into a cross
-export default function FaqAccordion({ faqs, icons = DEFAULT_ICONS, chevron = false }: { faqs: Faq[]; icons?: FaqIcon[]; chevron?: boolean }) {
+export default function FaqAccordion({ faqs, icons = DEFAULT_ICONS, chevron = false, enter = false }: { faqs: Faq[]; icons?: FaqIcon[]; chevron?: boolean; enter?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <ol className="space-y-4">
@@ -49,8 +50,8 @@ export default function FaqAccordion({ faqs, icons = DEFAULT_ICONS, chevron = fa
         const id = `award-faq-${i}`;
         const Icon = ICON_SET[icons[i % icons.length]];
         return (
-          <li
-            key={f.question}
+          <li key={f.question} className={enter ? `he-enter ${i % 2 ? "he-enter-2" : "he-enter-0"} rounded-2xl` : undefined} style={enter ? { animationDelay: `${i * 0.12}s` } : undefined}>
+          <div
             className={`group relative rounded-2xl p-[1.5px] transition-all duration-500 ${
               on
                 ? "bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_40%,#c9962c_70%,#f0cf7a_100%)] shadow-[0_24px_40px_-22px_rgba(122,15,20,0.75)]"
@@ -95,6 +96,7 @@ export default function FaqAccordion({ faqs, icons = DEFAULT_ICONS, chevron = fa
                 </div>
               </div>
             </div>
+          </div>
           </li>
         );
       })}

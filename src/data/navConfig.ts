@@ -83,6 +83,7 @@ export const navConfig: NavItem[] = [
       { label: "Advanced Laboratories", href: "/academics/advanced-laboratories" },
       {
         label: "Academic Initiatives",
+        href: "/academics/academic-initiatives",
         children: [
           { label: "ICON Academy", href: "/academics/academic-initiatives/icon-academy" },
           { label: "Jaiho", href: "/academics/academic-initiatives/jaiho" },
@@ -119,9 +120,8 @@ export const navConfig: NavItem[] = [
   // ── Media ─────────────────────────────────────────────────────────────────
   {
     label: "Media",
-    href: "/trending-achariya/events",
+    href: "/blogs",
     children: [
-      { label: "News", href: "/trending-achariya/events" },
       { label: "Blog", href: "/blogs" },
       // No dedicated pages yet for these two; pointing at the closest existing content
       { label: "Testimonials", href: "/testimonials" },
