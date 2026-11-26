@@ -1,6 +1,7 @@
 import React from "react";
 import WhyAchariya from "@/components/WhyAchariya";
 import PageSchema from "@/components/seo/PageSchema";
+import VideoSchema from "@/components/seo/VideoSchema";
 import { pageMeta } from "@/lib/seo";
 
 const PATH = "/testimonials";
@@ -17,6 +18,7 @@ function WhyChooseAchariyaPageContent() {
   return (
     <>
       <PageSchema title="Why Choose ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Why ACHARIYA", path: "/testimonials" }]} about={["Multiple Intelligence education","Testimonials"]} />
+      <VideoSchema page={PATH} />
       <WhyAchariya />
     </>
   );
