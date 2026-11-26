@@ -7,6 +7,7 @@ import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { Band, CreamSection, GoldPhoto, KitHeading, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import JsonLd from "@/components/seo/JsonLd";
+import VideoSchema from "@/components/seo/VideoSchema";
 import Reveal from "@/components/ui/Reveal";
 import { ALUMNI_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
@@ -51,6 +52,7 @@ export default function AlumniPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={webPageSchema({ title: "ACHARIYA Alumni – ICONs Excelling Across the World", description: "The ACHARIYA Alumni Network: reconnect, share your story and give back.", path: PATH, about: ["Alumni", "Alumni network"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Alumni", path: PATH }])} />
+      <VideoSchema page={PATH} />
       <AboutHero label="Connect" title="Alumni" subtitle="ICONs Excelling Across the World" current="Alumni" photo="/images/Media & Content/Auditorium.webp" photoPosition="object-[50%_50%]" />
 
       {/* Introduction */}
