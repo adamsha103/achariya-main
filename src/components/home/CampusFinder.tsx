@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation } from "lucide-react";
+import { Check, School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { higherEducationData } from "@/data/collegesData";
 
@@ -45,9 +45,11 @@ const REGIONS = [
 const uniqueSorted = (values: (string | undefined)[]) =>
   Array.from(new Set(values.filter(Boolean) as string[])).sort();
 
-const selectClass =
-  "w-full appearance-none rounded-xl border border-slate-200 bg-white pl-9 pr-8 py-3 text-sm font-semibold text-slate-800 shadow-[0_6px_14px_-10px_rgba(20,24,58,0.45)] outline-none transition hover:border-brand-red/40 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 disabled:opacity-50";
+const triggerClass =
+  "w-full flex items-center rounded-xl border border-slate-200 bg-white pl-9 pr-8 h-11 sm:h-12 text-left text-[13px] sm:text-sm font-semibold text-slate-800 shadow-[0_6px_14px_-10px_rgba(20,24,58,0.45)] outline-none transition hover:border-brand-red/40 focus-visible:border-brand-red focus-visible:ring-2 focus-visible:ring-brand-red/20 disabled:opacity-50 disabled:cursor-not-allowed";
 
+// A dropdown drawn by the page (not the browser), so its list matches the box: same width and font on every device,
+// opens below the box and scrolls inside a fixed height. Keyboard: arrows, Home/End, Enter/Space, Escape, Tab, and typing a letter.
 function Filter({
   label,
   value,
@@ -65,24 +67,99 @@ function Filter({
   allLabel: string;
   disabled?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const id = useId();
+  const items = useMemo(() => [{ value: "", text: allLabel }, ...options.map((o) => ({ value: o, text: o }))], [allLabel, options]);
+  const selectedIndex = Math.max(0, items.findIndex((it) => it.value === value));
+
+  // Close when clicking or tapping anywhere else
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => { if (!rootRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
+
+  // Keep the highlighted option in view inside the list
+  useEffect(() => {
+    if (open) listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  const openList = () => { setActive(selectedIndex); setOpen(true); };
+  const choose = (i: number) => { onChange(items[i].value); setOpen(false); };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled) return;
+    if (!open) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) { e.preventDefault(); openList(); }
+      return;
+    }
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => Math.min(items.length - 1, i + 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((i) => Math.max(0, i - 1)); }
+    else if (e.key === "Home") { e.preventDefault(); setActive(0); }
+    else if (e.key === "End") { e.preventDefault(); setActive(items.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(active); }
+    else if (e.key === "Escape") { e.preventDefault(); setOpen(false); }
+    else if (e.key === "Tab") setOpen(false);
+    else if (/^[a-z0-9]$/i.test(e.key)) {
+      const from = active + 1;
+      const hit = [...items.slice(from), ...items.slice(0, from)].findIndex((it) => it.text.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (hit >= 0) setActive((from + hit) % items.length);
+    }
+  };
+
   return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-xs font-bold text-[#14183a] text-center">{label}</span>
-      <span className="relative">
-        <Icon size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-red" />
-        <select className={selectClass} value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled}>
-          <option value="">{allLabel}</option>
-          {options.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
-        <svg className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <div ref={rootRef} className="flex flex-col gap-1.5 min-w-0">
+      <span id={`${id}-label`} className="text-xs font-bold text-[#14183a] text-center">{label}</span>
+      <div className="relative">
+        <Icon size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-red" aria-hidden="true" />
+        <button
+          type="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-labelledby={`${id}-label`}
+          aria-activedescendant={open ? `${id}-opt-${active}` : undefined}
+          disabled={disabled}
+          onClick={() => (open ? setOpen(false) : openList())}
+          onKeyDown={onKeyDown}
+          className={`${triggerClass} ${open ? "border-brand-red ring-2 ring-brand-red/20" : ""}`}
+        >
+          <span className="truncate">{items[selectedIndex].text}</span>
+        </button>
+        <svg className={`pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
           <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </span>
-    </label>
+        {open && (
+          <ul
+            ref={listRef}
+            id={`${id}-list`}
+            role="listbox"
+            aria-labelledby={`${id}-label`}
+            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-56 sm:max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-[#e6cf9a] bg-white py-1.5 shadow-[0_22px_40px_-18px_rgba(20,24,58,0.55)] [scrollbar-width:thin] [scrollbar-color:#d9a21b_transparent]"
+          >
+            {items.map((it, i) => (
+              <li
+                key={it.value || "all"}
+                id={`${id}-opt-${i}`}
+                role="option"
+                aria-selected={i === selectedIndex}
+                onPointerEnter={() => setActive(i)}
+                onClick={() => choose(i)}
+                className={`mx-1.5 flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] sm:text-sm cursor-pointer select-none transition-colors ${i === active ? "bg-[#fbeed3] text-[#98141a]" : "text-slate-700"} ${i === selectedIndex ? "font-bold" : "font-medium"}`}
+              >
+                <span className="truncate">{it.text}</span>
+                {i === selectedIndex && <Check size={15} className="shrink-0 text-brand-red" aria-hidden="true" />}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -398,7 +475,7 @@ function FindButton({ loading, onClick }: { loading: boolean; onClick: () => voi
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="find-glow inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 text-white font-bold text-sm px-5 py-3 transition-all hover:-translate-y-0.5 cursor-pointer"
+      className="find-glow inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-red hover:bg-brand-red-dark disabled:opacity-60 text-white font-bold text-[13px] sm:text-sm px-5 h-11 sm:h-12 transition-all hover:-translate-y-0.5 cursor-pointer"
     >
       <Search size={17} />
       Find Campus

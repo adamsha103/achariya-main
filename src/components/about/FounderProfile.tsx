@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
+  Globe,
   GraduationCap,
   Presentation,
   Settings,
@@ -137,6 +138,14 @@ export default function FounderProfile() {
                 ecosystem.
               </p>
             </div>
+            {/* His own website, opened in a new tab */}
+            <a href="https://arawindhan.com" target="_blank" rel="noopener noreferrer" className="group relative overflow-hidden mt-5 inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#b51c22_0%,#7a0f14_100%)] px-6 py-3 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_14px_26px_-12px_rgba(122,15,20,0.9)] transition-all hover:-translate-y-0.5">
+              <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
+              <Globe size={17} className="relative text-[#f6d77a]" aria-hidden="true" />
+              <span className="relative">Visit arawindhan.com</span>
+              <ArrowRight size={16} className="relative transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
             <ul className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
               {CREDENTIALS.map((c, i) => (
                 <li key={c.title} style={enterDelay(i, 3)} className={`${enter(i, 3)} relative group flex items-center gap-2 xl:gap-3 rounded-2xl border border-[#e6cf9a] bg-[linear-gradient(180deg,#ffffff_0%,#fffaf1_100%)] p-2.5 xl:p-3 shadow-[0_16px_30px_-22px_rgba(120,80,0,0.6)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d4a437]`}>

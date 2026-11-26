@@ -75,12 +75,13 @@ export default function Home() {
 
       {/* Proof: achievements, campuses, testimonials, events */}
       <AchievementsHighlights />
+      {/* Wonders of the World sits just above ACHARIYA Values */}
+      <WondersOfTheWorld />
       <StandpointsWheel />
       <CoreValuesSection />
       <StudentsJourney />
 
       {/* Existing sections */}
-      <WondersOfTheWorld />
       <OurPartners />
       <Faq />
       <BrandLogos />

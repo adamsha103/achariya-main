@@ -9,10 +9,10 @@ import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
 
 // Campus photos that slide across behind the stat cards
 const SLIDES = [
+  { src: "/images/banner-colleges.webp", position: "object-top lg:object-[50%_-60px]" },
   { src: campusPhoto, position: "object-[50%_30%] lg:object-[50%_78%]" },
-  { src: "/images/home/numbers-campus-a.webp", position: "object-top lg:object-[50%_-50px]" },
   { src: "/images/home/numbers-campus-b.webp", position: "object-top" },
-  { src: "/images/home/numbers-campus-c.webp", position: "object-top" },
+  { src: "/images/home/numbers-campus-a.webp", position: "object-top lg:object-[50%_-50px]" },
 ];
 
 // Edit the figures here. `end` is the number that counts up; prefix/suffix wrap it.

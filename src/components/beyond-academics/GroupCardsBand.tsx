@@ -35,7 +35,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
                   <span className="relative flex h-full flex-col overflow-hidden rounded-[calc(1.5rem-2px)] bg-[linear-gradient(180deg,#fffdf8_0%,#fbf0da_100%)]">
                     {/* A band of light crossing the card on hover */}
                     <span className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/3 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-1000 group-hover:translate-x-[420%]" aria-hidden="true" />
-                    <span className="relative block aspect-[16/10] overflow-hidden">
+                    <span className="relative block aspect-[1380/872] overflow-hidden">
                       {photo && <Image src={photo} alt="" fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />}
                       <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 via-black/30 to-transparent" aria-hidden="true" />
                       {/* Thin gold frame inside the photo */}

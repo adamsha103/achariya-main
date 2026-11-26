@@ -5,9 +5,6 @@ import { StageArt } from "@/components/beyond-academics/StageArt";
 import { CreamSection, GoldPhoto, KitHeading, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
 import { ENRICHING_ICT_FAQS } from "@/data/pageFaqs";
 import Reveal from "@/components/ui/Reveal";
-import introPhoto from "@/assets/images/labs/Lab-1.webp";
-import robotPhoto from "@/assets/images/labs/Lab-2.webp";
-import smartBoardPhoto from "@/assets/images/labs/Lab-4.webp";
 
 // Enriching & ICT (ACHARIYA core content, "10. Enriching & ICT")
 
@@ -29,14 +26,14 @@ const FEATURES: Feature[] = [
     icon: BrainCircuit,
     title: "AI-Enabled Classrooms and a Learning Management System",
     text: "With individual learning routes, live assessments and access from school and home.",
-    photo: { src: smartBoardPhoto, alt: "A teacher writing on a smart board in an ACHARIYA classroom" },
+    photo: { src: ict("ict-hd-smartboard"), alt: "A teacher writing on a smart board in an ACHARIYA classroom" },
     span: "lg:col-span-3",
   },
   {
     icon: Clapperboard,
     title: "MiWay",
     text: "ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids.",
-    photo: { src: ict("ict-5"), alt: "Students watching a lesson on a large screen" },
+    photo: { src: ict("ict-hd-miway"), alt: "Students watching a lesson on a large screen" },
     link: { label: "About MiWay", href: "/academics/academic-initiatives/miway" },
     span: "lg:col-span-3",
   },
@@ -44,21 +41,21 @@ const FEATURES: Feature[] = [
     icon: Cpu,
     title: "Atal Tinkering Labs and STEAM",
     text: "STEAM activities in design thinking, coding and robotics.",
-    photo: { src: robotPhoto, alt: "ACHARIYA students with the robot they built in the lab" },
+    photo: { src: ict("ict-hd-robot"), alt: "ACHARIYA students with the robot they built in the lab" },
     span: "lg:col-span-2",
   },
   {
     icon: MonitorSmartphone,
     title: "Enriching Labs and Mobile Apps",
     text: "Enriching Labs and culturally rooted mobile apps that guide a child's morning and evening routines.",
-    photo: { src: ict("enrich-2"), alt: "Young students in the Enriching Lab holding up the craft shapes they made" },
+    photo: { src: ict("ict-hd-enrich"), alt: "Young students in the Enriching Lab holding up the craft shapes they made" },
     span: "lg:col-span-2",
   },
   {
     icon: UserCheck,
     title: "Teachers Trained Continuously",
     text: "Teachers trained continuously in AI and digital pedagogy.",
-    photo: { src: ict("ict-2"), alt: "ACHARIYA staff standing together in the ICT Lab, giving a thumbs up" },
+    photo: { src: ict("ict-hd-teachers"), alt: "ACHARIYA staff standing together in the ICT Lab, giving a thumbs up" },
     span: "lg:col-span-2",
   },
 ];
@@ -101,7 +98,7 @@ export default function EnrichingIct() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[72rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src={introPhoto} alt="ACHARIYA students learning at computers with their teacher beside them" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src={ict("ict-hd-mentoring")} alt="ACHARIYA students learning at computers with their teacher beside them" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={BrainCircuit}>

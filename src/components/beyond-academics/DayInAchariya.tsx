@@ -3,7 +3,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, useId } from "react";
 import { CtaDecor } from "@/components/ui/Premium";
 import Reveal from "@/components/ui/Reveal";
 import { CreamSection, LAUREL } from "@/components/beyond-academics/PremiumKit";
@@ -263,33 +263,36 @@ function StartFlag({ className = "", style }: { className?: string; style?: CSSP
 // The GOAL pin, drawn in code so its edges are crisp: a maroon map pin with a gold rim and a flag on top, standing
 // on a gold base. Drawn in a 140 x 250 box; the base's centre is at (70, 226).
 function GoalPin({ className = "", style }: { className?: string; style?: CSSProperties }) {
+  // The pin is on the page twice (wide and narrow layouts); each copy needs its own gradient names, or the visible
+  // copy would point at the hidden one and lose its colours
+  const uid = `goal-${useId().replace(/:/g, "")}`;
   const pin = "M70 220C55 196 16 162 16 110A54 54 0 1 1 124 110C124 162 85 196 70 220Z";
   return (
     <svg viewBox="0 0 140 250" className={className} style={style} role="img" aria-label="Goal: I CAN to ICON">
       <defs>
-        <linearGradient id="goal-gold" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${uid}-gold`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fff3b0" /><stop offset="0.35" stopColor="#f0bf3c" /><stop offset="0.65" stopColor="#b57f12" /><stop offset="1" stopColor="#f6d36b" />
         </linearGradient>
-        <radialGradient id="goal-body" cx="0.35" cy="0.3" r="0.85">
+        <radialGradient id={`${uid}-body`} cx="0.35" cy="0.3" r="0.85">
           <stop offset="0" stopColor="#d23a42" /><stop offset="0.5" stopColor="#a3161d" /><stop offset="1" stopColor="#6d0d12" />
         </radialGradient>
-        <linearGradient id="goal-base" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${uid}-base`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff0a8" /><stop offset="0.5" stopColor="#e8b531" /><stop offset="1" stopColor="#a86a05" />
         </linearGradient>
-        <linearGradient id="goal-flag" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${uid}-flag`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#e2343c" /><stop offset="1" stopColor="#98141a" />
         </linearGradient>
       </defs>
       {/* Gold base */}
       <ellipse cx="70" cy="230" rx="64" ry="16" fill="#a86a05" />
-      <ellipse cx="70" cy="226" rx="64" ry="15" fill="url(#goal-base)" />
+      <ellipse cx="70" cy="226" rx="64" ry="15" fill={`url(#${uid}-base)`} />
       <ellipse cx="70" cy="224" rx="50" ry="9" fill="#fff3c4" fillOpacity="0.55" />
       {/* Flag pole and flag */}
-      <rect x="66" y="12" width="5" height="50" rx="2.5" fill="url(#goal-gold)" />
-      <circle cx="68.5" cy="12" r="5.5" fill="url(#goal-gold)" />
-      <path d="M71 16C84 10 94 22 112 14C106 22 108 30 112 36C96 42 86 32 71 38Z" fill="url(#goal-flag)" />
+      <rect x="66" y="12" width="5" height="50" rx="2.5" fill={`url(#${uid}-gold)`} />
+      <circle cx="68.5" cy="12" r="5.5" fill={`url(#${uid}-gold)`} />
+      <path d="M71 16C84 10 94 22 112 14C106 22 108 30 112 36C96 42 86 32 71 38Z" fill={`url(#${uid}-flag)`} />
       {/* Pin with a gold rim and a glossy shine */}
-      <path d={pin} fill="url(#goal-body)" stroke="url(#goal-gold)" strokeWidth="5" strokeLinejoin="round" />
+      <path d={pin} fill={`url(#${uid}-body)`} stroke={`url(#${uid}-gold)`} strokeWidth="5" strokeLinejoin="round" />
       <path d="M30 92C36 70 54 60 72 60C56 66 44 78 40 98Z" fill="#ffffff" fillOpacity="0.22" />
       <g fontFamily="var(--font-poppins), Poppins, sans-serif" fontWeight="800" textAnchor="middle">
         <text x="70" y="102" fontSize="22" fill="#ffffff">GOAL</text>

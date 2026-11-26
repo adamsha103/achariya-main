@@ -44,9 +44,8 @@ const STORY_YOUTUBE = "Oblkm24FDFE";
 const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; pin: { x: number; y: number }; position: string; photoPosition: string; caption: { icon: LucideIcon; label: string; text: string }; youtube?: string }[] = [
   { image: "/images/hero/achariya-hero-world-class-a.webp", title: "Young ACHARIYA students on their way to school", glow: { x: 0.2, y: 0.05 }, pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[18%_30%]", caption: { icon: School, label: "ACHARIYA Schools", text: "Montessori to Grade 12" }, youtube: "HMgth7KsNss" },
   { image: "/images/hero/achariya-hero-world-class-b.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" } },
-  { image: "/images/hero/achariya-hero-world-class-d.webp", title: "Engineering students at work in an ACHARIYA college lab", pin: { x: 0.6, y: 0.3 }, position: "object-[45%_40%]", photoPosition: "object-[33%_40%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" }, youtube: "i4ms71SbKIc" },
+  { image: "/images/hero/achariya-hero-world-class-e.webp", title: "An ACHARIYA engineering student at work on a laptop on campus", pin: { x: 0.6, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[30%_30%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" }, youtube: "i4ms71SbKIc" },
   { image: "/images/hero/achariya-hero-world-class-c.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" } },
-  { image: "/images/hero/achariya-hero-world-class-e.webp", title: "An ACHARIYA college student studying on campus", pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[30%_30%]", caption: { icon: Rocket, label: "World Class Education", text: "Future-Ready Learning" } },
 ];
 
 const STATS = [
@@ -435,14 +434,15 @@ export default function Hero({
 
             {/* Our Story video fills the photo area like the slides, looping with no player controls. Shifted right on desktop to centre it beside the curve */}
             {isVideoPlaying && youtubeId && (
-              // The player is sized to cover the whole photo area (like the story video), cropping the overflow, so no black bars show
-              <div className="absolute inset-0 overflow-hidden bg-black [container-type:size]">
+              // A slide's own video covers the whole photo area, cropping the overflow, so no black bars show.
+              // The ACHARIYA Story video has words on screen, so it is shown whole instead: fitted inside the area, to the right of the curve
+              <div className={`absolute inset-y-0 right-0 overflow-hidden [container-type:size] ${youtubeId === STORY_YOUTUBE ? "left-0 xl:left-[185px] bg-[#0e1130]" : "left-0 bg-black"}`}>
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
                   title={SLIDES[activeSlide].caption.text}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                   allowFullScreen
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)] max-w-none"
+                  className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none ${youtubeId === STORY_YOUTUBE ? "w-[min(100cqw,177.78cqh)] h-[min(100cqh,56.25cqw)]" : "w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)]"}`}
                 />
               </div>
             )}

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { MotionConfig, animate, motion, useInView } from "framer-motion";
 import Sparkles from "@/components/awards/Sparkles";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeftRight, Calendar, CircleCheck, Handshake, Landmark, Medal, Rocket, Settings, Shield, ShieldCheck, Zap, Award, BookOpen, Building2, Dumbbell, Factory, FerrisWheel, FlaskConical, HeartPulse, Utensils, ChartNoAxesCombined, Check, Crown, Flag, Flower2, Globe2, GraduationCap, Layers, Lightbulb, Mountain, Quote, Sprout, Star, Trophy, UserCog, UserRound, Users } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, Calendar, CircleCheck, Handshake, Landmark, Medal, Rocket, Settings, Shield, ShieldCheck, Zap, Award, BookOpen, Building2, Dumbbell, Factory, FerrisWheel, FlaskConical, HeartPulse, Utensils, ChartNoAxesCombined, Check, Crown, Flag, Flower2, Globe2, GraduationCap, Layers, Lightbulb, Mountain, Quote, Sprout, Star, Trophy, UserCog, UserRound, Users } from "lucide-react";
 import coverPhoto from "@/assets/images/md/golden-transformation.webp";
 import campusPhoto from "@/assets/images/campus/achariya-entrance.webp";
 import schoolsCampus from "@/assets/images/campus/campus-courtyard-building.webp";
@@ -784,6 +784,16 @@ export default function Journey25() {
                       <li key={aw} className="flex gap-2 text-sm font-semibold"><Star size={16} className="mt-0.5 shrink-0 fill-[#e8b531] text-[#e8b531]" aria-hidden="true" />{aw}</li>
                     ))}
                   </ul>
+                  {/* His own website, opened in a new tab */}
+                  <div className="mt-6 text-center">
+                    <a href="https://arawindhan.com" target="_blank" rel="noopener noreferrer" className="group relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#b51c22_0%,#7a0f14_100%)] px-6 py-3 text-sm font-bold text-white ring-1 ring-[#e8b531] shadow-[0_14px_26px_-12px_rgba(122,15,20,0.9)] transition-all hover:-translate-y-0.5">
+                      <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
+                      <Globe2 size={17} className="relative text-[#f6d77a]" aria-hidden="true" />
+                      <span className="relative">Visit arawindhan.com</span>
+                      <ArrowRight size={16} className="relative transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </div>
                   <span className="mt-6 flex items-center justify-center gap-2" aria-hidden="true">
                     <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#c9962c]" />
                     <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-4 h-auto" />

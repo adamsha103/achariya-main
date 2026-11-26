@@ -1,5 +1,7 @@
-import { Briefcase, CalendarHeart, Globe2, GraduationCap, HandHeart, Lightbulb, Megaphone, Mic, School, Sparkles, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Briefcase, CalendarHeart, Globe2, GraduationCap, HandHeart, Lightbulb, Megaphone, Mic, School, Sparkles, Users } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
+import TestimonialWall, { type Testimonial } from "@/components/testimonials/TestimonialWall";
 import { pageSerif } from "@/components/about/PageHero";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { Band, CreamSection, GoldPhoto, KitHeading, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
@@ -8,6 +10,9 @@ import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
 import { ALUMNI_FAQS } from "@/data/pageFaqs";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+
+// Alumni testimonial videos from the ACHARIYA YouTube channel (the 11-character video ids)
+const ALUMNI_VIDEOS: Testimonial[] = ["P0cG_aZgrCE", "Mq_avDIv3ME", "nao-GpmuHrE", "HAKBzzcLxMw", "gV6JWLKGHXo"].map((id) => ({ id, name: "Alumni Voice", role: "ACHARIYA Alumnus", group: "Alumni" }));
 
 const PATH = "/alumni";
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -116,6 +121,40 @@ export default function AlumniPage() {
           </ul>
         </div>
       </Band>
+
+      {/* Alumni speaking, in video */}
+      <CreamSection id="alumni-voices" flow>
+        {/* Gold and maroon dots rising through the section, and flowing across it in gentle waves */}
+        {[6, 18, 30, 42, 54, 66, 78, 90].map((x, i) => (
+          <span key={x} className={`cta-spark pointer-events-none absolute bottom-0 rounded-full ${i % 3 === 0 ? "bg-[#98141a] shadow-[0_0_8px_2px_rgba(152,20,26,0.35)]" : "bg-[#d9a21b] shadow-[0_0_8px_2px_rgba(217,162,27,0.55)]"}`} style={{ left: `${x}%`, width: 5 + (i % 3) * 2, height: 5 + (i % 3) * 2, animationDelay: `${-i * 1.1}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
+        ))}
+        {[12, 34, 58, 80].map((top, i) => (
+          <span key={top} className="tw-flow pointer-events-none absolute left-0" style={{ top: `${top}%`, animationDuration: `${18 + i * 4}s`, animationDelay: `${-i * 5}s` }} aria-hidden="true">
+            <span className="tw-flow-dot block h-2 w-2 rounded-full bg-[#d9a21b] shadow-[0_0_10px_3px_rgba(217,162,27,0.5)]" style={{ animationDuration: `${3 + i}s` }} />
+          </span>
+        ))}
+        {/* Voice rings spreading from the top corners */}
+        {(["left", "right"] as const).map((side) => (
+          <span key={side} className={`pointer-events-none absolute top-0 ${side === "left" ? "left-0" : "right-0"}`} aria-hidden="true">
+            {[0, 1, 2].map((r) => (
+              <span key={r} className={`tw-ring absolute -top-20 h-40 w-40 rounded-full border-2 ${r % 2 ? "border-[#98141a]/60" : "border-[#d9a21b]"} ${side === "left" ? "-left-20" : "-right-20"}`} style={{ animationDelay: `${r * 1.4 + (side === "left" ? 0 : 0.7)}s` }} />
+            ))}
+          </span>
+        ))}
+        <div className="relative site-container max-w-[80rem] mx-auto">
+          <KitHeading eyebrow="In Their Words" small>
+            Alumni <em className="text-[#98141a]" style={SERIF}>Voices</em>
+          </KitHeading>
+          <TestimonialWall items={ALUMNI_VIDEOS} />
+          <div className="mt-9 text-center">
+            <Link href="/testimonials" className="group relative overflow-hidden inline-flex items-center gap-2.5 rounded-full bg-[linear-gradient(180deg,#b51c22_0%,#7a0f14_100%)] px-7 py-3.5 text-sm sm:text-base font-bold text-white ring-1 ring-[#e8b531] shadow-[0_14px_26px_-12px_rgba(122,15,20,0.9)] transition-all hover:-translate-y-0.5">
+              <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
+              <span className="relative">View More Testimonials</span>
+              <ArrowRight size={18} className="relative transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </CreamSection>
 
       {/* Give back + join form */}
       <CreamSection id="alumni-join">

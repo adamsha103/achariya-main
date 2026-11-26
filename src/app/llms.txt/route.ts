@@ -15,7 +15,7 @@ Contact: 1800 890 1969, hello@achariya.org. Main address: ACHARIYAPURAM, Villian
 ${link("Home", "/", "overview, campus finder, map and frequently asked questions")}
 ${link("About ACHARIYA", "/about", "story, programmes, achievements and global collaborations")}
 ${link("Founder & Chief Mentor", "/founder", "profile and awards of Dr. J. Arawindhan, and the Dasavadani curriculum")}
-${link("Vision & Mission", "/visionmission", "vision, mission, motto and focus areas")}
+${link("Vision and Mission", "/visionmission", "vision, mission, motto and focus areas")}
 ${link("Contact", "/contact", "every campus with address, phone and email")}
 
 ## What makes ACHARIYA different

@@ -44,12 +44,12 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
   const SERIF = { fontFamily: "var(--font-founder), serif" };
   return (
     <section className="pt-5 pb-8 lg:pt-6 lg:pb-16 container mx-auto px-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-stretch max-w-[80rem] mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center max-w-[80rem] mx-auto">
         {/* The photo in a gold frame, with a red and gold corner sweep and a floating badge */}
-        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="group relative lg:col-span-6 min-h-[320px] lg:min-h-full">
+        <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="group relative lg:col-span-6">
           <span className="absolute -inset-3 rounded-[2rem] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] opacity-80 -rotate-2" aria-hidden="true" />
-          <div className="relative h-full min-h-[320px] overflow-hidden rounded-[1.6rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)]">
-            <Image src="/images/initiatives/miway-coming-soon.webp" alt="Photo coming soon" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center transition-transform duration-[1500ms] group-hover:scale-105" />
+          <div className="relative aspect-[1380/872] overflow-hidden rounded-[1.6rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)]">
+            <Image src="/images/initiatives/tile-miway.webp" alt="ACHARIYA students learning with MIWAY" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center transition-transform duration-[1500ms] group-hover:scale-105" />
             <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
             <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute right-0 bottom-0 w-3/5 h-16" aria-hidden="true">
               <path d="M200 0C150 30 90 50 0 60H200Z" fill="#98141a" />
@@ -57,7 +57,7 @@ const ParentChoose = ({ content = {} }: ParentChooseProps) => {
               <path d="M200 20C160 42 110 56 50 60" fill="none" stroke="#fff0a8" strokeWidth="1.5" />
             </svg>
           </div>
-          <span className="aw-float absolute -left-4 bottom-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-2 ring-[#e8b531] shadow-[0_18px_30px_-14px_rgba(110,11,16,0.6)]">
+          <span className="aw-float absolute -left-4 -bottom-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 ring-2 ring-[#e8b531] shadow-[0_18px_30px_-14px_rgba(110,11,16,0.6)]">
             <span className="flex w-11 h-11 items-center justify-center rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0]"><Heart size={18} /></span>
             <span>
               <span className="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#98141a]">The MIWAY Difference</span>

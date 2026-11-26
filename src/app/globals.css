@@ -2011,3 +2011,50 @@ html { overflow-x: clip; }
 @keyframes naGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(246, 201, 69, 0.55); } 50% { box-shadow: 0 0 10px 3px rgba(246, 201, 69, 0.55); } }
 @keyframes naFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .na-dot, .na-dot-on, .na-dot-fill { animation: none; } }
+
+/* Testimonials page: the video cards rise in one after another, and gold ripples spread from each play button */
+.tw-card { animation: twIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.tw-ripple { border: 2px solid rgba(250, 208, 0, 0.75); animation: twRipple 2.2s ease-out infinite; }
+@keyframes twIn { from { opacity: 0; transform: translateY(26px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes twRipple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-card, .tw-ripple { animation: none; } .tw-ripple { display: none; } }
+
+/* Testimonials page, "voices" effects: each card leans towards the pointer, a gold voice wave moves beside the
+   speaker's name (faster while hovered), and the quote mark sways */
+.tw-tilt { transform: rotateX(var(--tw-rx, 0deg)) rotateY(var(--tw-ry, 0deg)); transition: transform 0.25s ease-out, box-shadow 0.5s; transform-style: preserve-3d; will-change: transform; }
+.tw-bar { transform-origin: bottom; animation: twVoice 1.2s ease-in-out infinite; }
+.group:hover .tw-bar { animation-duration: 0.55s; }
+.tw-quote { transform-origin: top right; animation: twQuote 4s ease-in-out infinite; }
+@keyframes twVoice { 0%, 100% { transform: scaleY(0.25); opacity: 0.7; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes twQuote { 0%, 100% { rotate: -8deg; scale: 1; } 50% { rotate: 8deg; scale: 1.15; } }
+@media (prefers-reduced-motion: reduce) { .tw-tilt { transform: none; } .tw-bar, .tw-quote { animation: none; } }
+
+/* Testimonials page: large soft lights drifting slowly behind the video cards */
+.tw-glow { animation: twGlow 14s ease-in-out infinite; }
+@keyframes twGlow { 0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.8; } 50% { transform: translate(60px, -40px) scale(1.25); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tw-glow { animation: none; } }
+
+/* Testimonials page: gold dots flow across the section from left to right, rising and falling in gentle waves */
+.tw-flow { animation: twFlowX linear infinite; }
+.tw-flow-dot { animation: twFlowY ease-in-out infinite; }
+@keyframes twFlowX { from { transform: translateX(-4vw); } to { transform: translateX(104vw); } }
+@keyframes twFlowY { 0%, 100% { transform: translateY(-22px); opacity: 0.45; } 50% { transform: translateY(22px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tw-flow { display: none; } }
+
+/* Testimonials page, top corners: voice rings spread out from each corner and fade; the round badges bob gently */
+.tw-ring { opacity: 0; animation: twRing 4.4s ease-out infinite; }
+.tw-bubble { animation: twBubble 4s ease-in-out infinite; }
+@keyframes twRing { 0% { transform: scale(0.35); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes twBubble { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .tw-ring { display: none; } .tw-bubble { animation: none; } }
+
+/* Home page, Voices of ACHARIYA: the video cards glide to the left in an endless loop and bob gently;
+   the row stops while it is hovered (or a video plays), so a card is easy to press */
+.vj-track { animation: vjSlide 76s linear infinite; }
+.vj-rail:hover .vj-track { animation-play-state: paused; }
+/* Zigzag: the upper cards and the lower cards sway in opposite directions */
+.vj-card { animation: vjBob 4s ease-in-out infinite; }
+.vj-card-down { animation: vjBob 4s ease-in-out -2s infinite; }
+@keyframes vjSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes vjBob { 0%, 100% { translate: 0 10px; } 50% { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) { .vj-track, .vj-card, .vj-card-down { animation: none; } .vj-rail { overflow-x: auto; } }

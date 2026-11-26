@@ -35,7 +35,7 @@ import ScrollEnter from "@/components/ui/ScrollEnter";
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
 const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
 
-const pageTitle = "Vision & Mission | ACHARIYA World Class Education";
+const pageTitle = "Vision and Mission | ACHARIYA World Class Education";
 const pageDescription =
   "ACHARIYA's vision is to develop every child's physical, mental, intellectual, emotional and spiritual personality. Read our mission and motto.";
 
@@ -173,15 +173,17 @@ export default function VisionMissionPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: pageTitle, description: pageDescription, url: absoluteUrl("/visionmission"), about: { "@id": ORG_ID } }} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision & Mission", path: "/visionmission" }])} />
+      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision and Mission", path: "/visionmission" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
       <ScrollEnter />
       <AboutHero
         label="Purpose • Promise • Possibility"
-        title="Vision & Mission"
+        title="Vision and Mission"
         subtitle="Why ACHARIYA exists, and who we help every child become."
         trail={[{ label: "About Us", href: "/about" }]}
-        current="Vision & Mission"
+        current="Vision and Mission"
+        photo="/images/banner-vision-mission.webp"
+        photoPosition="object-[85%_40%]"
       />
 
       {/* Vision and Mission */}

@@ -2,7 +2,6 @@
 import acet from "@/assets/images/achariya-schools-and-collages/ACET - Cropped.webp";
 import aasc from "@/assets/images/achariya-schools-and-collages/AASC - Cropped.webp";
 import acchm from "@/assets/images/achariya-schools-and-collages/ACHM - Cropped.webp";
-import acetposter from "@/assets/images/achariya-schools-and-collages/acet-poster.webp";
 
 export interface HigherEducationCollege {
   id: string;
@@ -50,7 +49,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     city: "Puducherry",
     logo: acet,
     href: "acet",
-    poster: acetposter,
+    poster: "/images/colleges-acet-students.webp",
     tagline: "Knowledge-based engineering professions for a better future.",
     smallDesc:
       "ACET aims to develop engineering experts of the future through high-quality tech learning, hands-on lab work, and professional training.",

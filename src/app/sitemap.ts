@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/data/blogs";
 import celebrationsData from "@/data/celebrationsData.json";
 import { allSubPageHrefs } from "@/data/subPages";
-import { videoEmbedUrl, videoThumb, videosFor } from "@/data/videos";
+import { videoContentUrl, videoEmbedUrl, videoThumb, videosFor } from "@/data/videos";
 import { absoluteUrl } from "@/lib/seo";
 
 const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/colleges", "/founder", "/visionmission", "/blogs", "/careers", "/alumni", "/contact", "/academics", "/campus-life", "/awards"];
@@ -41,7 +41,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (path: string, priority: number, lastModified: Date | string = now) => {
     if (seen.has(path)) return [];
     seen.add(path);
-    const videos = videosFor(path).map((v) => ({ title: v.title, description: v.description, thumbnail_loc: videoThumb(v.id), player_loc: videoEmbedUrl(v.id), duration: v.seconds, publication_date: v.uploadDate }));
+    const videos = videosFor(path).map((v) => {
+      const player = videoEmbedUrl(v);
+      return { title: v.title, description: v.description, thumbnail_loc: videoThumb(v), ...(player ? { player_loc: player } : { content_loc: videoContentUrl(v) }), duration: v.seconds, publication_date: v.uploadDate };
+    });
     return [{ url: absoluteUrl(path), lastModified, priority, ...(videos.length ? { videos } : {}) }];
   };
   return [

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { awardsList } from "@/data/awardsData";
-import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import { FlowArt } from "@/components/beyond-academics/StageArt";
 
 // A lit gallery wall: the centre frame stands forward under a spotlight, the side frames
 // turn inward in 3D, all stand on a polished gold shelf with a soft reflection. It autoplays
@@ -57,10 +57,6 @@ export default function CertificatesGallery() {
     <section className="relative isolate overflow-hidden py-8 lg:py-12 bg-[linear-gradient(180deg,#fdf9f1_0%,#fbf3e4_55%,#f5e8cf_100%)]">
       <FlowArt id="gallery-flow" lines={false} className="-z-10" />
       {/* Animated gold medals down both sides, as on the Academics pages */}
-      <StageArt tone="medal" kind="trophy" className="aw-float left-[3%] top-[18%] w-16 h-16" delay="0s" />
-      <StageArt tone="medal" kind="star" className="sg-bob right-[3%] top-[18%] w-16 h-16" delay="-0.8s" />
-      <StageArt tone="medal" kind="cap" className="sg-bob left-[4%] top-[66%] w-14 h-14" delay="-1.6s" />
-      <StageArt tone="medal" kind="book" className="aw-float right-[4%] top-[66%] w-14 h-14" delay="-2.4s" />
       {/* Satin folds */}
       <svg viewBox="0 0 1440 600" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 w-full h-full" aria-hidden="true">
         <defs>

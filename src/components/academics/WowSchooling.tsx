@@ -85,7 +85,7 @@ export function WowIntro() {
         </div>
         <div className="group rounded-3xl p-[5px] prem-sheen relative bg-[linear-gradient(145deg,#fff0a8_0%,#c9962c_35%,#8f6c22_60%,#f0cf7a_100%)] shadow-[0_28px_50px_-28px_rgba(120,80,0,0.75)]">
           <div className="relative aspect-[3/2] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/wow-schooling/wow-intro-coming-soon.webp" alt="Photo coming soon" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="/images/wow-schooling/intro-class-to-world-class.webp" alt="ACHARIYA students of different ages standing together outdoors, looking ahead" fill preload sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </div>
       </div>

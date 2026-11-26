@@ -8,10 +8,10 @@ export const INITIATIVES_GROUP: SubPageGroup = {
   href: "/academics/academic-initiatives",
   main: { label: "Academics", href: "/academics" },
   pages: [
-    { slug: "icon-academy", label: "ICON Academy", text: "Where every intelligence finds its stage. No child is weak. Every child is intelligent in a different way." },
-    { slug: "jaiho", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: JAIHO plants the seed of entrepreneurship and financial intelligence early." },
-    { slug: "miway", label: "MIWAY", text: "ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids." },
-    { slug: "wow-in-me", label: "WOW in Me", text: "ACHARIYA's signature life-skills curriculum for students from Grades 1 to 12." },
+    { slug: "icon-academy", image: "/images/initiatives/tile-icon-academy.webp", label: "ICON Academy", text: "Where every intelligence finds its stage. No child is weak. Every child is intelligent in a different way." },
+    { slug: "jaiho", image: "/images/initiatives/tile-jaiho.webp", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: JAIHO plants the seed of entrepreneurship and financial intelligence early." },
+    { slug: "miway", image: "/images/initiatives/tile-miway.webp", label: "MIWAY", text: "ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids." },
+    { slug: "wow-in-me", image: "/images/initiatives/tile-wow-in-me.webp", label: "WOW in Me", text: "ACHARIYA's signature life-skills curriculum for students from Grades 1 to 12." },
   ],
 };
 

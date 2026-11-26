@@ -21,8 +21,6 @@ import g12 from "@/assets/images/sports/sports-13.webp";
 import g14 from "@/assets/images/sports/art-2.webp";
 import g15 from "@/assets/images/sports/art-3.webp";
 import g16 from "@/assets/images/sports/art-4.webp";
-import g17 from "@/assets/images/sports/hp3.webp";
-import g18 from "@/assets/images/sports/imp3.webp";
 
 // Real photos from ACHARIYA campuses (same set as the Hall of Champions).
 const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [
@@ -42,15 +40,13 @@ const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [
   { img: g14, title: "Mallakhamb", tag: "5 Arts" },
   { img: g15, title: "Yoga Session", tag: "5 Arts" },
   { img: g16, title: "Silambam", tag: "5 Arts" },
-  { img: g17, title: "Inter-School Basketball", tag: "Sports" },
-  { img: g18, title: "Blindfold Chess", tag: "5 Arts" },
 ];
 
-// Three rows of 6 different photos; each photo is used in one row only.
+// Three rows of different photos (6, 5 and 5); each photo is used in one row only.
 const ROWS = [
   [0, 1, 2, 3, 4, 5],
-  [6, 7, 8, 9, 10, 11],
-  [12, 13, 14, 15, 16, 17],
+  [6, 7, 8, 9, 10],
+  [11, 12, 13, 14, 15],
 ];
 
 export default function EventGallery() {

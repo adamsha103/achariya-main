@@ -35,10 +35,10 @@ const ACADEMICS_GROUP: SubPageGroup = {
     { slug: "faculty", image: "/images/academics/card-faculty.webp", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
     { slug: "library", image: "/images/academics/card-library.webp", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
     { slug: "advanced-laboratories", label: "Advanced Laboratories", text: "Science, computer and innovation labs where learning is hands-on." },
-    { slug: "academic-initiatives/icon-academy", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
-    { slug: "academic-initiatives/jaiho", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
-    { slug: "academic-initiatives/miway", label: "MI Way", text: "The proprietary MiWay curriculum, developed with MIWAY Publishing around MI principles." },
-    { slug: "academic-initiatives/wow-in-me", label: "WOW in Me", text: "Helping every child find and celebrate the WOW within." },
+    { slug: "academic-initiatives/icon-academy", image: "/images/initiatives/tile-icon-academy.webp", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
+    { slug: "academic-initiatives/jaiho", image: "/images/initiatives/tile-jaiho.webp", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
+    { slug: "academic-initiatives/miway", image: "/images/initiatives/tile-miway.webp", label: "MI Way", text: "The proprietary MiWay curriculum, developed with MIWAY Publishing around MI principles." },
+    { slug: "academic-initiatives/wow-in-me", image: "/images/initiatives/tile-wow-in-me.webp", label: "WOW in Me", text: "Helping every child find and celebrate the WOW within." },
   ],
 };
 

@@ -12,7 +12,7 @@ const NURTURES = [
 ];
 
 const LINKS = [
-  { icon: Compass, label: "Vision & Mission", href: "/visionmission" },
+  { icon: Compass, label: "Vision and Mission", href: "/visionmission" },
   { icon: BookOpenText, label: "Why ACHARIYA", href: "/testimonials" },
   { icon: Award, label: "Awards & Recognition", href: "/awards" },
 ];

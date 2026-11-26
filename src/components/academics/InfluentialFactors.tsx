@@ -47,10 +47,10 @@ const MULTI_SPORT_LIST = [
 
 const SPORT_PHOTOS = [
   { src: img("card-enriching-strategies"), alt: "ACHARIYA students playing hockey on a green field" },
-  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
-  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
-  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
-  { src: "/images/influential/sports-coming-soon.webp", alt: "Photo coming soon" },
+  { src: "/images/influential/sports-1.webp", alt: "ACHARIYA students at sport" },
+  { src: "/images/influential/sports-2.webp", alt: "ACHARIYA students at sport" },
+  { src: "/images/influential/sports-3.webp", alt: "ACHARIYA students at sport" },
+  { src: "/images/influential/sports-4.webp", alt: "ACHARIYA students at sport" },
 ];
 
 const WOW_PETALS = [

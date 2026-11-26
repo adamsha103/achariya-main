@@ -48,7 +48,7 @@ const STAGES = [
   {
     icon: School,
     tag: "In School",
-    photo: { src: "/images/initiatives/jaiho-clubs-coming-soon.webp", alt: "Photo coming soon", pos: "object-center" },
+    photo: { src: "/images/initiatives/jaiho-clubs.webp", alt: "ACHARIYA school students at a JAIHO Club activity", pos: "object-center" },
     title: "JAIHO Clubs",
     text: "JAIHO Clubs set weekly real-world tasks that build:",
     points: [
@@ -60,7 +60,7 @@ const STAGES = [
   {
     icon: GraduationCap,
     tag: "In College",
-    photo: { src: "/images/initiatives/jaiho-batch-coming-soon.webp", alt: "Photo coming soon", pos: "object-center" },
+    photo: { src: "/images/initiatives/jaiho-batch.webp", alt: "Students of the JAIHO Batch at work", pos: "object-center" },
     title: "The JAIHO Batch",
     text: "The dedicated JAIHO Batch takes BBA students through:",
     points: [
