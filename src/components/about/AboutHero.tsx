@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight, Home, type LucideIcon } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
+import BannerImageSchema from "@/components/seo/BannerImageSchema";
 import campusPhoto from "@/assets/images/campus/campus-golden-hour.webp";
 
 // Leaves of the laurel: pairs placed along the curved stem (M46 146 Q4 96 34 6), tilted out from it, smaller toward the tip
@@ -48,6 +49,8 @@ export default function AboutHero({
 }) {
   return (
     <>
+      {/* Image schema for the banner photo */}
+      <BannerImageSchema src={typeof photo === "string" ? photo : photo.src} width={typeof photo === "string" ? undefined : photo.width} height={typeof photo === "string" ? undefined : photo.height} title={title} subtitle={subtitle} />
       <section className={`${pageSerif.variable} relative overflow-hidden text-white bg-[radial-gradient(ellipse_at_top_left,#2a3270_0%,#14183a_55%,#0e1130_100%)]`}>
         {/* Campus photo fading into the navy from the left */}
         <div className="absolute top-0 bottom-[26px] sm:bottom-[38px] right-0 w-full md:w-[55%] lg:w-[60%] overflow-hidden md:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.08)_10%,rgba(0,0,0,0.3)_20%,rgba(0,0,0,0.65)_30%,rgba(0,0,0,0.9)_38%,#000_45%),linear-gradient(180deg,#000_80%,transparent_100%)] md:[mask-composite:intersect]" aria-hidden="true">

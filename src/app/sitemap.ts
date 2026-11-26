@@ -9,7 +9,6 @@ const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/colle
 
 const OTHER_PAGES = [
   "/testimonials",
-  "/help-desk",
   "/academics/curriculum",
   "/academics/wow-schooling",
   "/academics/influential-factors",

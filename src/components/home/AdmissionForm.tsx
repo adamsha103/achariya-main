@@ -1,10 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useId } from "react";
+import SelectMenu from "@/components/ui/SelectMenu";
 import { User, Users, Phone, Mail, MapPin, Building2, GraduationCap, MessageSquare, type LucideIcon } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
+import { higherEducationData } from "@/data/collegesData";
+import { submitForm, onlyDigits, isValidPhone, PHONE_ERROR } from "@/lib/submitForm";
 
 interface AdmissionFormProps {
+  // "college": asks for a college and programme in place of the school region, campus and grade
+  kind?: "school" | "college";
+  // College mode: the college's name, pre-selected
+  defaultCollege?: string;
   defaultRegion?: string;
   defaultCampus?: string;
   sourcePage?: string;
@@ -24,10 +31,26 @@ const FIELD_ICONS: Record<string, LucideIcon> = {
   region: MapPin,
   campus: Building2,
   grade: GraduationCap,
+  college: Building2,
+  programme: GraduationCap,
   message: MessageSquare,
 };
 
+const PROGRAMMES = ["Undergraduate (UG)", "Postgraduate (PG)", "Not sure yet"];
+
+const GRADES = [
+  { value: "Pre-Montessori", label: "Pre-Montessori / Play Group" },
+  { value: "Montessori", label: "Montessori (1, 2, 3)" },
+  { value: "Kindergarten", label: "Kindergarten (LKG, UKG)" },
+  { value: "Primary", label: "Primary (Grades 1 - 5)" },
+  { value: "Middle School", label: "Middle School (Grades 6 - 8)" },
+  { value: "High School", label: "High School (Grades 9 - 10)" },
+  { value: "Higher Secondary", label: "Higher Secondary (Grades 11 - 12)" },
+];
+
 export default function AdmissionForm({
+  kind = "school",
+  defaultCollege = "",
   defaultRegion = "",
   defaultCampus = "",
   sourcePage = "home",
@@ -36,15 +59,22 @@ export default function AdmissionForm({
   wide = false
 }: AdmissionFormProps) {
   const labelCls = compact
-    ? "block text-xs font-bold text-[#14183a] mb-1"
+    ? "max-sm:sr-only block text-xs font-bold text-[#14183a] mb-1"
     : "block text-xs font-bold text-brand-dark/60 dark:text-brand-light/60 uppercase tracking-wider mb-1";
+  // Field text is 16px on phones and tablets (smaller text makes iPhones zoom the page when a field is tapped), 14px on desktop
   const fieldCls = compact
-    ? "w-full pl-[30px] min-[360px]:pl-9 sm:pl-10 pr-1 min-[360px]:pr-3 sm:pr-4 py-2 text-[11.5px] min-[360px]:text-[13px] sm:text-sm bg-white border border-slate-200 rounded-xl text-[#14183a] focus:outline-none focus:ring-2 focus:ring-brand-red/40 focus:border-brand-red transition-all"
-    : "w-full px-3 sm:px-4 py-2.5 text-[11.5px] min-[360px]:text-[13px] sm:text-sm bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all";
+    ? "w-full pl-9 sm:pl-10 pr-3 py-2 text-base lg:text-sm bg-white border border-slate-200 rounded-xl text-[#14183a] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red/40 focus:border-brand-red transition-all"
+    : "w-full px-3 sm:px-4 py-2.5 text-base lg:text-sm bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent transition-all";
+  // Dropdown boxes: the same height and text size as the text fields
+  const boxH = compact ? "h-10" : "h-11";
+  const selectCls = compact
+    ? "min-h-10 text-base lg:text-sm font-semibold"
+    : "min-h-11 text-base lg:text-sm font-semibold !bg-brand-dark/5 !border-brand-dark/10";
+  const uid = useId();
   const fieldIcon = (name: string) => {
     if (!compact) return null;
     const Icon = FIELD_ICONS[name];
-    return <Icon size={16} className={`absolute left-2 min-[360px]:left-3 sm:left-3.5 ${name === "message" ? "top-3" : "top-1/2 -translate-y-1/2"} text-brand-red pointer-events-none`} />;
+    return <Icon size={16} className={`absolute left-3 sm:left-3.5 ${name === "message" ? "top-3.5 sm:top-3" : "top-1/2 -translate-y-1/2"} text-brand-red pointer-events-none`} />;
   };
 
   // Get unique districts from allSchoolsData for the dropdown
@@ -60,11 +90,17 @@ export default function AdmissionForm({
     grade: "",
     region: "",
     campus: "",
+    college: higherEducationData.some((c) => c.name === defaultCollege) ? defaultCollege : "",
+    programme: "",
     message: "",
   });
+  const isCollege = kind === "college";
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  // Reference ID from the Google Sheet; null when it could not be saved there and email was used instead
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const [phoneError, setPhoneError] = useState("");
 
   // Initialize default values
   useEffect(() => {
@@ -125,6 +161,8 @@ export default function AdmissionForm({
     }
   }, [formData.region, filteredCampuses, formData.campus]);
 
+  const setField = (name: keyof typeof formData) => (value: string) => setFormData((prev) => ({ ...prev, [name]: value }));
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
@@ -136,33 +174,45 @@ export default function AdmissionForm({
     e.preventDefault();
     setErrorMessage("");
 
-    if (
-      !formData.studentName ||
-      !formData.parentName ||
-      !formData.phone ||
-      !formData.grade ||
-      !formData.region ||
-      !formData.campus
-    ) {
+    const choiceMissing = isCollege ? !formData.college || !formData.programme : !formData.grade || !formData.region || !formData.campus;
+    // Everything is required except the message
+    if (!formData.studentName.trim() || !formData.parentName.trim() || !formData.phone || !formData.email.trim() || choiceMissing) {
       alert("Please fill in all required fields.");
       return;
     }
+    if (!isValidPhone(formData.phone)) {
+      setPhoneError(PHONE_ERROR);
+      return;
+    }
 
-    // No backend: hand the enquiry to the visitor's email app
+    setStatus("submitting");
+    const { studentName, parentName, phone, email, region, campus, grade, college, programme, message } = formData;
+    // The Contact page's enquiries go to their own tab in the sheet
+    const saved = await submitForm(
+      isCollege ? "college" : sourcePage === "contact" ? "contact" : "school",
+      isCollege
+        ? { studentName, parentName, phone, email, college, programme, message, sourcePage }
+        : { studentName, parentName, phone, email, region, campus, grade, message, sourcePage },
+    );
+    setSavedId(saved);
+    setStatus("success");
+    setFormData({ studentName: "", parentName: "", phone: "", email: "", grade: "", region: "", campus: "", college: "", programme: "", message: "" });
+    if (saved !== null) return;
+
+    // Not saved (sheet not set up or offline): hand the enquiry to the visitor's email app so it is not lost
     const body = [
       `Student: ${formData.studentName}`,
       `Parent / Guardian: ${formData.parentName}`,
       `Phone: ${formData.phone}`,
       `Email: ${formData.email}`,
-      `Region: ${formData.region}`,
-      `Campus: ${formData.campus}`,
-      `Grade: ${formData.grade}`,
+      ...(isCollege
+        ? [`College: ${formData.college}`, `Programme: ${formData.programme}`]
+        : [`Region: ${formData.region}`, `Campus: ${formData.campus}`, `Grade: ${formData.grade}`]),
       `Message: ${formData.message}`,
       `Sent from: ${sourcePage}`,
     ].join("\n");
-    window.location.href = `mailto:hello@achariya.org?subject=${encodeURIComponent(`Admission enquiry: ${formData.studentName}`)}&body=${encodeURIComponent(body)}`;
-    setStatus("success");
-    setFormData({ studentName: "", parentName: "", phone: "", email: "", grade: "", region: "", campus: "", message: "" });
+    const subject = `${isCollege ? "College" : "Admission"} enquiry: ${formData.studentName}`;
+    window.location.href = `mailto:hello@achariya.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   if (status === "success") {
@@ -174,10 +224,12 @@ export default function AdmissionForm({
           </svg>
         </div>
         <h3 className="font-heading font-bold text-xl text-brand-dark/95 dark:text-brand-light/95">
-          Almost done!
+          {savedId !== null ? "Thank you!" : "Almost done!"}
         </h3>
         <p className="text-sm text-brand-dark/50 dark:text-brand-light/60 font-medium">
-          Your email app has opened with your enquiry filled in. Press Send to reach our admissions team, or call 1800 890 1969.
+          {savedId !== null
+            ? <>We have received your enquiry{savedId ? <> (reference <strong className="text-brand-dark dark:text-brand-light">{savedId}</strong>)</> : null}. Our admissions team will call you shortly, or call us on 1800 890 1969.</>
+            : "Your email app has opened with your enquiry filled in. Press Send to reach our admissions team, or call 1800 890 1969."}
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -220,7 +272,7 @@ export default function AdmissionForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className={`font-sans text-sm ${compact ? "space-y-2.5" : "space-y-4"}`}>
+      <form onSubmit={handleSubmit} className={`font-sans text-sm ${compact ? "space-y-2 sm:space-y-2.5" : "space-y-4"}`}>
         {/* Names: side by side in compact mode */}
         <div className={compact ? `grid grid-cols-1 ${wide ? "md:grid-cols-2 gap-3" : "gap-2.5"}` : "space-y-4"}>
         {/* Student Name */}
@@ -236,8 +288,8 @@ export default function AdmissionForm({
             value={formData.studentName}
             onChange={handleChange}
             required
-            placeholder="Enter student's full name"
-            className={`${fieldCls} font-medium`}
+            placeholder="Student's full name *"
+            className={`${fieldCls} font-medium ${boxH}`}
           />
           </div>
         </div>
@@ -255,8 +307,8 @@ export default function AdmissionForm({
             value={formData.parentName}
             onChange={handleChange}
             required
-            placeholder="Enter parent's / guardian's full name"
-            className={`${fieldCls} font-medium`}
+            placeholder="Parent's / guardian's name *"
+            className={`${fieldCls} font-medium ${boxH}`}
           />
           </div>
         </div>
@@ -274,19 +326,27 @@ export default function AdmissionForm({
               <input
               type="tel"
               name="phone"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              maxLength={10}
+              pattern="[6-9][0-9]{9}"
+              title={PHONE_ERROR}
               value={formData.phone}
-              onChange={handleChange}
+              onChange={(e) => { setField("phone")(onlyDigits(e.target.value)); setPhoneError(""); }}
+              onBlur={() => setPhoneError(formData.phone && !isValidPhone(formData.phone) ? PHONE_ERROR : "")}
               required
-              placeholder="Enter your phone number"
-              className={`${fieldCls} font-medium`}
+              aria-invalid={!!phoneError}
+              placeholder="10-digit mobile number *"
+              className={`${fieldCls} font-medium ${boxH} ${phoneError ? "!border-brand-red" : ""}`}
             />
             </div>
+            {phoneError && <p className="mt-1 text-xs font-semibold text-brand-red" role="alert">{phoneError}</p>}
           </div>
 
           {/* Email */}
           <div>
             <label className={labelCls}>
-              Email Address
+              Email Address *
             </label>
             <div className="relative">
               {fieldIcon("email")}
@@ -295,104 +355,47 @@ export default function AdmissionForm({
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Enter your email address"
-              className={`${fieldCls} font-medium`}
+              required
+              placeholder="Email address *"
+              className={`${fieldCls} font-medium ${boxH}`}
             />
             </div>
           </div>
         </div>
 
-        <div className={`grid grid-cols-1 md:grid-cols-2 ${compact ? "gap-3" : "gap-4"}`}>
-          {/* Region */}
-          <div>
-            <label className={labelCls}>
-              Admission Region *
-            </label>
-            <div className="relative">
-              {fieldIcon("region")}
-              <select
-                name="region"
-                value={formData.region}
-                onChange={handleChange}
-                required
-                className={`${fieldCls} appearance-none font-medium sm:font-semibold cursor-pointer`}
-              >
-                <option value="">Select Region</option>
-                {uniqueDistricts.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-brand-dark/40">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                </svg>
+        {/* College mode: which college, and which programme. The college gets the full width, as college names are long */}
+        {isCollege && (
+          <div className={`grid grid-cols-1 md:grid-cols-2 ${compact ? "gap-3" : "gap-4"}`}>
+            <div className="md:col-span-2">
+              <label id={`${uid}-college`} className={labelCls}>College *</label>
+              <SelectMenu labelId={`${uid}-college`} value={formData.college} onChange={setField("college")} placeholder="Select College *" options={higherEducationData.map((c) => c.name)} icon={compact ? Building2 : undefined} triggerClassName={selectCls} wrap />
+            </div>
+            <div className="md:col-span-2">
+              <label id={`${uid}-programme`} className={labelCls}>Programme of Interest *</label>
+              <SelectMenu labelId={`${uid}-programme`} value={formData.programme} onChange={setField("programme")} placeholder="Select Programme *" options={PROGRAMMES} icon={compact ? GraduationCap : undefined} triggerClassName={selectCls} wrap />
+            </div>
+          </div>
+        )}
+
+        {/* School mode: region, then a campus in that region, then the grade */}
+        {!isCollege && (
+          <>
+            <div className={`grid grid-cols-1 md:grid-cols-2 ${compact ? "gap-3" : "gap-4"}`}>
+              <div>
+                <label id={`${uid}-region`} className={labelCls}>Admission Region *</label>
+                <SelectMenu labelId={`${uid}-region`} value={formData.region} onChange={setField("region")} placeholder="Select Region *" options={uniqueDistricts} icon={compact ? MapPin : undefined} triggerClassName={selectCls} wrap />
+              </div>
+              <div>
+                <label id={`${uid}-campus`} className={labelCls}>Select School Campus *</label>
+                <SelectMenu labelId={`${uid}-campus`} value={formData.campus} onChange={setField("campus")} placeholder={formData.region ? "Select School Campus *" : "School Campus *"} options={filteredCampuses.map((s) => ({ value: s.schoolName, label: s.shortName }))} disabled={!formData.region} icon={compact ? Building2 : undefined} triggerClassName={selectCls} wrap />
               </div>
             </div>
-          </div>
-
-          {/* Campus */}
-          <div>
-            <label className={labelCls}>
-              Select School Campus *
-            </label>
-            <div className="relative">
-              {fieldIcon("campus")}
-              <select
-                name="campus"
-                value={formData.campus}
-                onChange={handleChange}
-                required
-                disabled={!formData.region}
-                className={`${fieldCls} appearance-none font-medium sm:font-semibold cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed`}
-              >
-                <option value="">Select Campus</option>
-                {filteredCampuses.map((s) => (
-                  <option key={s.id} value={s.schoolName}>
-                    {s.shortName}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-brand-dark/40">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                </svg>
-              </div>
+            <div>
+              <label id={`${uid}-grade`} className={labelCls}>Grade of Interest *</label>
+              <SelectMenu labelId={`${uid}-grade`} value={formData.grade} onChange={setField("grade")} placeholder="Select Grade *" options={GRADES} icon={compact ? GraduationCap : undefined} triggerClassName={selectCls} wrap />
             </div>
-          </div>
-        </div>
-
-        {/* Grade */}
-        <div>
-          <label className={labelCls}>
-            Grade of Interest *
-          </label>
-          <div className="relative">
-            {fieldIcon("grade")}
-            <select
-              name="grade"
-              value={formData.grade}
-              onChange={handleChange}
-              required
-              className={`${fieldCls} appearance-none font-medium sm:font-semibold cursor-pointer`}
-            >
-              <option value="">Select Grade</option>
-              <option value="Pre-Montessori">Pre-Montessori / Play Group</option>
-              <option value="Montessori">Montessori (1, 2, 3)</option>
-              <option value="Kindergarten">Kindergarten (LKG, UKG)</option>
-              <option value="Primary">Primary (Grades 1 - 5)</option>
-              <option value="Middle School">Middle School (Grades 6 - 8)</option>
-              <option value="High School">High School (Grades 9 - 10)</option>
-              <option value="Higher Secondary">Higher Secondary (Grades 11 - 12)</option>
-            </select>
-            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-brand-dark/40">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </div>
-          </div>
-        </div>
+          </>
+        )}
 
         {/* Message */}
         <div>
@@ -406,7 +409,7 @@ export default function AdmissionForm({
             value={formData.message}
             onChange={handleChange}
             rows={compact ? 2 : 3}
-            placeholder="Tell us about your child's interests, or ask us anything"
+            placeholder="Message (optional)"
             className={`${fieldCls} font-medium`}
           />
           </div>
@@ -418,7 +421,7 @@ export default function AdmissionForm({
           disabled={status === "submitting"}
           className={`relative overflow-hidden w-full text-white font-sans font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer ${
             compact
-              ? "py-3 px-6 text-sm bg-[linear-gradient(180deg,#b3262c,#7a0f14)] hover:brightness-110 ring-2 ring-brand-gold/70"
+              ? "py-2.5 sm:py-3 px-6 text-sm bg-[linear-gradient(180deg,#b3262c,#7a0f14)] hover:brightness-110 ring-2 ring-brand-gold/70"
               : "py-3.5 px-6 text-xs uppercase tracking-wider bg-brand-red hover:bg-brand-red-dark"
           }`}
         >
@@ -444,3 +447,4 @@ export default function AdmissionForm({
     </div>
   );
 }
+

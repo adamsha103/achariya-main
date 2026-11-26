@@ -65,10 +65,10 @@ export default function CareersPage() {
                 If you believe that <strong className="font-bold text-[#98141a]">education can change a child</strong>, and that{" "}
                 <strong className="font-bold text-[#98141a]">a child can change the world</strong>, you belong at ACHARIYA.
               </p>
-              <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
+              <p className="mt-2.5 sm:mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
                 We look for people with integrity, energy and the hunger to grow – in teaching, administration and campus services.
               </p>
-              <ul className="mt-5 flex flex-wrap gap-2.5">
+              <ul className="mt-3.5 sm:mt-5 flex flex-wrap gap-2 sm:gap-2.5">
                 {AREAS.map((a) => (
                   <li key={a} className="rounded-full bg-[#14183a] px-4 py-1.5 text-sm font-bold text-[#f0cf7a] ring-1 ring-[#e8b531]/60">{a}</li>
                 ))}
@@ -78,14 +78,14 @@ export default function CareersPage() {
           </div>
 
           {/* What we look for */}
-          <ul className="mt-10 lg:mt-16 grid sm:grid-cols-3 gap-x-5 gap-y-12 max-w-[64rem] mx-auto">
+          <ul className="mt-9 sm:mt-10 lg:mt-16 grid grid-cols-3 gap-x-2 sm:gap-x-5 gap-y-12 max-w-[64rem] mx-auto">
             {QUALITIES.map((q, i) => (
               <Reveal as="li" key={q.name} delay={i * 0.1} className={`group relative rounded-2xl p-[1.5px] shadow-[0_20px_36px_-24px_rgba(120,80,0,0.7)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_26px_rgba(240,191,60,0.4),0_26px_44px_-24px_rgba(120,80,0,0.75)] ${GOLD_BORDER}`}>
-                <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-4 pt-11 pb-6 text-center ${IVORY}`}>
-                  <h3 className="relative font-bold text-xl sm:text-2xl text-[#14183a]" style={SERIF}>{q.name}</h3>
+                <div className={`relative h-full overflow-hidden rounded-[calc(1rem-1.5px)] px-1.5 sm:px-4 pt-9 sm:pt-11 pb-3 sm:pb-6 text-center ${IVORY}`}>
+                  <h3 className="relative font-bold text-sm min-[400px]:text-base sm:text-2xl leading-tight text-[#14183a]" style={SERIF}>{q.name}</h3>
                   <span className="relative mx-auto mt-2.5 block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-hover:w-16" aria-hidden="true" />
                 </div>
-                <span className="absolute z-10 -top-7 left-1/2 -translate-x-1/2"><RedMedal icon={q.icon} spin /></span>
+                <span className="absolute z-10 -top-7 left-1/2 -translate-x-1/2 max-sm:scale-[0.8]"><RedMedal icon={q.icon} spin /></span>
               </Reveal>
             ))}
           </ul>
@@ -98,22 +98,22 @@ export default function CareersPage() {
         <StageArt kind="bulb" className="au-glow left-[4%] top-[66%] w-14 h-14" delay="-1.2s" />
         <StageArt kind="trophy" className="aw-float right-[3%] top-[20%] w-14 h-14" delay="-0.6s" />
         <StageArt kind="lotus" className="sg-bob right-[4%] top-[66%] w-14 h-14" delay="-1.8s" />
-        <div className="relative site-container grid md:grid-cols-3 gap-5 lg:gap-6 max-w-[76rem] mx-auto">
+        <div className="relative site-container grid md:grid-cols-3 gap-3.5 sm:gap-5 lg:gap-6 max-w-[76rem] mx-auto">
           <Reveal className="rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#f0cf7a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.35),0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_34px_rgba(240,191,60,0.55)]">
-            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-6">
+            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-4 sm:p-6 max-md:grid max-md:grid-cols-[auto_1fr] max-md:items-center max-md:gap-x-3.5 max-md:[&>:nth-child(n+3)]:col-span-2">
               <RedMedal icon={BadgeCheck} />
-              <h3 className="mt-4 font-bold text-xl sm:text-2xl leading-tight" style={SERIF}>Structured <span className={GOLD_TEXT}>Training and Certification</span></h3>
-              <p className="mt-3 text-sm sm:text-base text-white/85">Through the ACHARIYA Centre of Excellence.</p>
-              <Link href="/campus-life/infrastructure/centre-of-excellence" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#f0cf7a] hover:text-white transition-colors">
+              <h3 className="md:mt-4 font-bold text-xl sm:text-2xl leading-tight" style={SERIF}>Structured <span className={GOLD_TEXT}>Training and Certification</span></h3>
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-white/85">Through the ACHARIYA Centre of Excellence.</p>
+              <Link href="/campus-life/infrastructure/centre-of-excellence" className="mt-2.5 sm:mt-4 inline-flex items-center gap-1 text-sm font-bold text-[#f0cf7a] hover:text-white transition-colors">
                 The Centre of Excellence <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
           <Reveal delay={0.1} className="rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#f0cf7a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.35),0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_34px_rgba(240,191,60,0.55)]">
-            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-6">
+            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-4 sm:p-6 max-md:grid max-md:grid-cols-[auto_1fr] max-md:items-center max-md:gap-x-3.5 max-md:[&>:nth-child(n+3)]:col-span-2">
               <RedMedal icon={Heart} />
-              <h3 className="mt-4 font-bold text-xl sm:text-2xl leading-tight" style={SERIF}>A Culture of <span className={GOLD_TEXT}>Five E&apos;s</span></h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <h3 className="md:mt-4 font-bold text-xl sm:text-2xl leading-tight" style={SERIF}>A Culture of <span className={GOLD_TEXT}>Five E&apos;s</span></h3>
+              <ul className="mt-3 sm:mt-4 flex flex-wrap gap-2">
                 {CULTURE.map((c) => (
                   <li key={c} className="rounded-full border border-[#e3b64a]/50 bg-white/[0.07] px-3.5 py-1 text-sm font-semibold">{c}</li>
                 ))}
@@ -121,11 +121,11 @@ export default function CareersPage() {
             </div>
           </Reveal>
           <Reveal delay={0.2} className="rounded-3xl p-[1.5px] bg-[linear-gradient(150deg,#fff0a8_0%,#e8b531_45%,#f0cf7a_100%)] shadow-[0_0_26px_rgba(240,191,60,0.35),0_24px_44px_-22px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_0_34px_rgba(240,191,60,0.55)]">
-            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-6">
+            <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-[linear-gradient(160deg,#242e6b_0%,#161e50_55%,#111840_100%)] p-4 sm:p-6 max-md:grid max-md:grid-cols-[auto_1fr] max-md:items-center max-md:gap-x-3.5 max-md:[&>:nth-child(n+3)]:col-span-2">
               <RedMedal icon={Building2} />
-              <h3 className="mt-4 font-bold text-xl sm:text-2xl leading-tight" style={SERIF}>Room to <span className={GOLD_TEXT}>Grow</span></h3>
-              <p className="mt-3 text-sm sm:text-base text-white/85">Growth across 43 schools and 3 college streams in Puducherry and Tamil Nadu.</p>
-              <div className="mt-4 flex gap-3">
+              <h3 className="md:mt-4 font-bold text-xl sm:text-2xl leading-tight" style={SERIF}>Room to <span className={GOLD_TEXT}>Grow</span></h3>
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-white/85">Growth across 43 schools and 3 college streams in Puducherry and Tamil Nadu.</p>
+              <div className="mt-3 sm:mt-4 flex gap-3">
                 <span className="rounded-2xl bg-white/[0.07] ring-1 ring-[#e3b64a]/50 px-4 py-2 text-center"><span className={`block font-bold text-2xl lining-nums ${GOLD_TEXT}`} style={SERIF}>43</span><span className="text-[11px] font-bold uppercase tracking-wide text-white/75">Schools</span></span>
                 <span className="rounded-2xl bg-white/[0.07] ring-1 ring-[#e3b64a]/50 px-4 py-2 text-center"><span className={`block font-bold text-2xl lining-nums ${GOLD_TEXT}`} style={SERIF}>3</span><span className="text-[11px] font-bold uppercase tracking-wide text-white/75">College Streams</span></span>
               </div>
@@ -140,7 +140,7 @@ export default function CareersPage() {
         faqs={CAREERS_FAQS}
         title="Careers"
         icons={["search", "award", "chart"]}
-        leftArt="/images/infrastructure/coe-globe-books.webp"
+        leftArt="/images/academics/art-globe-books.webp"
       />
       <div className="relative pt-2 pb-14 flex justify-center bg-[#faf3e6]">
         <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-7 py-3.5 text-sm font-bold text-white ring-2 ring-[#e8b531] shadow-[0_0_20px_rgba(240,191,60,0.4)] transition-all hover:-translate-y-0.5">

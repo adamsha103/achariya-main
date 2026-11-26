@@ -32,6 +32,10 @@ const TESTIMONIALS: Testimonial[] = [
   { id: "ABJSFemFySs", name: "Student Voice", role: "ACHARIYA, Ettimadai", group: "Students", short: true },
   { id: "86zBmWicLwQ", name: "Student Voice", role: "ACHARIYA, Ettimadai", group: "Students", short: true },
   { id: "9NlHwcA_cds", name: "Student Voice", role: "ACHARIYA, Karaikal", group: "Students", short: true },
+  { id: "4ssCIh-R9fg", name: "Student Voice", role: "ACHARIYA, Ettimadai", group: "Students", short: true },
+  { id: "Tw5IxDFc9g4", name: "Student Voice", role: "ACHARIYA, Ettimadai", group: "Students", short: true },
+  { id: "bOv3eqq_NAs", name: "Student Voice", role: "ACHARIYA Student", group: "Students", short: true },
+  { id: "9GL91uAwhIY", name: "Student Voice", role: "ASM, Valasaravakkam", group: "Students", short: true },
   // Students and achievers (wide videos)
   { id: "YFGaeWspdrs", name: "Student Voice", role: "Joined for Grades 11 & 12", group: "Students" },
   { id: "7WWH92f4RF4", name: "Student Voice", role: "Grades 11 & 12, State Board", group: "Students" },

@@ -4,7 +4,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { CurriculumCTA } from "@/components/academics/curriculum/CurriculumSections";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
-import { StageArt } from "@/components/beyond-academics/StageArt";
 import GroupCardsBand from "@/components/beyond-academics/GroupCardsBand";
 import JsonLd from "@/components/seo/JsonLd";
 import PremiumHero from "@/components/ui/PremiumHero";
@@ -85,6 +84,10 @@ export default function AcademicsPage() {
             </div>
           </Reveal>
         </div>
+        {/* Gold drawing of the campus along the bottom of the section */}
+        <div className="site-container mt-8 lg:mt-12" aria-hidden="true">
+          <Image src="/images/academics/strip-campus-gold.webp" alt="" width={1236} height={359} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto w-full max-w-[820px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+        </div>
       </CreamSection>
 
       <GroupCardsBand
@@ -93,20 +96,25 @@ export default function AcademicsPage() {
         icons={ICONS}
         art={
           <>
-            <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[10%] w-20 h-20" delay="0s" />
-            <StageArt tone="medal" kind="book" className="sg-bob left-[5%] top-[35%] w-16 h-16" delay="-1.2s" />
-            <StageArt tone="medal" kind="pencil" className="sg-swing left-[3%] top-[60%] w-16 h-16" delay="-2s" />
-            <StageArt tone="medal" kind="abacus" className="sg-bob left-[5%] top-[85%] w-16 h-16" delay="-0.8s" />
-            <StageArt tone="medal" kind="bulb" className="au-glow right-[4%] top-[10%] w-16 h-16" delay="0s" />
-            <StageArt tone="medal" kind="notes" className="au-note right-[3%] top-[35%] w-16 h-16" delay="-1s" />
-            <StageArt tone="medal" kind="star" className="aw-float right-[5%] top-[60%] w-16 h-16" delay="-1.8s" />
-            <StageArt tone="medal" kind="trophy" className="aw-float right-[3%] top-[85%] w-16 h-16" delay="-2.4s" />
+            {/* Gold drawings from the design at both sides (desktop only) */}
+            <Image src="/images/academics/art-cap-books.webp" alt="" width={700} height={455} sizes="130px" style={{ animationDelay: "0s" }} className="hidden xl:block pointer-events-none absolute aw-float left-[5%] top-[9%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="/images/academics/art-open-book.webp" alt="" width={700} height={463} sizes="130px" style={{ animationDelay: "-1.2s" }} className="hidden xl:block pointer-events-none absolute sg-bob left-[5%] top-[36%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="/images/academics/art-pencil-cup.webp" alt="" width={700} height={944} sizes="130px" style={{ animationDelay: "-2s" }} className="hidden xl:block pointer-events-none absolute aw-float left-[6%] top-[60%] w-[4.5rem] h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="/images/academics/art-globe-books.webp" alt="" width={700} height={661} sizes="130px" style={{ animationDelay: "-0.8s" }} className="hidden xl:block pointer-events-none absolute sg-bob left-[5%] top-[80%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="/images/academics/art-medal.webp" alt="" width={700} height={680} sizes="130px" style={{ animationDelay: "0s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[9%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="/images/academics/art-cap-pencils.webp" alt="" width={700} height={578} sizes="130px" style={{ animationDelay: "-1s" }} className="hidden xl:block pointer-events-none absolute sg-bob right-[2.5%] top-[36%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="/images/academics/art-trophy-books.webp" alt="" width={700} height={685} sizes="130px" style={{ animationDelay: "-1.8s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[62%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
           </>
         }
+        footer={<Image src="/images/academics/strip-campus-night.webp" alt="" width={1240} height={358} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto mt-10 lg:mt-14 w-full max-w-[820px] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />}
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
       />
 
       <PageFaqs path={PATH} />
+      {/* Gold drawing of the domed campus building, leading into the enrolment band */}
+      <div className="bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] pt-10 lg:pt-14" aria-hidden="true">
+        <Image src="/images/academics/strip-campus-dome.webp" alt="" width={1227} height={595} sizes="(min-width: 1024px) 620px, 86vw" className="mx-auto block w-[86%] max-w-[620px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+      </div>
       <CurriculumCTA />
     </main>
   );

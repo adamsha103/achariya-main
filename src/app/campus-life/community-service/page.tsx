@@ -1,3 +1,4 @@
+import Image from "next/image";
 import CommunityService from "@/components/beyond-academics/CommunityService";
 import CommunityGallery from "@/components/beyond-academics/CommunityGallery";
 import AboutHero from "@/components/about/AboutHero";
@@ -30,7 +31,16 @@ export default function CommunityServicePage() {
       />
       <CommunityService />
       <CommunityGallery />
-      <PageFaqs path={PATH} />
+      <PageFaqs
+        path={PATH}
+        art={
+          <>
+            {/* Gold globe and books (care for the world) on the left, a medal (honouring service) on the right; wide screens only */}
+            <Image src="/images/academics/art-globe-books.webp" alt="" width={700} height={661} sizes="220px" className="aw-float hidden min-[1500px]:block pointer-events-none absolute left-[6%] top-[30%] w-[12rem] h-auto drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" aria-hidden="true" />
+            <Image src="/images/academics/art-medal.webp" alt="" width={700} height={680} sizes="220px" style={{ animationDelay: "-3s" }} className="aw-float hidden min-[1500px]:block pointer-events-none absolute right-[6%] top-[44%] w-[11rem] h-auto drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" aria-hidden="true" />
+          </>
+        }
+      />
       <EnrolCTA />
     </main>
   );

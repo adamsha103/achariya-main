@@ -191,15 +191,15 @@ export default function Contact() {
         {/* The enquiry form beside the contact details */}
         <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-6 items-stretch">
           <CardReveal from="left" float={false} className={`lg:col-span-8 ${CARD}`}>
-            <div className={`${INNER} p-5 sm:p-8`}>
-              <div className="flex items-center gap-4">
-                <span className={`${MEDAL} w-14 h-14`} aria-hidden="true"><GraduationCap size={26} strokeWidth={1.8} /></span>
+            <div className={`${INNER} p-4 sm:p-8`}>
+              <div className="flex items-center gap-3 sm:gap-4">
+                <span className={`${MEDAL} w-11 h-11 sm:w-14 sm:h-14`} aria-hidden="true"><GraduationCap strokeWidth={1.8} className="w-5 h-5 sm:w-[26px] sm:h-[26px]" /></span>
                 <div>
-                  <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold text-[#14183a]" style={SERIF}>Admission <em className="text-[#98141a]" style={SERIF}>Enquiry</em></h2>
-                  <p className="text-sm text-slate-600">Share your details below – your child&apos;s ACHARIYA journey begins here.</p>
+                  <h2 className="text-[1.375rem] min-[400px]:text-[1.75rem] sm:text-4xl lg:text-[2.75rem] leading-tight font-bold text-[#14183a]" style={SERIF}>Admission <em className="text-[#98141a]" style={SERIF}>Enquiry</em></h2>
+                  <p className="text-xs sm:text-sm text-slate-600">Share your details below – your child&apos;s ACHARIYA journey begins here.</p>
                 </div>
               </div>
-              <span className="mt-4 mb-5 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2 h-2 rotate-45 bg-[#c9962c]" /></span>
+              <span className="mt-3 mb-3 sm:mt-4 sm:mb-5 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2 h-2 rotate-45 bg-[#c9962c]" /></span>
               <AdmissionForm sourcePage="contact" compact hideHeading wide />
             </div>
           </CardReveal>

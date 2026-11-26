@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import citations from "@/assets/images/bg/citaion-banner.webp";
-import counselling from "@/assets/images/bg/College-Partners.webp";
 import ttBuilding from "@/assets/images/campus/TT-Building.webp";
 import biologyLab from "@/assets/images/labs/Lab-7.webp";
 import computerLabMentoring from "@/assets/images/labs/Lab-1.webp";
@@ -10,9 +9,8 @@ import communityMeeting from "@/assets/images/wow-students/Wow-12.webp";
 import groupActivity from "@/assets/images/wow-students/Wow-1.webp";
 import yogaDisplay from "@/assets/images/wow-students/Wow-13.webp";
 
-import mallakhambPole from "@/assets/images/sports/art-2.webp";
 import massYoga from "@/assets/images/sports/art-3.webp";
-import hostelBuilding from "@/assets/images/hostel/Hostel-2.webp";
+import campusGoldenHour from "@/assets/images/campus/campus-golden-hour.webp";
 
 type Banner = { photo: StaticImageData | string; photoPosition?: string };
 
@@ -31,9 +29,9 @@ export const PAGE_BANNERS = {
   "/academics/curriculum": { photo: "/images/curriculum/banner-academic-curriculum.webp", photoPosition: "object-[60%_40%]" },
   "/campus-life/five-arts/meditation": { photo: "/images/five-arts/banner-meditation.webp", photoPosition: "object-[50%_40%]" },
   "/campus-life/five-arts/yoga": { photo: yogaDisplay, photoPosition: "object-[50%_55%]" },
-  "/campus-life/five-arts/malkhamb": { photo: mallakhambPole, photoPosition: "object-[50%_22%]" },
+  "/campus-life/five-arts/malkhamb": { photo: "/images/five-arts/banner-mallakhamb.webp", photoPosition: "object-[62%_50%]" },
   "/campus-life/five-arts/chess": { photo: "/images/five-arts/banner-chess-2.webp", photoPosition: "object-[100%_50%]" },
-  "/campus-life/five-arts/silambam": { photo: "/images/blog/five-arts-silambam.webp", photoPosition: "object-[50%_40%]" },
+  "/campus-life/five-arts/silambam": { photo: campusGoldenHour, photoPosition: "object-[50%_35%]" },
   "/academics/wow-schooling/3c-practices": { photo: "/images/wow-schooling/hero-3c-practices.webp", photoPosition: "object-[70%_45%]" },
   "/academics/wow-schooling/3d-education": { photo: "/images/wow-schooling/hero-3d-education.webp", photoPosition: "object-[70%_45%]" },
   "/academics/wow-schooling/life-blueprint": { photo: "/images/wow-schooling/hero-life-blueprint.webp", photoPosition: "object-[70%_45%]" },
@@ -51,7 +49,7 @@ export const PAGE_BANNERS = {
   "/campus-life/infrastructure/centre-of-excellence": { photo: biologyLab, photoPosition: "object-[50%_60%]" },
   "/campus-life/infrastructure/sports-infrastructure": { photo: sportsBanner },
   "/campus-life/infrastructure/school-transport": { photo: transportFleet },
-  "/campus-life/infrastructure/residential-facilities": { photo: hostelBuilding, photoPosition: "object-[50%_50%]" },
+  "/campus-life/infrastructure/residential-facilities": { photo: "/images/infrastructure/banner-residential.webp", photoPosition: "object-[60%_50%]" },
   "/academics/influential-factors/empowering-strategies": { photo: "/images/influential/banner-empowering-strategies.webp", photoPosition: "object-[60%_40%]" },
   "/academics/influential-factors/enriching-strategies": { photo: "/images/influential/hero-enriching-strategies.webp", photoPosition: "object-[70%_45%]" },
   "/academics/influential-factors/impact-creation": { photo: "/images/influential/hero-impact-creation.webp", photoPosition: "object-[70%_45%]" },
@@ -77,7 +75,6 @@ export const PAGE_BANNERS = {
 
   "/blogs": { photo: "/images/banner-blog.webp", photoPosition: "object-[62%_50%]" },
   "/contact": { photo: "/images/banner-contact.webp", photoPosition: "object-[70%_60%]" },
-  "/help-desk": { photo: counselling },
 
   "/trending/activities": { photo: yogaDisplay, photoPosition: "object-[50%_50%]" },
   "/trending-achariya/activities": { photo: groupActivity, photoPosition: "object-[50%_12%]" },

@@ -11,16 +11,16 @@ import malkhambArt from "@/assets/images/art-elements/art-1.webp";
 import yogaArt from "@/assets/images/art-elements/art-2.webp";
 import silambamArt from "@/assets/images/art-elements/art-4.webp";
 import chessArt from "@/assets/images/art-elements/art-5.webp";
-import malkhambPhoto from "@/assets/images/sports/art-2.webp";
+import malkhambPhoto from "@/assets/images/sports/mallakhamb-wide.webp";
 import yogaPhoto from "@/assets/images/sports/art-3.webp";
-import silambamPhoto from "@/assets/images/sports/art-4.webp";
+import silambamPhoto from "@/assets/images/sports/silambam-wide.webp";
 import chessPhoto from "@/assets/images/wow-students/Wow-16.webp";
 import introPhoto from "@/assets/images/wow-students/Wow-13.webp";
 import Reveal from "@/components/ui/Reveal";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { Band, CreamSection, Diamond, GOLD_TEXT, GoldPhoto, LAUREL, SERIF } from "@/components/beyond-academics/PremiumKit";
 
-export type Art = { id: string; title: string; subtitle: string; text: string; photo: StaticImageData; alt: string; art?: StaticImageData; color: string };
+export type Art = { id: string; title: string; subtitle: string; text: string; photo: StaticImageData; alt: string; art?: StaticImageData; color: string; aspect?: string };
 
 // In the order of the prospectus. Each id is that art's own address.
 export const ARTS: Art[] = [
@@ -50,6 +50,7 @@ export const ARTS: Art[] = [
     text: "This traditional Indian gymnastic art form builds core strength, agility, flexibility and fearlessness. Students perform postures on vertical poles and ropes, developing physical excellence and mental control.",
     photo: malkhambPhoto,
     alt: "An ACHARIYA student holding a balance on the Mallakhamb pole",
+    aspect: "aspect-[2/1]",
     art: malkhambArt,
     color: "#9d2f9b",
   },
@@ -60,6 +61,7 @@ export const ARTS: Art[] = [
     text: "An ancient Tamil martial art that develops reflexes, rhythm, coordination and cultural pride. Students learn staff movements and defensive techniques, instilling self-control and confidence.",
     photo: silambamPhoto,
     alt: "Two students practising Silambam with long sticks on the school lawn",
+    aspect: "aspect-[2/1]",
     art: silambamArt,
     color: "#2a5fb0",
   },
@@ -218,7 +220,7 @@ export function ArtSection({ art, number, lead, tag }: { art: Art; number: numbe
         <div className="site-container">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src={art.photo} alt={art.alt} aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src={art.photo} alt={art.alt} aspect={art.aspect ?? "aspect-[3/2]"} sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <div className="flex items-center gap-4">

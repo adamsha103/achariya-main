@@ -4,7 +4,7 @@ import Image from "next/image";
 import { MotionConfig, animate, motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  BookOpenText, Brain, Check, Eye, Fingerprint, FlaskConical, Gauge, Heart, Home, Lightbulb, Palette, Play, Quote, Rocket, Sparkles, Target, Users, Zap,
+  BookOpenText, Brain, Check, Eye, Fingerprint, FlaskConical, Gauge, Heart, Home, Lightbulb, Palette, Quote, Rocket, Sparkles, Target, Users, Zap,
 } from "lucide-react";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
@@ -135,43 +135,23 @@ const PILLARS = [
 
 const PARENTS_SEE = ["Better memory", "Sharper focus", "Confident communication", "Creativity", "A love for learning"];
 
-// Video in the gold frame: the students photo as its poster with a big gold play button; native controls once it plays
-function MethodVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+// Photo in the gold frame: a student building with blocks, captioned with the method's name
+function MethodPhoto() {
   return (
     <div className="relative overflow-hidden rounded-[1.5rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)] bg-[#14183a]">
-      <video
-        ref={ref}
+      <Image
+        src="/images/methodology/video-cover-blocks.webp"
+        alt="An ACHARIYA student building with coloured blocks during an ACHARIYA XYZ – 3D Method activity"
+        width={1600}
+        height={1067}
+        sizes="(min-width: 1024px) 580px, 92vw"
         className="block w-full aspect-[16/10] object-cover"
-        poster="/images/methodology/video-cover-blocks.webp"
-        controls
-        playsInline
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-      >
-        <source src="/videos/PhotoSlideshow.mp4" type="video/mp4" />
-      </video>
-      {!playing && (
-        <>
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[linear-gradient(180deg,rgba(20,24,58,0.35)_0%,rgba(20,24,58,0)_100%)]" aria-hidden="true" />
-          <button
-            type="button"
-            onClick={() => ref.current?.play()}
-            className="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-20 h-20 rounded-full bg-white/95 shadow-[0_0_0_12px_rgba(255,255,255,0.25),0_20px_40px_-10px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:scale-110"
-            aria-label="Play the ACHARIYA XYZ – 3D Method video"
-          >
-            <span className="rr-halo absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(240,191,60,0.6)_0%,transparent_70%)]" aria-hidden="true" />
-            <Play size={32} className="relative ml-1 fill-[#98141a] text-[#98141a]" aria-hidden="true" />
-          </button>
-          <span className="pointer-events-none absolute left-5 top-4 text-left text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
-            <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#f0cf7a]">Whole-brain learning</span>
-            <span className="block font-bold text-lg" style={SERIF}>ACHARIYA XYZ – 3D Method</span>
-          </span>
-        </>
-      )}
+      />
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[linear-gradient(180deg,rgba(20,24,58,0.35)_0%,rgba(20,24,58,0)_100%)]" aria-hidden="true" />
+      <span className="pointer-events-none absolute left-5 top-4 text-left text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
+        <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#f0cf7a]">Whole-brain learning</span>
+        <span className="block font-bold text-lg" style={SERIF}>ACHARIYA XYZ – 3D Method</span>
+      </span>
     </div>
   );
 }
@@ -263,7 +243,7 @@ export default function Methodology() {
           <Reveal delay={0.15} className="relative mx-auto w-full max-w-xl">
             <span className="rr-halo absolute -inset-8 rounded-[3rem] bg-[radial-gradient(circle,rgba(240,191,60,0.4)_0%,transparent_70%)] blur-xl" aria-hidden="true" />
             <span className={`absolute -inset-3 rounded-[2rem] ${GOLD} opacity-80 -rotate-2`} aria-hidden="true" />
-            <MethodVideo />
+            <MethodPhoto />
             <GoldBurst className="-top-16 -right-14 sm:-right-[72px]" />
           </Reveal>
         </div>

@@ -6,7 +6,7 @@ import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
 
 const LAUREL = "/images/rankings/laurel-left-v2.webp";
 const SERIF = { fontFamily: "var(--font-founder), serif" };
-const IMG = "object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_80%,transparent_100%)]";
+const IMG = "object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]";
 
 function Lotus({ className = "" }: { className?: string }) {
   return (
@@ -48,12 +48,12 @@ export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon 
       {/* Lotus outlines in the lower corners */}
       <Lotus className="hidden md:block pointer-events-none absolute left-[6%] bottom-24 w-36 h-24 text-[#e3c27a]/70" />
       <Lotus className="hidden md:block pointer-events-none absolute right-[6%] bottom-24 w-36 h-24 text-[#e3c27a]/70" />
-      {/* Cap and books on the left, globe and books on the right */}
-      <span className="aw-float hidden xl:block pointer-events-none absolute left-[3%] top-10 w-[22rem] h-48" aria-hidden="true">
-        <Image src="/images/infrastructure/band-cap-books.webp" alt="" fill sizes="360px" className={IMG} />
+      {/* Cap and books on the left, the ACHARIYA Siksha Mandir building on the right */}
+      <span className="aw-float hidden xl:block pointer-events-none absolute left-[5%] top-12 w-[17rem] h-44" aria-hidden="true">
+        <Image src="/images/academics/art-cap-books.webp" alt="" fill sizes="280px" className={IMG} />
       </span>
-      <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[2%] top-4 w-[24rem] h-60" aria-hidden="true">
-        <Image src="/images/infrastructure/band-globe-books.webp" alt="" fill sizes="400px" className={IMG} />
+      <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[5%] top-8 w-[15rem] h-52" aria-hidden="true">
+        <Image src="/images/academics/art-globe-books.webp" alt="" fill sizes="250px" className={IMG} />
       </span>
 
       <div className="relative site-container text-center">

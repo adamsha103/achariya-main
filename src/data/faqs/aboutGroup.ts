@@ -164,20 +164,6 @@ export const ABOUT_GROUP_FAQS: Record<string, Faq[]> = {
       answer: "Yes. ACHARIYA World Class Education is on Facebook, Instagram, YouTube, LinkedIn and X (Twitter), and the Contact Us page links to each under Follow Our Journey. For direct questions, you can call the toll-free admission helpline or email hello@achariya.org.",
     },
   ],
-  "/help-desk": [
-    {
-      question: "How do I raise a query with the ACHARIYA Help Desk?",
-      answer: "You can raise a query through the Submit a Query form on the ACHARIYA Help Desk page. Enter the student's ERP ID, the student's name, a subject and your message, and include dates, teacher names or anything else relevant. Replies usually arrive within one working day.",
-    },
-    {
-      question: "What can I ask the ACHARIYA Help Desk about?",
-      answer: "The ACHARIYA Help Desk handles admissions enquiries, transfer certificates and admin, fee structure, careers and faculty openings, and general feedback. Parents can use it for questions about admissions, fees, transfer certificates or curriculum details, and the support team aims to reply within 24 hours.",
-    },
-    {
-      question: "What is an ERP ID at ACHARIYA?",
-      answer: "An ERP ID is the student ID the ACHARIYA Help Desk asks for when you submit a query. It ends with a campus code such as _ASM or _OIS, for example 20200001776_ASM, and the team then contacts you at the email or phone linked to that ERP account.",
-    },
-  ],
   "/help-desk/academic-rules": [
     {
       question: "Can students carry mobile phones at ACHARIYA schools?",

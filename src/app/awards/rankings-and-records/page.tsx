@@ -2,6 +2,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import EnrolCTA from "@/components/awards/EnrolCTA";
 import RankingsRecords from "@/components/awards/RankingsRecords";
 import JsonLd from "@/components/seo/JsonLd";
+import BannerImageSchema from "@/components/seo/BannerImageSchema";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import PageFaqs from "@/components/seo/PageFaqs";
 
@@ -16,6 +17,7 @@ export const metadata = pageMeta({
 export default function RankingsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <BannerImageSchema src="/images/rankings/banner-rankings-records.webp" width={2000} height={670} title="Rankings & Records" subtitle="ACHARIYA rankings, world records and national awards" />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Awards & Honours", path: "/awards" }, { name: "Rankings & Records", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "WebPage" })} />
       <RankingsRecords />

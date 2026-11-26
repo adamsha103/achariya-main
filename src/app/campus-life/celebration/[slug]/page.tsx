@@ -7,7 +7,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import EnrolCTA from "@/components/awards/EnrolCTA";
 import { CreamSection, GOLD_FRAME, GoldPhoto, KitHeading, RedMedal, SERIF } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
-import PageSchema from "@/components/seo/PageSchema";
 import Reveal from "@/components/ui/Reveal";
 import celebrationsData from "@/data/celebrationsData.json";
 import { pageMeta } from "@/lib/seo";
@@ -43,7 +42,6 @@ export default async function CelebrationDetailPage({ params }: Props) {
 
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <PageSchema title={fest.title} description={fest.desc} path={path} crumbs={[{ name: "Campus Life", path: "/campus-life" }, { name: "Celebration", path: "/campus-life/celebration" }, { name: fest.title, path }]} about={["School celebrations", fest.title]} />
       <AboutHero
         label="Celebrations"
         title={fest.title}

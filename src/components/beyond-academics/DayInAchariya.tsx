@@ -4,12 +4,13 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, useId } from "react";
+import { createPortal } from "react-dom";
 import { CtaDecor } from "@/components/ui/Premium";
 import Reveal from "@/components/ui/Reveal";
 import { CreamSection, LAUREL } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import {
-  ArrowRight, BedDouble, BookOpen, CalendarDays, ChevronRight, ClipboardCheck, Dumbbell, Flower2, Home, Lightbulb, MapPin, Moon, Palette, PlayCircle, Quote, Sparkles, Trophy, Users, UtensilsCrossed, type LucideIcon,
+  ArrowRight, BedDouble, BookOpen, CalendarDays, ChevronLeft, ChevronRight, X, ZoomIn, ClipboardCheck, Dumbbell, Flower2, Home, Lightbulb, MapPin, Moon, Palette, PlayCircle, Quote, Sparkles, Trophy, Users, UtensilsCrossed, type LucideIcon,
 } from "lucide-react";
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -92,9 +93,9 @@ const EVENING: { title: string; text: string; icon: LucideIcon; time: string }[]
 
 // Hostel photos for the Evening at the Hostel grid: the courtyard first (shown wide), then a room and the dormitory
 const HOSTEL_PHOTOS = [
-  { photo: "/images/day/hostel-courtyard.webp", label: "The Courtyard", alt: "ACHARIYA hostel building around a central courtyard" },
-  { photo: "/images/day/hostel-room.webp", label: "Rooms", alt: "A tidy hostel room with beds, a wardrobe and a study chair" },
-  { photo: "/images/day/hostel-dormitory.webp", label: "Dormitory", alt: "A bright hostel dormitory with rows of bunk beds" },
+  { photo: "/images/day/evening-courtyard.webp", label: "The Courtyard", alt: "ACHARIYA hostel building around a central courtyard" },
+  { photo: "/images/day/evening-room.webp", label: "Rooms", alt: "A tidy hostel room with beds, a wardrobe and a study chair" },
+  { photo: "/images/day/evening-dormitory.webp", label: "Dormitory", alt: "A bright hostel dormitory with rows of bunk beds" },
 ];
 
 // The roadmap on wide screens (xl and up) is laid out on a fixed 1080 x 1250 board, as in the design:
@@ -187,21 +188,21 @@ const TIME_OF_DAY = ["Early Morning", "Morning Assembly", "Mid-Morning", "Midday
 // current step, or the one under the pointer) lifts and glows, light sweeps across it, the number turns gold, the
 // icon spins into a maroon medallion, the photo widens and shows the time of day, a gold bar fills along the bottom
 // and its pin on the road lights up.
-function StepCard({ step, i, active, dimmed, onHover }: { step: Step; i: number; active: boolean; dimmed: boolean; onHover: (i: number | null) => void }) {
+function StepCard({ step, i, active, dimmed, onHover, byScroll, onZoom }: { step: Step; i: number; active: boolean; dimmed: boolean; onHover: (i: number | null) => void; byScroll: boolean; onZoom: (i: number) => void }) {
   const right = i % 2 === 0;
   const spot = { "--x": `${right ? BOARD.w - CARD.w : 0}px`, "--y": `${TOP + i * STEP}px`, "--w": `${CARD.w}px`, "--h": `${CARD.h}px` } as CSSProperties;
   return (
     <motion.article
-      className={`relative xl:absolute xl:left-[var(--x)] xl:top-[var(--y)] xl:w-[var(--w)] transition-[opacity,filter] duration-500 ${active ? "z-30" : "z-10"} ${dimmed ? "xl:opacity-60 xl:saturate-50" : ""}`}
+      className={`relative xl:absolute xl:left-[var(--x)] xl:top-[var(--y)] xl:w-[var(--w)] transition-[opacity,filter] duration-500 ${active ? "z-30" : "z-10"} ${dimmed ? "xl:opacity-60 xl:saturate-50" : ""} ${byScroll && !active ? "max-xl:opacity-70 max-xl:saturate-[0.8]" : ""}`}
       style={spot}
       initial={{ opacity: 0, x: right ? 60 : -60 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-      onMouseEnter={() => onHover(i)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onHover(i)}
-      onBlur={() => onHover(null)}
+      onMouseEnter={byScroll ? undefined : () => onHover(i)}
+      onMouseLeave={byScroll ? undefined : () => onHover(null)}
+      onFocus={byScroll ? undefined : () => onHover(i)}
+      onBlur={byScroll ? undefined : () => onHover(null)}
     >
       {/* Soft gold halo behind the card */}
       <span className={`pointer-events-none absolute -inset-3 rounded-[2rem] bg-[radial-gradient(ellipse,rgba(240,191,60,0.45)_0%,transparent_70%)] blur-lg transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0"}`} aria-hidden="true" />
@@ -229,7 +230,7 @@ function StepCard({ step, i, active, dimmed, onHover }: { step: Step; i: number;
               {step.title[0]} <span className="text-[#b3262c] transition-colors duration-500 group-data-[on=true]:text-[#c9962c]">{step.title[1]}</span>
             </h3>
             <span className="mt-1.5 block h-[3px] w-6 rounded-full bg-gradient-to-r from-[#f2cf63] to-[#c9962c] transition-all duration-500 group-data-[on=true]:w-16" aria-hidden="true" />
-            <p className="mt-1.5 text-[13px] leading-snug text-slate-700 transition-colors duration-500 group-data-[on=true]:text-[#14183a]">{step.text}</p>
+            <p className="mt-1.5 text-[13px] leading-snug text-slate-700 transition-all duration-500 group-data-[on=true]:text-[#14183a] max-xl:group-data-[on=false]:line-clamp-1 max-xl:group-data-[on=false]:opacity-60">{step.text}</p>
             {step.link && (
               <Link href={step.link.href} className="inline-flex items-center gap-1 overflow-hidden text-xs font-bold text-[#98141a] hover:text-[#14183a] transition-all duration-500 mt-1.5 xl:mt-0 xl:max-h-0 xl:opacity-0 xl:translate-y-2 xl:group-data-[on=true]:mt-1.5 xl:group-data-[on=true]:max-h-6 xl:group-data-[on=true]:opacity-100 xl:group-data-[on=true]:translate-y-0">
                 {step.link.label} <ArrowRight size={13} className="transition-transform group-data-[on=true]:translate-x-1" aria-hidden="true" />
@@ -237,7 +238,8 @@ function StepCard({ step, i, active, dimmed, onHover }: { step: Step; i: number;
             )}
           </div>
           {/* Photo that widens on hover and shows the time of day */}
-          <span className="relative w-[30%] shrink-0 overflow-hidden transition-[width] duration-700 group-data-[on=true]:w-[38%]">
+          <button type="button" onClick={() => onZoom(i)} aria-label={`View photo larger: ${step.title.join(" ")}`} className="group/ph relative w-[30%] shrink-0 overflow-hidden cursor-zoom-in transition-[width] duration-700 group-data-[on=true]:w-[38%] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#98141a]">
+            <span className="absolute left-2 top-2 z-10 flex items-center justify-center w-7 h-7 rounded-full bg-[#14183a]/75 text-[#f0cf7a] ring-1 ring-[#e8b531]/60 backdrop-blur opacity-0 scale-75 transition-all duration-300 group-data-[on=true]:opacity-100 group-data-[on=true]:scale-100 group-hover/ph:opacity-100 group-hover/ph:scale-100" aria-hidden="true"><ZoomIn size={14} /></span>
             <Image src={step.photo} alt={step.alt} fill sizes="(min-width: 1280px) 180px, (min-width: 768px) 18vw, 38vw" className="object-cover transition-transform duration-[1200ms] group-data-[on=true]:scale-110" />
             <span className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#fffaf0] to-transparent transition-opacity duration-500 group-data-[on=true]:opacity-30" aria-hidden="true" />
             <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(20,24,58,0.65)_100%)] opacity-0 transition-opacity duration-500 group-data-[on=true]:opacity-100" aria-hidden="true" />
@@ -245,7 +247,7 @@ function StepCard({ step, i, active, dimmed, onHover }: { step: Step; i: number;
               <span className={`w-1.5 h-1.5 rounded-full ${i < 5 ? "bg-[#fad000] shadow-[0_0_6px_2px_rgba(250,208,0,0.7)]" : "bg-[#cfc7f0] shadow-[0_0_6px_2px_rgba(207,199,240,0.7)]"}`} aria-hidden="true" />
               {TIME_OF_DAY[i]}
             </span>
-          </span>
+          </button>
           {/* Gold bar filling along the bottom: how far through the day this step is */}
           <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#f3e6c4]" aria-hidden="true">
             <span className="block h-full w-0 bg-gradient-to-r from-[#e8b531] via-[#fff0a8] to-[#b3262c] transition-[width] duration-700 ease-out group-data-[on=true]:w-[var(--fill)]" style={{ "--fill": `${((i + 1) / STEPS.length) * 100}%` } as CSSProperties} />
@@ -303,6 +305,50 @@ function GoalPin({ className = "", style }: { className?: string; style?: CSSPro
   );
 }
 
+// A step's photo shown large over the page, with its title and time of day. Arrows (and the left and right keys) move
+// through the seven photos; the X, the Escape key or a click outside the photo closes it.
+function PhotoZoom({ index, onChange }: { index: number; onChange: (i: number | null) => void }) {
+  const step = STEPS[index];
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onChange(null);
+      else if (e.key === "ArrowRight") onChange((index + 1) % STEPS.length);
+      else if (e.key === "ArrowLeft") onChange((index - 1 + STEPS.length) % STEPS.length);
+    };
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [index, onChange]);
+  const arrow = "absolute top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 text-[#98141a] ring-2 ring-[#e8b531] shadow-lg transition hover:bg-[#98141a] hover:text-white cursor-pointer";
+  return createPortal(
+    <div className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-8" role="dialog" aria-modal="true" aria-label={`Photo: ${step.title.join(" ")}`}>
+      <div className="absolute inset-0 bg-[#0e1130]/90 backdrop-blur-sm cursor-zoom-out" onClick={() => onChange(null)} />
+      <figure className="relative w-full max-w-5xl">
+        <div className="relative rounded-2xl p-[3px] bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)] shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]">
+          <div className="relative h-[58dvh] sm:h-[72dvh] overflow-hidden rounded-[calc(1rem-3px)] bg-[#14183a]">
+            <Image key={index} src={step.photo} alt={step.alt} fill sizes="(min-width: 1024px) 1000px, 96vw" className="object-contain" />
+          </div>
+        </div>
+        <button type="button" onClick={() => onChange((index - 1 + STEPS.length) % STEPS.length)} aria-label="Previous photo" className={`${arrow} left-2 sm:-left-5`}><ChevronLeft size={22} /></button>
+        <button type="button" onClick={() => onChange((index + 1) % STEPS.length)} aria-label="Next photo" className={`${arrow} right-2 sm:-right-5`}><ChevronRight size={22} /></button>
+        <button ref={closeRef} type="button" onClick={() => onChange(null)} aria-label="Close photo" className="absolute -top-3 -right-1 sm:-top-4 sm:-right-4 z-10 flex items-center justify-center w-10 h-10 rounded-full bg-[#98141a] text-white ring-2 ring-[#f0cf7a] shadow-lg transition hover:bg-white hover:text-[#98141a] cursor-pointer"><X size={18} /></button>
+        <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-white">
+          <span className="rounded-full bg-[linear-gradient(180deg,#fff0a8,#e8b531_50%,#b57f12)] px-3 py-0.5 text-sm font-bold lining-nums text-[#7a0f14]" style={SERIF}>{String(index + 1).padStart(2, "0")} / {String(STEPS.length).padStart(2, "0")}</span>
+          <span className="font-bold text-lg sm:text-xl" style={SERIF}>{step.title[0]} <span className="text-[#f0cf7a]">{step.title[1]}</span></span>
+          <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#f0cf7a]/90">{TIME_OF_DAY[index]}</span>
+        </figcaption>
+      </figure>
+    </div>,
+    document.body,
+  );
+}
+
 // The seven steps as a roadmap. On wide screens it is the full board; below that the cards stack
 // between the START flag and the GOAL pin.
 function DayJourney() {
@@ -312,11 +358,41 @@ function DayJourney() {
   const inView = useInView(boardRef, { amount: 0.2 });
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  // The photo shown large (its step number), or null when the large view is closed
+  const [zoom, setZoom] = useState<number | null>(null);
+  // Phones and tablets (below 1280px): no autoplay. The card that opens follows the scroll: the first card opens as the
+  // list reaches the middle of the screen, then closes as the second opens, and so on down to the last.
+  const listRef = useRef<HTMLDivElement>(null);
+  const [byScroll, setByScroll] = useState(false);
   useEffect(() => {
-    if (paused || !inView) return;
+    const mq = window.matchMedia("(max-width: 1279.98px)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const list = listRef.current;
+      if (!mq.matches || !list) return;
+      const r = list.getBoundingClientRect();
+      const progress = (window.innerHeight * 0.5 - r.top) / Math.max(1, r.height);
+      setActive(Math.max(0, Math.min(STEPS.length - 1, Math.floor(progress * STEPS.length))));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const onMode = () => { setByScroll(mq.matches); setPaused(false); update(); };
+    onMode();
+    mq.addEventListener("change", onMode);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      mq.removeEventListener("change", onMode);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  useEffect(() => {
+    if (paused || !inView || byScroll || zoom !== null) return;
     const timer = setInterval(() => setActive((a) => (a + 1) % STEPS.length), 2800);
     return () => clearInterval(timer);
-  }, [paused, inView]);
+  }, [paused, inView, byScroll, zoom]);
   const hover = (i: number | null) => {
     if (i === null) return setPaused(false);
     setActive(i);
@@ -341,13 +417,14 @@ function DayJourney() {
 
         {/* Cards: stacked below xl, placed on the board at xl */}
         <StartFlag className="xl:hidden w-40 sm:w-48 h-auto mb-6" />
-        <div className="grid gap-x-6 gap-y-9 md:grid-cols-2 xl:contents">
+        <div ref={listRef} className="grid gap-x-6 gap-y-9 md:grid-cols-2 xl:contents">
           {STEPS.map((step, i) => (
-            <StepCard key={step.title.join(" ")} step={step} i={i} active={active === i} dimmed={paused && active !== i} onHover={hover} />
+            <StepCard key={step.title.join(" ")} step={step} i={i} active={active === i} dimmed={paused && active !== i} onHover={hover} byScroll={byScroll} onZoom={setZoom} />
           ))}
         </div>
         <GoalPin className="xl:hidden mx-auto mt-8 w-24 sm:w-28 h-auto" />
       </div>
+      {zoom !== null && <PhotoZoom index={zoom} onChange={setZoom} />}
     </div>
   );
 }

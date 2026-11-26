@@ -18,6 +18,7 @@ import { higherEducationData, type HigherEducationCollege } from "@/data/college
 import { pageSerif } from "@/components/about/PageHero";
 import AboutHero from "@/components/about/AboutHero";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import CollegeEnquiryButton from "@/components/ui/CollegeEnquiryButton";
 import { SideSparks } from "@/components/about/SideAnimation";
 import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
@@ -364,12 +365,13 @@ export default function HigherEducation() {
                             <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
                             <span className="relative inline-flex items-center gap-2">Know More <ArrowRight size={16} className="transition-transform group-hover/b:translate-x-1" aria-hidden="true" /></span>
                           </a>
-                          <a
-                            href={tel(college.phones[0])}
+                          {/* Opens the enquiry form in a popup with this college chosen */}
+                          <CollegeEnquiryButton
+                            college={college.name}
                             className="inline-flex items-center justify-center gap-2 rounded-full bg-white ring-1 ring-[#e6dccb] px-7 py-3 text-sm font-bold text-[#14183a] shadow-[0_10px_22px_-14px_rgba(20,24,58,0.6)] transition-all hover:-translate-y-0.5 hover:ring-brand-red/40 hover:text-brand-red"
                           >
                             <MessagesSquare size={16} aria-hidden="true" /> Enquire Now
-                          </a>
+                          </CollegeEnquiryButton>
                         </div>
                       </div>
                     </div>

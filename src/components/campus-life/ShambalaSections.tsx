@@ -266,10 +266,13 @@ export function HappyShambalaDetails() {
             {ABOUT_CARDS.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.15}>
                 <article className={`group sh-shine flex h-full flex-col overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:ring-[#e8b531] hover:shadow-[0_0_40px_rgba(240,191,60,0.4)] ${CARD}`}>
+                  {/* The number disc sits half over the photo and half over the text, so it is outside the clipped photo box */}
+                  <div className="relative">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={c.photo} alt={c.alt} fill sizes="(min-width: 768px) 31vw, 94vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
                     <span className="absolute inset-0 bg-gradient-to-t from-[#14183a]/80 via-transparent to-transparent" aria-hidden="true" />
                     <span className="absolute left-4 bottom-4 rounded-full bg-[#14183a]/80 ring-1 ring-[#e8b531]/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#f0cf7a] backdrop-blur-sm">{c.tag}</span>
+                  </div>
                     <span className={`absolute right-4 -bottom-5 z-10 flex w-11 h-11 items-center justify-center rounded-full ring-4 ring-white font-bold text-sm transition-transform duration-500 group-hover:rotate-[360deg] ${GOLD_DISC}`} aria-hidden="true">0{i + 1}</span>
                   </div>
                   <div className="flex-1 p-5 sm:p-6">

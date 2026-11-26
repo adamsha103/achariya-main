@@ -61,9 +61,9 @@ export const AUDITORIUM: Photo[] = [
 ];
 
 export const CENTRE_OF_EXCELLENCE: Photo[] = [
-  { src: img("excellence-1"), alt: "A wood-floored Centre of Excellence room with a large screen and red floor cushions" },
-  { src: img("excellence-2"), alt: "An eye-testing machine and chair at the Centre of Excellence" },
-  { src: img("excellence-3"), label: "WOW Academy", alt: "The WOW Academy reception at the Centre of Excellence" },
+  { src: img("coe-hall"), alt: "A wood-floored Centre of Excellence room with a large screen and red floor cushions" },
+  { src: img("coe-eye-testing"), alt: "An eye-testing machine and chair at the Centre of Excellence" },
+  { src: img("coe-wow-academy"), label: "WOW Academy", alt: "The WOW Academy reception at the Centre of Excellence" },
 ];
 
 export const SPORTS_FACILITIES: Photo[] = [
@@ -119,17 +119,17 @@ export const TRANSPORT_POINTS = [
 ];
 
 export const TRANSPORT_PHOTOS: Photo[] = [
-  { src: img("bus-1"), alt: "A long line of yellow ACHARIYA school buses on a paved campus road" },
-  { src: img("bus-2"), alt: "The ACHARIYA bus fleet parked in rows with the transport team in front" },
-  { src: img("bus-3"), alt: "Yellow ACHARIYA school buses parked on campus" },
+  { src: img("transport-road-line"), alt: "A long line of yellow ACHARIYA school buses on a paved campus road" },
+  { src: img("transport-fleet-aerial"), alt: "The ACHARIYA bus fleet parked in rows with the transport team in front" },
+  { src: img("transport-buses-parked"), alt: "Yellow ACHARIYA school buses parked on campus" },
 ];
 
 export const HOSTEL_PHOTOS: Photo[] = [
-  { src: img("hostel-1"), alt: "A four-floor ACHARIYA hostel building around a central courtyard with a sports court" },
-  { src: img("hostel-2"), alt: "A hostel room with a bed, wardrobe and chair" },
-  { src: img("hostel-3"), alt: "A bright hostel dormitory with bunk beds" },
-  { src: img("hostel-4"), alt: "Hostel building corridors, seen from the courtyard" },
-  { src: img("hostel-5"), alt: "A long white hostel building with balconies" },
+  { src: img("hostel-courtyard"), alt: "A four-floor ACHARIYA hostel building around a central courtyard with a sports court" },
+  { src: img("hostel-room"), alt: "A hostel room with a bed, wardrobe and chair" },
+  { src: img("hostel-dormitory"), alt: "A bright hostel dormitory with bunk beds" },
+  { src: img("hostel-corridors"), alt: "Hostel building corridors, seen from the courtyard" },
+  { src: img("hostel-building"), alt: "A long white hostel building with balconies" },
 ];
 
 export const RESIDENTIAL_FACILITIES: Photo[] = [

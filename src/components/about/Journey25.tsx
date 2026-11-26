@@ -512,7 +512,7 @@ export default function Journey25() {
                 <span className="absolute -inset-4 rounded-full border-[10px] border-transparent border-t-[#e8b531] border-l-[#f0c94a] -rotate-12 drop-shadow-[0_4px_10px_rgba(181,127,18,0.45)]" aria-hidden="true" />
                 <span className="absolute -inset-1 rounded-full bg-[linear-gradient(140deg,#fff3b0,#e8b531_45%,#a86a05)]" aria-hidden="true" />
                 <span className="relative block w-full h-full overflow-hidden rounded-full ring-[6px] ring-[#fffaf0] shadow-[0_24px_44px_-18px_rgba(120,80,0,0.7)]">
-                  <Image src="/images/07 First Child — 18 Colleges.webp" alt="A smiling ACHARIYA student" fill sizes="360px" className="object-cover scale-[1.05]" />
+                  <Image src="/images/first-child-18-colleges-v2.webp" alt="A smiling ACHARIYA student" fill sizes="360px" className="object-cover scale-[1.05]" />
                 </span>
               </div>
             </div>
@@ -846,8 +846,8 @@ export default function Journey25() {
         <Sparkles />
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}
-        <div className="aw-float pointer-events-none absolute left-0 bottom-6 sm:bottom-10 hidden lg:block w-[42%] max-w-[720px] aspect-[1152/248] [mask-image:linear-gradient(90deg,transparent_0%,#000_12%,#000_85%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_25%)] [mask-composite:intersect]" aria-hidden="true">
-          <Image src="/images/journey-globe.webp" alt="" fill sizes="44vw" className="object-cover object-bottom" />
+        <div className="aw-float pointer-events-none absolute left-0 bottom-6 sm:bottom-10 hidden lg:block w-[42%] max-w-[720px] aspect-[1514/418]" aria-hidden="true">
+          <Image src="/images/journey-globe-v2.webp" alt="" fill sizes="44vw" className="object-contain object-bottom" />
         </div>
 
         <div className="relative site-container grid lg:grid-cols-2 gap-12 lg:gap-14 lg:pb-24">

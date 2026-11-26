@@ -67,8 +67,8 @@ export const STAGES: Stage[] = [
       { title: "Creativity & Expression", text: "Encourages imagination, music, movement and artistic expression.", icon: Palette },
       { title: "Environmental & Cultural", text: "Builds awareness of nature, diversity and sustainable living.", icon: Trees },
     ],
-    photo: "/images/curriculum/stage-montessori-coming-soon.webp",
-    alt: "Photo coming soon",
+    photo: "/images/curriculum/stage-montessori-v2.webp",
+    alt: "A Montessori teacher watches as a young boy builds a pink tower beside a smiling girl",
     position: "object-center",
   },
   {
@@ -90,8 +90,8 @@ export const STAGES: Stage[] = [
       { title: "Creativity & Wellness", text: "Art, music, dance, sports, yoga and health awareness.", icon: Sparkles },
       { title: "Environment & Expression", text: "Language enrichment, discussion, debate and public speaking.", icon: Compass },
     ],
-    photo: "/images/curriculum/stage-primary-coming-soon.webp",
-    alt: "Photo coming soon",
+    photo: "/images/curriculum/stage-primary-v2.webp",
+    alt: "A primary school girl looks up thoughtfully from her notebook in a bright classroom",
     position: "object-center",
   },
   {
@@ -111,9 +111,9 @@ export const STAGES: Stage[] = [
       { title: "Skill & Development", text: "Life skills, digital literacy and personality grooming.", icon: Zap },
       { title: "Holistic Growth & Wellness", text: "Physical fitness, mental well-being and emotional balance.", icon: Activity },
     ],
-    photo: "/images/curriculum/stage-upper-primary-coming-soon.webp",
-    alt: "Photo coming soon",
-    position: "object-center",
+    photo: "/images/curriculum/stage-upper-primary-v2.webp",
+    alt: "Two upper primary students look up from an open textbook in class",
+    position: "object-[40%_50%]",
   },
   {
     id: "secondary",
@@ -129,8 +129,8 @@ export const STAGES: Stage[] = [
     semesters: ["First Semester: April to September", "Second Semester: October to March"],
     domainsTitle: "Beyond the Syllabus",
     domains: SENIOR_DOMAINS,
-    photo: "/images/curriculum/stage-secondary-coming-soon.webp",
-    alt: "Photo coming soon",
+    photo: "/images/curriculum/stage-secondary-v2.webp",
+    alt: "Secondary students in ACHARIYA uniform study together from a textbook",
     position: "object-center",
   },
   {
@@ -146,9 +146,9 @@ export const STAGES: Stage[] = [
     subjects: ["English", "Language II (Tamil / Hindi / French)", "Physics", "Chemistry", "Mathematics", "Computer Science", "Biology", "Economics", "Commerce", "Accountancy", "Business Studies", "Information Practice", "Technology (according to the choice of the student)"],
     domainsTitle: "Beyond the Syllabus",
     domains: SENIOR_DOMAINS,
-    photo: "/images/curriculum/stage-higher-secondary-coming-soon.webp",
-    alt: "Photo coming soon",
-    position: "object-center",
+    photo: "/images/curriculum/stage-higher-secondary-v2.webp",
+    alt: "Two higher secondary students in ACHARIYA uniform look ahead outside the campus",
+    position: "object-[10%_50%]",
   },
 ];
 

@@ -26,7 +26,7 @@ import Reveal from "@/components/ui/Reveal";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import JsonLd from "@/components/seo/JsonLd";
-import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import ScrollEnter from "@/components/ui/ScrollEnter";
@@ -173,7 +173,6 @@ function GoldRibbon({ flip }: { flip?: boolean }) {
 export default function VisionMissionPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebPage", name: pageTitle, description: pageDescription, url: absoluteUrl("/visionmission"), about: { "@id": ORG_ID } }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision and Mission", path: "/visionmission" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
       <ScrollEnter />

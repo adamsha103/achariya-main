@@ -71,7 +71,6 @@ ${link("Gallery", "/gallery", "photos of celebrations, sports, the 5 Arts, learn
 ## Connect
 
 ${link("Alumni", "/alumni", "50,000+ alumni: reconnect, mentor students, give guest talks and join the Alumni Network")}
-${link("Help Desk", "/help-desk", "submit a query and read the academic rules for parents and students")}
 ${link("Why ACHARIYA", "/testimonials", "why parents choose ACHARIYA, with testimonials")}
 
 ## Blog

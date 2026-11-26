@@ -3,9 +3,11 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation } from "lucide-react";
+import { ArrowLeft, School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { higherEducationData } from "@/data/collegesData";
+import AdmissionForm from "@/components/home/AdmissionForm";
+import SelectMenu from "@/components/ui/SelectMenu";
 
 interface SchoolRow {
   schoolCode: string;
@@ -24,6 +26,9 @@ interface SchoolRow {
 
 type Tab = "schools" | "colleges";
 
+// What the in-popup enquiry form is for: a named school or college, or (no name) a general enquiry
+type Enquiry = { kind: "school" | "college"; name?: string };
+
 const TYPE_LABELS: Record<string, string> = {
   MONTESSORI: "Montessori",
   PRIMARY_SCHOOL: "Primary School",
@@ -35,21 +40,20 @@ const TYPE_LABELS: Record<string, string> = {
 const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
 
 // Region cards open the results popup pre-filtered.
-// TODO: confirm these match the state/city values stored in the school database.
+// excludeCity: "Rest of Tamil Nadu" is Tamil Nadu without Chennai (Chennai has its own card; Puducherry is its own state)
 const REGIONS = [
-  { name: "Puducherry", img: "/images/campus-finder/puducherry-2.webp", state: "Puducherry", city: "" },
-  { name: "Chennai", img: "/images/campus-finder/tamil-nadu-2.webp", state: "Tamil Nadu", city: "Chennai" },
-  { name: "Rest of Tamil Nadu", img: "/images/campus-finder/chennai-2.webp", state: "Tamil Nadu", city: "" },
+  { name: "Puducherry", img: "/images/campus-finder/puducherry-2.webp", state: "Puducherry", city: "", excludeCity: "" },
+  { name: "Chennai", img: "/images/campus-finder/tamil-nadu-2.webp", state: "Tamil Nadu", city: "Chennai", excludeCity: "" },
+  { name: "Rest of Tamil Nadu", img: "/images/campus-finder/chennai-2.webp", state: "Tamil Nadu", city: "", excludeCity: "Chennai" },
 ];
+
+// Areas whose schools are listed first in the results
+const FIRST_AREAS = ["Alapakkam"];
 
 const uniqueSorted = (values: (string | undefined)[]) =>
   Array.from(new Set(values.filter(Boolean) as string[])).sort();
 
-const triggerClass =
-  "w-full flex items-center rounded-xl border border-slate-200 bg-white pl-9 pr-8 h-11 sm:h-12 text-left text-[13px] sm:text-sm font-semibold text-slate-800 shadow-[0_6px_14px_-10px_rgba(20,24,58,0.45)] outline-none transition hover:border-brand-red/40 focus-visible:border-brand-red focus-visible:ring-2 focus-visible:ring-brand-red/20 disabled:opacity-50 disabled:cursor-not-allowed";
-
-// A dropdown drawn by the page (not the browser), so its list matches the box: same width and font on every device,
-// opens below the box and scrolls inside a fixed height. Keyboard: arrows, Home/End, Enter/Space, Escape, Tab, and typing a letter.
+// One finder filter: its label over the shared dropdown (src/components/ui/SelectMenu.tsx)
 function Filter({
   label,
   value,
@@ -57,7 +61,7 @@ function Filter({
   options,
   allLabel,
   disabled,
-  icon: Icon,
+  icon,
 }: {
   icon: React.ElementType;
   label: string;
@@ -67,98 +71,21 @@ function Filter({
   allLabel: string;
   disabled?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
   const id = useId();
-  const items = useMemo(() => [{ value: "", text: allLabel }, ...options.map((o) => ({ value: o, text: o }))], [allLabel, options]);
-  const selectedIndex = Math.max(0, items.findIndex((it) => it.value === value));
-
-  // Close when clicking or tapping anywhere else
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: PointerEvent) => { if (!rootRef.current?.contains(e.target as Node)) setOpen(false); };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [open]);
-
-  // Keep the highlighted option in view inside the list
-  useEffect(() => {
-    if (open) listRef.current?.children[active]?.scrollIntoView({ block: "nearest" });
-  }, [open, active]);
-
-  const openList = () => { setActive(selectedIndex); setOpen(true); };
-  const choose = (i: number) => { onChange(items[i].value); setOpen(false); };
-
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (disabled) return;
-    if (!open) {
-      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) { e.preventDefault(); openList(); }
-      return;
-    }
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((i) => Math.min(items.length - 1, i + 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((i) => Math.max(0, i - 1)); }
-    else if (e.key === "Home") { e.preventDefault(); setActive(0); }
-    else if (e.key === "End") { e.preventDefault(); setActive(items.length - 1); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(active); }
-    else if (e.key === "Escape") { e.preventDefault(); setOpen(false); }
-    else if (e.key === "Tab") setOpen(false);
-    else if (/^[a-z0-9]$/i.test(e.key)) {
-      const from = active + 1;
-      const hit = [...items.slice(from), ...items.slice(0, from)].findIndex((it) => it.text.toLowerCase().startsWith(e.key.toLowerCase()));
-      if (hit >= 0) setActive((from + hit) % items.length);
-    }
-  };
-
   return (
-    <div ref={rootRef} className="flex flex-col gap-1.5 min-w-0">
+    <div className="flex flex-col gap-1.5 min-w-0">
       <span id={`${id}-label`} className="text-xs font-bold text-[#14183a] text-center">{label}</span>
-      <div className="relative">
-        <Icon size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-red" aria-hidden="true" />
-        <button
-          type="button"
-          role="combobox"
-          aria-haspopup="listbox"
-          aria-expanded={open}
-          aria-controls={`${id}-list`}
-          aria-labelledby={`${id}-label`}
-          aria-activedescendant={open ? `${id}-opt-${active}` : undefined}
-          disabled={disabled}
-          onClick={() => (open ? setOpen(false) : openList())}
-          onKeyDown={onKeyDown}
-          className={`${triggerClass} ${open ? "border-brand-red ring-2 ring-brand-red/20" : ""}`}
-        >
-          <span className="truncate">{items[selectedIndex].text}</span>
-        </button>
-        <svg className={`pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 transition-transform ${open ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        {open && (
-          <ul
-            ref={listRef}
-            id={`${id}-list`}
-            role="listbox"
-            aria-labelledby={`${id}-label`}
-            className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 max-h-56 sm:max-h-64 overflow-y-auto overscroll-contain rounded-xl border border-[#e6cf9a] bg-white py-1.5 shadow-[0_22px_40px_-18px_rgba(20,24,58,0.55)] [scrollbar-width:thin] [scrollbar-color:#d9a21b_transparent]"
-          >
-            {items.map((it, i) => (
-              <li
-                key={it.value || "all"}
-                id={`${id}-opt-${i}`}
-                role="option"
-                aria-selected={i === selectedIndex}
-                onPointerEnter={() => setActive(i)}
-                onClick={() => choose(i)}
-                className={`mx-1.5 flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] sm:text-sm cursor-pointer select-none transition-colors ${i === active ? "bg-[#fbeed3] text-[#98141a]" : "text-slate-700"} ${i === selectedIndex ? "font-bold" : "font-medium"}`}
-              >
-                <span className="truncate">{it.text}</span>
-                {i === selectedIndex && <Check size={15} className="shrink-0 text-brand-red" aria-hidden="true" />}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <SelectMenu
+        value={value}
+        onChange={onChange}
+        options={options}
+        placeholder={allLabel}
+        icon={icon}
+        disabled={disabled}
+        labelId={`${id}-label`}
+        mutedPlaceholder={false}
+        triggerClassName="h-11 sm:h-12 text-[13px] sm:text-sm font-semibold shadow-[0_6px_14px_-10px_rgba(20,24,58,0.45)]"
+      />
     </div>
   );
 }
@@ -171,6 +98,8 @@ export default function CampusFinder() {
   // School filters (site brief: State, City, Area, plus Board)
   const [state, setState] = useState("");
   const [city, setCity] = useState("");
+  // A city left out of the results (set by the "Rest of Tamil Nadu" card, cleared when State or City is changed by hand)
+  const [excludeCity, setExcludeCity] = useState("");
   const [area, setArea] = useState("");
   const [board, setBoard] = useState("");
   // College filters (Stream, City)
@@ -178,7 +107,14 @@ export default function CampusFinder() {
   const [collegeCity, setCollegeCity] = useState("");
 
   const [popupOpen, setPopupOpen] = useState(false);
+  // The enquiry form shown inside the popup: for one school or college, a general enquiry, or none (the results list)
+  const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  // Closing the popup also leaves the enquiry form, so it reopens at the results
+  const closePopup = () => {
+    setPopupOpen(false);
+    setEnquiry(null);
+  };
 
   // Each filter only offers values that still match the filters chosen before it
   const cityOf = (s: SchoolRow) => s.city || s.district;
@@ -195,10 +131,12 @@ export default function CampusFinder() {
     [schools, state, city, area]
   );
 
-  const schoolResults = useMemo(
-    () => schools.filter((s) => inState(s) && inCity(s) && inArea(s) && (!board || s.board === board)),
-    [schools, state, city, area, board]
-  );
+  const schoolResults = useMemo(() => {
+    const found = schools.filter((s) => inState(s) && inCity(s) && inArea(s) && (!board || s.board === board) && (!excludeCity || cityOf(s) !== excludeCity));
+    // Alapakkam schools first; otherwise the list keeps its usual order
+    const first = (s: SchoolRow) => FIRST_AREAS.some((a) => areaOf(s) === a || s.schoolName.includes(a));
+    return [...found.filter(first), ...found.filter((s) => !first(s))];
+  }, [schools, state, city, area, board, excludeCity]);
   const collegeCities = useMemo(() => uniqueSorted(higherEducationData.map((c) => c.city)), []);
   const collegeResults = useMemo(
     () => higherEducationData.filter((c) => (!stream || c.stream === stream) && (!collegeCity || c.city === collegeCity)),
@@ -210,7 +148,7 @@ export default function CampusFinder() {
     if (!popupOpen) return;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPopupOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closePopup();
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
@@ -221,7 +159,7 @@ export default function CampusFinder() {
   const resultCount = tab === "schools" ? schoolResults.length : collegeResults.length;
   const filterSummary =
     tab === "schools"
-      ? [state, city, area, board].filter(Boolean).join(" · ") || "All schools"
+      ? [state, city || (excludeCity ? `outside ${excludeCity}` : ""), area, board].filter(Boolean).join(" · ") || "All schools"
       : [stream, collegeCity].filter(Boolean).join(" · ") || "All colleges";
 
   return (
@@ -296,8 +234,8 @@ export default function CampusFinder() {
           <div className="mt-4">
             {tab === "schools" ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end sm:max-lg:[&>*:last-child]:col-span-2">
-                <Filter icon={MapPin} label="State" value={state} onChange={(v) => { setState(v); setCity(""); setArea(""); setBoard(""); }} options={states} allLabel="All States" disabled={loading} />
-                <Filter icon={Building2} label="City" value={city} onChange={(v) => { setCity(v); setArea(""); setBoard(""); }} options={cities} allLabel="All Cities" disabled={loading} />
+                <Filter icon={MapPin} label="State" value={state} onChange={(v) => { setExcludeCity(""); setState(v); setCity(""); setArea(""); setBoard(""); }} options={states} allLabel="All States" disabled={loading} />
+                <Filter icon={Building2} label="City" value={city} onChange={(v) => { setExcludeCity(""); setCity(v); setArea(""); setBoard(""); }} options={cities} allLabel="All Cities" disabled={loading} />
                 <Filter icon={Navigation} label="Area" value={area} onChange={(v) => { setArea(v); setBoard(""); }} options={areas} allLabel="All Areas" disabled={loading || areas.length === 0} />
                 <Filter icon={School} label="Board" value={board} onChange={setBoard} options={boards} allLabel="All Boards" disabled={loading || boards.length === 0} />
                 <FindButton loading={loading} onClick={() => setPopupOpen(true)} />
@@ -337,6 +275,7 @@ export default function CampusFinder() {
                 setArea("");
                 setState(r.state);
                 setCity(r.city);
+                setExcludeCity(r.excludeCity);
                 setPopupOpen(true);
               }}
               className="group text-left rounded-2xl bg-white overflow-hidden ring-1 ring-slate-100 shadow-[0_18px_36px_-20px_rgba(120,0,8,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:ring-brand-gold cursor-pointer"
@@ -361,27 +300,56 @@ export default function CampusFinder() {
       {/* Results popup */}
       {popupOpen && (
         <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="campus-results-title">
-          <div className="absolute inset-0 bg-[#14183a]/70 backdrop-blur-sm" onClick={() => setPopupOpen(false)} />
-          <div className="campus-popup relative w-full sm:max-w-3xl max-h-[88vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl">
-            <div className="flex items-start justify-between gap-4 px-5 sm:px-7 pt-5 sm:pt-6 pb-4 border-b border-slate-100">
+          <div className="absolute inset-0 bg-[#14183a]/70 backdrop-blur-sm" onClick={closePopup} />
+          <div className="campus-popup relative w-full sm:max-w-3xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl">
+            <div className="flex items-start justify-between gap-4 px-4 sm:px-7 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-slate-100">
               <div>
-                <h3 id="campus-results-title" className="font-heading font-black text-xl sm:text-2xl text-[#14183a]">
-                  {resultCount} {tab === "schools" ? "School" : "College"}{resultCount === 1 ? "" : "s"} Found
+                <h3 id="campus-results-title" className="font-heading font-black text-lg sm:text-2xl leading-tight text-[#14183a]">
+                  {enquiry ? (
+                    <>Admission <span className="text-brand-red">Enquiry</span></>
+                  ) : (
+                    <>{resultCount} {tab === "schools" ? "School" : "College"}{resultCount === 1 ? "" : "s"} Found</>
+                  )}
                 </h3>
-                <p className="text-[13px] sm:text-sm text-slate-500 mt-0.5">{filterSummary}</p>
+                <p className="text-[13px] sm:text-sm text-slate-500 mt-0.5">
+                  {enquiry ? (enquiry.name ?? `Share your details and our admissions team will help you choose a ${enquiry.kind === "college" ? "college" : "campus"}.`) : filterSummary}
+                </p>
               </div>
               <button
                 ref={closeRef}
                 type="button"
-                onClick={() => setPopupOpen(false)}
+                onClick={closePopup}
                 aria-label="Close results"
-                className="shrink-0 w-10 h-10 rounded-full bg-slate-100 hover:bg-brand-red hover:text-white text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
+                className="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 hover:bg-brand-red hover:text-white text-slate-600 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="overflow-y-auto px-5 sm:px-7 py-5 space-y-3">
+            {/* The enquiry form, in place of the results: pre-filled with the chosen school, or blank from the footer button */}
+            {enquiry && (
+              <div className="overflow-y-auto px-4 sm:px-7 py-3.5 sm:py-5">
+                <button
+                  type="button"
+                  onClick={() => setEnquiry(null)}
+                  className="mb-3 sm:mb-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand-red hover:text-brand-red-dark cursor-pointer"
+                >
+                  <ArrowLeft size={15} /> Back to results
+                </button>
+                <AdmissionForm
+                  key={`${enquiry.kind}-${enquiry.name ?? "general"}`}
+                  kind={enquiry.kind}
+                  defaultCampus={enquiry.kind === "school" ? enquiry.name : ""}
+                  defaultCollege={enquiry.kind === "college" ? enquiry.name : ""}
+                  sourcePage="campus-finder"
+                  compact
+                  hideHeading
+                  wide
+                />
+              </div>
+            )}
+
+            <div className={`overflow-y-auto px-3.5 sm:px-7 py-3.5 sm:py-5 space-y-2.5 sm:space-y-3 ${enquiry ? "hidden" : ""}`}>
               {resultCount === 0 && (
                 <div className="text-center py-10">
                   <p className="font-bold text-[#14183a]">No campuses match these filters.</p>
@@ -394,13 +362,13 @@ export default function CampusFinder() {
 
               {tab === "schools" &&
                 schoolResults.map((s, i) => (
-                  <div key={s.schoolCode} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }} className="campus-row flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-2xl border border-slate-100 p-4 hover:border-brand-red/40 hover:shadow-md transition">
-                    <span className="w-11 h-11 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center">
-                      <School size={20} />
+                  <div key={s.schoolCode} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }} className="campus-row grid grid-cols-[auto_minmax(0,1fr)] sm:flex sm:flex-row sm:items-center gap-x-3 gap-y-2.5 sm:gap-5 rounded-2xl border border-slate-100 p-3 sm:p-4 hover:border-brand-red/40 hover:shadow-md transition">
+                    <span className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full bg-rose-50 text-brand-red flex items-center justify-center">
+                      <School className="w-[17px] h-[17px] sm:w-5 sm:h-5" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-[#14183a] leading-snug">{s.schoolName}</p>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-500">
+                      <p className="font-bold text-[15px] sm:text-base text-[#14183a] leading-snug">{s.schoolName}</p>
+                      <p className="mt-0.5 sm:mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-500">
                         {s.board && <span className="font-semibold text-brand-red">{s.board}</span>}
                         {TYPE_LABELS[s.type] && <span>{TYPE_LABELS[s.type]}</span>}
                         {s.classes && <span>{s.classes}</span>}
@@ -415,26 +383,27 @@ export default function CampusFinder() {
                         </a>
                       )}
                     </div>
-                    <Link
-                      href="/contact"
-                      className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2.5 transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => setEnquiry({ kind: "school", name: s.schoolName })}
+                      className="max-sm:col-span-2 shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2 sm:py-2.5 transition-colors cursor-pointer"
                     >
                       Enquire <ArrowRight size={14} />
-                    </Link>
+                    </button>
                   </div>
                 ))}
 
               {tab === "colleges" &&
                 collegeResults.map((c, i) => (
-                  <div key={c.id} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }} className="campus-row flex flex-col sm:flex-row gap-4 rounded-2xl border border-slate-100 p-4 hover:border-brand-red/40 hover:shadow-md transition">
-                    <span className="relative w-16 h-16 shrink-0 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden">
+                  <div key={c.id} style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }} className="campus-row grid grid-cols-[auto_minmax(0,1fr)] sm:flex sm:flex-row gap-x-3 gap-y-2.5 sm:gap-4 rounded-2xl border border-slate-100 p-3 sm:p-4 hover:border-brand-red/40 hover:shadow-md transition">
+                    <span className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0 rounded-xl bg-slate-50 border border-slate-100 overflow-hidden">
                       <Image src={c.logo} alt="" fill sizes="64px" className="object-contain p-1.5" />
                     </span>
                     <div className="flex-1 min-w-0">
                       <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-red bg-rose-50 rounded-full px-2 py-0.5">
                         {c.stream}
                       </span>
-                      <p className="mt-1 font-bold text-[#14183a] leading-snug">{c.name}</p>
+                      <p className="mt-1 font-bold text-[15px] sm:text-base text-[#14183a] leading-snug">{c.name}</p>
                       <div className="mt-1.5 space-y-1 text-[13px] text-slate-500">
                         <p className="flex items-start gap-1.5"><MapPin size={12} className="mt-0.5 shrink-0" />{c.location}</p>
                         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -443,25 +412,37 @@ export default function CampusFinder() {
                         </p>
                       </div>
                     </div>
-                    <Link
-                      href={`/colleges#${c.href}`}
-                      className="self-start sm:self-center shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2.5 transition-colors"
-                    >
-                      View College <ArrowRight size={14} />
-                    </Link>
+                    <div className="max-sm:col-span-2 self-stretch sm:self-center shrink-0 flex sm:flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEnquiry({ kind: "college", name: c.name })}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-red hover:bg-brand-red-dark text-white text-xs font-bold px-4 py-2 sm:py-2.5 transition-colors cursor-pointer"
+                      >
+                        Enquire <ArrowRight size={14} />
+                      </button>
+                      <Link
+                        href={`/colleges#${c.href}`}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full ring-1 ring-brand-red/40 hover:bg-rose-50 text-brand-red text-xs font-bold px-4 py-2 sm:py-2.5 transition-colors"
+                      >
+                        View College
+                      </Link>
+                    </div>
                   </div>
                 ))}
             </div>
 
-            <div className="px-5 sm:px-7 py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 rounded-b-3xl">
-              <p className="text-[13px] text-slate-500">Not sure which campus suits your child?</p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-gold hover:bg-[#ffe135] text-slate-900 text-sm font-bold px-5 py-2.5 transition-colors"
-              >
-                Make an Admission Enquiry <ArrowRight size={15} />
-              </Link>
-            </div>
+            {!enquiry && (
+              <div className="px-4 sm:px-7 py-2.5 sm:py-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-3 bg-slate-50 sm:rounded-b-3xl">
+                <p className="text-xs sm:text-[13px] text-slate-500">Not sure which campus suits your child?</p>
+                <button
+                  type="button"
+                  onClick={() => setEnquiry({ kind: tab === "colleges" ? "college" : "school" })}
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-gold hover:bg-[#ffe135] text-slate-900 text-[13px] sm:text-sm font-bold px-5 py-2 sm:py-2.5 max-sm:w-full max-sm:justify-center transition-colors cursor-pointer"
+                >
+                  Make an Admission Enquiry <ArrowRight size={15} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

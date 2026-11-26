@@ -19,6 +19,7 @@ import ConnectSection from "@/components/home/ConnectSection";
 import BrandLogos from "@/components/home/BrandLogos";
 import FiveArts from "@/components/home/FiveArtsShowcase";
 import JsonLd from "@/components/seo/JsonLd";
+import BannerImageSchema from "@/components/seo/BannerImageSchema";
 import VideoSchema from "@/components/seo/VideoSchema";
 import { campusesSchema } from "@/lib/campusSchema";
 import { HOME_FAQS } from "@/data/pageFaqs";
@@ -38,6 +39,7 @@ export default function Home() {
   return (
     <main className="flex-1 flex flex-col">
       <JsonLd data={faqSchema(HOME_FAQS)} />
+      <BannerImageSchema src="/images/og-achariya.webp" width={1200} height={630} title="ACHARIYA World Class Education" subtitle="Students learning together at an ACHARIYA campus" />
       <JsonLd data={campusesSchema()} />
       <VideoSchema page="/" />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: "/", about: ["Schools in Puducherry", "Schools in Tamil Nadu", "CBSE, ICSE and State Board schools", "Colleges"] })} />

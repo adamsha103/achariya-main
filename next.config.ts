@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
       // The Trending ACHARIYA pages (News and Activities) were removed; old links land on Campus Life
       { source: "/trending-achariya", destination: "/campus-life", permanent: false },
       { source: "/trending-achariya/:path*", destination: "/campus-life", permanent: false },
+      // The Help Desk page was removed; old links land on Contact (Academic Rules stays at /help-desk/academic-rules)
+      { source: "/help-desk", destination: "/contact", permanent: false },
       // The Study Materials (CBSE syllabus) pages were removed; old links land on Curriculum
       { source: "/study-materials/:path*", destination: "/academics/curriculum", permanent: false },
     ];

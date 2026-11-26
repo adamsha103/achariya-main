@@ -46,7 +46,7 @@ export default function InfluentialFactorsPage() {
           </>
         }
       />
-      <QuoteFaq id="influential" faqs={INFLUENTIAL_FAQS} title="Influential Factors" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.webp" />
+      <QuoteFaq id="influential" faqs={INFLUENTIAL_FAQS} title="Influential Factors" icons={["search", "award", "chart"]} leftArt="/images/academics/art-globe-books.webp" />
       <CurriculumCTA />
     </main>
   );

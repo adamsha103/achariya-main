@@ -456,6 +456,10 @@ export default function RankingsRecords() {
           <span key={x} className="cta-spark absolute bottom-0 rounded-full bg-[#e8b531] shadow-[0_0_8px_2px_rgba(232,181,49,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.7}s`, animationDuration: `${9 + (i % 3)}s` }} aria-hidden="true" />
         ))}
 
+        {/* Gold cups floating at both sides (wide screens only, where there is room beside the photos) */}
+        <Image src="/images/awards/honour-trophy.webp" alt="" width={800} height={700} sizes="220px" className="aw-float hidden min-[1700px]:block pointer-events-none absolute left-[4.5%] top-[36%] w-[11rem] h-auto drop-shadow-[0_16px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
+        <Image src="/images/academics/art-trophy-books.webp" alt="" width={700} height={685} sizes="200px" style={{ animationDelay: "-3s" }} className="aw-float hidden min-[1700px]:block pointer-events-none absolute right-[2.5%] top-[52%] w-[11rem] h-auto drop-shadow-[0_16px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
+
         <div className="relative site-container">
           <Heading label="Moments of pride" title="Awards" accent="& Blindfolded Records" />
           <div className="mt-9 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">

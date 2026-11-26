@@ -13,7 +13,8 @@ export default function BannerAndBreadCrumb({ title = "Page Title", img }: { tit
   const banner = bannerFor(pathname);
   const parts = pathname.split("/").filter(Boolean);
   const nice = (s: string) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-  const trail = parts.slice(0, -1).map((part, i) => ({ label: nice(part), href: `/${parts.slice(0, i + 1).join("/")}` }));
+  // "/help-desk" has no page of its own any more (only Academic Rules under it), so it is left out of the trail
+  const trail = parts.slice(0, -1).map((part, i) => ({ label: nice(part), href: `/${parts.slice(0, i + 1).join("/")}` })).filter((t) => t.href !== "/help-desk");
   const cleanTitle = title.trim();
 
   return (

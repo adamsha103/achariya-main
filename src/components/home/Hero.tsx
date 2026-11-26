@@ -435,15 +435,24 @@ export default function Hero({
             {/* Our Story video fills the photo area like the slides, looping with no player controls. Shifted right on desktop to centre it beside the curve */}
             {isVideoPlaying && youtubeId && (
               // A slide's own video covers the whole photo area, cropping the overflow, so no black bars show.
-              // The ACHARIYA Story video has words on screen, so it is shown whole instead: fitted inside the area, to the right of the curve
-              <div className={`absolute inset-y-0 right-0 overflow-hidden [container-type:size] ${youtubeId === STORY_YOUTUBE ? "left-0 xl:left-[185px] bg-[#0e1130]" : "left-0 bg-black"}`}>
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-                  title={SLIDES[activeSlide].caption.text}
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none ${youtubeId === STORY_YOUTUBE ? "w-[min(100cqw,177.78cqh)] h-[min(100cqh,56.25cqw)]" : "w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)]"}`}
-                />
+              // The ACHARIYA Story video has words on screen, so it is shown whole (never cropped) and as large as fits. Its navy
+              // backdrop fills the whole photo area up to the curve (so no slide photo peeks through). On desktop the video is
+              // fitted inside this box of the photo area:
+              //   left 60px: where the curve bulges furthest left, so the video's middle meets the curve and only its left
+              //   corners tuck behind it (as the slide photos do);  top 0: full height, the close button sits over its corner;
+              //   bottom 12% + 11px: the white panel's slanted bottom edge (hero-panel-curve) hides that much at the right edge
+              //   (12% of the panel's height, and the panel is 94px taller than this photo area)
+              // Below desktop the photo area is already a 16:9 card, so the video simply fills it.
+              <div className={`absolute inset-0 ${youtubeId === STORY_YOUTUBE ? "bg-[#0e1130]" : "bg-black"}`}>
+                <div className={`absolute overflow-hidden [container-type:size] ${youtubeId === STORY_YOUTUBE ? "inset-0 xl:left-[60px] xl:bottom-[calc(12%+11px)]" : "inset-0"}`}>
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                    title={SLIDES[activeSlide].caption.text}
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                    className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none ${youtubeId === STORY_YOUTUBE ? "w-[min(100cqw,177.78cqh)] h-[min(100cqh,56.25cqw)]" : "w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)]"}`}
+                  />
+                </div>
               </div>
             )}
             {isVideoPlaying && !youtubeId && (

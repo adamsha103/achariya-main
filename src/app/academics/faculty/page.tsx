@@ -226,8 +226,8 @@ export default function FacultyPage() {
         <span className="hidden lg:block pointer-events-none absolute left-0 bottom-0 w-[38%] h-40 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_20%_100%,#000_10%,transparent_65%)] opacity-50" aria-hidden="true" />
         <span className="hidden lg:block pointer-events-none absolute right-0 top-0 w-[30%] h-32 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_90%_0%,#000_10%,transparent_65%)] opacity-40" aria-hidden="true" />
         {/* Trophy on the left */}
-        <Image src="/images/faculty/trophy-podium.webp" alt="" width={359} height={292} className="aw-float hidden xl:block pointer-events-none absolute left-[4%] top-[32%] w-[22rem] h-auto [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" aria-hidden="true" />
-        <Image src="/images/faculty/campus-sketch-night.webp" alt="" width={504} height={276} className="hidden xl:block pointer-events-none absolute right-[1%] top-[10%] w-[32rem] h-auto [mask-image:radial-gradient(closest-side,#000_70%,transparent_100%)]" aria-hidden="true" />
+        <Image src="/images/academics/art-trophy-books.webp" alt="" width={700} height={685} sizes="260px" className="aw-float hidden xl:block pointer-events-none absolute left-[5%] top-[28%] w-[12rem] min-[1700px]:w-[15rem] h-auto drop-shadow-[0_0_28px_rgba(240,191,60,0.35)]" aria-hidden="true" />
+        <Image src="/images/academics/strip-campus-night.webp" alt="" width={1240} height={358} sizes="420px" style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[3%] top-[24%] w-[17rem] min-[1700px]:w-[24rem] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
           <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.5}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
         ))}
@@ -275,13 +275,10 @@ export default function FacultyPage() {
           <Image src="/images/faculty/cap-books.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />
         </span>
         <span style={{ animationDelay: "-2s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[10%] top-10 w-32 h-36" aria-hidden="true">
-          <Image src="/images/faculty/pencil-cup.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />
+          <Image src="/images/academics/art-pencil-cup.webp" alt="" fill sizes="160px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
         </span>
-        <span style={{ animationDelay: "-4s" }} className="aw-float hidden xl:block pointer-events-none absolute left-[1%] bottom-24 w-80 h-64" aria-hidden="true">
-          <Image src="/images/faculty/open-book-sketch.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />
-        </span>
-        <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-0 top-[44%] w-[24rem] h-64" aria-hidden="true">
-          <Image src="/images/faculty/campus-sketch-cream.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />
+        <span style={{ animationDelay: "-4s" }} className="aw-float hidden xl:block pointer-events-none absolute left-[3%] bottom-24 w-48 h-36 min-[1700px]:w-64 min-[1700px]:h-48" aria-hidden="true">
+          <Image src="/images/academics/art-open-book.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
         </span>
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>

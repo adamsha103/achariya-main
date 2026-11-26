@@ -42,7 +42,7 @@ export default function WowSchoolingPage() {
           </>
         }
       />
-      <QuoteFaq id="wow" faqs={WOW_FAQS} title="WOW Schooling" icons={["search", "award", "chart"]} leftArt="/images/infrastructure/coe-globe-books.webp" />
+      <QuoteFaq id="wow" faqs={WOW_FAQS} title="WOW Schooling" icons={["search", "award", "chart"]} leftArt="/images/academics/art-globe-books.webp" />
       <CurriculumCTA />
     </main>
   );

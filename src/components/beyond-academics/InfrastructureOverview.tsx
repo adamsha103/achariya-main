@@ -82,7 +82,7 @@ export default function InfrastructureOverview() {
         quote={<>We believe that the environment is <span className="font-bold text-[#fad000]">the third teacher.</span></>}
         faqs={INFRASTRUCTURE_FAQS}
         title="Facilities"
-        leftArt="/images/infrastructure/coe-globe-books.webp"
+        leftArt="/images/academics/art-globe-books.webp"
         flow
         icons={["search", "award", "chart"]}
       />

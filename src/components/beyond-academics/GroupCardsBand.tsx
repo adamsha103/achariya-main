@@ -9,7 +9,7 @@ import { bannerFor } from "@/data/pageBanners";
 import { subHref, type SubPageGroup } from "@/data/subPages";
 
 // The pages of a group as numbered photo cards on a navy band, with gold drawings at the sides
-export default function GroupCardsBand({ id, group, icons, title, art }: { id: string; group: SubPageGroup; icons: Record<string, LucideIcon>; title: ReactNode; art?: ReactNode }) {
+export default function GroupCardsBand({ id, group, icons, title, art, footer }: { id: string; group: SubPageGroup; icons: Record<string, LucideIcon>; title: ReactNode; art?: ReactNode; footer?: ReactNode }) {
   return (
     <Band id={id} ribbons={false} goldCurves>
       {art}
@@ -88,6 +88,7 @@ export default function GroupCardsBand({ id, group, icons, title, art }: { id: s
             );
           })}
         </ul>
+        {footer}
       </div>
     </Band>
   );

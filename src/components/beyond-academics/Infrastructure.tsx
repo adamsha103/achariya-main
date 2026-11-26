@@ -501,8 +501,8 @@ export function ThinkRooms() {
         </div>
 
         <div className="relative site-container mt-10 sm:mt-12 max-w-5xl">
-          <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-56 2xl:-right-80 top-20 w-64 h-64" aria-hidden="true">
-            <Image src="/images/infrastructure/think-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_85%,transparent_100%)]" />
+          <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-52 min-[1700px]:-right-80 top-20 w-48 h-48 min-[1700px]:w-64 min-[1700px]:h-64" aria-hidden="true">
+            <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
           </span>
           <Reveal className="text-center">
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">
@@ -832,10 +832,10 @@ export function CentreOfExcellence() {
         <StageArt kind="gear" className="ce-spin-rev right-[4%] top-[14%] w-10 h-10" delay="0s" />
         {/* Cap and books on the left, the certificate scroll on the right */}
         <span className="aw-float hidden xl:block pointer-events-none absolute left-[2%] 2xl:left-[5%] top-1/2 -mt-28 w-56 h-56" aria-hidden="true">
-          <Image src="/images/infrastructure/coe-cap-books.webp" alt="" fill sizes="240px" className="object-contain [mask-image:radial-gradient(closest-side,#000_70%,transparent_100%)]" />
+          <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="240px" className="object-contain drop-shadow-[0_0_24px_rgba(240,191,60,0.35)]" />
         </span>
         <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[2%] 2xl:right-[5%] top-1/2 -mt-28 w-56 h-56" aria-hidden="true">
-          <Image src="/images/infrastructure/coe-scroll.webp" alt="" fill sizes="240px" className="object-contain [mask-image:radial-gradient(closest-side,#000_70%,transparent_100%)]" />
+          <Image src="/images/academics/art-medal.webp" alt="" fill sizes="240px" className="object-contain drop-shadow-[0_0_24px_rgba(240,191,60,0.35)]" />
         </span>
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
           <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.5}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
@@ -924,10 +924,10 @@ export function CentreOfExcellence() {
           {/* The books, with the globe and the cap beside them */}
           <div className="relative mt-8 lg:mt-10 max-w-[64rem] mx-auto">
             <span className="aw-float hidden xl:block pointer-events-none absolute -left-72 top-1/2 -mt-32 w-64 h-64" aria-hidden="true">
-              <Image src="/images/infrastructure/coe-globe-books.webp" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [clip-path:inset(0_0_0_24%)] [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
+              <Image src="/images/academics/art-globe-books.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
             </span>
-            <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-72 top-1/2 -mt-36 w-64 h-72" aria-hidden="true">
-              <Image src="/images/infrastructure/coe-cap-books-cream.webp" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
+            <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-72 top-1/2 -mt-28 w-64 h-56" aria-hidden="true">
+              <Image src="/images/academics/art-cap-books.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
             </span>
             <ul className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
               {COE_WORKS.map((w, i) => (
@@ -1006,8 +1006,8 @@ export function CentreOfExcellence() {
         </div>
 
         <div className="relative site-container mt-10 sm:mt-12 max-w-5xl">
-          <span style={{ animationDelay: "-2s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-60 2xl:-right-80 top-28 w-56 h-56" aria-hidden="true">
-            <Image src="/images/infrastructure/coe-bulb-books.webp" alt="" fill sizes="240px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_80%,transparent_100%)]" />
+          <span style={{ animationDelay: "-2s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-56 min-[1700px]:-right-80 top-28 w-48 h-48 min-[1700px]:w-56 min-[1700px]:h-56" aria-hidden="true">
+            <Image src="/images/academics/art-open-book.webp" alt="" fill sizes="240px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
           </span>
           <Reveal className="text-center">
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">

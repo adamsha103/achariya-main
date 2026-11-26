@@ -110,11 +110,8 @@ export default function JaihoPage() {
           ))}
         </svg>
         <SparklesBg />
-        <span className="aw-float hidden 2xl:block pointer-events-none absolute left-8 bottom-10 w-72 h-36" aria-hidden="true">
-          <Image src="/images/icon-academy/cap-books.webp" alt="" fill sizes="300px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_88%,transparent_100%)]" />
-        </span>
-        <span style={{ animationDelay: "-2s" }} className="aw-float hidden 2xl:block pointer-events-none absolute right-6 bottom-6 w-72 h-60" aria-hidden="true">
-          <Image src="/images/icon-academy/child-star.webp" alt="" fill sizes="300px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_88%,transparent_100%)]" />
+        <span style={{ animationDelay: "-2s" }} className="aw-float hidden min-[1700px]:block pointer-events-none absolute right-10 bottom-10 w-56 h-48" aria-hidden="true">
+          <Image src="/images/academics/art-medal.webp" alt="" fill sizes="240px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
         </span>
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-[72rem] mx-auto lg:px-28">
@@ -276,11 +273,11 @@ export default function JaihoPage() {
         </svg>
 
         <div className="relative site-container max-w-5xl">
-          <span className="aw-float hidden xl:block pointer-events-none absolute -left-64 2xl:-left-96 top-24 w-60 h-60" aria-hidden="true">
-            <Image src="/images/icon-academy/bulb-book-sketch.webp" alt="" fill sizes="300px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_88%,transparent_100%)]" />
+          <span className="aw-float hidden xl:block pointer-events-none absolute -left-56 min-[1700px]:-left-80 top-24 w-48 h-48 min-[1700px]:w-60 min-[1700px]:h-60" aria-hidden="true">
+            <Image src="/images/academics/art-open-book.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
           </span>
-          <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-64 2xl:-right-96 top-20 w-56 h-64" aria-hidden="true">
-            <Image src="/images/icon-academy/cap-books-sketch.webp" alt="" fill sizes="300px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_88%,transparent_100%)]" />
+          <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-56 min-[1700px]:-right-80 top-20 w-48 h-48 min-[1700px]:w-56 min-[1700px]:h-56" aria-hidden="true">
+            <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
           </span>
           <Reveal className="text-center">
             <span className="mx-auto flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-2 ring-[#f0cf7a] text-[#fbe7b0]" aria-hidden="true">

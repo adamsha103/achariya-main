@@ -224,16 +224,16 @@ export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }
           <Reveal className="relative site-container flex items-center justify-center gap-6 pt-8">
             <Image src={LAUREL} alt="" width={246} height={342} className="aw-sway hidden lg:block shrink-0 h-32 w-auto" aria-hidden="true" />
             <div className="relative w-full max-w-4xl">
-              <blockquote className={`relative rounded-full p-[3px] ${GOLD_FRAME} shadow-[0_26px_50px_-22px_rgba(122,15,20,0.85),0_0_30px_rgba(240,191,60,0.35)]`}>
+              <blockquote className={`relative rounded-[2.75rem] sm:rounded-full [&_.rounded-full]:max-sm:rounded-[2.5rem] p-[3px] ${GOLD_FRAME} shadow-[0_26px_50px_-22px_rgba(122,15,20,0.85),0_0_30px_rgba(240,191,60,0.35)]`}>
                 <div className="relative rounded-full bg-[radial-gradient(ellipse_at_50%_0%,#b3262c_0%,#98141a_45%,#6e0b10_100%)] p-2">
-                  <div className="relative rounded-full ring-1 ring-[#f0cf7a]/80 px-8 sm:px-16 pt-9 pb-7 text-center text-white">
+                  <div className="relative rounded-full ring-1 ring-[#f0cf7a]/80 px-7 sm:px-16 pt-6 pb-4 sm:pt-9 sm:pb-7 text-center text-white">
                     <span className="absolute inset-0 overflow-hidden rounded-full pointer-events-none" aria-hidden="true"><span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: "2s" }} /></span>
-                    <p className="relative text-xl sm:text-[1.7rem] italic leading-snug" style={SERIF}>{quote}</p>
+                    <p className="relative text-[1.0625rem] sm:text-[1.7rem] italic leading-snug" style={SERIF}>{quote}</p>
                   </div>
                 </div>
               </blockquote>
               <span className="absolute inset-x-0 -top-8 flex justify-center pointer-events-none" aria-hidden="true">
-                <Quote className="aw-float w-14 h-14 rotate-180 text-[#e8b531] fill-[#f6c945] drop-shadow-[0_4px_6px_rgba(120,60,0,0.4)]" />
+                <Quote className="aw-float w-10 h-10 sm:w-14 sm:h-14 max-sm:mt-2 rotate-180 text-[#e8b531] fill-[#f6c945] drop-shadow-[0_4px_6px_rgba(120,60,0,0.4)]" />
               </span>
             </div>
             <Image src={LAUREL} alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden lg:block shrink-0 h-32 w-auto -scale-x-100" aria-hidden="true" />
@@ -249,25 +249,25 @@ export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }
       )}
       {faqs && (
         <div id={`${id}-faq`} className={`relative site-container max-w-5xl ${quote ? "mt-10 sm:mt-12" : ""}`}>
-          <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-56 2xl:-right-80 top-20 w-64 h-64" aria-hidden="true">
-            <Image src="/images/infrastructure/think-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_85%,transparent_100%)]" />
+          <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-52 min-[1700px]:-right-80 top-20 w-48 h-48 min-[1700px]:w-64 min-[1700px]:h-64" aria-hidden="true">
+            <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
           </span>
           {leftArt && (
-            <span className="kit-sway hidden xl:block pointer-events-none absolute -left-56 2xl:-left-80 top-24 w-64 h-64" aria-hidden="true">
-              <Image src={leftArt} alt="" fill sizes="260px" className="object-contain mix-blend-multiply [clip-path:inset(0_0_0_24%)] [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
+            <span className="kit-sway hidden xl:block pointer-events-none absolute -left-52 min-[1700px]:-left-80 top-24 w-48 h-48 min-[1700px]:w-64 min-[1700px]:h-64" aria-hidden="true">
+              <Image src={leftArt} alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
             </span>
           )}
           <Reveal className="text-center">
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">
               <MessagesSquare size={20} strokeWidth={2} />
             </span>
-            <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
+            <h2 className="text-[1.375rem] min-[400px]:text-[1.75rem] sm:text-4xl lg:text-[2.75rem] leading-tight mt-2 sm:mt-3 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
               <span style={SERIF}>{title}: <span className="text-[#98141a]">Quick Answers</span></span>
               <span className="hidden sm:block h-[2px] w-16 bg-gradient-to-l from-transparent to-[#c9962c]" aria-hidden="true" />
             </h2>
           </Reveal>
-          <Reveal className="mt-7">
+          <Reveal className="mt-4 sm:mt-7">
             <FaqAccordion faqs={faqs} icons={icons ?? ["search", "award", "chart"]} />
           </Reveal>
         </div>

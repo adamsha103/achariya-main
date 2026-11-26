@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Heading from "@/components/ui/Heading";
-import hostelImg from "@/assets/images/hostel/Hostel-1.webp";
+import hostelImg from "@/assets/images/hostel/hostel-premium-courtyard.webp";
 import { Bed, ShieldCheck, HeartPulse, Activity } from "lucide-react";
 
 export default function Hostel() {
