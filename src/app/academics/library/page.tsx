@@ -12,6 +12,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/academics/library";
 const DESCRIPTION =
@@ -166,6 +167,7 @@ export default function LibraryPage() {
         </div>
       </Band>
 
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

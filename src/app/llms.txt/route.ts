@@ -1,5 +1,16 @@
 import { BLOG_POSTS } from "@/data/blogs";
+import celebrationsData from "@/data/celebrationsData.json";
+import { ALL_GROUPS, subHref } from "@/data/subPages";
 import { SITE_NAME, absoluteUrl } from "@/lib/seo";
+
+// Pages outside the menus' sub-page groups that the main list does not name
+const MORE_PAGES = [
+  { label: "25-Year Journey", path: "/about/25-year-journey", note: "how ACHARIYA grew from one conviction in 2000 into colleges, schools, companies and initiatives" },
+  { label: "Our Institutions", path: "/about/our-institutions", note: "the schools, colleges and academies of ACHARIYA World Class Education, from ACHARIYA Siksha Mandir to WOW Academy" },
+  { label: "Rankings & Records", path: "/awards/rankings-and-records", note: "school rankings, the British Council International School Award and the Swachh Vidyalaya Puraskar Award" },
+  { label: "Academic Initiatives", path: "/academics/academic-initiatives", note: "ICON Academy for multiple intelligences, JAIHO for entrepreneurship, MIWAY ed-tech and the WOW in Me life-skills curriculum" },
+  { label: "Academic Rules", path: "/help-desk/academic-rules", note: "rules and regulations for parents and students, including visits, uniforms, phones and fees" },
+];
 
 // A plain summary and page list for AI tools, following the llms.txt proposal
 export function GET() {
@@ -65,7 +76,27 @@ ${link("Why ACHARIYA", "/testimonials", "why parents choose ACHARIYA, with testi
 
 ## Blog
 
+${link("Blog", "/blogs", "articles for parents on choosing a school, boards, admissions and life at ACHARIYA")}
 ${BLOG_POSTS.map((p) => link(p.title, `/blogs/${p.slug}`, p.description)).join("\n")}
 `;
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  // Every remaining page, built from the same data as the site menus, so new pages are listed automatically
+  const listed = (path: string) => body.includes(`](${absoluteUrl(path)})`);
+  const section = (title: string, lines: string[]) => (lines.length ? `\n## ${title}\n\n${lines.join("\n")}\n` : "");
+  const more = [
+    section("More about ACHARIYA", MORE_PAGES.filter((p) => !listed(p.path)).map((p) => link(p.label, p.path, p.note))),
+    ...ALL_GROUPS.map((group) =>
+      section(`${group.label}: every page`, [
+        ...(listed(group.href) ? [] : [link(group.label, group.href, `overview of every ${group.label} page`)]),
+        ...group.pages.filter((page) => !listed(subHref(group, page))).map((page) => link(page.label, subHref(group, page), page.text)),
+      ]),
+    ),
+    section(
+      "Celebrations",
+      (celebrationsData as { slug: string; title: string; desc: string }[])
+        .map((c) => ({ ...c, path: `/campus-life/celebration/${c.slug}` }))
+        .filter((c) => !listed(c.path))
+        .map((c) => link(c.title, c.path, c.desc)),
+    ),
+  ].join("");
+  return new Response(body + more, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

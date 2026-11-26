@@ -5,6 +5,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/academics/methods-and-learning-styles";
 
@@ -23,6 +24,7 @@ export default function MethodologyPage() {
       <ScrollEnter />
       <BannerAndBreadCrumb title="Methodology & Learning" />
       <Methodology />
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

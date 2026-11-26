@@ -8,6 +8,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import { campusesSchema } from "@/lib/campusSchema";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/schools";
 
@@ -34,6 +35,7 @@ export default function SchoolsPage() {
       <BoardsDetail />
       <SchoolsOverview />
       <CampusFinder />
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

@@ -11,6 +11,7 @@ import { QuoteFaq } from "@/components/beyond-academics/PremiumKit";
 import PremiumHero from "@/components/ui/PremiumHero";
 import BrandBand from "@/components/ui/BrandBand";
 import { bannerFor } from "@/data/pageBanners";
+import { faqsFor } from "@/data/faqs";
 import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta, webPageSchema, type Faq } from "@/lib/seo";
 
@@ -127,7 +128,9 @@ function PrevNext({ group, current }: { group: SubPageGroup; current: string }) 
 // hideLead: leave out the italic line under the group menu, for pages whose own content already says it
 // faqs: questions and answers shown after the page content (and sent to search engines as FAQ data)
 // navIcons and groupIcon: an icon for each page of the group, which shows the larger group band with an icon menu
-export default function SubPageShell({ group, page, children, cta, subtitle, hideLead = false, faqs, navIcons, groupIcon }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string; hideLead?: boolean; faqs?: Faq[]; navIcons?: Record<string, LucideIcon>; groupIcon?: LucideIcon }) {
+export default function SubPageShell({ group, page, children, cta, subtitle, hideLead = false, faqs: ownFaqs, navIcons, groupIcon }: { group: SubPageGroup; page: SubPage; children: ReactNode; cta?: ReactNode; subtitle?: string; hideLead?: boolean; faqs?: Faq[]; navIcons?: Record<string, LucideIcon>; groupIcon?: LucideIcon }) {
+  // A page's Quick Answers come from src/data/faqs when it is not given its own
+  const faqs = ownFaqs ?? faqsFor(subHref(group, page));
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: group.main.label, path: group.main.href }, { name: group.label, path: group.href }, { name: page.label, path: subHref(group, page) }])} />
@@ -161,6 +164,7 @@ export default function SubPageShell({ group, page, children, cta, subtitle, hid
 // hero: an optional banner that replaces the standard one
 // description: when given, the page is also described with WebPage schema
 export function SinglePageShell({ title, subtitle, trail, children, cta, hero, description }: { title: string; subtitle?: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode; hero?: ReactNode; description?: string }) {
+  const faqs = faqsFor(trail[trail.length - 1].path);
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...trail])} />
@@ -168,6 +172,7 @@ export function SinglePageShell({ title, subtitle, trail, children, cta, hero, d
       {hero ?? <PremiumHero title={title} subtitle={subtitle} />}
       <BrandBand />
       {children}
+      {faqs && <QuickAnswers faqs={faqs} title={`${title}: Quick Answers`} maroon />}
       {cta}
     </main>
   );

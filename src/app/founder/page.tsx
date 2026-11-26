@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { FOUNDER_ID, absoluteUrl, breadcrumbSchema, founderSchema, pageMeta } from "@/lib/seo";
 import founderPhoto from "@/assets/images/md/MD.webp";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const title = "Dr. J. Arawindhan, Founder & Chief Mentor | ACHARIYA";
 const description =
@@ -64,6 +65,7 @@ export default function FounderPage() {
 
 
       {/* Final call to action */}
+      <PageFaqs path="/founder" />
       <FounderCTA />
     </main>
   );

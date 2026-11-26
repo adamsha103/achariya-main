@@ -8,6 +8,7 @@ import GalleryGrid, { type GalleryPhoto } from "@/components/gallery/GalleryGrid
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
 import { breadcrumbSchema, imageGallerySchema, pageMeta, webPageSchema } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/gallery";
 
@@ -112,6 +113,7 @@ export default function GalleryPage() {
 
       <EventGallery />
 
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

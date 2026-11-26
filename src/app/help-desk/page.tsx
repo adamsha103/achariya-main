@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import PageFaqs from "@/components/seo/PageFaqs";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { MoreLink } from "@/components/ui/SubPageShell";
@@ -248,6 +249,7 @@ export default function HelpDeskPage() {
 
         </div>
       </section>
+      <PageFaqs path="/help-desk" />
       <MoreLink href="/help-desk/academic-rules" title="Academic Rules & Regulations" text="The rules for parents and students at ACHARIYA schools." />
     </main>
   );

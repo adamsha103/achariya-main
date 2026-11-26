@@ -3,6 +3,7 @@ import WhyAchariya from "@/components/WhyAchariya";
 import PageSchema from "@/components/seo/PageSchema";
 import VideoSchema from "@/components/seo/VideoSchema";
 import { pageMeta } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/testimonials";
 const DESCRIPTION =
@@ -20,6 +21,7 @@ function WhyChooseAchariyaPageContent() {
       <PageSchema title="Why Choose ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Why ACHARIYA", path: "/testimonials" }]} about={["Multiple Intelligence education","Testimonials"]} />
       <VideoSchema page={PATH} />
       <WhyAchariya />
+      <PageFaqs path={PATH} />
     </>
   );
 }

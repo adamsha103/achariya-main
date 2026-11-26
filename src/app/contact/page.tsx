@@ -6,6 +6,7 @@ import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
 import { campusesSchema } from "@/lib/campusSchema";
 import JsonLd from "@/components/seo/JsonLd";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/contact";
 const DESCRIPTION =
@@ -20,6 +21,7 @@ export default function ContactPage() {
       <PageSchema title="Contact Us" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Contact Us", path: "/contact" }]} type="ContactPage" about={["Admissions","Campus contacts"]} />
       <AboutHero {...PAGE_BANNERS["/contact"]} label="Connect" title="Contact Us" subtitle="Admissions 2027–28" current="Contact Us" />
       <Contact />
+    <PageFaqs path={PATH} />
     </main>
   );
 }

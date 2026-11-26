@@ -11,6 +11,7 @@ import PageSchema from "@/components/seo/PageSchema";
 import Reveal from "@/components/ui/Reveal";
 import celebrationsData from "@/data/celebrationsData.json";
 import { pageMeta } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 type Fest = { slug: string; title: string; desc: string; inDepthDesc: string; date: string; highlights: string[]; image: string; gallery: string[] };
 type Props = { params: Promise<{ slug: string }> };
@@ -122,6 +123,7 @@ export default async function CelebrationDetailPage({ params }: Props) {
           </div>
         </CreamSection>
       )}
+      <PageFaqs path={path} />
       <EnrolCTA />
     </main>
   );

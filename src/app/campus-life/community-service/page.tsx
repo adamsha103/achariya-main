@@ -6,6 +6,7 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/campus-life/community-service";
 const DESCRIPTION =
@@ -29,6 +30,7 @@ export default function CommunityServicePage() {
       />
       <CommunityService />
       <CommunityGallery />
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

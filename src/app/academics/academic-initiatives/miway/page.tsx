@@ -15,6 +15,7 @@ import OurEnvironment from "@/components/academic-initiatives/miway/OurEnvironme
 import GroupNavBand from "@/components/ui/GroupNavBand";
 import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/academics/academic-initiatives/miway";
 const DESCRIPTION = "MIWAY is ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids for the neuroscience-backed MIWAY curriculum.";
@@ -67,6 +68,7 @@ export default function MiwayPage() {
         <StageArt tone="medal" kind="blocks" className="aw-float right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <OurEnvironment />
       </CreamSection>
+      <PageFaqs path={PATH} />
       <GroupMoreBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "miway")!} icons={INITIATIVE_ICONS} />
     </main>
   );

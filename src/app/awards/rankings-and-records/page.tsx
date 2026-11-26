@@ -3,6 +3,7 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import RankingsRecords from "@/components/awards/RankingsRecords";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/awards/rankings-and-records";
 
@@ -18,6 +19,7 @@ export default function RankingsPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Awards & Honours", path: "/awards" }, { name: "Rankings & Records", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "WebPage" })} />
       <RankingsRecords />
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

@@ -2,6 +2,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import HigherEducation from "@/components/academics/HigherEducation";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/colleges";
 
@@ -18,6 +19,7 @@ export default function CollegesPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Colleges", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <HigherEducation />
+    <PageFaqs path={PATH} />
     </main>
   );
 }

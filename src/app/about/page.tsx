@@ -4,6 +4,7 @@ import AboutHero from "@/components/about/AboutHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const title = "About ACHARIYA World Class Education | Since 2000";
 const description =
@@ -30,6 +31,7 @@ export default function AboutPage() {
       <div className="relative bg-[#fdf8ef]">
         <AboutOverview />
       </div>
+      <PageFaqs path="/about" />
       <AboutCta />
     </main>
   );

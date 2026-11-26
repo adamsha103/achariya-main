@@ -3,6 +3,7 @@ import Laboratories from "@/components/home/Laboratories";
 import PageSchema from "@/components/seo/PageSchema";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { pageMeta } from "@/lib/seo";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/academics/advanced-laboratories";
 const DESCRIPTION =
@@ -16,6 +17,7 @@ export default function AdvancedLaboratoriesPage() {
       <PageSchema title="Advanced Laboratories at ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Academics", path: "/academics" }, { name: "Advanced Laboratories", path: PATH }]} about={["Science laboratories", "Computer laboratory", "STEM education"]} />
       <BannerAndBreadCrumb title=" Our Advanced Labs" />
       <Laboratories />
+    <PageFaqs path={PATH} />
     </div>
   );
 }

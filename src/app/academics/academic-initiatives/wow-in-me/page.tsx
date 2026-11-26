@@ -13,6 +13,7 @@ import WowMethodology from "@/components/academic-initiatives/wow-in-me/WowMetho
 import GroupNavBand from "@/components/ui/GroupNavBand";
 import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/academics/academic-initiatives/wow-in-me";
 const DESCRIPTION = "WOW in Me is ACHARIYA's signature life-skills curriculum for students from Grades 1 to 12.";
@@ -51,6 +52,7 @@ export default function WowInMePage() {
         <StageArt tone="medal" kind="thought" className="au-note right-[3%] top-[70%] w-16 h-16" delay="-1.4s" />
         <WowMethodology />
       </CreamSection>
+      <PageFaqs path={PATH} />
       <GroupMoreBand group={INITIATIVES_GROUP} page={INITIATIVES_GROUP.pages.find((p) => p.slug === "wow-in-me")!} icons={INITIATIVE_ICONS} />
     </main>
   );

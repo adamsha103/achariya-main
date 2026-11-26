@@ -30,6 +30,7 @@ import { ORG_ID, absoluteUrl, breadcrumbSchema, pageMeta, webPageSchema } from "
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -485,6 +486,7 @@ export default function VisionMissionPage() {
           </div>
         </Reveal>
       </section>
+      <PageFaqs path="/visionmission" />
     </main>
   );
 }

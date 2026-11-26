@@ -12,6 +12,7 @@ import Reveal from "@/components/ui/Reveal";
 import type { SubPageGroup } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import overviewImg from "@/assets/images/academics/overview-building-confident-learners.webp";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/academics";
 
@@ -105,6 +106,7 @@ export default function AcademicsPage() {
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
       />
 
+      <PageFaqs path={PATH} />
       <CurriculumCTA />
     </main>
   );

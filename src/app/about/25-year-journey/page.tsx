@@ -4,6 +4,7 @@ import { pageSerif } from "@/components/about/PageHero";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/about/25-year-journey";
 
@@ -30,6 +31,7 @@ export default function JourneyPage() {
         photoPosition="object-[80%_45%]"
       />
       <Journey25 />
+    <PageFaqs path={PATH} />
     </main>
   );
 }

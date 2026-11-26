@@ -13,6 +13,7 @@ import Reveal from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
 import fiveArtsPhoto from "@/assets/images/sports/art-3.webp";
 import communityPhoto from "@/assets/images/wow-students/Wow-12.webp";
+import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/campus-life";
 const DESCRIPTION =
@@ -135,6 +136,7 @@ export default function BeyondAcademicsPage() {
           </ul>
         </div>
       </CreamSection>
+      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );
