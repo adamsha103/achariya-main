@@ -8,9 +8,7 @@ import FloatingButtons from "@/components/ui/FloatingButtons";
 import FloatingSocials from "@/components/ui/FloatingSocials";
 import CursorGlow from "@/components/ui/CursorGlow";
 import ScrollReveal from "@/components/home/ScrollReveal";
-import JsonLd from "@/components/seo/JsonLd";
-import { SITE_NAME, SITE_URL, organizationSchema } from "@/lib/seo";
-import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { pageSerif } from "@/components/about/PageHero";
 
 const poppins = Poppins({
@@ -71,7 +69,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <JsonLd data={organizationSchema(logo.src)} />
         <Navbar />
         {children}
         <Footer />

@@ -23,7 +23,8 @@ import BannerImageSchema from "@/components/seo/BannerImageSchema";
 import VideoSchema from "@/components/seo/VideoSchema";
 import { campusesSchema } from "@/lib/campusSchema";
 import { HOME_FAQS } from "@/data/pageFaqs";
-import { faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { faqSchema, organizationSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 
 export const metadata = pageMeta({
@@ -38,6 +39,8 @@ export const metadata = pageMeta({
 export default function Home() {
   return (
     <main className="flex-1 flex flex-col">
+      {/* The organisation, its founder and the website: on the home page only */}
+      <JsonLd data={organizationSchema(logo.src)} />
       <JsonLd data={faqSchema(HOME_FAQS)} />
       <BannerImageSchema src="/images/og-achariya.webp" width={1200} height={630} title="ACHARIYA World Class Education" subtitle="Students learning together at an ACHARIYA campus" />
       <JsonLd data={campusesSchema()} />

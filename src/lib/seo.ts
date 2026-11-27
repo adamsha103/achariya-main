@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-// The live address. Vercel supplies its production domain automatically; set NEXT_PUBLIC_SITE_URL to override it.
-const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// The live address: every canonical link, sitemap entry, schema id and share link is built on it.
+// The site answers on www.achariya.in (achariya.in forwards to it). Set NEXT_PUBLIC_SITE_URL only to override it.
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "https://achariya.in")
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.achariya.in"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "ACHARIYA World Class Education";
