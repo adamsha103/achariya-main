@@ -95,7 +95,7 @@ export default function AcademicInitiativesPage() {
         faqs={[...ICON_ACADEMY_FAQS, ...JAIHO_FAQS]}
         title="Academic Initiatives"
         icons={["search", "award", "chart"]}
-        leftArt="/images/academics/art-globe-books.webp"
+        leftArt="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp"
       />
       <EnrolCTA />
     </main>

@@ -5,7 +5,7 @@ import { allSubPageHrefs } from "@/data/subPages";
 import { videoContentUrl, videoEmbedUrl, videoThumb, videosFor } from "@/data/videos";
 import { absoluteUrl } from "@/lib/seo";
 
-const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/colleges", "/founder", "/visionmission", "/blogs", "/careers", "/alumni", "/contact", "/academics", "/campus-life", "/awards"];
+const MAIN_PAGES = ["/", "/about", "/about/25-year-journey", "/schools", "/colleges", "/founder", "/visionmission", "/blogs", "/careers", "/alumni", "/admissions", "/contact", "/academics", "/campus-life", "/awards"];
 
 const OTHER_PAGES = [
   "/testimonials",

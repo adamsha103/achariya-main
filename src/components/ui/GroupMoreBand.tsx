@@ -34,12 +34,12 @@ export default function GroupMoreBand({ group, page, icons }: { group: SubPageGr
     <section className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-12 bg-[radial-gradient(ellipse_at_50%_40%,#ffffff_0%,#fdf8ef_55%,#f7ead2_100%)]">
       {/* Gold drawing of the domed campus building on the left */}
       <span className="aw-float hidden xl:block pointer-events-none absolute left-[2%] top-12 w-[20rem] h-44" aria-hidden="true">
-        <Image src="/images/academics/strip-campus-dome.webp" alt="" fill sizes="320px" className="object-contain drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014575/strip-campus-dome_d1jyqi.webp" alt="" fill sizes="320px" className="object-contain drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
       </span>
 
       <div className="relative site-container">
         <div className="text-center">
-          <Image src="/images/academics/strip-campus-gold.webp" alt="" width={1236} height={359} sizes="200px" className="mx-auto h-12 w-auto drop-shadow-[0_4px_8px_rgba(150,100,10,0.3)]" aria-hidden="true" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014576/strip-campus-gold_ldov92.webp" alt="" width={1236} height={359} sizes="200px" className="mx-auto h-12 w-auto drop-shadow-[0_4px_8px_rgba(150,100,10,0.3)]" aria-hidden="true" />
           <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-2 flex items-center justify-center gap-4 font-bold uppercase tracking-wide text-[#14183a]" style={SERIF}>
             <span className="hidden md:block h-[2px] w-20 bg-gradient-to-r from-transparent to-[#c9962c]" aria-hidden="true" />
             <span style={SERIF}>More in <span className="text-[#98141a]">{group.label}</span></span>

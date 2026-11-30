@@ -7,6 +7,7 @@ import { Mandala } from "@/components/ui/Premium";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
 import Reveal from "@/components/ui/Reveal";
 import { FlowArt } from "@/components/beyond-academics/StageArt";
+import { influentialImg } from "@/data/influentialImages";
 
 // Rankings & Records page, drawn to the approved design: maroon hero with a gold trophy,
 // value strip, navy panel of medal cards, stat row and a framed photo gallery.
@@ -457,8 +458,8 @@ export default function RankingsRecords() {
         ))}
 
         {/* Gold cups floating at both sides (wide screens only, where there is room beside the photos) */}
-        <Image src="/images/awards/honour-trophy.webp" alt="" width={800} height={700} sizes="220px" className="aw-float hidden min-[1700px]:block pointer-events-none absolute left-[4.5%] top-[36%] w-[11rem] h-auto drop-shadow-[0_16px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
-        <Image src="/images/academics/art-trophy-books.webp" alt="" width={700} height={685} sizes="200px" style={{ animationDelay: "-3s" }} className="aw-float hidden min-[1700px]:block pointer-events-none absolute right-[2.5%] top-[52%] w-[11rem] h-auto drop-shadow-[0_16px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014856/honour-trophy_y8emqo.webp" alt="" width={800} height={700} sizes="220px" className="aw-float hidden min-[1700px]:block pointer-events-none absolute left-[4.5%] top-[36%] w-[11rem] h-auto drop-shadow-[0_16px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014567/art-trophy-books_nh5azl.webp" alt="" width={700} height={685} sizes="200px" style={{ animationDelay: "-3s" }} className="aw-float hidden min-[1700px]:block pointer-events-none absolute right-[2.5%] top-[52%] w-[11rem] h-auto drop-shadow-[0_16px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
 
         <div className="relative site-container">
           <Heading label="Moments of pride" title="Awards" accent="& Blindfolded Records" />
@@ -471,7 +472,7 @@ export default function RankingsRecords() {
                 className={`group relative rounded-2xl p-[2px] ${GOLD} shadow-[0_22px_40px_-24px_rgba(60,30,0,0.85)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_32px_50px_-22px_rgba(181,127,18,0.7)]`}
               >
                 <span className="relative block aspect-[3/2] overflow-hidden rounded-[calc(1rem-2px)] bg-[#14183a]">
-                  <Image src={ph.src ?? `/images/influential/${ph.name}.webp`} alt={ph.alt} fill sizes="(min-width: 1024px) 30vw, 47vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
+                  <Image src={ph.src ?? influentialImg(ph.name)} alt={ph.alt} fill sizes="(min-width: 1024px) 30vw, 47vw" className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" />
                   {/* Light sweep */}
                   <span className="ll-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/40 to-transparent" style={{ animationDelay: `${i * 1.3}s` }} aria-hidden="true" />
                   {/* Navy wash from the bottom that deepens on hover */}

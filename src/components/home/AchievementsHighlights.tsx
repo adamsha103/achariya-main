@@ -16,7 +16,7 @@ const HIGHLIGHTS = awardsList.slice(0, 10);
 function Laurel({ side, className }: { side: "left" | "right"; className: string }) {
   return (
     <Image
-      src={`/images/awards/laurel-${side}.webp`}
+      src={side === "left" ? "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014856/laurel-left_nngvz4.webp" : "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014858/laurel-right_qqvevj.webp"}
       alt=""
       width={52}
       height={82}

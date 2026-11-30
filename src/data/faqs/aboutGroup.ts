@@ -146,6 +146,20 @@ export const ABOUT_GROUP_FAQS: Record<string, Faq[]> = {
       answer: "You can find an ACHARIYA school near you with the campus finder on the Schools page: choose school or college, select your location and board, and see the closest campus. Board availability, classes and streams vary by campus, so you can also call 1800 890 1969 to check a particular school.",
     },
   ],
+  "/admissions": [
+    {
+      question: "Are ACHARIYA admissions open for 2027–28?",
+      answer: "Yes. ACHARIYA admissions for the academic year 2027–28 are open across its ICSE, CBSE and State Board schools in Puducherry and Tamil Nadu. Fill in the admission enquiry form on the Admissions page and the ACHARIYA admissions team will reach out to you.",
+    },
+    {
+      question: "How do I apply for admission at ACHARIYA?",
+      answer: "To apply for admission at ACHARIYA, submit the enquiry form on the Admissions page with the student's and parent's names, mobile number, email, region, campus and grade. The admissions team then calls you to explain the next steps for the campus you chose.",
+    },
+    {
+      question: "What is the ACHARIYA admission helpline number?",
+      answer: "The ACHARIYA admission helpline is 1800 890 1969, which is toll-free, and you can also call +91 62323 96232 or email hello@achariya.org.",
+    },
+  ],
   "/contact": [
     {
       question: "What is the ACHARIYA admission helpline number?",

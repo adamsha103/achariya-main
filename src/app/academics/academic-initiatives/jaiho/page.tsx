@@ -111,7 +111,7 @@ export default function JaihoPage() {
         </svg>
         <SparklesBg />
         <span style={{ animationDelay: "-2s" }} className="aw-float hidden min-[1700px]:block pointer-events-none absolute right-10 bottom-10 w-56 h-48" aria-hidden="true">
-          <Image src="/images/academics/art-medal.webp" alt="" fill sizes="240px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-medal_ukpxsm.webp" alt="" fill sizes="240px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
         </span>
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-[72rem] mx-auto lg:px-28">
@@ -274,10 +274,10 @@ export default function JaihoPage() {
 
         <div className="relative site-container max-w-5xl">
           <span className="aw-float hidden xl:block pointer-events-none absolute -left-56 min-[1700px]:-left-80 top-24 w-48 h-48 min-[1700px]:w-60 min-[1700px]:h-60" aria-hidden="true">
-            <Image src="/images/academics/art-open-book.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014565/art-open-book_nxsvqq.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
           </span>
           <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-56 min-[1700px]:-right-80 top-20 w-48 h-48 min-[1700px]:w-56 min-[1700px]:h-56" aria-hidden="true">
-            <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-cap-pencils_fjsura.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
           </span>
           <Reveal className="text-center">
             <span className="mx-auto flex items-center justify-center w-11 h-11 rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-2 ring-[#f0cf7a] text-[#fbe7b0]" aria-hidden="true">

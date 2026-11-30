@@ -405,7 +405,7 @@ export default function SportsFields() {
 
         <div className="relative site-container mt-10 sm:mt-12 max-w-5xl">
           <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-52 min-[1700px]:-right-80 top-20 w-48 h-48 min-[1700px]:w-64 min-[1700px]:h-64" aria-hidden="true">
-            <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-cap-pencils_fjsura.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
           </span>
           <Reveal className="text-center">
             <span className={`mx-auto flex items-center justify-center w-11 h-11 rounded-full ${RED_MEDAL}`} aria-hidden="true">

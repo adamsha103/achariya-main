@@ -26,7 +26,7 @@ export default function CommunityServicePage() {
         subtitle="Raising Compassionate and Active Citizens"
         trail={[{ label: "Campus Life", href: "/campus-life" }]}
         current="Community Service"
-        photo="/images/drive/photo-080a0883.webp"
+        photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016152/photo-080a0883_yucut3.webp"
         photoPosition="object-[50%_60%]"
       />
       <CommunityService />
@@ -36,8 +36,8 @@ export default function CommunityServicePage() {
         art={
           <>
             {/* Gold globe and books (care for the world) on the left, a medal (honouring service) on the right; wide screens only */}
-            <Image src="/images/academics/art-globe-books.webp" alt="" width={700} height={661} sizes="220px" className="aw-float hidden min-[1500px]:block pointer-events-none absolute left-[6%] top-[30%] w-[12rem] h-auto drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" aria-hidden="true" />
-            <Image src="/images/academics/art-medal.webp" alt="" width={700} height={680} sizes="220px" style={{ animationDelay: "-3s" }} className="aw-float hidden min-[1500px]:block pointer-events-none absolute right-[6%] top-[44%] w-[11rem] h-auto drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp" alt="" width={700} height={661} sizes="220px" className="aw-float hidden min-[1500px]:block pointer-events-none absolute left-[6%] top-[30%] w-[12rem] h-auto drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-medal_ukpxsm.webp" alt="" width={700} height={680} sizes="220px" style={{ animationDelay: "-3s" }} className="aw-float hidden min-[1500px]:block pointer-events-none absolute right-[6%] top-[44%] w-[11rem] h-auto drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" aria-hidden="true" />
           </>
         }
       />

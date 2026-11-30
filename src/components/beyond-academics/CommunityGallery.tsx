@@ -8,15 +8,15 @@ import { Award } from "lucide-react";
 
 // Real photos of ACHARIYA students in the community, in the same order as the list below
 const sportsImages = [
-  "/images/drive/road-safety-talk.webp",
-  "/images/drive/img-5507.webp",
-  "/images/drive/img-5488.webp",
-  "/images/drive/img-7653.webp",
-  "/images/drive/img-7033-1.webp",
-  "/images/drive/img-6923.webp",
-  "/images/drive/img-8113.webp",
-  "/images/drive/auditorium-audience.webp",
-  "/images/drive/photo-4.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016154/road-safety-talk_elrkqx.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/img-5507_dvhdl0.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/img-5488_md6e0a.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016148/img-7653_dgwtrl.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016147/img-7033-1_ra27t2.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/img-6923_yqadxw.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016148/img-8113_fgb4iz.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/auditorium-audience_hhbe4k.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-4_oxloai.webp",
 ];
 
 interface GalleryItem {

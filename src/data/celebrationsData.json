@@ -7,7 +7,7 @@
     "inDepthDesc": "Our Annual Day Showcase is the flagship cultural event of the year. It brings together the entire ACHARIYA community to celebrate artistic expression, collaboration, and student achievements. The evening features professionally choreographed dance productions, Broadway-style theatrical dramas, musical orchestras, and the prestigious annual prize distribution ceremony. Students take complete ownership of stage management, scripting, and hosting, helping them build immense self-confidence and leadership skills.",
     "date": "Mid December Annually",
     "iconName": "Music",
-    "image": "/images/celebrations/annual-day.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015456/annual-day_bed2qg.webp",
     "highlights": [
       "Dynamic theatrical performances and classical dance productions",
       "Annual award ceremony celebrating academic and co-curricular excellence",
@@ -15,11 +15,11 @@
       "Audience of over 5,000 parents, alumni, and distinguished guests"
     ],
     "gallery": [
-      "/images/celebrations/annual-day.webp",
-      "/images/drive/photo-080a2149.webp",
-      "/images/drive/photo-080a2194.webp",
-      "/images/drive/photo-080a2714.webp",
-      "/images/drive/photo-080a3258.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015456/annual-day_bed2qg.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016152/photo-080a2149_c7ijcn.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016154/photo-080a2194_maipwp.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a2714_hni1te.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016155/photo-080a3258_ymkwfc.webp"
     ]
   },
   {
@@ -30,7 +30,7 @@
     "inDepthDesc": "ACHARIYA Day is a celebration of our institutional heritage, values, and community commitment. Founded with the mission to provide value-integrated education, this day features special value assemblies, interactive student exhibitions showcasing multiple intelligence projects, and colorful parades. It is a day of reflection, celebration of milestones, and re-dedication to our core mission of nurturing future-ready compassionate leaders.",
     "date": "October 12th Annually",
     "iconName": "Sparkles",
-    "image": "/images/drive/photo-080a2670.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a2670_trerh4.webp",
     "highlights": [
       "March past and cultural parades by student houses",
       "Multiple Intelligence project exhibitions open to the public",
@@ -38,11 +38,11 @@
       "Alumni meet and interaction sessions with current students"
     ],
     "gallery": [
-      "/images/drive/photo-080a2670.webp",
-      "/images/drive/photo-080a2685.webp",
-      "/images/drive/photo-080a4098.webp",
-      "/images/drive/photo-080a4206.webp",
-      "/images/drive/photo-080a0746.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a2670_trerh4.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a2685_cj3vje.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a4098_ewevwa.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a4206_o16frn.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016152/photo-080a0746_jixyys.webp"
     ]
   },
   {
@@ -53,7 +53,7 @@
     "inDepthDesc": "Our Montessori Festivals are designed specifically for our youngest learners (stages 0 to 6 years). They celebrate child-led discovery, sensory play, and early child development milestones. Parents are invited to interact with their children in curated classroom environments, participating in hands-on activities that highlight the Montessori philosophy of learning by doing.",
     "date": "February Annually",
     "iconName": "Gift",
-    "image": "/images/drive/photo-2-5.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-2-5_eymclr.webp",
     "highlights": [
       "Sensory development activity zones and play arenas",
       "Student-led demonstrations of Montessori materials",
@@ -61,14 +61,14 @@
       "Vibrant art and crafts exhibition by preschool students"
     ],
     "gallery": [
-      "/images/drive/photo-2-5.webp",
-      "/images/drive/img-20250710-111815.webp",
-      "/images/drive/wa-2026-11-02-at-2-08-48-pm.webp",
-      "/images/drive/wa-2026-11-02-at-2-02-17-pm.webp",
-      "/images/drive/img-20260206-115819.webp",
-      "/images/drive/img-20250822-104124.webp",
-      "/images/drive/photo-10-6.webp",
-      "/images/drive/photo-2-6.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-2-5_eymclr.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016148/img-20250710-111815_kt3ma8.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016156/wa-2026-11-02-at-2-08-48-pm_vuu9wn.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016155/wa-2026-11-02-at-2-02-17-pm_c3yihx.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016149/img-20260206-115819_bbywvz.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016149/img-20250822-104124_stz5uu.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-10-6_xaovmv.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-2-6_nahyjq.webp"
     ]
   },
   {
@@ -79,7 +79,7 @@
     "inDepthDesc": "Annual Sports Day at ACHARIYA is a high-octane celebration of athleticism, team spirit, and physical discipline. The event begins with a formal march-past parade, torch relay, and house formations. Students compete in athletic track and field events, relay races, and team demonstrations like Silambam, Mallakhamb, and aerobic displays. It is the culmination of our year-round sports training programme, emphasizing healthy competition and sportsmanship.",
     "date": "November Annually",
     "iconName": "Award",
-    "image": "/images/celebrations/sports-day.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015473/sports-day_yur7rw.webp",
     "highlights": [
       "Formal march-past and house championship trophy race",
       "Track and field finals, relay races, and obstacle courses",
@@ -87,13 +87,13 @@
       "Parent and teacher sprint challenges to build community bond"
     ],
     "gallery": [
-      "/images/celebrations/sports-day.webp",
-      "/images/celebrations/games.webp",
-      "/images/drive/c10b1464.webp",
-      "/images/drive/dsc-8147.webp",
-      "/images/drive/photo-2-1.webp",
-      "/images/drive/photo-8.webp",
-      "/images/influential/human-pyramid.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015473/sports-day_yur7rw.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015467/games_ntwrqz.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016145/c10b1464_rhxpq0.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016145/dsc-8147_aoduz0.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-2-1_dbclep.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-8_njcsas.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021777/human-pyramid_lrpnah.webp"
     ]
   },
   {
@@ -104,7 +104,7 @@
     "inDepthDesc": "JAIHO is our signature national inter-school festival, attracting students from across the country. It is a melting pot of talent, offering competitive categories in sports, creative arts, robotics, coding, debate, and music. The festival fosters a spirit of unity, national integration, and healthy competitive fire. It provides a platform for students to network, share ideas, and showcase their skills to industry judges.",
     "date": "August Annually",
     "iconName": "Flame",
-    "image": "/images/drive/photo-9-3.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-9-3_subl00.webp",
     "highlights": [
       "National-level competitions in over 30 categories",
       "Robotics hackathon and scientific prototype displays",
@@ -112,11 +112,11 @@
       "Inspirational talks by youth icons, athletes, and achievers"
     ],
     "gallery": [
-      "/images/drive/photo-9-3.webp",
-      "/images/drive/photo-2-2.webp",
-      "/images/drive/photo-11-2.webp",
-      "/images/influential/scholarship-cheque.webp",
-      "/images/drive/photo-2.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-9-3_subl00.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-2-2_swfpod.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-11-2_g1krag.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021786/scholarship-cheque_urlomh.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-2_tydrzs.webp"
     ]
   },
   {
@@ -127,7 +127,7 @@
     "inDepthDesc": "The Icon Academy Cultural Fest is an annual celebration of fine arts and literary excellence. It provides a dedicated stage for students to explore creative writing, debating, fine arts painting, sculpture, and musical instruments. The festival encourages experimentation and serves as a launching pad for students aiming to build careers in humanities, communications, and fine arts.",
     "date": "January Annually",
     "iconName": "Activity",
-    "image": "/images/celebrations/fest-music.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015465/fest-music_yge2pk.webp",
     "highlights": [
       "Fine arts painting and live sculpting contests",
       "Debate championships and English/vernacular poetry slams",
@@ -135,11 +135,11 @@
       "Drama and mime play competitions judged by theatre experts"
     ],
     "gallery": [
-      "/images/celebrations/fest-music.webp",
-      "/images/drive/photo-080a0749.webp",
-      "/images/drive/photo-080a3269.webp",
-      "/images/drive/photo-3.webp",
-      "/images/influential/celebrate-painting.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015465/fest-music_yge2pk.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016152/photo-080a0749_vmcbxr.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-080a3269_egpd7l.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016152/photo-3_iqj7qw.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021770/celebrate-painting_s7kaws.webp"
     ]
   },
   {
@@ -150,7 +150,7 @@
     "inDepthDesc": "Independence Day and Republic Day are celebrated at ACHARIYA with patriotic fervor and respect. The entire student body gathers for the flag hoisting, followed by guard-of-honor parade marches, drill formations, and patriotic singing. It is an occasion to educate students on constitutional values, the freedom struggle, and their responsibilities as future global citizens of India.",
     "date": "Aug 15th & Jan 26th",
     "iconName": "Heart",
-    "image": "/images/drive/photo-4.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-4_oxloai.webp",
     "highlights": [
       "Hoisting of the National Flag by chief guests",
       "March past by NCC cadet contingents and student bands",
@@ -158,10 +158,10 @@
       "Honoring local veterans and social change leaders"
     ],
     "gallery": [
-      "/images/drive/photo-4.webp",
-      "/images/drive/img-20250814-105759.webp",
-      "/images/drive/img-20250814-122806-1-1.webp",
-      "/images/drive/photo-4-3.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-4_oxloai.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016148/img-20250814-105759_x3wsj8.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016149/img-20250814-122806-1-1_zij9f0.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-4-3_t8sja9.webp"
     ]
   },
   {
@@ -172,7 +172,7 @@
     "inDepthDesc": "At ACHARIYA, we celebrate India's rich cultural diversity through spiritual and regional festivals like Krishna Jayanthi, Diwali, Pongal, Christmas, and Eid. These events are designed to teach children the underlying messages of peace, truth, and community harmony behind each festival. The campus is transformed with traditional decor, kolams, and lights, while students perform themed plays, songs, and share festive food.",
     "date": "Throughout Academic Year",
     "iconName": "Smile",
-    "image": "/images/celebrations/heritage.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015468/heritage_tbfryq.webp",
     "highlights": [
       "Traditional campus decoration, kolams, and organic lighting",
       "Thematic dramas portraying spiritual messages of harmony",
@@ -180,12 +180,12 @@
       "Charity distributions to local care centers during festivals"
     ],
     "gallery": [
-      "/images/celebrations/heritage.webp",
-      "/images/drive/wa-2026-11-02-at-2-03-24-pm-1.webp",
-      "/images/drive/wa-2026-11-02-at-2-02-22-pm.webp",
-      "/images/drive/photo-4564.webp",
-      "/images/drive/img-20251231-wa0037.webp",
-      "/images/drive/photo-080a0883.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015468/heritage_tbfryq.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016156/wa-2026-11-02-at-2-03-24-pm-1_wknyv2.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016155/wa-2026-11-02-at-2-02-22-pm_vovd2a.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016154/photo-4564_fdxvem.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016149/img-20251231-wa0037_yvztdf.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016152/photo-080a0883_yucut3.webp"
     ]
   },
   {
@@ -196,7 +196,7 @@
     "inDepthDesc": "The BMIT Science & Technology Expo is where scientific theories come to life. Students from all grades present working scientific prototypes, software applications, environmental research models, and robotics builds. It highlights ACHARIYA's focus on futuristic engineering capabilities, deep scientific inquiry, and environmental sustainability.",
     "date": "September Annually",
     "iconName": "BookOpen",
-    "image": "/images/celebrations/science-expo.webp",
+    "image": "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015472/science-expo_uphxhf.webp",
     "highlights": [
       "Working scientific prototype exhibits and chemistry labs displays",
       "Autonomous and manual robotics obstacle course competitions",
@@ -204,13 +204,13 @@
       "Judged by scientists from premium universities and institutions"
     ],
     "gallery": [
-      "/images/celebrations/science-expo.webp",
-      "/images/drive/photo-080a8513.webp",
-      "/images/drive/img-6983.webp",
-      "/images/drive/img-6942.webp",
-      "/images/drive/photo-0w7a9789.webp",
-      "/images/drive/photo-0w7a9785.webp",
-      "/images/celebrations/tech-expo.webp"
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015472/science-expo_uphxhf.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016154/photo-080a8513_rrqtak.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016147/img-6983_pevmgq.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016147/img-6942_ggbvqm.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-0w7a9789_zmwpnr.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016149/photo-0w7a9785_jw9kcg.webp",
+      "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015475/tech-expo_nqwpf2.webp"
     ]
   }
 ]

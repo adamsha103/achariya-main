@@ -50,10 +50,10 @@ export default function GroupNavBand({ group, page, icons, groupIcon: GroupIcon 
       <Lotus className="hidden md:block pointer-events-none absolute right-[6%] bottom-24 w-36 h-24 text-[#e3c27a]/70" />
       {/* Cap and books on the left, the ACHARIYA Siksha Mandir building on the right */}
       <span className="aw-float hidden xl:block pointer-events-none absolute left-[5%] top-12 w-[17rem] h-44" aria-hidden="true">
-        <Image src="/images/academics/art-cap-books.webp" alt="" fill sizes="280px" className={IMG} />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014563/art-cap-books_vuubiq.webp" alt="" fill sizes="280px" className={IMG} />
       </span>
       <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[5%] top-8 w-[15rem] h-52" aria-hidden="true">
-        <Image src="/images/academics/art-globe-books.webp" alt="" fill sizes="250px" className={IMG} />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp" alt="" fill sizes="250px" className={IMG} />
       </span>
 
       <div className="relative site-container text-center">

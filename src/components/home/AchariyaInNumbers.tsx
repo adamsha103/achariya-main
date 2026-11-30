@@ -11,8 +11,8 @@ import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
 const SLIDES = [
   { src: "/images/banner-colleges.webp", position: "object-top lg:object-[50%_-60px]" },
   { src: campusPhoto, position: "object-[50%_30%] lg:object-[50%_78%]" },
-  { src: "/images/home/numbers-campus-b.webp", position: "object-top" },
-  { src: "/images/home/numbers-campus-a.webp", position: "object-top lg:object-[50%_-50px]" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021572/numbers-campus-b_dp6kvh.webp", position: "object-top" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021571/numbers-campus-a_g3imxs.webp", position: "object-top lg:object-[50%_-50px]" },
 ];
 
 // Edit the figures here. `end` is the number that counts up; prefix/suffix wrap it.

@@ -327,14 +327,14 @@ export default function FounderProfile() {
                     aria-hidden="true"
                   />
                   <span className="relative flex shrink-0 items-center justify-center gap-0.5">
-                    <Image src="/images/awards/laurel-left.webp" alt="" width={52} height={82} className="aw-laurel-left w-7 h-auto" />
+                    <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014856/laurel-left_nngvz4.webp" alt="" width={52} height={82} className="aw-laurel-left w-7 h-auto" />
                     <span className="relative">
                       <span className="aw-glow absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(250,208,0,0.5)_0%,transparent_68%)]" style={{ animationDelay: `${i * 0.4}s` }} aria-hidden="true" />
                       <span className="ll-icon relative block">
                         <AwardEmblem type={a.emblem} />
                       </span>
                     </span>
-                    <Image src="/images/awards/laurel-right.webp" alt="" width={52} height={82} className="aw-laurel-right w-7 h-auto" />
+                    <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014858/laurel-right_qqvevj.webp" alt="" width={52} height={82} className="aw-laurel-right w-7 h-auto" />
                   </span>
                   <div className="relative min-w-0">
                     <h3 className="font-bold text-lg leading-snug text-white">{a.name}</h3>
@@ -359,7 +359,7 @@ export function FounderCTA() {
     <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white py-8 lg:py-12">
       {/* Campus tinted red, fading in from the middle of the band */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[45%] opacity-20 lg:opacity-50 mix-blend-luminosity [mask-image:linear-gradient(270deg,#000_35%,transparent),linear-gradient(180deg,transparent,#000_45%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
-        <Image src="/images/founder/cta-building.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_75%]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021454/cta-building_qtgxqb.webp" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_75%]" />
       </div>
       <div className="relative site-container text-center">
         <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-wide">

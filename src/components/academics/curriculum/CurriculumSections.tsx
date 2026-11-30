@@ -54,7 +54,7 @@ export function CurriculumIntro() {
         </div>
         <GoldFrame className="lg:col-span-5 w-full max-w-[440px] mx-auto">
           <div className="relative aspect-square overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/academics/Curriculum/nurturing-excellence-all-stages.webp" alt="ACHARIYA students of every stage, from pre-primary to college, on campus" fill preload sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014234/nurturing-excellence-all-stages_xtyiwt.webp" alt="ACHARIYA students of every stage, from pre-primary to college, on campus" fill preload sizes="(min-width: 1024px) 34vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
           </div>
         </GoldFrame>
       </div>
@@ -92,7 +92,7 @@ export function IcseCampus() {
         <div>
           <GoldFrame>
             <div className="relative aspect-[695/237] overflow-hidden rounded-[calc(1.5rem-5px)]">
-              <Image src="/images/curriculum/icse-students.webp" alt="Aklavya ICSE students standing with their books on campus" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015736/icse-students_c4iwdc.webp" alt="Aklavya ICSE students standing with their books on campus" fill sizes="(min-width: 1024px) 45vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
           </GoldFrame>
           <div className="mt-4 grid sm:grid-cols-3 gap-3">
@@ -180,7 +180,7 @@ export function MultiSport() {
 
         <GoldFrame className="mt-8 sm:mt-10">
           <div className="relative aspect-[2/1] sm:aspect-[1712/392] overflow-hidden rounded-[calc(1.5rem-5px)]">
-            <Image src="/images/curriculum/sports-strip-new.webp" alt="ACHARIYA students taking part in a range of sports" fill sizes="(min-width: 1320px) 1280px, 94vw" className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015740/sports-strip-new_w3ttnq.webp" alt="ACHARIYA students taking part in a range of sports" fill sizes="(min-width: 1320px) 1280px, 94vw" className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
           </div>
         </GoldFrame>
 
@@ -235,7 +235,7 @@ export function ArtsAndClubs() {
         <div className="mt-8 lg:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <GoldFrame className="lg:col-span-5">
             <div className="relative aspect-[734/690] overflow-hidden rounded-[calc(1.5rem-5px)]">
-              <Image src="/images/curriculum/music-veena.webp" alt="An ACHARIYA student playing the veena, with students on the keyboard and guitar" fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015738/music-veena_alwx2l.webp" alt="An ACHARIYA student playing the veena, with students on the keyboard and guitar" fill sizes="(min-width: 1024px) 40vw, 92vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
           </GoldFrame>
           <div className="lg:col-span-7 space-y-4">

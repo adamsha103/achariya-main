@@ -42,27 +42,27 @@ const GROUPS: Group[] = [
     icon: Sparkles,
     title: "Festivals",
     items: ["Vinayaka Chaturthi", "Krishna Jayanthi", "Dussehra with Vidya Arambam"],
-    photos: [{ src: "/images/celebrations/card-krishna-jayanthi.webp", alt: "Two young ACHARIYA children dressed as Krishna and Radha for Krishna Jayanthi" }],
+    photos: [{ src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015462/card-krishna-jayanthi_dx4xux.webp", alt: "Two young ACHARIYA children dressed as Krishna and Radha for Krishna Jayanthi" }],
     link: { label: "Heritage festivals", href: "/campus-life/celebration/heritage-festivals" },
   },
   {
     icon: Flag,
     title: "National Pride",
     items: ["Independence Day celebrations on every campus"],
-    photos: [{ src: "/images/celebrations/card-cadets-parade.webp", alt: "ACHARIYA cadets in uniform lined up in front of the ACHARIYA emblem" }],
+    photos: [{ src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015458/card-cadets-parade_vapeuu.webp", alt: "ACHARIYA cadets in uniform lined up in front of the ACHARIYA emblem" }],
     link: { label: "National days", href: "/campus-life/celebration/patriotic-national-days" },
   },
   {
     icon: HeartHandshake,
     title: "Family",
     items: ["Grandparents' Day", "The Healthy Baby Contest"],
-    photos: [{ src: "/images/celebrations/card-family-hug.webp", alt: "A little child hugging a teacher during a family celebration at ACHARIYA" }],
+    photos: [{ src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015460/card-family-hug_to79rh.webp", alt: "A little child hugging a teacher during a family celebration at ACHARIYA" }],
   },
   {
     icon: Flame,
     title: "Energy",
     items: ["The Annual Sports Meet", "5 Arts showcases"],
-    photos: [{ src: "/images/celebrations/card-ground-games.webp", alt: "ACHARIYA students playing a traditional pole game on the school ground" }],
+    photos: [{ src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015461/card-ground-games_mvh5p0.webp", alt: "ACHARIYA students playing a traditional pole game on the school ground" }],
     link: { label: "The 5 Arts", href: "/campus-life/five-arts" },
   },
 ];
@@ -109,7 +109,7 @@ export default function CelebrationPage() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/celebrations/intro-prize-giving.webp" alt="An ACHARIYA student receiving a prize on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015470/intro-prize-giving_jrfiy6.webp" alt="An ACHARIYA student receiving a prize on stage" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={PartyPopper}>
@@ -210,7 +210,7 @@ export default function CelebrationPage() {
         faqs={CELEBRATION_FAQS}
         title="Celebrations"
         icons={["search", "award", "chart"]}
-        leftArt="/images/academics/art-globe-books.webp"
+        leftArt="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp"
       />
     </main>
   );

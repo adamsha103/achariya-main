@@ -28,12 +28,12 @@ const ACADEMICS_GROUP: SubPageGroup = {
   href: PATH,
   main: { label: "Academics", href: PATH },
   pages: [
-    { slug: "methods-and-learning-styles", image: "/images/academics/card-methodology.webp", label: "Methodology & Learning", text: "The Truly Intelligent Schooling: BMIT brain-map profiling and the ACHARIYA XYZ – 3D Method awaken academic, creative and inner intelligence." },
-    { slug: "curriculum", image: "/images/academics/card-curriculum.webp", label: "Curriculum", text: "Stage-wise programmes from Preschool to High School, preparing students for logical and creative problem-solving." },
-    { slug: "wow-schooling", image: "/images/academics/card-wow-schooling.webp", label: "WOW Schooling", text: "3C Practices, 3D Education, the ICAN to ICON Life Blueprint, Energy to Expression and the journey from KG to Grade 12." },
-    { slug: "influential-factors", image: "/images/academics/card-influential-factors.webp", label: "Influential Factors", text: "Empowering and enriching strategies, impact creation and results that build proactive support and constant progression." },
-    { slug: "faculty", image: "/images/academics/card-faculty.webp", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
-    { slug: "library", image: "/images/academics/card-library.webp", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
+    { slug: "methods-and-learning-styles", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014573/card-methodology_zjocc4.webp", label: "Methodology & Learning", text: "The Truly Intelligent Schooling: BMIT brain-map profiling and the ACHARIYA XYZ – 3D Method awaken academic, creative and inner intelligence." },
+    { slug: "curriculum", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014569/card-curriculum_e3hakq.webp", label: "Curriculum", text: "Stage-wise programmes from Preschool to High School, preparing students for logical and creative problem-solving." },
+    { slug: "wow-schooling", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014574/card-wow-schooling_k5xnsm.webp", label: "WOW Schooling", text: "3C Practices, 3D Education, the ICAN to ICON Life Blueprint, Energy to Expression and the journey from KG to Grade 12." },
+    { slug: "influential-factors", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014571/card-influential-factors_gtihnw.webp", label: "Influential Factors", text: "Empowering and enriching strategies, impact creation and results that build proactive support and constant progression." },
+    { slug: "faculty", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014570/card-faculty_yu8ogp.webp", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
+    { slug: "library", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014572/card-library_epffqt.webp", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
     { slug: "advanced-laboratories", label: "Advanced Laboratories", text: "Science, computer and innovation labs where learning is hands-on." },
     { slug: "academic-initiatives/icon-academy", image: "/images/initiatives/tile-icon-academy.webp", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
     { slug: "academic-initiatives/jaiho", image: "/images/initiatives/tile-jaiho.webp", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
@@ -86,7 +86,7 @@ export default function AcademicsPage() {
         </div>
         {/* Gold drawing of the campus along the bottom of the section */}
         <div className="site-container mt-8 lg:mt-12" aria-hidden="true">
-          <Image src="/images/academics/strip-campus-gold.webp" alt="" width={1236} height={359} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto w-full max-w-[820px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014576/strip-campus-gold_ldov92.webp" alt="" width={1236} height={359} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto w-full max-w-[820px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
         </div>
       </CreamSection>
 
@@ -97,23 +97,23 @@ export default function AcademicsPage() {
         art={
           <>
             {/* Gold drawings from the design at both sides (desktop only) */}
-            <Image src="/images/academics/art-cap-books.webp" alt="" width={700} height={455} sizes="130px" style={{ animationDelay: "0s" }} className="hidden xl:block pointer-events-none absolute aw-float left-[5%] top-[9%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <Image src="/images/academics/art-open-book.webp" alt="" width={700} height={463} sizes="130px" style={{ animationDelay: "-1.2s" }} className="hidden xl:block pointer-events-none absolute sg-bob left-[5%] top-[36%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <Image src="/images/academics/art-pencil-cup.webp" alt="" width={700} height={944} sizes="130px" style={{ animationDelay: "-2s" }} className="hidden xl:block pointer-events-none absolute aw-float left-[6%] top-[60%] w-[4.5rem] h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <Image src="/images/academics/art-globe-books.webp" alt="" width={700} height={661} sizes="130px" style={{ animationDelay: "-0.8s" }} className="hidden xl:block pointer-events-none absolute sg-bob left-[5%] top-[80%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <Image src="/images/academics/art-medal.webp" alt="" width={700} height={680} sizes="130px" style={{ animationDelay: "0s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[9%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <Image src="/images/academics/art-cap-pencils.webp" alt="" width={700} height={578} sizes="130px" style={{ animationDelay: "-1s" }} className="hidden xl:block pointer-events-none absolute sg-bob right-[2.5%] top-[36%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
-            <Image src="/images/academics/art-trophy-books.webp" alt="" width={700} height={685} sizes="130px" style={{ animationDelay: "-1.8s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[62%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014563/art-cap-books_vuubiq.webp" alt="" width={700} height={455} sizes="130px" style={{ animationDelay: "0s" }} className="hidden xl:block pointer-events-none absolute aw-float left-[5%] top-[9%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014565/art-open-book_nxsvqq.webp" alt="" width={700} height={463} sizes="130px" style={{ animationDelay: "-1.2s" }} className="hidden xl:block pointer-events-none absolute sg-bob left-[5%] top-[36%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014566/art-pencil-cup_cwwhsv.webp" alt="" width={700} height={944} sizes="130px" style={{ animationDelay: "-2s" }} className="hidden xl:block pointer-events-none absolute aw-float left-[6%] top-[60%] w-[4.5rem] h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp" alt="" width={700} height={661} sizes="130px" style={{ animationDelay: "-0.8s" }} className="hidden xl:block pointer-events-none absolute sg-bob left-[5%] top-[80%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-medal_ukpxsm.webp" alt="" width={700} height={680} sizes="130px" style={{ animationDelay: "0s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[9%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-cap-pencils_fjsura.webp" alt="" width={700} height={578} sizes="130px" style={{ animationDelay: "-1s" }} className="hidden xl:block pointer-events-none absolute sg-bob right-[2.5%] top-[36%] w-28 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014567/art-trophy-books_nh5azl.webp" alt="" width={700} height={685} sizes="130px" style={{ animationDelay: "-1.8s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[62%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
           </>
         }
-        footer={<Image src="/images/academics/strip-campus-night.webp" alt="" width={1240} height={358} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto mt-10 lg:mt-14 w-full max-w-[820px] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />}
+        footer={<Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014577/strip-campus-night_xajy6j.webp" alt="" width={1240} height={358} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto mt-10 lg:mt-14 w-full max-w-[820px] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />}
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
       />
 
       <PageFaqs path={PATH} />
       {/* Gold drawing of the domed campus building, leading into the enrolment band */}
       <div className="bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] pt-10 lg:pt-14" aria-hidden="true">
-        <Image src="/images/academics/strip-campus-dome.webp" alt="" width={1227} height={595} sizes="(min-width: 1024px) 620px, 86vw" className="mx-auto block w-[86%] max-w-[620px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014575/strip-campus-dome_d1jyqi.webp" alt="" width={1227} height={595} sizes="(min-width: 1024px) 620px, 86vw" className="mx-auto block w-[86%] max-w-[620px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
       </div>
       <CurriculumCTA />
     </main>

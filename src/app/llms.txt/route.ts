@@ -27,6 +27,7 @@ ${link("Home", "/", "overview, campus finder, map and frequently asked questions
 ${link("About ACHARIYA", "/about", "story, programmes, achievements and global collaborations")}
 ${link("Founder & Chief Mentor", "/founder", "profile and awards of Dr. J. Arawindhan, and the Dasavadani curriculum")}
 ${link("Vision and Mission", "/visionmission", "vision, mission, motto and focus areas")}
+${link("Admissions 2027–28", "/admissions", "admission enquiry form for all ACHARIYA schools, campus finder and admission helpline")}
 ${link("Contact", "/contact", "every campus with address, phone and email")}
 
 ## What makes ACHARIYA different

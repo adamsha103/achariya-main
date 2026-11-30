@@ -42,7 +42,7 @@ export default function CurriculumPage() {
         }
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Curriculum</span></>}
       />
-      <QuoteFaq id="curriculum" faqs={CURRICULUM_FAQS} title="Curriculum" icons={["search", "award", "chart"]} leftArt="/images/academics/art-globe-books.webp" />
+      <QuoteFaq id="curriculum" faqs={CURRICULUM_FAQS} title="Curriculum" icons={["search", "award", "chart"]} leftArt="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp" />
       <CurriculumCTA />
     </main>
   );

@@ -34,10 +34,10 @@ const MAROON_BAND = "from-[#98141a]/95 to-[#6d0d12]/95";
 const NAVY_BAND = "from-[#27306f]/95 to-[#14183a]/95";
 
 const BEYOND = [
-  { img: "/images/beyond/sports-2.webp", pos: "object-[50%_40%]", icon: Footprints, label: "Sports", href: "/campus-life/infrastructure/sports-infrastructure", band: MAROON_BAND },
-  { img: "/images/beyond/arts-2.webp", pos: "object-[62%_40%]", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
-  { img: "/images/beyond/clubs-2.webp", pos: "object-[48%_40%]", icon: Users, label: "Clubs", href: "/campus-life", band: NAVY_BAND },
-  { img: "/images/beyond/events-2.webp", pos: "object-[55%_40%]", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
+  { img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015015/sports-2_hy2h0y.webp", pos: "object-[50%_40%]", icon: Footprints, label: "Sports", href: "/campus-life/infrastructure/sports-infrastructure", band: MAROON_BAND },
+  { img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015012/arts-2_sqexlv.webp", pos: "object-[62%_40%]", icon: Palette, label: "Arts", href: "/campus-life/five-arts", band: NAVY_BAND },
+  { img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015013/clubs-2_rxmapl.webp", pos: "object-[48%_40%]", icon: Users, label: "Clubs", href: "/campus-life", band: NAVY_BAND },
+  { img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015014/events-2_ruuid2.webp", pos: "object-[55%_40%]", icon: CalendarDays, label: "Events", href: "/campus-life/celebration", band: MAROON_BAND },
 ];
 
 const GOLD_ARROW = "shrink-0 rounded-full bg-[linear-gradient(135deg,#fff0a8_0%,#e8b531_55%,#c58e1c_100%)] text-[#14183a] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:translate-x-1";

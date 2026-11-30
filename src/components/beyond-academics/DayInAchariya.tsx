@@ -31,7 +31,7 @@ const STEPS: Step[] = [
     title: ["Arrive and", "Align"],
     text: "The day opens with Golden Smile Meditation. A calm mind is a focused mind, and it is the survival of the focused.",
     icon: Flower2,
-    photo: "/images/day/step-1-morning-prayer.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015951/step-1-morning-prayer_vqptd1.webp",
     alt: "ACHARIYA students standing with folded hands at the start of the school day",
     link: { label: "Our methodology", href: "/academics/methods-and-learning-styles" },
   },
@@ -39,14 +39,14 @@ const STEPS: Step[] = [
     title: ["Assemble and", "Affirm"],
     text: "Assembly, the Students' Anthem and WOW Practices set the intention for the day: I Can Do – You Can Do – We Can Do.",
     icon: Users,
-    photo: "/images/day/step-2-assembly.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015951/step-2-assembly_fhr539.webp",
     alt: "ACHARIYA students standing in rows at the morning assembly",
   },
   {
     title: ["Learn with", "Power Teaching"],
     text: "Concept-first classes in 3D Learning (digital, direct and task-based), so that no child merely memorises.",
     icon: BookOpen,
-    photo: "/images/day/step-3-task-learning.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015947/step-3-task-learning_gnirvh.webp",
     alt: "A young ACHARIYA child fitting coloured shapes into a learning board",
     link: { label: "Our curriculum", href: "/academics/curriculum" },
   },
@@ -54,7 +54,7 @@ const STEPS: Step[] = [
     title: ["Think and", "Thinker"],
     text: "Think Labs, ICON Labs and Innovation Labs turn questions into ideas, and ideas into projects.",
     icon: Lightbulb,
-    photo: "/images/day/step-4-thinking-hats.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015949/step-4-thinking-hats_rovcwp.webp",
     alt: "Three ACHARIYA students behind a row of coloured thinking caps",
     link: { label: "Our advanced labs", href: "/academics/advanced-laboratories" },
   },
@@ -62,7 +62,7 @@ const STEPS: Step[] = [
     title: ["Move and", "Master"],
     text: "The 5 Arts and the sports hours strengthen the body and awaken the Mahashakthi within.",
     icon: Dumbbell,
-    photo: "/images/day/step-5-archery.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015950/step-5-archery_vix7q0.webp",
     alt: "An ACHARIYA student drawing a bow at archery practice on the school lawn",
     link: { label: "Explore the 5 Arts", href: "/campus-life/five-arts" },
   },
@@ -70,7 +70,7 @@ const STEPS: Step[] = [
     title: ["Express and", "Excel"],
     text: "ICON Academy, JAIHO tasks and club hours give every child a stage of their own.",
     icon: Palette,
-    photo: "/images/day/step-6-dance.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015951/step-6-dance_t5ldhw.webp",
     alt: "An ACHARIYA student performing a classical dance",
     link: { label: "ICON Academy", href: "/academics/academic-initiatives/icon-academy" },
   },
@@ -78,7 +78,7 @@ const STEPS: Step[] = [
     title: ["Reflect and", "Record"],
     text: "The day closes with My Habit-o-Meter and the Smart Goal Sheet. Learning then continues at home, because SCHOOL + HOME = Complete CHILD Development.",
     icon: ClipboardCheck,
-    photo: "/images/day/step-7-record-sheets.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015951/step-7-record-sheets_h5rmqu.webp",
     alt: "Three young ACHARIYA students at a table with their record sheets",
   },
 ];
@@ -93,9 +93,9 @@ const EVENING: { title: string; text: string; icon: LucideIcon; time: string }[]
 
 // Hostel photos for the Evening at the Hostel grid: the courtyard first (shown wide), then a room and the dormitory
 const HOSTEL_PHOTOS = [
-  { photo: "/images/day/evening-courtyard.webp", label: "The Courtyard", alt: "ACHARIYA hostel building around a central courtyard" },
-  { photo: "/images/day/evening-room.webp", label: "Rooms", alt: "A tidy hostel room with beds, a wardrobe and a study chair" },
-  { photo: "/images/day/evening-dormitory.webp", label: "Dormitory", alt: "A bright hostel dormitory with rows of bunk beds" },
+  { photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015947/evening-courtyard_f7kygp.webp", label: "The Courtyard", alt: "ACHARIYA hostel building around a central courtyard" },
+  { photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015951/evening-room_l4cmga.webp", label: "Rooms", alt: "A tidy hostel room with beds, a wardrobe and a study chair" },
+  { photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015951/evening-dormitory_esouzc.webp", label: "Dormitory", alt: "A bright hostel dormitory with rows of bunk beds" },
 ];
 
 // The roadmap on wide screens (xl and up) is laid out on a fixed 1080 x 1250 board, as in the design:

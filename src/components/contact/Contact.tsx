@@ -88,7 +88,7 @@ const selectCls =
   inputCls + " appearance-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 // ─── Main Component ───────────────────────────────────────────────────────────
-export default function Contact() {
+export default function Contact({ source = "contact" }: { source?: "contact" | "admissions" } = {}) {
   const dynamicSchools: any[] = allSchoolsData;
 
   const [form, setForm] = useState<FormState>({
@@ -98,7 +98,7 @@ export default function Contact() {
     location: "",
     countryCode: "+91",
     mobile: "",
-    academicYear: "2026–2027",
+    academicYear: "2027–2028",
     region: "",
     campus: "",
     grade: "",
@@ -156,7 +156,7 @@ export default function Contact() {
     setSubmitted(false);
     setForm({
       studentName: "", parentName: "", dob: "", location: "",
-      countryCode: "+91", mobile: "", academicYear: "2026–2027",
+      countryCode: "+91", mobile: "", academicYear: "2027–2028",
       region: "", campus: "", grade: "",
     });
   };
@@ -200,7 +200,7 @@ export default function Contact() {
                 </div>
               </div>
               <span className="mt-3 mb-3 sm:mt-4 sm:mb-5 flex items-center gap-2" aria-hidden="true"><span className="h-[2px] w-20 bg-gradient-to-r from-[#c9962c] to-transparent" /><span className="w-2 h-2 rotate-45 bg-[#c9962c]" /></span>
-              <AdmissionForm sourcePage="contact" compact hideHeading wide />
+              <AdmissionForm sourcePage={source} compact hideHeading wide />
             </div>
           </CardReveal>
 

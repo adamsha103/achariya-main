@@ -35,7 +35,7 @@ export default function InfrastructureOverview() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/drive/erode.webp" alt="The ACHARIYA Erode campus with its pink round entrance building" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/erode_bp8pje.webp" alt="The ACHARIYA Erode campus with its pink round entrance building" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={School}>
@@ -82,7 +82,7 @@ export default function InfrastructureOverview() {
         quote={<>We believe that the environment is <span className="font-bold text-[#fad000]">the third teacher.</span></>}
         faqs={INFRASTRUCTURE_FAQS}
         title="Facilities"
-        leftArt="/images/academics/art-globe-books.webp"
+        leftArt="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp"
         flow
         icons={["search", "award", "chart"]}
       />

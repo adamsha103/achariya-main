@@ -36,7 +36,7 @@ const ChiefMentorMessage = ({
       {!premium && (
         <div className="aw-float hidden min-[1600px]:block pointer-events-none absolute left-[24px] top-[30%] w-[min(calc((100%-var(--site-width))/2-30px),330px)]" aria-hidden="true">
           <Image
-            src="/images/chief-mentor/campus-sketch-2.webp"
+            src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015683/campus-sketch-2_weufbe.webp"
             alt=""
             width={1000}
             height={851}

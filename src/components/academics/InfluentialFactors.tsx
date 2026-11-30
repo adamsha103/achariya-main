@@ -5,13 +5,13 @@ import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Band, CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import CountUp from "@/components/ui/CountUp";
+import { influentialImg as img } from "@/data/influentialImages";
 
 // Content from pages 47 to 53 of the ACHARIYA prospectus
 
 const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white";
 const CARD = "rounded-3xl bg-white ring-1 ring-[#ecdfc6] p-5 sm:p-7 shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)]";
 const SERIF = { fontFamily: "var(--font-founder), serif" };
-const img = (name: string) => `/images/influential/${name}.webp`;
 
 const WOW_AT_HOME = [
   "Blindfolded domestic activity", "Photo frame making", "Super speed cards", "Making best out of waste", "Origami", "Vegetable carving", "Photography", "Tables recitation",
@@ -47,10 +47,10 @@ const MULTI_SPORT_LIST = [
 
 const SPORT_PHOTOS = [
   { src: img("card-enriching-strategies"), alt: "ACHARIYA students playing hockey on a green field" },
-  { src: "/images/influential/sports-1.webp", alt: "ACHARIYA students at sport" },
-  { src: "/images/influential/sports-2.webp", alt: "ACHARIYA students at sport" },
-  { src: "/images/influential/sports-3.webp", alt: "ACHARIYA students at sport" },
-  { src: "/images/influential/sports-4.webp", alt: "ACHARIYA students at sport" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021787/sports-1_tu6fkw.webp", alt: "ACHARIYA students at sport" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021787/sports-2_j0q4qh.webp", alt: "ACHARIYA students at sport" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021788/sports-3_zwm9ig.webp", alt: "ACHARIYA students at sport" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021789/sports-4_fwc78y.webp", alt: "ACHARIYA students at sport" },
 ];
 
 const WOW_PETALS = [

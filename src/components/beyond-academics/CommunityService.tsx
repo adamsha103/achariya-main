@@ -3,7 +3,7 @@ import Reveal from "@/components/ui/Reveal";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { CreamSection, GoldPhoto, KitHeading, RedMedal, SERIF, Story } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
-const serviceImg = "/images/drive/photo-4-3.webp";
+const serviceImg = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-4-3_t8sja9.webp";
 
 const PILLARS = [
   { title: "Social Empathy", text: "Inculcating civic responsibility and support for local communities.", icon: Heart },

@@ -250,8 +250,8 @@ export default function CrownOfHonours() {
         </svg>
         <Sparkles />
         {/* Gold trophy on the left and the star trophy on the right */}
-        <Image src="/images/awards/honour-trophy.webp" alt="" width={800} height={700} sizes="240px" className="aw-float hidden xl:block pointer-events-none absolute left-[4.5rem] top-[40%] w-[13rem] h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]" aria-hidden="true" />
-        <Image src="/images/awards/honour-star-trophy.webp" alt="" width={700} height={924} sizes="200px" style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-4 top-[34%] w-[11rem] h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014856/honour-trophy_y8emqo.webp" alt="" width={800} height={700} sizes="240px" className="aw-float hidden xl:block pointer-events-none absolute left-[4.5rem] top-[40%] w-[13rem] h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014855/honour-star-trophy_jgfdlz.webp" alt="" width={700} height={924} sizes="200px" style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-4 top-[34%] w-[11rem] h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]" aria-hidden="true" />
 
 
         <div className="relative site-container">
@@ -310,8 +310,8 @@ export default function CrownOfHonours() {
         <FlowArt id="groups-flow" lines={false} className="-z-10" />
         <Sparkles />
         {/* Gold globe on the left and the gold medal on the right */}
-        <Image src="/images/awards/honour-globe.webp" alt="" width={800} height={699} sizes="240px" style={{ animationDelay: "-1.5s" }} className="aw-float hidden xl:block pointer-events-none absolute left-[4.5rem] top-[36%] w-[13rem] h-auto drop-shadow-[0_14px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
-        <Image src="/images/awards/honour-medal.webp" alt="" width={700} height={679} sizes="220px" style={{ animationDelay: "-4.5s" }} className="aw-float hidden xl:block pointer-events-none absolute right-4 top-[38%] w-[12.5rem] h-auto drop-shadow-[0_14px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014853/honour-globe_levhir.webp" alt="" width={800} height={699} sizes="240px" style={{ animationDelay: "-1.5s" }} className="aw-float hidden xl:block pointer-events-none absolute left-[4.5rem] top-[36%] w-[13rem] h-auto drop-shadow-[0_14px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014854/honour-medal_fmsgif.webp" alt="" width={700} height={679} sizes="220px" style={{ animationDelay: "-4.5s" }} className="aw-float hidden xl:block pointer-events-none absolute right-4 top-[38%] w-[12.5rem] h-auto drop-shadow-[0_14px_22px_rgba(120,80,0,0.3)]" aria-hidden="true" />
         {/* Red and gold wave along the bottom edge */}
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
           <path d="M0 120H1440V80C1080 10 360 10 0 80Z" fill="url(#jw-red)" />

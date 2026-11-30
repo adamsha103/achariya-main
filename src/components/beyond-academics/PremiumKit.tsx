@@ -250,7 +250,7 @@ export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }
       {faqs && (
         <div id={`${id}-faq`} className={`relative site-container max-w-5xl ${quote ? "mt-10 sm:mt-12" : ""}`}>
           <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute -right-52 min-[1700px]:-right-80 top-20 w-48 h-48 min-[1700px]:w-64 min-[1700px]:h-64" aria-hidden="true">
-            <Image src="/images/academics/art-cap-pencils.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-cap-pencils_fjsura.webp" alt="" fill sizes="260px" className="object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]" />
           </span>
           {leftArt && (
             <span className="kit-sway hidden xl:block pointer-events-none absolute -left-52 min-[1700px]:-left-80 top-24 w-48 h-48 min-[1700px]:w-64 min-[1700px]:h-64" aria-hidden="true">

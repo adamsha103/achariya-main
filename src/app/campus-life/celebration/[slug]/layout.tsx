@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import PageSchema from "@/components/seo/PageSchema";
 import celebrationsData from "@/data/celebrationsData.json";
 import { pageMeta } from "@/lib/seo";
+// The school's own photos (in the project or in its Cloudinary account) go into the schema and share preview; stock photos do not
+const isOwnPhoto = (src?: string): src is string => !!src && (src.startsWith("/") || src.startsWith("https://res.cloudinary.com/y2q2jsq0/"));
 
 type Fest = { slug: string; title: string; desc: string; image?: string };
 const FESTS = celebrationsData as unknown as Fest[];
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${fest.title} | Celebrations & Events | ACHARIYA`,
     description: fest.desc,
     path: `/campus-life/celebration/${slug}`,
-    ...(fest.image?.startsWith("/") ? { image: { url: fest.image, alt: fest.title } } : {}),
+    ...(isOwnPhoto(fest.image) ? { image: { url: fest.image, alt: fest.title } } : {}),
   });
 }
 
@@ -32,7 +34,7 @@ export default async function CelebrationLayout({ params, children }: { params: 
           path={`/campus-life/celebration/${slug}`}
           crumbs={[{ name: "Campus Life", path: "/campus-life" }, { name: "Celebrations & Events", path: "/campus-life/celebration" }, { name: fest.title, path: `/campus-life/celebration/${slug}` }]}
           about={["School celebrations", fest.title]}
-          image={fest.image?.startsWith("/") ? fest.image : undefined}
+          image={isOwnPhoto(fest.image) ? fest.image : undefined}
         />
       )}
       {children}

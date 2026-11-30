@@ -314,7 +314,7 @@ export default function HigherEducation() {
                       {/* Details */}
                       <div className={`relative ${flip ? "xl:order-1" : ""}`}>
                         <span className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${theme.solid} px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm`}>
-                          <Sparkles size={12} aria-hidden="true" /> Admissions Open 2026–27
+                          <Sparkles size={12} aria-hidden="true" /> Admissions Open 2027–28
                         </span>
                         <h3 className={`${pageSerif.className} mt-3 font-bold text-[#14183a] text-2xl sm:text-[1.9rem] leading-tight`}>{college.name}</h3>
                         <p className="mt-2 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#c0262c]">{college.tagline}</p>

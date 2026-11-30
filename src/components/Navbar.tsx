@@ -517,7 +517,7 @@ export default function Navbar() {
             {/* Admission button: bright gold pill with a passing light; maroon wipes across it on hover */}
             <div className="hidden xl:flex items-center">
               <Link
-                href="/contact"
+                href="/admissions"
                 className="adm-btn group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(180deg,#ffe45c_0%,#fad000_100%)] ring-1 ring-[#e8b800] text-[#14183a] font-bold text-sm px-6 py-3 shadow-[0_10px_20px_-8px_rgba(224,168,0,0.9)]"
               >
                 <span className="ll-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" aria-hidden="true" />
@@ -619,7 +619,7 @@ export default function Navbar() {
 
           <div className="flex-shrink-0 border-t border-white/10 px-5 py-4 space-y-3 text-xs">
             <Link
-              href="/contact"
+              href="/admissions"
               onClick={closeDrawer}
               className="flex items-center justify-center gap-2 w-full bg-brand-gold hover:bg-[#ffe135] text-slate-900 font-bold text-sm py-3 rounded-full shadow-[0_10px_20px_-8px_rgba(250,208,0,0.6)] transition-colors"
             >

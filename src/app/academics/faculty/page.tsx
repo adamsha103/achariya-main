@@ -35,10 +35,10 @@ const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100
 
 // Photos showing teachers come first, then the laboratories
 const SLIDES = [
-  { src: "/images/faculty/computer-lab-mentoring.webp", alt: "Faculty guiding learners in a computer lab" },
-  { src: "/images/faculty/computer-lab-class.webp", alt: "Teacher supervising students working on computers" },
-  { src: "/images/faculty/science-lab.webp", alt: "Science laboratory with glassware on the benches" },
-  { src: "/images/faculty/physics-lab.webp", alt: "Physics laboratory with apparatus and a green board" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020832/computer-lab-mentoring_iv4b7s.webp", alt: "Faculty guiding learners in a computer lab" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020832/computer-lab-class_xapvvy.webp", alt: "Teacher supervising students working on computers" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020834/science-lab_ma0rgr.webp", alt: "Science laboratory with glassware on the benches" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020834/physics-lab_nijep5.webp", alt: "Physics laboratory with apparatus and a green board" },
 ];
 
 const PILLARS = [
@@ -97,10 +97,10 @@ export default function FacultyPage() {
         </svg>
         <SparklesBg />
         <span className="aw-float hidden xl:block pointer-events-none absolute right-0 top-[30%] w-72 h-72" aria-hidden="true">
-          <Image src="/images/faculty/shelf-books.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020835/shelf-books_dbiugp.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
         </span>
         <span style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute left-0 top-[26%] w-40 h-80" aria-hidden="true">
-          <Image src="/images/faculty/books-leaves.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020831/books-leaves_mj9cuu.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_82%,transparent_100%)]" />
         </span>
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-[72rem] mx-auto lg:px-28">
@@ -226,8 +226,8 @@ export default function FacultyPage() {
         <span className="hidden lg:block pointer-events-none absolute left-0 bottom-0 w-[38%] h-40 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_20%_100%,#000_10%,transparent_65%)] opacity-50" aria-hidden="true" />
         <span className="hidden lg:block pointer-events-none absolute right-0 top-0 w-[30%] h-32 bg-[radial-gradient(#e8b531_1px,transparent_1.4px)] [background-size:9px_9px] [mask-image:radial-gradient(ellipse_at_90%_0%,#000_10%,transparent_65%)] opacity-40" aria-hidden="true" />
         {/* Trophy on the left */}
-        <Image src="/images/academics/art-trophy-books.webp" alt="" width={700} height={685} sizes="260px" className="aw-float hidden xl:block pointer-events-none absolute left-[5%] top-[28%] w-[12rem] min-[1700px]:w-[15rem] h-auto drop-shadow-[0_0_28px_rgba(240,191,60,0.35)]" aria-hidden="true" />
-        <Image src="/images/academics/strip-campus-night.webp" alt="" width={1240} height={358} sizes="420px" style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[3%] top-[24%] w-[17rem] min-[1700px]:w-[24rem] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014567/art-trophy-books_nh5azl.webp" alt="" width={700} height={685} sizes="260px" className="aw-float hidden xl:block pointer-events-none absolute left-[5%] top-[28%] w-[12rem] min-[1700px]:w-[15rem] h-auto drop-shadow-[0_0_28px_rgba(240,191,60,0.35)]" aria-hidden="true" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014577/strip-campus-night_xajy6j.webp" alt="" width={1240} height={358} sizes="420px" style={{ animationDelay: "-3s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[3%] top-[24%] w-[17rem] min-[1700px]:w-[24rem] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />
         {[8, 24, 42, 60, 78, 92].map((x, i) => (
           <span key={x} className="cta-spark pointer-events-none absolute bottom-0 rounded-full bg-[#f2cf63] shadow-[0_0_8px_2px_rgba(242,207,99,0.5)]" style={{ left: `${x}%`, width: 3, height: 3, animationDelay: `${-i * 1.5}s`, animationDuration: `${8 + (i % 3)}s` }} aria-hidden="true" />
         ))}
@@ -272,13 +272,13 @@ export default function FacultyPage() {
         <JsonLd data={faqSchema(FACULTY_FAQS)} />
         <SparklesBg />
         <span className="aw-float hidden xl:block pointer-events-none absolute left-[6%] top-12 w-52 h-40" aria-hidden="true">
-          <Image src="/images/faculty/cap-books.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020831/cap-books_cmjehu.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />
         </span>
         <span style={{ animationDelay: "-2s" }} className="aw-float hidden xl:block pointer-events-none absolute right-[10%] top-10 w-32 h-36" aria-hidden="true">
-          <Image src="/images/academics/art-pencil-cup.webp" alt="" fill sizes="160px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014566/art-pencil-cup_cwwhsv.webp" alt="" fill sizes="160px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
         </span>
         <span style={{ animationDelay: "-4s" }} className="aw-float hidden xl:block pointer-events-none absolute left-[3%] bottom-24 w-48 h-36 min-[1700px]:w-64 min-[1700px]:h-48" aria-hidden="true">
-          <Image src="/images/academics/art-open-book.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014565/art-open-book_nxsvqq.webp" alt="" fill sizes="300px" className="object-contain drop-shadow-[0_14px_20px_rgba(120,80,0,0.28)]" />
         </span>
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>

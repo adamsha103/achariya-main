@@ -139,11 +139,11 @@ export default function ConnectSection() {
             <span className="h-[2px] w-10 sm:w-16 rounded-full bg-brand-red" />
           </div>
           <div className="mt-1 flex items-center justify-center gap-3 sm:gap-5">
-            <Image src="/images/awards/laurel-left.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014856/laurel-left_nngvz4.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
             <h2 className="serif-heading text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight text-[#14183a]">
               Connect with <span className="text-brand-red">ACHARIYA</span>
             </h2>
-            <Image src="/images/awards/laurel-right.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014858/laurel-right_qqvevj.webp" alt="" width={52} height={82} className="w-6 sm:w-8 h-auto shrink-0" />
           </div>
           <p className="mt-1 text-sm sm:text-[15px] font-medium text-slate-700">
             Find your nearest campus and register your enquiry &ndash; our admissions team will connect with you and guide you at every step.

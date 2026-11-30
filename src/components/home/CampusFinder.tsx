@@ -42,9 +42,9 @@ const STREAMS = ["Arts & Science", "Engineering", "Hotel Management"] as const;
 // Region cards open the results popup pre-filtered.
 // excludeCity: "Rest of Tamil Nadu" is Tamil Nadu without Chennai (Chennai has its own card; Puducherry is its own state)
 const REGIONS = [
-  { name: "Puducherry", img: "/images/campus-finder/puducherry-2.webp", state: "Puducherry", city: "", excludeCity: "" },
-  { name: "Chennai", img: "/images/campus-finder/tamil-nadu-2.webp", state: "Tamil Nadu", city: "Chennai", excludeCity: "" },
-  { name: "Rest of Tamil Nadu", img: "/images/campus-finder/chennai-2.webp", state: "Tamil Nadu", city: "", excludeCity: "Chennai" },
+  { name: "Puducherry", img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015209/puducherry-2_mrfg5a.webp", state: "Puducherry", city: "", excludeCity: "" },
+  { name: "Chennai", img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015210/tamil-nadu-2_f9sjtc.webp", state: "Tamil Nadu", city: "Chennai", excludeCity: "" },
+  { name: "Rest of Tamil Nadu", img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015207/chennai-2_mp8lrt.webp", state: "Tamil Nadu", city: "", excludeCity: "Chennai" },
 ];
 
 // Areas whose schools are listed first in the results
@@ -177,11 +177,11 @@ export default function CampusFinder() {
       {/* Side images (desktop): each one's bottom inner corner meets a bottom corner of the finder card (880px wide, then 1000px).
           The students tuck 12px behind the card's left border; a rounded cut on their bottom-right corner follows the card's rounded corner. */}
       <div className="hidden xl:block pointer-events-none absolute top-[390px] -translate-y-full right-[calc(50%+428px)] w-[min(calc(50%-438px),380px)] min-[1600px]:right-[calc(50%+488px)] min-[1600px]:w-[min(calc(50%-498px),380px)]" aria-hidden="true">
-        <Image src="/images/campus-finder/students-3.webp" alt="" width={760} height={740} className="w-full h-auto [mask-image:linear-gradient(90deg,transparent_0%,#000_14%),linear-gradient(180deg,#000_96%,transparent_100%),radial-gradient(circle_at_100%_100%,transparent_30px,#000_33px)] [mask-composite:intersect]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015209/students-3_yinxsr.webp" alt="" width={760} height={740} className="w-full h-auto [mask-image:linear-gradient(90deg,transparent_0%,#000_14%),linear-gradient(180deg,#000_96%,transparent_100%),radial-gradient(circle_at_100%_100%,transparent_30px,#000_33px)] [mask-composite:intersect]" />
       </div>
       {/* College students on the right, mirroring the school students on the left */}
       <div className="hidden xl:block pointer-events-none absolute top-[390px] -translate-y-full left-[calc(50%+428px)] w-[min(calc(50%-438px),380px)] min-[1600px]:left-[calc(50%+488px)] min-[1600px]:w-[min(calc(50%-498px),380px)]" aria-hidden="true">
-        <Image src="/images/campus-finder/college-students.webp" alt="" width={984} height={823} className="w-full h-auto [mask-image:linear-gradient(180deg,#000_96%,transparent_100%),radial-gradient(circle_at_0%_100%,transparent_30px,#000_33px)] [mask-composite:intersect]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015208/college-students_bgoogn.webp" alt="" width={984} height={823} className="w-full h-auto [mask-image:linear-gradient(180deg,#000_96%,transparent_100%),radial-gradient(circle_at_0%_100%,transparent_30px,#000_33px)] [mask-composite:intersect]" />
       </div>
 
       <div className="relative site-container">

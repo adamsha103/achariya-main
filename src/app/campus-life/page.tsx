@@ -29,14 +29,14 @@ const cards = [
     desc: "Follow a typical school day, from the morning bus and meditation to classes, sports, the 5 Arts and the evening at the hostel.",
     href: "/campus-life/a-day-in-achariya-life",
     icon: Sunrise,
-    image: "/images/campus-life/day-in-achariya-life.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015328/day-in-achariya-life_ftxxjo.webp",
   },
   {
     title: "Sports & Athletics",
     desc: "State-of-the-art training, professional coaching, fitness curricula, and championships in cricket, football, and track.",
     href: "/campus-life/infrastructure/sports-infrastructure",
     icon: Dumbbell,
-    image: "/images/campus-life/sports-athletics.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015335/sports-athletics_fagzon.webp",
   },
   {
     title: "5 Arts Curriculum",
@@ -50,21 +50,21 @@ const cards = [
     desc: "Modern campus spaces, science & robotics labs, smart workspaces, and libraries designed to support learning stages.",
     href: "/campus-life/infrastructure",
     icon: School,
-    image: "/images/campus-life/infrastructure.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015334/infrastructure_qyqpbl.webp",
   },
   {
     title: "Hostel Facilities",
     desc: "Safe, healthy, and premium student residences offering personal mentoring, healthy nutrition, and study guidance.",
     href: "/campus-life/infrastructure/residential-facilities",
     icon: Bed,
-    image: "/images/campus-life/hostel.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015333/hostel_pox0ds.webp",
   },
   {
     title: "Transport System",
     desc: "Secure, GPS-tracked bus networks covering major regions with trained drivers and dynamic safety protocols.",
     href: "/campus-life/infrastructure/school-transport",
     icon: Navigation,
-    image: "/images/campus-life/transport.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015336/transport_tnbv2b.webp",
   },
   {
     title: "Community Service",
@@ -78,7 +78,7 @@ const cards = [
     desc: "Vibrant student life filled with ACHARIYA Days, sports meets, cultural fests, and musical performances.",
     href: "/campus-life/celebration",
     icon: Gift,
-    image: "/images/campus-life/celebrations.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015328/celebrations_nc4olz.webp",
   },
 ];
 

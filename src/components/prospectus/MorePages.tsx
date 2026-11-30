@@ -8,6 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
+import { influentialImg as img } from "@/data/influentialImages";
 
 // Content from pages 51 to 59 of the ACHARIYA prospectus, for the pages it belongs to
 
@@ -15,7 +16,6 @@ const CREAM = "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1
 const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white";
 const MAROON = "bg-[radial-gradient(ellipse_at_12%_0%,#b3262c_0%,#98141a_42%,#7a0f14_100%)] text-white";
 const CARD = "rounded-3xl bg-white ring-1 ring-[#ecdfc6] p-5 sm:p-7 shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)]";
-const img = (name: string) => `/images/influential/${name}.webp`;
 
 function Photo({ src, alt, className = "", sizes = "(min-width: 1024px) 45vw, 92vw" }: { src: string; alt: string; className?: string; sizes?: string }) {
   return (

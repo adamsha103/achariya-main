@@ -139,7 +139,7 @@ export default function EnrolCTA() {
             <span className="absolute inset-0 rounded-full bg-[#fad000] animate-ping opacity-75" />
             <span className="relative w-2 h-2 rounded-full bg-[#fad000]" />
           </span>
-          Admissions Open 2026 - 2027
+          Admissions Open 2027–28
         </span>
         <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-4 font-bold uppercase tracking-wide">
           Enroll Your Child <span className="cta-shimmer bg-[linear-gradient(100deg,#f2cf63_0%,#f2cf63_40%,#fff8d6_50%,#f2cf63_60%,#f2cf63_100%)] bg-[length:250%_100%] bg-clip-text text-transparent">at ACHARIYA</span>

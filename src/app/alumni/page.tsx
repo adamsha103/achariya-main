@@ -185,7 +185,7 @@ export default function AlumniPage() {
         faqs={ALUMNI_FAQS}
         title="Alumni"
         icons={["search", "award", "chart"]}
-        leftArt="/images/academics/art-globe-books.webp"
+        leftArt="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp"
       />
     </main>
   );

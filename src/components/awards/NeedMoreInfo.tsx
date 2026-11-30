@@ -45,7 +45,7 @@ export default function HelpCards() {
           art={
             // A campus building fading in on the right
             <Image
-              src="/images/founder/cta-building.webp"
+              src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021454/cta-building_qtgxqb.webp"
               alt=""
               width={1600}
               height={925}
