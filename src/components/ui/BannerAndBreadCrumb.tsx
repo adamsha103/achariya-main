@@ -2,9 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import type { StaticImageData } from "next/image";
-import defaultBanner from "@/assets/images/campus/TT-Building.webp";
 import AboutHero from "@/components/about/AboutHero";
 import { bannerFor } from "@/data/pageBanners";
+import { assetImg } from "@/data/assetImages";
+
+const defaultBanner = assetImg("campus/TT-Building.webp");
 
 // Page banner in the About page style, with this page's own photo and a breadcrumb built from the address.
 // A photo passed in (such as a festival's own) wins, then this page's banner, then the campus building.

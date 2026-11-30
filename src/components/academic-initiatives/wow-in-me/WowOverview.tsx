@@ -4,7 +4,7 @@ import CardReveal from "@/components/ui/CardReveal";
 import Reveal from "@/components/ui/Reveal";
 import React from "react";
 import Heading from "@/components/ui/Heading";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { CheckCircle } from "lucide-react";
 
 const WowOverview = () => {
@@ -50,7 +50,7 @@ const WowOverview = () => {
         {/* Right Side: Stretched Image */}
         <CardReveal from="right" float={false} delay={0.1} className="lg:col-span-5 relative w-full h-full min-h-[320px] lg:min-h-full rounded-2xl overflow-hidden shadow-md">
           <Image
-            src="/images/initiatives/wow-in-me-programme.webp"
+            src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032015/wow-in-me-programme_na8h1b.webp"
             alt="ACHARIYA students in the WOW in Me programme"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"

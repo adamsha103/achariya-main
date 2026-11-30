@@ -39,7 +39,7 @@ export default function CareersPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={webPageSchema({ title: "Careers – Come as a Professional. Grow as a Transformer.", description: "Careers in teaching, administration and campus services across 43 schools and 3 college streams.", path: PATH, about: ["Teaching jobs","Careers in education"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Careers", path: PATH }])} />
-      <AboutHero label="Connect" title="Careers" subtitle="Come as a Professional. Grow as a Transformer." current="Careers" photo="/images/banner-careers.webp" photoPosition="object-[58%_50%]" />
+      <AboutHero label="Connect" title="Careers" subtitle="Come as a Professional. Grow as a Transformer." current="Careers" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033422/banner-careers_xshaht.webp" photoPosition="object-[58%_50%]" />
 
       {/* Introduction */}
       <CreamSection id="careers">
@@ -57,7 +57,7 @@ export default function CareersPage() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/infrastructure/asm-villianur-campus.webp" alt="An ACHARIYA campus building with palm trees and a wide lawn in front" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
+              <GoldPhoto src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030614/asm-villianur-campus_gcx3fd.webp" alt="An ACHARIYA campus building with palm trees and a wide lawn in front" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={Briefcase}>

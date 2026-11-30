@@ -1,12 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { Play, ArrowRight, GraduationCap, Quote } from "lucide-react";
 import { Alex_Brush } from "next/font/google";
-import thumbnail from "@/assets/images/md/chief-mentor-portrait.webp";
-import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
+import { assetImg } from "@/data/assetImages";
+
+const thumbnail = assetImg("md/chief-mentor-portrait.webp");
+
+const logo = assetImg("achariya-logos/Achariya-Logo-01.webp");
 
 const alexBrush = Alex_Brush({
   subsets: ["latin"],

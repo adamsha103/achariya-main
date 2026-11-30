@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { Trophy, Brain, School, Flower2, BarChart3, ShieldCheck, ArrowRight, GraduationCap } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
@@ -87,7 +87,7 @@ export default function WhyAchariyaReasons() {
       {/* Round photo bleeding off the left edge (desktop), beside the 880px, then 1000px, card grid */}
       <div className="hidden xl:block pointer-events-none absolute left-0 top-[12%] w-[min(calc(50%-430px),440px)] min-[1600px]:w-[min(calc(50%-490px),440px)]" aria-hidden="true">
         <Image
-          src="/images/why-achariya/students-round-3.webp"
+          src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033122/students-round-3_qyadho.webp"
           alt=""
           width={460}
           height={660}

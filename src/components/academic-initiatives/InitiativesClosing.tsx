@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";

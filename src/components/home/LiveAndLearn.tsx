@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Sprout, BookOpen, Atom, GraduationCap, Building2, Baby } from "lucide-react";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
@@ -13,7 +13,7 @@ const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols)
 // the last stage to the colleges page ("The College").
 const STAGES = [
   {
-    img: "/images/live-learn/pre-primary-2.webp",
+    img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032422/pre-primary-2_hzwmrt.webp",
     stepIcon: Sprout,
     titleIcon: Baby,
     stage: "Pre-Primary",
@@ -23,7 +23,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/primary-2.webp",
+    img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032423/primary-2_xo0ozs.webp",
     stepIcon: BookOpen,
     titleIcon: BookOpen,
     stage: "Primary",
@@ -33,7 +33,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/middle-2.webp",
+    img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032422/middle-2_yhvfd0.webp",
     stepIcon: Atom,
     titleIcon: Atom,
     stage: "Middle School",
@@ -43,7 +43,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/secondary-2.webp",
+    img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032423/secondary-2_vtkjq7.webp",
     stepIcon: GraduationCap,
     titleIcon: GraduationCap,
     stage: "Secondary & Higher Secondary",
@@ -53,7 +53,7 @@ const STAGES = [
     cta: "Explore School",
   },
   {
-    img: "/images/live-learn/higher-education-students.webp",
+    img: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032422/higher-education-students_xrp0fs.webp",
     stepIcon: Building2,
     titleIcon: Building2,
     stage: "Higher Education",

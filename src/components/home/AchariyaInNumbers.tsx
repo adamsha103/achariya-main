@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { Scale, School, Presentation, GraduationCap, Users, Landmark } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
-import campusPhoto from "@/assets/images/campus/achariya-in-numbers.webp";
+import { assetImg } from "@/data/assetImages";
+
+const campusPhoto = assetImg("campus/achariya-in-numbers.webp");
 
 // Campus photos that slide across behind the stat cards
 const SLIDES = [
-  { src: "/images/banner-colleges.webp", position: "object-top lg:object-[50%_-60px]" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033423/banner-colleges_twwm9u.webp", position: "object-top lg:object-[50%_-60px]" },
   { src: campusPhoto, position: "object-[50%_30%] lg:object-[50%_78%]" },
   { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021572/numbers-campus-b_dp6kvh.webp", position: "object-top" },
   { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021571/numbers-campus-a_g3imxs.webp", position: "object-top lg:object-[50%_-50px]" },

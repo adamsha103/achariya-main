@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import { Sparkles, ArrowRight, Brain, Music, Palette, Code, Award, Compass } from "lucide-react";

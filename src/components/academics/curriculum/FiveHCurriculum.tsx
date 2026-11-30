@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { FIVE_H } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";
 import { Band } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
-import meditationPhoto from "@/assets/images/art-elements/medi.webp";
+import { assetImg } from "@/data/assetImages";
+
+const meditationPhoto = assetImg("art-elements/medi.webp");
 
 // Five points evenly spaced around the circle, starting at the top
 const nodePosition = (i: number) => {

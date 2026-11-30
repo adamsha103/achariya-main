@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { GraduationCap, BookOpen, Sprout, Bus, Users, Building2, Trophy, Plus, Minus } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
 import { HOME_FAQS } from "@/data/pageFaqs";
-import faqImage from "@/assets/images/campus/faq-campus.webp";
+import { assetImg } from "@/data/assetImages";
+
+const faqImage = assetImg("campus/faq-campus.webp");
 
 const ICONS = [GraduationCap, BookOpen, Sprout, Bus, Users];
 

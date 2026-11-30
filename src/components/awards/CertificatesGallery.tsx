@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { useCallback, useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
@@ -70,8 +70,8 @@ export default function CertificatesGallery() {
         <path d="M0 520C340 450 600 580 900 500S1290 420 1440 470" fill="none" stroke="url(#cg-silk)" strokeWidth="10" opacity="0.8" />
       </svg>
       {/* Faded laurels at the sides */}
-      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="hidden lg:block pointer-events-none absolute left-[3%] top-1/2 -translate-y-1/2 w-40 h-auto opacity-25" aria-hidden="true" />
-      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="hidden lg:block pointer-events-none absolute right-[3%] top-1/2 -translate-y-1/2 w-40 h-auto opacity-25 -scale-x-100" aria-hidden="true" />
+      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="hidden lg:block pointer-events-none absolute left-[3%] top-1/2 -translate-y-1/2 w-40 h-auto opacity-25" aria-hidden="true" />
+      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="hidden lg:block pointer-events-none absolute right-[3%] top-1/2 -translate-y-1/2 w-40 h-auto opacity-25 -scale-x-100" aria-hidden="true" />
 
       <div className="relative site-container">
         <div className="text-center">

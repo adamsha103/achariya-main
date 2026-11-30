@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
@@ -20,8 +20,8 @@ const ITEMS = [
 function LaurelStar() {
   return (
     <span className="relative mx-auto flex items-center justify-center w-16 h-12" aria-hidden="true">
-      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
-      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
+      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
+      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
       <Star size={20} className="relative text-[#f6c945] fill-[#f6c945] drop-shadow-[0_0_6px_rgba(246,201,69,0.6)]" />
     </span>
   );

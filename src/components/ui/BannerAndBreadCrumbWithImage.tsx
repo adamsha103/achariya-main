@@ -3,9 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
-import textureBg from "@/assets/images/bg/texture-bg.webp";
+import Image from "@/components/ui/SmartImage";
 import { bannerFor } from "@/data/pageBanners";
+import { assetImg } from "@/data/assetImages";
+
+const textureBg = assetImg("bg/texture-bg.webp");
 
 interface BannerAndBreadCrumbWithImageProps {
   logoSrc: any;

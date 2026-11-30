@@ -2,10 +2,12 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { Rocket, Target, Lightbulb } from "lucide-react";
-import incubationImg from "@/assets/images/students/Why-achariya.webp";
+import { assetImg } from "@/data/assetImages";
+
+const incubationImg = assetImg("students/Why-achariya.webp");
 
 const JaihoIncubation = () => {
   const steps = [

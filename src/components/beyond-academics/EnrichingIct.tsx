@@ -1,16 +1,18 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, BrainCircuit, Clapperboard, Cpu, Heart, MonitorSmartphone, Sprout, UserCheck, type LucideIcon } from "lucide-react";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { CreamSection, GoldPhoto, KitHeading, QuoteFaq, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
 import { ENRICHING_ICT_FAQS } from "@/data/pageFaqs";
 import Reveal from "@/components/ui/Reveal";
+import { infrastructureImg } from "@/data/infrastructureImages";
 
 // Enriching & ICT (ACHARIYA core content, "10. Enriching & ICT")
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
-const ict = (n: string) => `/images/infrastructure/${n}.webp`;
+const ict = infrastructureImg;
 
 type Feature = {
   icon: LucideIcon;

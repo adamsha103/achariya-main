@@ -8,14 +8,16 @@ import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
 import CardReveal from "@/components/ui/CardReveal";
 import AdmissionForm from "@/components/home/AdmissionForm";
 // Import SVGs as static assets from the src/assets/images folder
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
-import facebookIcon from "@/assets/images/sm/3dicons-facebook-front-color.webp";
-import instagramIcon from "@/assets/images/sm/3dicons-instagram-front-color.webp";
-import linkedinIcon from "@/assets/images/sm/3dicons-linkedin-front-color.webp";
-import xIcon from "@/assets/images/sm/3dicons-x-front-color.webp";
-import youtubeIcon from "@/assets/images/sm/3dicons-youtube-front-color.webp";
+import { assetImg } from "@/data/assetImages";
+
+const facebookIcon = assetImg("sm/3dicons-facebook-front-color.webp");
+const instagramIcon = assetImg("sm/3dicons-instagram-front-color.webp");
+const linkedinIcon = assetImg("sm/3dicons-linkedin-front-color.webp");
+const xIcon = assetImg("sm/3dicons-x-front-color.webp");
+const youtubeIcon = assetImg("sm/3dicons-youtube-front-color.webp");
 
 
 // ─── Leaflet map loaded only on client (SSR-safe) ─────────────────────────────

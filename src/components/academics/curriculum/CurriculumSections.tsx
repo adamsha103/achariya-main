@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ChevronRight, Music, Paintbrush, Trophy, UsersRound, type LucideIcon } from "lucide-react";
 import { CLUBS, HPE_HUB, HPE_OBJECTIVES, HPE_OUTCOMES, ICSE_STATS, MUSIC_DANCE, SPORTS, SPORTS_LEARNING, SPORTS_OBJECTIVES } from "@/data/curriculum";

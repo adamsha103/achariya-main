@@ -1,20 +1,24 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { MotionConfig, animate, motion, useInView } from "framer-motion";
 import Sparkles from "@/components/awards/Sparkles";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeftRight, ArrowRight, Calendar, CircleCheck, Handshake, Landmark, Medal, Rocket, Settings, Shield, ShieldCheck, Zap, Award, BookOpen, Building2, Dumbbell, Factory, FerrisWheel, FlaskConical, HeartPulse, Utensils, ChartNoAxesCombined, Check, Crown, Flag, Flower2, Globe2, GraduationCap, Layers, Lightbulb, Mountain, Quote, Sprout, Star, Trophy, UserCog, UserRound, Users } from "lucide-react";
-import coverPhoto from "@/assets/images/md/golden-transformation.webp";
-import campusPhoto from "@/assets/images/campus/achariya-entrance.webp";
-import schoolsCampus from "@/assets/images/campus/campus-courtyard-building.webp";
-import goldenCampus from "@/assets/images/campus/campus-golden-hour.webp";
 import {
   BORDERS, CHAIN, CHILDREN, COLLEGES, COUNTRIES, ENGINES, HEADLINE, INITIATIVES, JOURNEY_STATS, PERSONAL_AWARDS,
   PHASES, PYRAMID, SCHOOL_BRANDS, SCHOOL_MODELS, SECTORS, SPOTLIGHT,
 } from "@/data/journey";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import { rankingsImg } from "@/data/rankingsImages";
+import { assetImg } from "@/data/assetImages";
+
+const coverPhoto = assetImg("md/golden-transformation.webp");
+
+const campusPhoto = assetImg("campus/achariya-entrance.webp");
+const schoolsCampus = assetImg("campus/campus-courtyard-building.webp");
+const goldenCampus = assetImg("campus/campus-golden-hour.webp");
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const SERIF = { fontFamily: "var(--font-founder), serif" };
@@ -41,7 +45,7 @@ const CHILD_ICONS = [GraduationCap, Users, Building2, Lightbulb];
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
 const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
 const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
-const CHILD_PHOTOS = ["/images/live-learn/higher-college-2.webp", "/images/infrastructure/aklavya-campus.webp", "/images/10D Third Child.webp", "/images/thumbnails/thumb2.webp"];
+const CHILD_PHOTOS = ["https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032422/higher-college-2_ujkv5n.webp", "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030611/aklavya-campus_bezn7u.webp", "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033416/10D_Third_Child_x8nwv6.webp", "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032984/thumb2_yfubom.webp"];
 const CHILD_FOCUS = ["object-[50%_45%]", "object-[50%_60%]", "object-[50%_50%]", "object-[50%_45%]"];
 const MODEL_ICONS = [Zap, Handshake, Users];
 const HEADLINE_ICONS = ["stat-trophy-v2", "medal-star-v2", "stat-crown-v2", "medal-no1-v2"];
@@ -63,7 +67,12 @@ const FLAGS: Record<string, string> = {
 const BORDER_ICONS = [Globe2, ArrowLeftRight, GraduationCap, Users, Landmark];
 const CHAIN_ICONS = [CircleCheck, Layers, Settings, Rocket, Shield];
 const ENGINE_ICONS = [GraduationCap, Users, Trophy, Building2, ChartNoAxesCombined, Zap];
-const SECTOR_PHOTOS = ["10A Third Child", "10C Third Child", "10D Third Child", "10B Third Child"];
+const SECTOR_PHOTOS = [
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033413/10A_Third_Child_j1yied.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033415/10C_Third_Child_qtveor.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033416/10D_Third_Child_x8nwv6.webp",
+  "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033414/10B_Third_Child_ik9vjv.webp",
+];
 const SECTOR_ICONS = [Utensils, HeartPulse, FerrisWheel, Factory];
 const INIT_ICONS = [Dumbbell, FlaskConical, BookOpen, Star];
 const PHASE_ICONS = [Sprout, UserRound, Mountain, Lightbulb, ChartNoAxesCombined, Trophy, Flower2, Globe2, Crown, Flag];
@@ -252,12 +261,12 @@ export default function Journey25() {
             {/* Since 2000 badge */}
             <span className="absolute -bottom-7 -right-3 sm:-right-8 flex items-center gap-1.5 rounded-xl p-[2px] bg-[linear-gradient(140deg,#fff3b0_0%,#e8b531_40%,#a86a05_70%,#f6dc8f_100%)] shadow-[0_0_22px_rgba(240,191,60,0.5),0_14px_28px_-10px_rgba(122,15,20,0.85)]">
               <span className="flex items-center gap-1.5 rounded-[10px] bg-[radial-gradient(ellipse_at_50%_0%,#9e1a20_0%,#6e0c12_60%,#4f080d_100%)] px-3 py-2 text-center">
-                <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-8 h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
+                <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="aw-sway w-8 h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
                 <span>
                   <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#f6dc8f]">Since</span>
                   <span className="block text-[2rem] font-bold text-white lining-nums leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]" style={SERIF}>2000</span>
                 </span>
-                <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway w-[38px] h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
+                <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="aw-sway w-[38px] h-auto [filter:brightness(1.35)_saturate(1.2)_drop-shadow(0_0_5px_rgba(240,191,60,0.7))]" aria-hidden="true" />
               </span>
             </span>
           </Reveal>
@@ -406,7 +415,7 @@ export default function Journey25() {
         <div className="pointer-events-none relative mt-2 h-[120px] sm:h-[190px] lg:h-[220px]" aria-hidden="true">
           <span className="rr-halo absolute left-1/2 -translate-x-1/2 bottom-0 w-[80%] h-full bg-[radial-gradient(ellipse_at_50%_100%,rgba(240,191,60,0.5)_0%,rgba(240,191,60,0.12)_40%,transparent_68%)]" />
           <div className="absolute left-1/2 -translate-x-1/2 bottom-0 h-full aspect-[1920/300] [mask-image:linear-gradient(90deg,transparent_0%,#000_14%,#000_86%,transparent_100%),linear-gradient(180deg,transparent_0%,#000_22%)] [mask-composite:intersect]">
-            <Image src="/images/06 The Golden Transformation.webp" alt="" fill sizes="(min-width: 1024px) 1410px, 100vw" className="object-cover" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033410/06_The_Golden_Transformation_djtwko.webp" alt="" fill sizes="(min-width: 1024px) 1410px, 100vw" className="object-cover" />
           </div>
           <span className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-transparent via-[#f6dc8f] to-transparent shadow-[0_0_14px_rgba(246,220,143,0.9)]" />
         </div>
@@ -442,14 +451,14 @@ export default function Journey25() {
           {/* The one parent, with branches down to the four children */}
           <Reveal className="mt-8 flex flex-col items-center">
             <div className="flex items-center gap-3">
-              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-7 sm:w-9 h-auto" aria-hidden="true" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="aw-sway w-7 sm:w-9 h-auto" aria-hidden="true" />
               <div className={`rounded-2xl ${GOLD} p-[2px] shadow-[0_18px_36px_-16px_rgba(20,24,58,0.7)]`}>
                 <div className="rounded-[calc(1rem-2px)] bg-[radial-gradient(ellipse_at_50%_0%,#2a3270_0%,#14183a_80%)] px-6 sm:px-10 py-3 text-center">
                   <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#f0cf7a]">The One Parent</span>
                   <span className="block text-lg sm:text-2xl font-bold text-white" style={SERIF}>ACHARIYA World Class Education</span>
                 </div>
               </div>
-              <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway w-8 sm:w-10 h-auto" aria-hidden="true" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="aw-sway w-8 sm:w-10 h-auto" aria-hidden="true" />
             </div>
             <span className="h-7 w-[2px] bg-gradient-to-b from-[#c9962c] to-[#e8c46a]" aria-hidden="true" />
             <span className="hidden lg:block h-[2px] w-[76%] bg-gradient-to-r from-transparent via-[#c9962c] to-transparent" aria-hidden="true" />
@@ -512,7 +521,7 @@ export default function Journey25() {
                 <span className="absolute -inset-4 rounded-full border-[10px] border-transparent border-t-[#e8b531] border-l-[#f0c94a] -rotate-12 drop-shadow-[0_4px_10px_rgba(181,127,18,0.45)]" aria-hidden="true" />
                 <span className="absolute -inset-1 rounded-full bg-[linear-gradient(140deg,#fff3b0,#e8b531_45%,#a86a05)]" aria-hidden="true" />
                 <span className="relative block w-full h-full overflow-hidden rounded-full ring-[6px] ring-[#fffaf0] shadow-[0_24px_44px_-18px_rgba(120,80,0,0.7)]">
-                  <Image src="/images/first-child-18-colleges-v2.webp" alt="A smiling ACHARIYA student" fill sizes="360px" className="object-cover scale-[1.05]" />
+                  <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033435/first-child-18-colleges-v2_p3uung.webp" alt="A smiling ACHARIYA student" fill sizes="360px" className="object-cover scale-[1.05]" />
                 </span>
               </div>
             </div>
@@ -618,7 +627,7 @@ export default function Journey25() {
                         <p className="mt-2 text-[12px] leading-relaxed text-slate-700">{s.items.join(", ")}</p>
                       </div>
                       <span className="relative mx-3 mb-3 block aspect-[4/3] overflow-hidden rounded-xl ring-2 ring-[#e8c46a] shadow-[0_10px_20px_-12px_rgba(120,80,0,0.8)]">
-                        <Image src={`/images/${SECTOR_PHOTOS[i]}.webp`} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                        <Image src={SECTOR_PHOTOS[i]} alt="" fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                       </span>
                     </div>
                   </div>
@@ -699,9 +708,9 @@ export default function Journey25() {
               <span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />Chapter 3<span className="h-px w-8 bg-[#c9962c]" aria-hidden="true" />
             </span>
             <div className="mt-3 flex items-center justify-center gap-3 sm:gap-5">
-              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="legacy-float w-8 sm:w-11 h-auto" aria-hidden="true" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="legacy-float w-8 sm:w-11 h-auto" aria-hidden="true" />
               <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight bg-[linear-gradient(180deg,#b3262c_0%,#7a0f14_100%)] bg-clip-text text-transparent">The Credentials Wall</h2>
-              <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="legacy-float w-9 sm:w-12 h-auto" style={{ animationDelay: "-2s" }} aria-hidden="true" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="legacy-float w-9 sm:w-12 h-auto" style={{ animationDelay: "-2s" }} aria-hidden="true" />
             </div>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">Twenty-five years of recognition: everything earned by students, institutions and the founder himself.</p>
           </Reveal>
@@ -717,7 +726,7 @@ export default function Journey25() {
                     <span className="relative mt-2 block text-xs sm:text-sm font-bold text-[#14183a] leading-snug">{h.label}</span>
                   </div>
                   <span className="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center justify-center w-12 h-12 rounded-full bg-[radial-gradient(circle_at_35%_28%,#fff3b0,#e8b531_55%,#a86a05_100%)] ring-4 ring-[#fffaf0] shadow-[0_8px_18px_-6px_rgba(181,127,18,0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-8deg]" aria-hidden="true">
-                    <Image src={`/images/rankings/${HEADLINE_ICONS[i]}.webp`} alt="" width={144} height={108} className="h-7 w-auto" />
+                    <Image src={rankingsImg(HEADLINE_ICONS[i])} alt="" width={144} height={108} className="h-7 w-auto" />
                   </span>
                 </div>
               </div>
@@ -753,8 +762,8 @@ export default function Journey25() {
                       >
                         {i === 0 && (
                           <>
-                            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway absolute -left-9 sm:-left-12 top-1/2 -translate-y-1/2 w-6 sm:w-9 h-auto" aria-hidden="true" />
-                            <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway absolute -right-9 sm:-right-12 top-1/2 -translate-y-1/2 w-7 sm:w-10 h-auto" aria-hidden="true" />
+                            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="aw-sway absolute -left-9 sm:-left-12 top-1/2 -translate-y-1/2 w-6 sm:w-9 h-auto" aria-hidden="true" />
+                            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="aw-sway absolute -right-9 sm:-right-12 top-1/2 -translate-y-1/2 w-7 sm:w-10 h-auto" aria-hidden="true" />
                           </>
                         )}
                         <div className={`group flex w-full items-center gap-3 rounded-full pl-1.5 pr-5 py-1.5 shadow-[0_14px_28px_-14px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-[1.02] ${i === 0 ? "bg-[linear-gradient(90deg,#fff3b0_0%,#f0c94a_50%,#e8b531_100%)]" : "bg-[linear-gradient(90deg,#fffdf6_0%,#fff7e6_100%)]"}`}>
@@ -796,9 +805,9 @@ export default function Journey25() {
                   </div>
                   <span className="mt-6 flex items-center justify-center gap-2" aria-hidden="true">
                     <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#c9962c]" />
-                    <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway w-4 h-auto" />
+                    <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="aw-sway w-4 h-auto" />
                     <span className="w-1.5 h-1.5 rotate-45 bg-[#e8b531]" />
-                    <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="aw-sway w-[18px] h-auto" />
+                    <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="aw-sway w-[18px] h-auto" />
                     <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#c9962c]" />
                   </span>
                 </div>
@@ -847,7 +856,7 @@ export default function Journey25() {
 
         {/* Golden world map from the design, rising from the bottom-left with its pins and plane */}
         <div className="aw-float pointer-events-none absolute left-0 bottom-6 sm:bottom-10 hidden lg:block w-[42%] max-w-[720px] aspect-[1514/418]" aria-hidden="true">
-          <Image src="/images/journey-globe-v2.webp" alt="" fill sizes="44vw" className="object-contain object-bottom" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033436/journey-globe-v2_yy5qqj.webp" alt="" fill sizes="44vw" className="object-contain object-bottom" />
         </div>
 
         <div className="relative site-container grid lg:grid-cols-2 gap-12 lg:gap-14 lg:pb-24">
@@ -963,7 +972,7 @@ export default function Journey25() {
                   </p>
                 </div>
                 <span className="relative mt-auto block h-40 sm:h-48 overflow-hidden">
-                  <Image src="/images/shambala/maha-shambala.webp" alt="Maha Shambala gathering, a crowd holding candles at night" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover object-[50%_60%] [mask-image:linear-gradient(180deg,transparent_0%,#000_45%)]" />
+                  <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032859/maha-shambala_y6wfty.webp" alt="Maha Shambala gathering, a crowd holding candles at night" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover object-[50%_60%] [mask-image:linear-gradient(180deg,transparent_0%,#000_45%)]" />
                 </span>
               </div>
             </div>

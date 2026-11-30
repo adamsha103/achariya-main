@@ -1,5 +1,5 @@
 import CardReveal from "@/components/ui/CardReveal";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Briefcase, Building2, Compass, GraduationCap, Handshake, Lightbulb, MessagesSquare, Quote, Rocket, School, Sprout, Target, TrendingUp, Trophy } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
@@ -9,8 +9,6 @@ import SparklesBg from "@/components/awards/Sparkles";
 import FaqAccordion from "@/components/awards/FaqAccordion";
 import Reveal from "@/components/ui/Reveal";
 import { PAGE_BANNERS } from "@/data/pageBanners";
-import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
-import iconAcademyLogo from "@/assets/images/assosiates-logo/ICON-ACADEMY-Banner-png.webp";
 import { JAIHO_FAQS } from "@/data/pageFaqs";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
@@ -18,6 +16,10 @@ import GroupNavBand from "@/components/ui/GroupNavBand";
 import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 import { StageArt } from "@/components/beyond-academics/StageArt";
+import { assetImg } from "@/data/assetImages";
+
+const jaihoLogo = assetImg("assosiates-logo/JAIHO.webp");
+const iconAcademyLogo = assetImg("assosiates-logo/ICON-ACADEMY-Banner-png.webp");
 
 // Content from the ACHARIYA core content, "5. Academic Initiatives – ICON Academy and JAIHO" (the JAIHO part)
 
@@ -32,7 +34,7 @@ export const metadata = pageMeta({
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
-const LAUREL = "/images/rankings/laurel-left-v2.webp";
+const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
 
 // The name, letter by letter
@@ -48,7 +50,7 @@ const STAGES = [
   {
     icon: School,
     tag: "In School",
-    photo: { src: "/images/initiatives/jaiho-clubs.webp", alt: "ACHARIYA school students at a JAIHO Club activity", pos: "object-center" },
+    photo: { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032015/jaiho-clubs_ihcfmv.webp", alt: "ACHARIYA school students at a JAIHO Club activity", pos: "object-center" },
     title: "JAIHO Clubs",
     text: "JAIHO Clubs set weekly real-world tasks that build:",
     points: [
@@ -60,7 +62,7 @@ const STAGES = [
   {
     icon: GraduationCap,
     tag: "In College",
-    photo: { src: "/images/initiatives/jaiho-batch.webp", alt: "Students of the JAIHO Batch at work", pos: "object-center" },
+    photo: { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032014/jaiho-batch_a3fvj6.webp", alt: "Students of the JAIHO Batch at work", pos: "object-center" },
     title: "The JAIHO Batch",
     text: "The dedicated JAIHO Batch takes BBA students through:",
     points: [

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";

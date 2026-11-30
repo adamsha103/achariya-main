@@ -1,7 +1,9 @@
+import { assetImg } from "@/data/assetImages";
+
+const acet = assetImg("achariya-schools-and-collages/ACET - Cropped.webp");
+const aasc = assetImg("achariya-schools-and-collages/AASC - Cropped.webp");
+const acchm = assetImg("achariya-schools-and-collages/ACHM - Cropped.webp");
 // ACHARIYA colleges, shared by the Higher Education page and the home-page campus finder.
-import acet from "@/assets/images/achariya-schools-and-collages/ACET - Cropped.webp";
-import aasc from "@/assets/images/achariya-schools-and-collages/AASC - Cropped.webp";
-import acchm from "@/assets/images/achariya-schools-and-collages/ACHM - Cropped.webp";
 
 export interface HigherEducationCollege {
   id: string;
@@ -29,7 +31,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     city: "Puducherry",
     href: "aasc",
     logo: aasc,
-    poster: "/images/colleges-aasc-students.webp",
+    poster: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033431/colleges-aasc-students_qgdebh.webp",
     tagline:
       "Unlocking intellectual potential through diverse academic programmes.",
     smallDesc:
@@ -49,7 +51,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     city: "Puducherry",
     logo: acet,
     href: "acet",
-    poster: "/images/colleges-acet-students.webp",
+    poster: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033432/colleges-acet-students_jfcazu.webp",
     tagline: "Knowledge-based engineering professions for a better future.",
     smallDesc:
       "ACET aims to develop engineering experts of the future through high-quality tech learning, hands-on lab work, and professional training.",
@@ -67,7 +69,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     city: "Puducherry",
     logo: acchm,
     href: "acchm",
-    poster: "/images/colleges-asthm-students.webp",
+    poster: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033433/colleges-asthm-students_kpbiyy.webp",
     tagline: "Shaping leaders for the global hospitality and tourism industry.",
     smallDesc:
       "Providing top-tier practical culinary and hospitality training with modern kitchens and domestic & international placements.",

@@ -1,7 +1,9 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Alex_Brush } from "next/font/google";
 import { pageSerif } from "@/components/about/PageHero";
-import photo from "@/assets/images/md/MD.webp";
+import { assetImg } from "@/data/assetImages";
+
+const photo = assetImg("md/MD.webp");
 
 const signature = Alex_Brush({ subsets: ["latin"], weight: "400" });
 

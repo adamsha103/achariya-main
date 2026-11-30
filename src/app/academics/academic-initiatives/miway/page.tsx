@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
 import AboutHero from "@/components/about/AboutHero";
@@ -6,7 +6,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { PAGE_BANNERS } from "@/data/pageBanners";
-import miwayLogo from "@/assets/images/assosiates-logo/Miway.webp";
 import OurPhilosophy from "@/components/academic-initiatives/miway/OurPhilosophy";
 import EightPillars from "@/components/academic-initiatives/miway/EightPillars";
 import ParentChoose from "@/components/academic-initiatives/miway/ParentChoose";
@@ -16,6 +15,9 @@ import GroupNavBand from "@/components/ui/GroupNavBand";
 import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 import PageFaqs from "@/components/seo/PageFaqs";
+import { assetImg } from "@/data/assetImages";
+
+const miwayLogo = assetImg("assosiates-logo/Miway.webp");
 
 const PATH = "/academics/academic-initiatives/miway";
 const DESCRIPTION = "MIWAY is ACHARIYA's own ed-tech division, creating video lessons, audio-visual resources and music-based memory aids for the neuroscience-backed MIWAY curriculum.";

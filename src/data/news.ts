@@ -23,7 +23,7 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "Admissions 2027–28 are open",
     text: "Begin your child's journey from I CAN to ICON.",
     href: "/contact",
-    image: "/images/Media & Content/01/01 Upcominga.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032511/01_Upcominga_ngn2ew.webp",
     imageAlt: "Two young ACHARIYA students in school uniform, smiling with arms folded",
   },
   {
@@ -33,7 +33,7 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "Maha Shambala 2026",
     text: "21 December 2026, Puducherry.",
     href: "/campus-life/shambala",
-    image: "/images/shambala/maha-shambala.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032859/maha-shambala_y6wfty.webp",
     imageAlt: "Thousands of lamps lit by the ACHARIYA family at Maha Shambala",
   },
   {
@@ -43,7 +43,7 @@ export const UPCOMING_NEWS: NewsItem[] = [
     headline: "ACHARIYA Multiversity",
     text: "The silver jubilee magazine on our 25-year journey.",
     href: "/about/25-year-journey",
-    image: "/images/Media & Content/01/03 Upcominga.webp",
+    image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032510/03_Upcominga_zb0n2k.webp",
     imageAlt: "Map linking Puducherry to Chennai, Erode, Coimbatore and Karaikal, marking ACHARIYA's reach",
   },
 ];

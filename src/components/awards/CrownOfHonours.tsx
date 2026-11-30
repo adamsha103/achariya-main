@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Award, Gem, Globe, GraduationCap, HeartHandshake, Landmark, Leaf, Lightbulb, Medal, Star as StarIcon, Trophy, UserRound, Users, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
@@ -89,7 +89,7 @@ function Label({ children, light }: { children: React.ReactNode; light?: boolean
 function Laurel({ className = "", flip }: { className?: string; flip?: boolean }) {
   return (
     <Image
-      src="/images/rankings/laurel-left-v2.webp"
+      src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp"
       alt=""
       width={246}
       height={342}
@@ -169,8 +169,8 @@ export default function CrownOfHonours() {
             <div className="flex items-center justify-center gap-4 sm:gap-6" aria-hidden="true">
               <span className="h-[2px] w-16 sm:w-28 rounded-full bg-gradient-to-r from-transparent to-[#d9b45a]" />
               <span className="legacy-float relative flex items-center justify-center w-40 h-28 sm:w-48 sm:h-32">
-                <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
-                <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
+                <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
+                <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
                 <span className="relative flex items-center justify-center w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] rounded-full overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#fff3a6_0%,#ffd84a_35%,#f2b51c_70%,#d18f0a_100%)] shadow-[0_12px_24px_-10px_rgba(150,95,0,0.9),inset_0_-4px_8px_rgba(170,100,0,0.35)]">
                   <span className="absolute inset-x-2 top-1 h-1/2 rounded-full bg-gradient-to-b from-white/70 to-transparent" />
                   <BlackCrown className="relative w-10 sm:w-12 h-auto mt-1" />
@@ -256,8 +256,8 @@ export default function CrownOfHonours() {
 
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-5xl mx-auto sm:px-28">
-            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-28 lg:h-32 w-auto" aria-hidden="true" />
-            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-28 lg:h-32 w-auto" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
             <Label>Eight Jewels</Label>
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Conferred on <span className="text-[#98141a] whitespace-nowrap">Dr. J. Arawindhan</span>
@@ -284,8 +284,8 @@ export default function CrownOfHonours() {
                     </svg>
                     {/* Red medal inside a gold laurel wreath */}
                     <span className="relative mx-auto flex items-center justify-center w-24 h-16" aria-hidden="true">
-                      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
-                      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
+                      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
+                      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
                       <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-2 ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                         <j.icon size={26} strokeWidth={1.9} />
                       </span>
@@ -321,8 +321,8 @@ export default function CrownOfHonours() {
 
         <div className="relative site-container">
           <Reveal className="relative text-center max-w-6xl mx-auto sm:px-28">
-            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-28 lg:h-32 w-auto" aria-hidden="true" />
-            <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="aw-sway hidden sm:block pointer-events-none absolute left-0 top-0 h-28 lg:h-32 w-auto" aria-hidden="true" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} style={{ animationDelay: "-2.5s" }} className="aw-sway hidden sm:block pointer-events-none absolute right-0 top-0 h-28 lg:h-32 w-auto -scale-x-100" aria-hidden="true" />
             <Label>Recognition</Label>
             <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] mt-3 font-bold leading-tight text-[#14183a]" style={SERIF}>
               Honoured by the <span className="text-[#98141a] sm:whitespace-nowrap">World and the Nation</span>

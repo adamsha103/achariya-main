@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, Dumbbell, Footprints, MessagesSquare, Quote, ShieldCheck, Target, Trophy, Users, Zap, type LucideIcon } from "lucide-react";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
@@ -9,18 +10,20 @@ import FaqAccordion from "@/components/awards/FaqAccordion";
 import JsonLd from "@/components/seo/JsonLd";
 import { SPORTS_FAQS } from "@/data/pageFaqs";
 import { faqSchema } from "@/lib/seo";
-import athleticsPhoto from "@/assets/images/sports/sports-1.webp";
-import footballPhoto from "@/assets/images/sports/sports-2.webp";
-import javelinPhoto from "@/assets/images/sports/sports-3.webp";
-import highJumpPhoto from "@/assets/images/sports/sports-4.webp";
-import khoKhoPhoto from "@/assets/images/sports/sports-5.webp";
-import skatingPhoto from "@/assets/images/sports/sports-7.webp";
-import hockeyPhoto from "@/assets/images/sports/sports-9.webp";
-import karatePhoto from "@/assets/images/sports/sports-10.webp";
-import boxingPhoto from "@/assets/images/sports/sports-11.webp";
-import archeryPhoto from "@/assets/images/sports/sports-12.webp";
-import tableTennisPhoto from "@/assets/images/sports/sports-13.webp";
-import mallakhambPhoto from "@/assets/images/sports/art-2.webp";
+import { assetImg } from "@/data/assetImages";
+
+const athleticsPhoto = assetImg("sports/sports-1.webp");
+const footballPhoto = assetImg("sports/sports-2.webp");
+const javelinPhoto = assetImg("sports/sports-3.webp");
+const highJumpPhoto = assetImg("sports/sports-4.webp");
+const khoKhoPhoto = assetImg("sports/sports-5.webp");
+const skatingPhoto = assetImg("sports/sports-7.webp");
+const hockeyPhoto = assetImg("sports/sports-9.webp");
+const karatePhoto = assetImg("sports/sports-10.webp");
+const boxingPhoto = assetImg("sports/sports-11.webp");
+const archeryPhoto = assetImg("sports/sports-12.webp");
+const tableTennisPhoto = assetImg("sports/sports-13.webp");
+const mallakhambPhoto = assetImg("sports/art-2.webp");
 
 // Sports Infrastructure (ACHARIYA core content, "8. Sports Infrastructure")
 // The core content also asks for campus-wise facilities (ground size, number of courts, indoor arena, coaches);
@@ -76,7 +79,7 @@ const GROUPS: Group[] = [
 ];
 
 const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
-const LAUREL = "/images/rankings/laurel-left-v2.webp";
+const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
 const GOLD_FRAME = "bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)]";
 // "Sport here is not a break from learning. It is learning – of energy, teamwork and self-discipline."

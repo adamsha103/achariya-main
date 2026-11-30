@@ -1,8 +1,10 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
-import jaihoImg from "@/assets/images/academics/jaiho-club.webp";
 import { TrendingUp, Coins, Compass, Rocket } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
+
+const jaihoImg = assetImg("academics/jaiho-club.webp");
 
 export default function Jaiho() {
   return (

@@ -37,7 +37,7 @@ export default function BlogsPage() {
       />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
-      <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo="/images/banner-blog.webp" photoPosition="object-[62%_50%]" />
+      <AboutHero label="Achariya" title="Blog" subtitle="Guidance for Parents & Students" current="Blog" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033420/banner-blog_kbwqnc.webp" photoPosition="object-[62%_50%]" />
       <CreamSection id="blog" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         <StageArt kind="book" className="sg-bob left-[2%] top-[12%] w-16 h-16" delay="0s" />
         <StageArt kind="pencil" className="sg-swing left-[3%] top-[44%] w-12 h-12" delay="-1.2s" />

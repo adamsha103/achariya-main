@@ -1,8 +1,10 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
-import transportImg from "@/assets/images/transports/Transport-1.webp";
 import { Navigation, Users, ShieldAlert, Clock } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
+
+const transportImg = assetImg("transports/Transport-1.webp");
 
 export default function Transport() {
   const safetyFeatures = [

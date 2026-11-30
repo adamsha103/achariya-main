@@ -1,8 +1,10 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
 import { Brain, BookOpen, GraduationCap } from "lucide-react";
-import academicOverviewImg from "@/assets/images/academics/overview-building-confident-learners.webp";
+import { assetImg } from "@/data/assetImages";
+
+const academicOverviewImg = assetImg("academics/overview-building-confident-learners.webp");
 
 export default function Overview() {
   return (

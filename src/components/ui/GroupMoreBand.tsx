@@ -1,5 +1,5 @@
 import CardReveal from "@/components/ui/CardReveal";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
 import { bannerFor } from "@/data/pageBanners";
@@ -92,7 +92,7 @@ export default function GroupMoreBand({ group, page, icons }: { group: SubPageGr
               </span>
             </span>
           </Link>
-          <Image src="/images/infrastructure/more-book-laurel.webp" alt="" width={149} height={84} className="hidden sm:block shrink-0 h-16 w-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_75%,transparent_100%)]" aria-hidden="true" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030921/more-book-laurel_fslndc.webp" alt="" width={149} height={84} className="hidden sm:block shrink-0 h-16 w-auto mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_75%,transparent_100%)]" aria-hidden="true" />
           <Link href={nextLink.href} className={`${pill} w-full`}>
             <span className={`${inner} justify-end text-right`}>
               <span>

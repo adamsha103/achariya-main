@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, Award, Headset, Mail, Phone, Trophy } from "lucide-react";
@@ -89,8 +89,8 @@ export default function HelpCards() {
           art={
             // A large laurel trophy on the right
             <span className="hidden sm:flex pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 items-center justify-center w-40 h-36 opacity-60" aria-hidden="true">
-              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
-              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
               <Trophy size={64} strokeWidth={1.4} className="relative text-[#c9d2ff]/70 fill-white/10" />
             </span>
           }

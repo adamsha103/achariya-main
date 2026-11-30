@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import {
   ArrowRight,
   Award,
@@ -159,7 +159,7 @@ export default function HigherEducation() {
         title="Colleges"
         subtitle="A range of UG & PG programmes across Arts, Science, Engineering and Hospitality."
         current="Colleges"
-        photo="/images/banner-colleges.webp"
+        photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033423/banner-colleges_twwm9u.webp"
         photoPosition="object-[70%_50%]"
         features={higherEducationData.map((c) => ({ icon: THEME[c.stream].icon, label: c.stream }))}
       />

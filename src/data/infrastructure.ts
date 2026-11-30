@@ -1,8 +1,10 @@
 // Content for the Infrastructure & Facilities page, from pages 26 to 39 of the ACHARIYA prospectus.
 
+import { infrastructureImg } from "@/data/infrastructureImages";
+
 export type Photo = { src: string; alt: string; label?: string; note?: string; position?: string };
 
-const img = (name: string) => `/images/infrastructure/${name}.webp`;
+const img = infrastructureImg;
 
 export const PILLARS = [
   "High impact on teaching and learning",

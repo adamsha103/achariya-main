@@ -5,27 +5,31 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import type { Swiper as SwiperType } from "swiper";
-import Image, { StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, GraduationCap, BedDouble, CalendarDays, Users, Sprout, BookOpen } from "lucide-react";
 
 // ─── Day School images (campus) ───
-import dayImg1 from "@/assets/images/campus/AASC-Build-2.webp";
-import dayImg2 from "@/assets/images/campus/AASC-Build.webp";
-import dayImg3 from "@/assets/images/campus/ACET-build-2.webp";
-import dayImg4 from "@/assets/images/campus/ASM-VL1.webp";
-import dayImg5 from "@/assets/images/campus/TT-Building.webp";
-import dayImg6 from "@/assets/images/campus/campus-small.webp";
-import dayImg7 from "@/assets/images/campus/ssv-build-2.webp";
-import dayImg8 from "@/assets/images/campus/ssv-build.webp";
 
 // ─── Boarding School images (hostel) ───
-import boardImg1 from "@/assets/images/hostel/Hostel-1.webp";
-import boardImg2 from "@/assets/images/hostel/Hostel-2.webp";
-import boardImg3 from "@/assets/images/hostel/Hostel-3.webp";
-import boardImg4 from "@/assets/images/hostel/Hostel-4.webp";
-import boardImg5 from "@/assets/images/hostel/Hostel-5.webp";
-import boardImg6 from "@/assets/images/hostel/Hostel-Banner.webp";
+import { assetImg } from "@/data/assetImages";
+
+const boardImg1 = assetImg("hostel/Hostel-1.webp");
+const boardImg2 = assetImg("hostel/Hostel-2.webp");
+const boardImg3 = assetImg("hostel/Hostel-3.webp");
+const boardImg4 = assetImg("hostel/Hostel-4.webp");
+const boardImg5 = assetImg("hostel/Hostel-5.webp");
+const boardImg6 = assetImg("hostel/Hostel-Banner.webp");
+
+const dayImg1 = assetImg("campus/AASC-Build-2.webp");
+const dayImg2 = assetImg("campus/AASC-Build.webp");
+const dayImg3 = assetImg("campus/ACET-build-2.webp");
+const dayImg4 = assetImg("campus/ASM-VL1.webp");
+const dayImg5 = assetImg("campus/TT-Building.webp");
+const dayImg6 = assetImg("campus/campus-small.webp");
+const dayImg7 = assetImg("campus/ssv-build-2.webp");
+const dayImg8 = assetImg("campus/ssv-build.webp");
 
 const dayImages = [
   { src: dayImg1, alt: "ACHARIYA Day School Campus" },

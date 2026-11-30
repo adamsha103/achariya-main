@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { MapPin } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";

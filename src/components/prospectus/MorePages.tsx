@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { Award, ChefHat, ChevronRight, Cpu, GraduationCap, Medal, Music2, Trophy, type LucideIcon } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
@@ -197,10 +197,10 @@ export function OurInstitutions() {
 }
 
 const CAMPUS_PHOTOS = [
-  { src: "/images/infrastructure/asm-villianur.webp", name: "ACHARIYA Siksha Mandir" },
-  { src: "/images/infrastructure/absm-thengaitittu.webp", name: "ACHARIYA Bala Siksha Mandir" },
-  { src: "/images/infrastructure/aklavya-international-school.webp", name: "Aklavya International School" },
-  { src: "/images/infrastructure/sri-sampourna-villianur.webp", name: "ACHARIYA Sri Sampourna Vidyalayam" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030612/asm-villianur_jhcvvt.webp", name: "ACHARIYA Siksha Mandir" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030611/absm-thengaitittu_hyc4ke.webp", name: "ACHARIYA Bala Siksha Mandir" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030612/aklavya-international-school_vuazbf.webp", name: "Aklavya International School" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030927/sri-sampourna-villianur_en3eof.webp", name: "ACHARIYA Sri Sampourna Vidyalayam" },
   { src: img("aasc"), name: "ACHARIYA Arts and Science College" },
   { src: img("acet"), name: "ACHARIYA College of Engineering Technology" },
 ];

@@ -1,5 +1,5 @@
 import CardReveal from "@/components/ui/CardReveal";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
@@ -7,10 +7,6 @@ import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { CreamSection, KitHeading, QuoteFaq, RedMedal } from "@/components/beyond-academics/PremiumKit";
 import { ICON_ACADEMY_FAQS, JAIHO_FAQS } from "@/data/pageFaqs";
 import { subHref } from "@/data/subPages";
-import iconLogo from "@/assets/images/assosiates-logo/ICON-ACADEMY-Banner-png.webp";
-import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
-import miwayLogo from "@/assets/images/assosiates-logo/Miway.webp";
-import wowLogo from "@/assets/images/assosiates-logo/WOW-Schooling.webp";
 import { pageSerif } from "@/components/about/PageHero";
 import GroupCardsBand from "@/components/beyond-academics/GroupCardsBand";
 import { StageArt } from "@/components/beyond-academics/StageArt";
@@ -18,6 +14,12 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { INITIATIVES_GROUP, INITIATIVE_ICONS } from "@/data/initiatives";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { assetImg } from "@/data/assetImages";
+
+const iconLogo = assetImg("assosiates-logo/ICON-ACADEMY-Banner-png.webp");
+const jaihoLogo = assetImg("assosiates-logo/JAIHO.webp");
+const miwayLogo = assetImg("assosiates-logo/Miway.webp");
+const wowLogo = assetImg("assosiates-logo/WOW-Schooling.webp");
 
 const PATH = "/academics/academic-initiatives";
 
@@ -34,7 +36,7 @@ export default function AcademicInitiativesPage() {
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Academic Initiatives", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
-      <AboutHero photo="/images/initiatives/hero-academic-initiatives.webp" photoPosition="object-[70%_45%]" label="Academics" title="Academic Initiatives" subtitle="Change-makers, Choice-makers and Chance-makers" trail={[{ label: "Academics", href: "/academics" }]} current="Academic Initiatives" />
+      <AboutHero photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032014/hero-academic-initiatives_wirgw9.webp" photoPosition="object-[70%_45%]" label="Academics" title="Academic Initiatives" subtitle="Change-makers, Choice-makers and Chance-makers" trail={[{ label: "Academics", href: "/academics" }]} current="Academic Initiatives" />
       {/* The four initiatives with their logos */}
       <CreamSection flow id="initiatives-intro">
         <StageArt tone="medal" kind="cap" className="aw-float left-[3%] top-[30%] w-16 h-16" delay="0s" />

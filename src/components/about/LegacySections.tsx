@@ -156,7 +156,7 @@ export function LegacyTimeline() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[#2a0f6b] bg-[url(/images/legacy-violet-bg.webp)] bg-cover bg-center lg:bg-fixed">
+      <section className="relative overflow-hidden pt-8 pb-8 lg:pt-10 lg:pb-14 bg-[#2a0f6b] bg-[url(https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033436/legacy-violet-bg_lua8og.webp)] bg-cover bg-center lg:bg-fixed">
         <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <span className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#e3b64a] to-transparent" aria-hidden="true" />
         <TimelineSideDecor />

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { MotionConfig, animate, motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -140,7 +140,7 @@ function MethodPhoto() {
   return (
     <div className="relative overflow-hidden rounded-[1.5rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)] bg-[#14183a]">
       <Image
-        src="/images/methodology/video-cover-blocks.webp"
+        src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032603/video-cover-blocks_rhfm7w.webp"
         alt="An ACHARIYA student building with coloured blocks during an ACHARIYA XYZ – 3D Method activity"
         width={1600}
         height={1067}
@@ -405,7 +405,7 @@ export default function Methodology() {
             <span className={`absolute -inset-3 rounded-[2rem] ${GOLD} opacity-80 rotate-2`} aria-hidden="true" />
             <div className="legacy-float relative overflow-hidden rounded-[1.75rem] ring-4 ring-white shadow-[0_30px_60px_-30px_rgba(20,24,58,0.8)]" style={{ animationDelay: "-2s" }}>
               <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" style={{ animationDelay: "3s" }} aria-hidden="true" />
-              <Image src="/images/methodology/physics-lab.webp" alt="An ACHARIYA physics lab with apparatus on the benches and a green board" width={1600} height={1067} className="w-full h-auto object-cover aspect-[4/3]" sizes="(min-width: 1024px) 440px, 90vw" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032603/physics-lab_im1qkc.webp" alt="An ACHARIYA physics lab with apparatus on the benches and a green board" width={1600} height={1067} className="w-full h-auto object-cover aspect-[4/3]" sizes="(min-width: 1024px) 440px, 90vw" />
             </div>
             <GoldBurst className="-top-16 -left-14 sm:-left-[72px] -scale-x-100" />
           </Reveal>

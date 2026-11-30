@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -182,7 +182,7 @@ export default function VisionMissionPage() {
         subtitle="Why ACHARIYA exists, and who we help every child become."
         trail={[{ label: "About Us", href: "/about" }]}
         current="Vision and Mission"
-        photo="/images/banner-vision-mission.webp"
+        photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033430/banner-vision-mission_cmdfbq.webp"
         photoPosition="object-[85%_40%]"
       />
 
@@ -345,7 +345,7 @@ export default function VisionMissionPage() {
           </div>
           {/* Campus illustration, blended into the page */}
           <Reveal className="mt-8 sm:mt-10 -mx-4 sm:-mx-[9%] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent),linear-gradient(180deg,transparent,#000_16%)] [mask-composite:intersect] [-webkit-mask-composite:source-in]">
-            <Image src="/images/09 More Than Education.webp" alt="Illustration of an ACHARIYA campus" width={2000} height={271} sizes="(min-width: 1280px) 1520px, 118vw" className="w-full h-auto mix-blend-multiply" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033412/09_More_Than_Education_juzcf8.webp" alt="Illustration of an ACHARIYA campus" width={2000} height={271} sizes="(min-width: 1280px) 1520px, 118vw" className="w-full h-auto mix-blend-multiply" />
           </Reveal>
         </div>
       </section>
@@ -464,7 +464,7 @@ export default function VisionMissionPage() {
           <SideSparks rise={360} pace={1.3} />
         </div>
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[42%] [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-          <Image src="/images/infrastructure/ssv-villianur-campus.webp" alt="ACHARIYA Sri Sampourna Vidyalayam, a blue and yellow school building, seen from the front" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[55%_50%]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030929/ssv-villianur-campus_jhwjg3.webp" alt="ACHARIYA Sri Sampourna Vidyalayam, a blue and yellow school building, seen from the front" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[55%_50%]" />
         </div>
         <Reveal className="relative site-container py-12 sm:py-14 lg:pr-[44%]">
           <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold uppercase leading-tight tracking-wide">

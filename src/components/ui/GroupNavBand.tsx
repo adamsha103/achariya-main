@@ -1,10 +1,10 @@
 import CardReveal from "@/components/ui/CardReveal";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ChevronDown, Quote, type LucideIcon } from "lucide-react";
 import { subHref, type SubPage, type SubPageGroup } from "@/data/subPages";
 
-const LAUREL = "/images/rankings/laurel-left-v2.webp";
+const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 const IMG = "object-contain drop-shadow-[0_16px_20px_rgba(120,80,0,0.28)]";
 

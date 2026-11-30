@@ -1,10 +1,13 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight, Home, type LucideIcon } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import BannerImageSchema from "@/components/seo/BannerImageSchema";
-import campusPhoto from "@/assets/images/campus/campus-golden-hour.webp";
+import { assetImg } from "@/data/assetImages";
+
+const campusPhoto = assetImg("campus/campus-golden-hour.webp");
 
 // Leaves of the laurel: pairs placed along the curved stem (M46 146 Q4 96 34 6), tilted out from it, smaller toward the tip
 const LAUREL = Array.from({ length: 7 }, (_, k) => {

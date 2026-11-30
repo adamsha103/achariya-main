@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,7 +13,6 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import founderPhoto from "@/assets/images/md/chief-mentor-portrait.webp";
 import LeadershipStats from "./LeadershipStats";
 import { LeadershipPhilosophy } from "./LegacySections";
 import AwardEmblem, { type EmblemType } from "./AwardEmblems";
@@ -21,6 +20,9 @@ import AboutHero from "./AboutHero";
 import SideAnimation, { SideSparks } from "./SideAnimation";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import { assetImg } from "@/data/assetImages";
+
+const founderPhoto = assetImg("md/chief-mentor-portrait.webp");
 
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
@@ -58,7 +60,7 @@ const AWARDS: { name: string; by: string; note: string; emblem: EmblemType }[] =
 // Book stack drawn in code so it stays sharp at any size and its title stays real text.
 
 export function FounderHero() {
-  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" photo="/images/banner-founder.webp" photoPosition="object-[80%_30%]" />;
+  return <AboutHero label="Leadership • Vision • Excellence" title="Founder & Chief Mentor" subtitle="Dr. J. Arawindhan, Founder, Chief Mentor and Managing Director." trail={[{ label: "About Us", href: "/about" }]} current="Founder & Chief Mentor" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033425/banner-founder_eo5ywx.webp" photoPosition="object-[80%_30%]" />;
 }
 
 // Full profile of the Founder, from the "Founder & Chief Mentor" content document.
@@ -281,7 +283,7 @@ export default function FounderProfile() {
             {/* Book photo: below the text on small screens, fading into the panel on large ones */}
             <div className="relative mt-6 -mx-6 -mb-6 sm:-mx-10 sm:-mb-10 aspect-[248/228] lg:aspect-auto lg:m-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[36%] xl:w-[34%] [mask-image:linear-gradient(180deg,transparent,#000_18%)] lg:[mask-image:linear-gradient(90deg,transparent,#000_30%)]">
               <Image
-                src="/images/08 The Dasavadani Curriculum Book Stack.webp"
+                src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033411/08_The_Dasavadani_Curriculum_Book_Stack_movg5z.webp"
                 alt="The Dasavadani Curriculum book"
                 fill
                 sizes="(min-width: 1024px) 34vw, 100vw"

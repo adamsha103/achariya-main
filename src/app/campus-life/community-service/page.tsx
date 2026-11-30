@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import CommunityService from "@/components/beyond-academics/CommunityService";
 import CommunityGallery from "@/components/beyond-academics/CommunityGallery";
 import AboutHero from "@/components/about/AboutHero";

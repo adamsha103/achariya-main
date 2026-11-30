@@ -22,7 +22,7 @@ const p = (src: string, label: string, group: string, alt?: string): GalleryPhot
 
 // Photos already used across the site, grouped by theme
 const PHOTOS: GalleryPhoto[] = [
-  p("/images/shambala/maha-shambala.webp", "Maha Shambala", "Celebrations", "Thousands of lamps lit by the ACHARIYA family at Maha Shambala"),
+  p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032859/maha-shambala_y6wfty.webp", "Maha Shambala", "Celebrations", "Thousands of lamps lit by the ACHARIYA family at Maha Shambala"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015456/annual-day_bed2qg.webp", "Annual Day", "Celebrations"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015465/fest-music_yge2pk.webp", "Music on Stage", "Celebrations", "An ACHARIYA student playing the keyboard on stage"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015471/national-days_hqt7bx.webp", "Festival Art", "Celebrations", "An ACHARIYA student painting Lord Vinayaka"),
@@ -55,8 +55,8 @@ const PHOTOS: GalleryPhoto[] = [
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016147/img-6994_cc0wv5.webp", "Blindfolded Silambam", "5 Arts", "A blindfolded student performing with fire torches"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016153/photo-8-2_blbyah.webp", "Group Meditation", "5 Arts", "ACHARIYA students meditating together in a campus corridor"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020833/lean-canvas-session_ez2ewk.webp", "Start-up Session", "Learning", "Working through a Lean Canvas on an interactive board"),
-  p("/images/infrastructure/think-room-1.webp", "Think Room", "Learning"),
-  p("/images/library/library-students-reading.webp", "Library", "Learning", "Students reading at long tables in an ACHARIYA library"),
+  p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030937/think-room-1_gfe9ds.webp", "Think Room", "Learning"),
+  p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032153/library-students-reading_axmqgm.webp", "Library", "Learning", "Students reading at long tables in an ACHARIYA library"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/img-6936_enrslk.webp", "Kalam's World Record Attempt", "Learning", "ACHARIYA students taking part in the Kalam's World Record attempt"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016147/img-7024_m8axgq.webp", "Blindfolded Cup Stacking", "Learning", "A blindfolded student behind a tall pyramid of cups"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016147/img-7107_tytyra.webp", "Seed Art", "Learning", "A young child beside a large Santa Claus artwork"),
@@ -67,7 +67,7 @@ const PHOTOS: GalleryPhoto[] = [
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016149/photo-0w7a9785_jw9kcg.webp", "Thinking Caps", "Learning", "ACHARIYA students presenting the six coloured thinking caps"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016150/photo-0w7a9789_zmwpnr.webp", "Project Display", "Learning", "ACHARIYA students standing behind their project display"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016151/photo-10-6_xaovmv.webp", "Vegetable Day", "Learning", "Young ACHARIYA children around a table of vegetable cut-outs"),
-  p("/images/infrastructure/aklavya-international-school.webp", "Aklavya International School", "Campuses"),
+  p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030612/aklavya-international-school_vuazbf.webp", "Aklavya International School", "Campuses"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/erode_bp8pje.webp", "ACHARIYA Siksha Mandir, Erode", "Campuses", "The ACHARIYA campus building at Erode"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016146/ettimadai_cgl7v1.webp", "ASM Western Ghats International, Ettimadai", "Campuses", "An aerial view of the ACHARIYA campus at Ettimadai"),
   p("https://res.cloudinary.com/y2q2jsq0/image/upload/v1796016145/dsc01194_vx6i8h.webp", "Morning Assembly", "Campuses", "Students gathered for the morning assembly in a campus courtyard"),
@@ -83,7 +83,7 @@ export default function GalleryPage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Gallery", path: PATH }])} />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <JsonLd data={imageGallerySchema({ name: "Life at ACHARIYA in Pictures", description: String(metadata.description), path: PATH, images: PHOTOS.map((p) => ({ src: p.src, caption: p.alt })) })} />
-      <AboutHero label="Media" title="Gallery" subtitle="Life at ACHARIYA in Pictures" current="Gallery" photo="/images/banner-gallery.webp" photoPosition="object-[62%_50%]" />
+      <AboutHero label="Media" title="Gallery" subtitle="Life at ACHARIYA in Pictures" current="Gallery" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033426/banner-gallery_bo8swq.webp" photoPosition="object-[62%_50%]" />
 
       <CreamSection id="gallery" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>
         {/* Animated gold drawings in the space on both sides of the photos */}

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Bed, Dumbbell, Gift, Heart, Navigation, Palette, School, Sunrise } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
@@ -11,9 +11,11 @@ import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import CardReveal from "@/components/ui/CardReveal";
 import Reveal from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
-import fiveArtsPhoto from "@/assets/images/sports/art-3.webp";
-import communityPhoto from "@/assets/images/wow-students/Wow-12.webp";
 import PageFaqs from "@/components/seo/PageFaqs";
+import { assetImg } from "@/data/assetImages";
+
+const fiveArtsPhoto = assetImg("sports/art-3.webp");
+const communityPhoto = assetImg("wow-students/Wow-12.webp");
 
 const PATH = "/campus-life";
 const DESCRIPTION =

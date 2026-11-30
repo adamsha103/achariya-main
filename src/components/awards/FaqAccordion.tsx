@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { useState } from "react";
 import { Award, BarChart3, ChevronDown, MessageCircle, Plus, Search, Trophy } from "lucide-react";
 import type { Faq } from "@/lib/seo";
@@ -31,8 +31,8 @@ const MEDAL = "bg-[radial-gradient(circle_at_50%_30%,#fff3a6_0%,#ffd84a_35%,#f2b
 function LaurelTrophy() {
   return (
     <span className="relative shrink-0 flex items-center justify-center w-14 h-11" aria-hidden="true">
-      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
-      <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
+      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute left-0 bottom-0 h-full w-auto" />
+      <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="absolute right-0 bottom-0 h-full w-auto -scale-x-100" />
       <Trophy size={20} strokeWidth={2.2} className="relative text-[#c9962c] fill-[#f6c945]" />
     </span>
   );

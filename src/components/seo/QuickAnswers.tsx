@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { LAUREL } from "@/components/beyond-academics/PremiumKit";
 import { Plus } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";

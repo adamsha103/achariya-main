@@ -1,8 +1,11 @@
 import localFont from "next/font/local";
-import Image, { StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import heroPhoto from "@/assets/images/campus/TT-Building.webp";
+import { assetImg } from "@/data/assetImages";
+
+const heroPhoto = assetImg("campus/TT-Building.webp");
 
 // Serif headings for the premium pages (applied through .founder-page in globals.css).
 // Playfair Display is stored in the project (one variable file covering weights 600-800),

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { MessagesSquare, Quote, type LucideIcon } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { FlowArt } from "@/components/beyond-academics/StageArt";
@@ -15,7 +15,7 @@ export const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a816
 export const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
 export const GOLD_FRAME = "bg-[linear-gradient(145deg,#fff0a8_0%,#e8b531_35%,#a86a05_60%,#f6d77a_100%)]";
 export const GLOW_CARD = "border-[1.5px] border-[#f0c35a] shadow-[0_0_26px_rgba(240,191,60,0.3),inset_0_0_18px_rgba(240,191,60,0.12)] bg-[linear-gradient(170deg,rgba(255,255,255,0.10)_0%,rgba(40,30,90,0.35)_100%)]";
-export const LAUREL = "/images/rankings/laurel-left-v2.webp";
+export const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 
 export function Diamond({ dark = false }: { dark?: boolean }) {
   const c = dark ? "#e8b531" : "#c9962c";

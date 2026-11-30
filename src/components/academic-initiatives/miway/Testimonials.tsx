@@ -4,7 +4,7 @@ import CardReveal from "@/components/ui/CardReveal";
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Quote, Star, ChevronLeft, ChevronRight } from 'lucide-react';
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from '@/components/ui/Heading';
 
 interface TestimonialsProps {

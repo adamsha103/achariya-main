@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Play, ArrowRight, X } from "lucide-react";
-import voicesBg from "@/assets/images/campus/TT-Building.webp";
 import { bgImage } from "@/lib/bgImage";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
+import { assetImg } from "@/data/assetImages";
+
+const voicesBg = assetImg("campus/TT-Building.webp");
 
 // Testimonial videos from the ACHARIYA YouTube channel (the 11-character video IDs).
 // Each one plays inside its own tall card in the carousel.

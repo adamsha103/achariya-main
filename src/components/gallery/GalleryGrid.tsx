@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 
 export type GalleryPhoto = { src: string; alt: string; label: string; group: string };

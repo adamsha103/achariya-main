@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { CtaDecor } from "@/components/ui/Premium";
 import {
@@ -15,11 +15,13 @@ import { faqSchema } from "@/lib/seo";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 export { StageArt };
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
+import { assetImg } from "@/data/assetImages";
+
+const introPhoto = assetImg("campus/TT-Building.webp");
 import {
   AUDITORIUM, CAFETERIA_PHOTOS, CENTRE_OF_EXCELLENCE, ENRICHING_LAB, HEALTH_EQUIPMENT, HEALTH_PHOTO, HEALTH_TEXT, HOSTEL_PHOTOS, ICT_LAB, OTHER_CAMPUSES, PILLARS,
   PUDUCHERRY_CAMPUSES, RESIDENTIAL_FACILITIES, RESIDENTIAL_MORE, SECURITY, SPORTS_FACILITIES, THINK_PHOTOS, TRANSPORT_PHOTOS, TRANSPORT_POINTS, TRANSPORT_TEXT, type Photo,
 } from "@/data/infrastructure";
-import introPhoto from "@/assets/images/campus/TT-Building.webp";
 
 const CREAM = "bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]";
 const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e1130_100%)] text-white";
@@ -279,7 +281,7 @@ function ThinkingHat({ color }: { color: string }) {
 
 export function ThinkRooms() {
   const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
-  const LAUREL = "/images/rankings/laurel-left-v2.webp";
+  const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
   const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
   const OUTCOME_ICONS = [Brain, Scale, MessagesSquare];
   return (
@@ -304,7 +306,7 @@ export function ThinkRooms() {
         </svg>
         <SparklesBg />
         <span className="aw-float hidden 2xl:block pointer-events-none absolute left-4 top-[30%] w-64 h-64" aria-hidden="true">
-          <Image src="/images/infrastructure/think-bulb-books.webp" alt="" fill sizes="280px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_85%,transparent_100%)]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030936/think-bulb-books_xvvtgi.webp" alt="" fill sizes="280px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_85%,transparent_100%)]" />
         </span>
 
         <div className="relative site-container">
@@ -684,7 +686,7 @@ const COE_WORKS = [
 export function CentreOfExcellence() {
   const [wide, ...pair] = CENTRE_OF_EXCELLENCE;
   const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
-  const LAUREL = "/images/rankings/laurel-left-v2.webp";
+  const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
   const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
   const MAROON_CARD = "border-[1.5px] border-[#f0c35a] shadow-[0_0_30px_rgba(240,191,60,0.35),inset_0_0_22px_rgba(240,191,60,0.12)] bg-[linear-gradient(160deg,rgba(255,255,255,0.08)_0%,rgba(60,4,12,0.35)_100%)] hover:shadow-[0_0_38px_rgba(240,191,60,0.5)]";
   const GOLD_RING = "shrink-0 flex items-center justify-center w-16 h-16 rounded-full ring-2 ring-[#f0cf7a] bg-[radial-gradient(circle_at_40%_30%,#8e1424_0%,#5e0a0e_100%)] text-[#f6c945] shadow-[0_0_18px_rgba(246,201,69,0.45)] transition-transform duration-700 group-hover:rotate-[360deg]";

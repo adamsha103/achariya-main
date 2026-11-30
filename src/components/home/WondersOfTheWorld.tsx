@@ -1,17 +1,20 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Sprout, Puzzle, BookOpen, GraduationCap, Users } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 
 // Import Student Images
-import wow1 from "@/assets/images/students/Mont-2.webp";
-import wow2 from "@/assets/images/students/primarygirl.webp";
-import wow3 from "@/assets/images/students/wow3-girl.webp";
-import wow4 from "@/assets/images/students/wow4-pair.webp";
 
 // Import Background Image
-import wondersBg from "@/assets/images/bg/123755-bg.webp";
 import { bgImage } from "@/lib/bgImage";
+import { assetImg } from "@/data/assetImages";
+
+const wow1 = assetImg("students/Mont-2.webp");
+const wow2 = assetImg("students/primarygirl.webp");
+const wow3 = assetImg("students/wow3-girl.webp");
+const wow4 = assetImg("students/wow4-pair.webp");
+
+const wondersBg = assetImg("bg/123755-bg.webp");
 // Scroll-in entrance for a card in a row of `cols`: the first swings in from the left, the last from the right,
 // the ones between rise from below (see .he-enter in globals.css; ScrollEnter on the page starts each one in view)
 const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;

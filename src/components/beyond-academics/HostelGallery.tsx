@@ -1,26 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "../ui/Heading";
 import { Award } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
+
+const sports1 = assetImg("sports/sports-1.webp");
+const sports2 = assetImg("sports/sports-2.webp");
+const sports3 = assetImg("sports/sports-3.webp");
+const sports4 = assetImg("sports/sports-4.webp");
+const sports5 = assetImg("sports/sports-5.webp");
+const sports6 = assetImg("sports/sports-6.webp");
+const sports7 = assetImg("sports/sports-7.webp");
+const sports8 = assetImg("sports/sports-8.webp");
+const sports9 = assetImg("sports/sports-9.webp");
+const sports10 = assetImg("sports/sports-10.webp");
+const sports11 = assetImg("sports/sports-11.webp");
+const sports12 = assetImg("sports/sports-12.webp");
+const sports13 = assetImg("sports/sports-13.webp");
+const sportsMain = assetImg("sports/Sports.webp");
+const hp3 = assetImg("sports/hp3.webp");
 
 // Import all sports images to assign to hostel gallery for now
-import sports1 from "@/assets/images/sports/sports-1.webp";
-import sports2 from "@/assets/images/sports/sports-2.webp";
-import sports3 from "@/assets/images/sports/sports-3.webp";
-import sports4 from "@/assets/images/sports/sports-4.webp";
-import sports5 from "@/assets/images/sports/sports-5.webp";
-import sports6 from "@/assets/images/sports/sports-6.webp";
-import sports7 from "@/assets/images/sports/sports-7.webp";
-import sports8 from "@/assets/images/sports/sports-8.webp";
-import sports9 from "@/assets/images/sports/sports-9.webp";
-import sports10 from "@/assets/images/sports/sports-10.webp";
-import sports11 from "@/assets/images/sports/sports-11.webp";
-import sports12 from "@/assets/images/sports/sports-12.webp";
-import sports13 from "@/assets/images/sports/sports-13.webp";
-import sportsMain from "@/assets/images/sports/Sports.webp";
-import hp3 from "@/assets/images/sports/hp3.webp";
 
 const sportsImages = [
   sports1, sports2, sports3, sports4, sports5, sports6, sports7, sports8,

@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Eye, Target } from "lucide-react";
-import mdImage from "@/assets/images/md/mission-vision-md.webp";
-import mdImageBg from "@/assets/images/md/mission-vision-md-bg.webp";
+import { assetImg } from "@/data/assetImages";
+
+const mdImage = assetImg("md/mission-vision-md.webp");
+const mdImageBg = assetImg("md/mission-vision-md-bg.webp");
 
 const BLOCKS = [
   {

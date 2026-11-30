@@ -8,7 +8,7 @@ export const SITE_URL = (
 
 export const SITE_NAME = "ACHARIYA World Class Education";
 export const ORG_ID = `${SITE_URL}/#organization`;
-const DEFAULT_IMAGE = { url: "/images/og-achariya.webp", type: "image/webp", width: 1200, height: 630, alt: "Students learning together at an ACHARIYA campus" };
+const DEFAULT_IMAGE = { url: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033437/og-achariya_mxsshj.webp", type: "image/webp", width: 1200, height: 630, alt: "Students learning together at an ACHARIYA campus" };
 
 export const absoluteUrl = (path: string) => new URL(path, `${SITE_URL}/`).toString();
 

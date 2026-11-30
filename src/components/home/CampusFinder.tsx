@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowLeft, School, GraduationCap, Search, X, MapPin, Phone, ArrowRight, Mail, Building2, Navigation } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";

@@ -1,26 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { X, ChevronLeft, ChevronRight, ArrowRight, Expand } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
 
-import g0 from "@/assets/images/sports/sports-1.webp";
-import g1 from "@/assets/images/sports/sports-2.webp";
-import g2 from "@/assets/images/sports/sports-3.webp";
-import g3 from "@/assets/images/sports/sports-4.webp";
-import g4 from "@/assets/images/sports/sports-5.webp";
-import g5 from "@/assets/images/sports/sports-6.webp";
-import g6 from "@/assets/images/sports/sports-7.webp";
-import g7 from "@/assets/images/sports/sports-8.webp";
-import g8 from "@/assets/images/sports/sports-9.webp";
-import g9 from "@/assets/images/sports/sports-10.webp";
-import g10 from "@/assets/images/sports/sports-11.webp";
-import g11 from "@/assets/images/sports/sports-12.webp";
-import g12 from "@/assets/images/sports/sports-13.webp";
-import g14 from "@/assets/images/sports/art-2.webp";
-import g15 from "@/assets/images/sports/art-3.webp";
-import g16 from "@/assets/images/sports/art-4.webp";
+const g0 = assetImg("sports/sports-1.webp");
+const g1 = assetImg("sports/sports-2.webp");
+const g2 = assetImg("sports/sports-3.webp");
+const g3 = assetImg("sports/sports-4.webp");
+const g4 = assetImg("sports/sports-5.webp");
+const g5 = assetImg("sports/sports-6.webp");
+const g6 = assetImg("sports/sports-7.webp");
+const g7 = assetImg("sports/sports-8.webp");
+const g8 = assetImg("sports/sports-9.webp");
+const g9 = assetImg("sports/sports-10.webp");
+const g10 = assetImg("sports/sports-11.webp");
+const g11 = assetImg("sports/sports-12.webp");
+const g12 = assetImg("sports/sports-13.webp");
+const g14 = assetImg("sports/art-2.webp");
+const g15 = assetImg("sports/art-3.webp");
+const g16 = assetImg("sports/art-4.webp");
+
 
 // Real photos from ACHARIYA campuses (same set as the Hall of Champions).
 const PHOTOS: { img: StaticImageData; title: string; tag: string }[] = [

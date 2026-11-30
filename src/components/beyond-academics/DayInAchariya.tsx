@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties, useId } from "react";
@@ -260,7 +261,7 @@ function StepCard({ step, i, active, dimmed, onHover, byScroll, onZoom }: { step
 
 // The START flag and GOAL pin, cut from the ACHARIYA journey artwork
 function StartFlag({ className = "", style }: { className?: string; style?: CSSProperties }) {
-  return <Image src="/images/day-journey-start.webp" alt="Start: a new day" width={330} height={230} className={className} style={style} />;
+  return <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033434/day-journey-start_dwbveb.webp" alt="Start: a new day" width={330} height={230} className={className} style={style} />;
 }
 // The GOAL pin, drawn in code so its edges are crisp: a maroon map pin with a gold rim and a flag on top, standing
 // on a gold base. Drawn in a 140 x 250 box; the base's centre is at (70, 226).

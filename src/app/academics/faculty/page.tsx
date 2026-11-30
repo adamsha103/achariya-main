@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Bot, Brain, GraduationCap, Lightbulb, MessagesSquare, MonitorPlay, Quote, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import PhotoSlider from "@/components/academics/PhotoSlider";
@@ -30,7 +30,7 @@ const SERIF = { fontFamily: "var(--font-founder), serif" };
 const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-enter-0" : i % cols === cols - 1 ? "he-enter-2" : "he-enter-1"}`;
 const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
-const LAUREL = "/images/rankings/laurel-left-v2.webp";
+const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
 
 // Photos showing teachers come first, then the laboratories

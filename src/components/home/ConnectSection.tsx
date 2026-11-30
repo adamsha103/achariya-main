@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import AdmissionForm from "@/components/home/AdmissionForm";
 
 const AchariyaMap = dynamic(() => import("@/components/contact/AchariyaMap"), { ssr: false });

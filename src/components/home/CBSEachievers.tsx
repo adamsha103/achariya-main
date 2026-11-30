@@ -5,12 +5,15 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import type { Swiper as SwiperType } from "swiper";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
 
-import dummyStudent from "@/assets/images/cbse-achievers/dummy-student.webp";
-import redBg from "@/assets/images/bg/New-banner-BG.webp";
 import { bgImage } from "@/lib/bgImage";
+import { assetImg } from "@/data/assetImages";
+
+const dummyStudent = assetImg("cbse-achievers/dummy-student.webp");
+
+const redBg = assetImg("bg/New-banner-BG.webp");
 
 // ───────────────────────────────────────────────────────────
 // Data

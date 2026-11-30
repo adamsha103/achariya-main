@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { useEffect, useState } from "react";
 import { Play, X } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import { shambalaImg } from "@/data/shambalaImages";
 
 const VIDEOS = [
   { id: "BFmtDtD0WS4", title: "Life Secrets" },
@@ -37,7 +38,7 @@ export default function ShambalaTestimonials() {
             aria-label={`Play testimonial: ${v.title}`}
           >
             <span className="relative block aspect-video overflow-hidden rounded-2xl bg-[#14183a]">
-              <Image src={`/images/shambala/yt-${v.id}.webp`} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />
+              <Image src={shambalaImg(`yt-${v.id}`)} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />
               <span className="absolute inset-0 bg-[#0e1130]/10 transition-colors duration-500 group-hover:bg-[#0e1130]/35" aria-hidden="true" />
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="sh-ring flex w-14 h-14 items-center justify-center rounded-full bg-[#14183a]/85 ring-2 ring-[#e8b531] text-[#f0cf7a] transition-transform duration-300 group-hover:scale-125">

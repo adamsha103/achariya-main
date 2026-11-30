@@ -4,9 +4,11 @@ import FounderProfile, { FounderCTA, FounderHero } from "@/components/about/Foun
 import FounderMessage from "@/components/about/FounderMessage";
 import JsonLd from "@/components/seo/JsonLd";
 import { FOUNDER_ID, absoluteUrl, breadcrumbSchema, founderSchema, pageMeta } from "@/lib/seo";
-import founderPhoto from "@/assets/images/md/MD.webp";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 import PageFaqs from "@/components/seo/PageFaqs";
+import { assetImg } from "@/data/assetImages";
+
+const founderPhoto = assetImg("md/MD.webp");
 
 const title = "Dr. J. Arawindhan, Founder & Chief Mentor | ACHARIYA";
 const description =

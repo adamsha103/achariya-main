@@ -2,10 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { motion } from "framer-motion";
 import { ChevronRight, Home } from "lucide-react";
-import defaultBanner from "@/assets/images/campus/AASC-Build.webp";
+import { assetImg } from "@/data/assetImages";
+
+const defaultBanner = assetImg("campus/AASC-Build.webp");
 
 export interface BreadcrumbItem {
   label: string;

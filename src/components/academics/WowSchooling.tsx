@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Brain, ChevronRight, Flag, Hand, Lightbulb, MapPin, MonitorPlay, School, Smile, ThumbsUp, Wrench, Zap, type LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";

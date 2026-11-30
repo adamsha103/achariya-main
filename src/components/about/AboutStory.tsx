@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Play, Presentation, Users, X } from "lucide-react";
 import CountUp from "@/components/awards/CountUp";
@@ -9,9 +9,11 @@ import Sparkles from "@/components/awards/Sparkles";
 import Reveal from "@/components/ui/Reveal";
 import { pageSerif } from "@/components/about/PageHero";
 import { SideSparks } from "@/components/about/SideAnimation";
-import campusImg from "@/assets/images/campus/ASM-VL1.webp";
 import { CreamDecor } from "@/components/beyond-academics/PremiumKit";
 import { FlowArt, StageArt } from "@/components/beyond-academics/StageArt";
+import { assetImg } from "@/data/assetImages";
+
+const campusImg = assetImg("campus/ASM-VL1.webp");
 
 const VIDEO_SRC = "/videos/PhotoSlideshow.mp4";
 const KEY = "font-bold text-[#98141a]";

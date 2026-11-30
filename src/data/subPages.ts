@@ -53,15 +53,15 @@ export const INFRASTRUCTURE_GROUP: SubPageGroup = {
   href: "/campus-life/infrastructure",
   main: CAMPUS_LIFE,
   pages: [
-    { slug: "our-campuses", label: "Our Campuses", text: "A campus teaches even when no teacher is speaking.", image: "/images/infrastructure/card-our-campuses.webp" },
-    { slug: "think-rooms", label: "Think Rooms", text: "Here, children are not taught what to think. They discover how to think.", image: "/images/infrastructure/think-room-1.webp" },
-    { slug: "enriching-ict-labs", label: "Enriching & ICT Labs", text: "At ACHARIYA, technology does not replace the teacher. It multiplies the teacher.", image: "/images/infrastructure/technology-1.webp" },
-    { slug: "auditorium", label: "Auditorium", text: "Confidence is not taught in a classroom. It is earned on a stage.", image: "/images/infrastructure/auditorium-film-festival.webp" },
-    { slug: "centre-of-excellence", label: "Centre of Excellence", text: "Excellence is not an act. At ACHARIYA, it is an architecture.", image: "/images/infrastructure/card-centre-of-excellence.webp" },
+    { slug: "our-campuses", label: "Our Campuses", text: "A campus teaches even when no teacher is speaking.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030696/card-our-campuses_idrrea.webp" },
+    { slug: "think-rooms", label: "Think Rooms", text: "Here, children are not taught what to think. They discover how to think.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030937/think-room-1_gfe9ds.webp" },
+    { slug: "enriching-ict-labs", label: "Enriching & ICT Labs", text: "At ACHARIYA, technology does not replace the teacher. It multiplies the teacher.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030930/technology-1_ufdzw5.webp" },
+    { slug: "auditorium", label: "Auditorium", text: "Confidence is not taught in a classroom. It is earned on a stage.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030673/auditorium-film-festival_zmb6pf.webp" },
+    { slug: "centre-of-excellence", label: "Centre of Excellence", text: "Excellence is not an act. At ACHARIYA, it is an architecture.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030691/card-centre-of-excellence_vr3kod.webp" },
     { slug: "sports-infrastructure", label: "Sports Infrastructure", text: "On the field, a child learns what no textbook can teach – to fall, to rise and to win with grace.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796015335/sports-athletics_fagzon.webp" },
-    { slug: "health-food-safety", label: "Health, Food & Safety", text: "ACHARIYA's Health Centre, school cafeteria, security guards and CCTV surveillance keep students safe and well on campus.", image: "/images/infrastructure/health-centre-room.webp" },
-    { slug: "school-transport", label: "School Transport", text: "A safe bus facility with GPS, speed governors, first-aid kits, trained drivers and bus attendants at ACHARIYA.", image: "/images/infrastructure/card-transport.webp" },
-    { slug: "residential-facilities", label: "Residential Facilities", text: "Hostel rooms, gym, indoor and outdoor activities, TV room and study hall at ACHARIYA residential campuses.", image: "/images/infrastructure/card-hostel-room.webp" },
+    { slug: "health-food-safety", label: "Health, Food & Safety", text: "ACHARIYA's Health Centre, school cafeteria, security guards and CCTV surveillance keep students safe and well on campus.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030889/health-centre-room_ssfcvc.webp" },
+    { slug: "school-transport", label: "School Transport", text: "A safe bus facility with GPS, speed governors, first-aid kits, trained drivers and bus attendants at ACHARIYA.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030697/card-transport_wwgcak.webp" },
+    { slug: "residential-facilities", label: "Residential Facilities", text: "Hostel rooms, gym, indoor and outdoor activities, TV room and study hall at ACHARIYA residential campuses.", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030693/card-hostel-room_xas7sw.webp" },
   ],
 };
 

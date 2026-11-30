@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
 import AboutHero from "@/components/about/AboutHero";
@@ -6,7 +6,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import { CreamSection } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { PAGE_BANNERS } from "@/data/pageBanners";
-import wowInMeLogo from "@/assets/images/assosiates-logo/WOW-Schooling.webp";
 import WowOverview from "@/components/academic-initiatives/wow-in-me/WowOverview";
 import WowColorBooks from "@/components/academic-initiatives/wow-in-me/WowColorBooks";
 import WowMethodology from "@/components/academic-initiatives/wow-in-me/WowMethodology";
@@ -14,6 +13,9 @@ import GroupNavBand from "@/components/ui/GroupNavBand";
 import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 import PageFaqs from "@/components/seo/PageFaqs";
+import { assetImg } from "@/data/assetImages";
+
+const wowInMeLogo = assetImg("assosiates-logo/WOW-Schooling.webp");
 
 const PATH = "/academics/academic-initiatives/wow-in-me";
 const DESCRIPTION = "WOW in Me is ACHARIYA's signature life-skills curriculum for students from Grades 1 to 12.";

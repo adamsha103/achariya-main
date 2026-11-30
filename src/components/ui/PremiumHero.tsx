@@ -2,9 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import defaultBanner from "@/assets/images/campus/TT-Building.webp";
 import AboutHero from "@/components/about/AboutHero";
 import { bannerFor } from "@/data/pageBanners";
+import { assetImg } from "@/data/assetImages";
+
+const defaultBanner = assetImg("campus/TT-Building.webp");
 
 // Page banner in the About page style (navy left with the title, the page's own photo on the right,
 // maroon and gold wave, breadcrumb below). The photo and breadcrumb come from the page address.

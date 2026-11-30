@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Band, Diamond, GOLD_TEXT, LAUREL, SERIF } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { Award } from "lucide-react";

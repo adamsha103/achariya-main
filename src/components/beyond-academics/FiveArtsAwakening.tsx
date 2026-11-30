@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Brain, PersonStanding, Sparkles } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
@@ -6,7 +6,9 @@ import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import { ARTS, Medallion } from "@/components/beyond-academics/FiveArtsDetail";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { Band, CreamSection, Diamond, GOLD_TEXT, GoldPhoto, KitHeading, LAUREL, RedMedal, Story } from "@/components/beyond-academics/PremiumKit";
-import introPhoto from "@/assets/images/wow-students/Wow-13.webp";
+import { assetImg } from "@/data/assetImages";
+
+const introPhoto = assetImg("wow-students/Wow-13.webp");
 
 // The 5 Arts page (ACHARIYA core content, "12. 5 Arts"), with the arts in the order of the core content
 

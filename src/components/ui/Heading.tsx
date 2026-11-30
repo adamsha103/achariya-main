@@ -1,10 +1,12 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
+import { assetImg } from "@/data/assetImages";
+
+const leftLine = assetImg("line-elements/left-line.webp");
+const rightLine = assetImg("line-elements/right-line.webp");
+const centerLine = assetImg("line-elements/center-line.webp");
 
 // Import Line Divider Elements
-import leftLine from "@/assets/images/line-elements/left-line.webp";
-import rightLine from "@/assets/images/line-elements/right-line.webp";
-import centerLine from "@/assets/images/line-elements/center-line.webp";
 
 export interface HeadingProps {
   smallTag?: string;

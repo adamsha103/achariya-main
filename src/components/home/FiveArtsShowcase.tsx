@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { pageSerif } from "@/components/about/PageHero";
-import artMalkhamb from "@/assets/images/art-elements/art-1.webp";
-import artYoga from "@/assets/images/art-elements/art-2.webp";
-import artMeditation from "@/assets/images/art-elements/art-3-1.webp";
-import artSilambam from "@/assets/images/art-elements/art-4.webp";
-import artChess from "@/assets/images/art-elements/art-5.webp";
 import "./five-arts-showcase.css";
+import { assetImg } from "@/data/assetImages";
+
+const artMalkhamb = assetImg("art-elements/art-1.webp");
+const artYoga = assetImg("art-elements/art-2.webp");
+const artMeditation = assetImg("art-elements/art-3-1.webp");
+const artSilambam = assetImg("art-elements/art-4.webp");
+const artChess = assetImg("art-elements/art-5.webp");
 
 const ARTS_HREF = "/campus-life/five-arts";
 

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import {
   BrainCircuit,
   Waypoints,
@@ -106,7 +106,7 @@ const OurPhilosophy = ({ content = {} }: OurPhilosophyProps) => {
             >
               {/* Image */}
               <Image
-                src={getContent("phil_main_image", "/images/miway/miway-get-to-know.webp")}
+                src={getContent("phil_main_image", "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032670/miway-get-to-know_g6n9y9.webp")}
                 alt="Two smiling ACHARIYA students giving a thumbs up"
                 fill
                 className="object-cover object-top"

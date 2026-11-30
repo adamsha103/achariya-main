@@ -1,8 +1,10 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
-import hostelImg from "@/assets/images/hostel/hostel-premium-courtyard.webp";
 import { Bed, ShieldCheck, HeartPulse, Activity } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
+
+const hostelImg = assetImg("hostel/hostel-premium-courtyard.webp");
 
 export default function Hostel() {
   const points = [

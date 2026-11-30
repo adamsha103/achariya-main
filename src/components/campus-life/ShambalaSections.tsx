@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import type { CSSProperties } from "react";
 import { Ban, CameraOff, ChevronRight, CircleCheck, Flame, Globe, ShieldAlert, Sparkles, Sun, UserCheck, Users, VolumeX, type LucideIcon } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
@@ -7,6 +7,7 @@ import CountUp from "@/components/ui/CountUp";
 import Reveal from "@/components/ui/Reveal";
 import ShambalaTestimonials from "@/components/campus-life/ShambalaTestimonials";
 import "./shambala.css";
+import { shambalaImg } from "@/data/shambalaImages";
 
 // Shambala page sections. Happy Shambala content is from divyayogam.org/happy-shambala.
 
@@ -15,7 +16,7 @@ const NAVY = "bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_60%,#0e11
 const CARD = "rounded-3xl bg-white ring-1 ring-[#ecdfc6] shadow-[0_20px_40px_-34px_rgba(120,80,0,0.8)]";
 const GOLD_DISC = "bg-[radial-gradient(circle_at_35%_28%,#fff0a8,#e8b531_50%,#b57f12_100%)] text-[#14183a]";
 const DIVYA = "https://www.divyayogam.org";
-const pic = (name: string) => `/images/shambala/${name}.webp`;
+const pic = shambalaImg;
 
 // Candle embers drifting up through a dark section
 const EMBERS = Array.from({ length: 44 }, (_, i) => ({

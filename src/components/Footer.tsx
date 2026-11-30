@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "@/components/ui/HoverLink";
 import { Phone, Smartphone, Mail, MapPin, ChevronRight } from "lucide-react";
-import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
+import { assetImg } from "@/data/assetImages";
+
+const logo = assetImg("achariya-logos/Achariya-Logo-01.webp");
 
 const LINK_COLUMNS = [
   {

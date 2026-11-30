@@ -27,7 +27,7 @@ export default function JourneyPage() {
         subtitle="One Parent. Four Children. A Quarter-Century of Golden Transformation."
         trail={[{ label: "About Us", href: "/about" }]}
         current="The 25-Year Journey"
-        photo="/images/banner-25-year-journey.webp"
+        photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033418/banner-25-year-journey_eyzhk9.webp"
         photoPosition="object-[80%_45%]"
       />
       <Journey25 />

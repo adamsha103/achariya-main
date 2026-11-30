@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { BookOpen, Quote, Trophy } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
@@ -22,7 +22,7 @@ const NUMBERS = [
 
 function Laurel({ className = "", flip }: { className?: string; flip?: boolean }) {
   return (
-    <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className={`pointer-events-none ${flip ? "-scale-x-100" : ""} ${className}`} aria-hidden="true" />
+    <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className={`pointer-events-none ${flip ? "-scale-x-100" : ""} ${className}`} aria-hidden="true" />
   );
 }
 

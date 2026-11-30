@@ -3,9 +3,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Heading from "@/components/ui/Heading";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Brain, Star, CheckCircle } from "lucide-react";
-import academyOverviewImg from "@/assets/images/students/Why-achariya.webp";
+import { assetImg } from "@/data/assetImages";
+
+const academyOverviewImg = assetImg("students/Why-achariya.webp");
 
 const IconOverview = () => {
   return (

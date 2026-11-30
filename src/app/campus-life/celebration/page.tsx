@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Flag, Flame, HeartHandshake, MapPin, PartyPopper, Sparkles, type LucideIcon } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
@@ -71,7 +71,7 @@ export default function CelebrationPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       <JsonLd data={webPageSchema({ title: "Celebrations & Events – We Celebrate Life", description: "Maha Shambala, festivals, Independence Day, family days, the Annual Sports Meet and 5 Arts showcases.", path: PATH, about: ["Maha Shambala","School festivals"] })} />
-      <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "The flagship ACHARIYA gathering.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "/images/shambala/maha-shambala.webp" })} />
+      <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "The flagship ACHARIYA gathering.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032859/maha-shambala_y6wfty.webp" })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "Celebrations & Events", path: PATH }])} />
       <AboutHero
         {...PAGE_BANNERS[PATH]}
@@ -134,7 +134,7 @@ export default function CelebrationPage() {
 
       {/* Maha Shambala */}
       <section className="relative overflow-hidden text-white border-y-4 border-[#e8b531] shadow-[0_0_30px_rgba(240,191,60,0.35)]">
-        <Image src="/images/shambala/shambala-candles.webp" alt="Hands holding up lit lamps in the dark at a group meditation" fill sizes="100vw" className="object-cover object-[50%_52%]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032862/shambala-candles_jypwuc.webp" alt="Hands holding up lit lamps in the dark at a group meditation" fill sizes="100vw" className="object-cover object-[50%_52%]" />
         <span className="absolute inset-0 bg-[linear-gradient(100deg,rgba(14,17,48,0.92)_0%,rgba(20,24,58,0.78)_45%,rgba(122,15,20,0.45)_100%)]" aria-hidden="true" />
         <div className="relative site-container py-14 sm:py-20">
           <Reveal className="max-w-2xl">

@@ -1,11 +1,13 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { MapPin, ArrowRight, Landmark, BookOpen, FlaskConical, Settings } from "lucide-react";
-import aascImg from "@/assets/images/campus/aasc-campus.webp";
-import acetImg from "@/assets/images/campus/acet-campus.webp";
-import ssvImg from "@/assets/images/campus/ssv-campus.webp";
-import asmImg from "@/assets/images/campus/asm-campus.webp";
 import { GOLD_BORDER, IVORY, Medal } from "@/components/home/PremiumParts";
+import { assetImg } from "@/data/assetImages";
+
+const aascImg = assetImg("campus/aasc-campus.webp");
+const acetImg = assetImg("campus/acet-campus.webp");
+const ssvImg = assetImg("campus/ssv-campus.webp");
+const asmImg = assetImg("campus/asm-campus.webp");
 
 // A few campus photos; the full list is in the campus finder.
 const CAMPUSES = [

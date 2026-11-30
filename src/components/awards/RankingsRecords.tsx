@@ -1,5 +1,5 @@
 import type React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
@@ -8,6 +8,7 @@ import { CreamSection } from "@/components/beyond-academics/PremiumKit";
 import Reveal from "@/components/ui/Reveal";
 import { FlowArt } from "@/components/beyond-academics/StageArt";
 import { influentialImg } from "@/data/influentialImages";
+import { rankingsImg } from "@/data/rankingsImages";
 
 // Rankings & Records page, drawn to the approved design: maroon hero with a gold trophy,
 // value strip, navy panel of medal cards, stat row and a framed photo gallery.
@@ -132,13 +133,13 @@ function Heading({ label, title, accent, dark = false }: { label: string; title:
           <span className="w-2 h-2 rotate-45 bg-[linear-gradient(135deg,#fff0a8,#c9962c)]" />
         </span>
         <span className="rr-laurel-l hidden sm:block shrink-0">
-          <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="w-8 sm:w-10 h-auto drop-shadow-[0_2px_6px_rgba(181,127,18,0.45)]" aria-hidden="true" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="w-8 sm:w-10 h-auto drop-shadow-[0_2px_6px_rgba(181,127,18,0.45)]" aria-hidden="true" />
         </span>
         <span>
           {title} <span className={`${pageSerif.className} ${dark ? "text-[#f0cf7a]" : "text-[#98141a]"}`}>{accent}</span>
         </span>
         <span className="rr-laurel-r hidden sm:block shrink-0">
-          <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="w-8 sm:w-10 h-auto drop-shadow-[0_2px_6px_rgba(181,127,18,0.45)]" aria-hidden="true" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="w-8 sm:w-10 h-auto drop-shadow-[0_2px_6px_rgba(181,127,18,0.45)]" aria-hidden="true" />
         </span>
         <span className="hidden md:flex items-center gap-1.5 shrink-0" aria-hidden="true">
           <span className="w-2 h-2 rotate-45 bg-[linear-gradient(135deg,#fff0a8,#c9962c)]" />
@@ -156,7 +157,7 @@ export default function RankingsRecords() {
       <section className="relative overflow-hidden text-white bg-[radial-gradient(ellipse_at_20%_0%,#2a3270_0%,#14183a_55%,#0e1130_100%)]">
         {/* Trophy, books and campus at dusk, fading into the navy on the left */}
         <div className="rr-slide-in absolute inset-y-0 right-0 w-full opacity-30 md:opacity-100 md:w-auto md:max-w-[62%] md:aspect-[1300/694] md:[mask-image:linear-gradient(90deg,transparent_0%,#000_30%)]" aria-hidden="true">
-          <Image src="/images/rankings/banner-rankings-records.webp" alt="" fill preload sizes="(min-width: 768px) 55vw, 100vw" className="object-cover object-[62%_50%]" />
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032740/banner-rankings-records_es8k3g.webp" alt="" fill preload sizes="(min-width: 768px) 55vw, 100vw" className="object-cover object-[62%_50%]" />
         </div>
         <span className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,24,58,0.95)_0%,rgba(20,24,58,0.75)_35%,rgba(20,24,58,0)_55%)]" aria-hidden="true" />
         <div className="relative site-container grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center gap-6 pt-10 pb-20 sm:pt-14 sm:pb-28 md:min-h-[400px]">
@@ -332,7 +333,7 @@ export default function RankingsRecords() {
                   <span className="absolute inset-0 rounded-full ring-2 ring-[#e8b531]/0 transition-all duration-500 group-hover:ring-[#e8b531]/70 group-hover:scale-125 group-hover:opacity-0" aria-hidden="true" />
                   <span className="block transition-transform duration-300 group-hover:-translate-y-1.5">
                     <GoldMedallion size="w-16 h-16 sm:w-[84px] sm:h-[84px]" delay={i * 0.5}>
-                      <Image src={`/images/rankings/icon-${v.img}.webp`} alt="" width={150} height={100} className="relative w-[118%] h-auto max-w-none mix-blend-multiply transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true" />
+                      <Image src={rankingsImg(`icon-${v.img}`)} alt="" width={150} height={100} className="relative w-[118%] h-auto max-w-none mix-blend-multiply transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true" />
                     </GoldMedallion>
                   </span>
                   {/* Small gold sparkle on the corner of each tile */}
@@ -403,7 +404,7 @@ export default function RankingsRecords() {
                       <span className="relative block shrink-0 -mt-1">
                         <span className="rr-medal-glow absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,215,90,0.65)_0%,transparent_70%)] blur-md" style={{ animationDelay: `${i * 0.7}s` }} aria-hidden="true" />
                         <span className="rr-medal relative block" style={{ animationDelay: `${i * 0.7}s` }}>
-                          <Image src={`/images/rankings/medal-${a.medal}-v2.webp`} alt="" width={288} height={312} className="w-20 sm:w-24 h-auto drop-shadow-[0_8px_10px_rgba(120,80,0,0.35)] transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
+                          <Image src={rankingsImg(`medal-${a.medal}-v2`)} alt="" width={288} height={312} className="w-20 sm:w-24 h-auto drop-shadow-[0_8px_10px_rgba(120,80,0,0.35)] transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
                         </span>
                       </span>
                       <span className="relative min-w-0 pt-1">
@@ -423,7 +424,7 @@ export default function RankingsRecords() {
           {/* Stat row: a cream ribbon framed in gold, with laurels that sway */}
           <div className="relative mt-8 lg:mt-10 flex items-center justify-center gap-3 sm:gap-6">
             <span className="rr-laurel-l hidden md:block shrink-0">
-              <Image src="/images/rankings/laurel-left-v2.webp" alt="" width={246} height={342} className="w-20 h-auto drop-shadow-[0_6px_10px_rgba(181,127,18,0.35)]" aria-hidden="true" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp" alt="" width={246} height={342} className="w-20 h-auto drop-shadow-[0_6px_10px_rgba(181,127,18,0.35)]" aria-hidden="true" />
             </span>
             <div className="flex-1 max-w-4xl rounded-3xl p-[1.5px] bg-[linear-gradient(90deg,transparent_0%,#e8b531_15%,#fff0a8_50%,#e8b531_85%,transparent_100%)]">
               <ul className="grid grid-cols-2 md:grid-cols-4 gap-y-6 rounded-[calc(1.5rem-1.5px)] bg-[radial-gradient(ellipse_at_50%_0%,#ffffff_0%,#fdf8ef_70%)] py-5">
@@ -431,7 +432,7 @@ export default function RankingsRecords() {
                   <li key={s.label} className={`group relative flex flex-col items-center text-center px-3 ${i ? "md:border-l md:border-[#e3c78a]" : ""}`}>
                     <span className="rr-float relative transition-transform duration-300 group-hover:-translate-y-1" style={{ animationDelay: `${i * 0.5}s` }}>
                       <GoldMedallion size="w-14 h-14 sm:w-16 sm:h-16" delay={i * 0.6}>
-                        <Image src={`/images/rankings/stat-${s.img}-v2.webp`} alt="" width={144} height={108} className="relative h-8 sm:h-9 w-auto transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true" />
+                        <Image src={rankingsImg(`stat-${s.img}-v2`)} alt="" width={144} height={108} className="relative h-8 sm:h-9 w-auto transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true" />
                       </GoldMedallion>
                     </span>
                     <span className={`${pageSerif.className} rr-stat lining-nums mt-1 font-bold text-3xl sm:text-5xl bg-[linear-gradient(180deg,#c0262c_0%,#98141a_55%,#6d0d12_100%)] bg-clip-text text-transparent`}>{s.value}</span>
@@ -442,7 +443,7 @@ export default function RankingsRecords() {
               </ul>
             </div>
             <span className="rr-laurel-r hidden md:block shrink-0">
-              <Image src="/images/rankings/laurel-right-v2.webp" alt="" width={288} height={342} className="w-20 h-auto drop-shadow-[0_6px_10px_rgba(181,127,18,0.35)]" aria-hidden="true" />
+              <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032763/laurel-right-v2_jdizue.webp" alt="" width={288} height={342} className="w-20 h-auto drop-shadow-[0_6px_10px_rgba(181,127,18,0.35)]" aria-hidden="true" />
             </span>
           </div>
         </div>

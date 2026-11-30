@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import thumbnail from "@/assets/images/bg/thumbnail.webp";
 import { Play } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
+
+const thumbnail = assetImg("bg/thumbnail.webp");
 
 const OurInfrastructrue = () => {
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);

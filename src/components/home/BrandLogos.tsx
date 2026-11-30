@@ -1,13 +1,15 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
+import { assetImg } from "@/data/assetImages";
 
-import Logo_ASM from "@/assets/images/brand-logos/ASM.webp";
-import Logo_ABSM from "@/assets/images/brand-logos/ABSM.webp";
-import Logo_SSV from "@/assets/images/brand-logos/SSV.webp";
-import Logo_Aklavya from "@/assets/images/brand-logos/Aklavya.webp";
-import Logo_ACET from "@/assets/images/brand-logos/ACET.webp";
-import Logo_AASC from "@/assets/images/brand-logos/AASC.webp";
-import Logo_ACCHM from "@/assets/images/brand-logos/ACHM.webp";
+const Logo_ASM = assetImg("brand-logos/ASM.webp");
+const Logo_ABSM = assetImg("brand-logos/ABSM.webp");
+const Logo_SSV = assetImg("brand-logos/SSV.webp");
+const Logo_Aklavya = assetImg("brand-logos/Aklavya.webp");
+const Logo_ACET = assetImg("brand-logos/ACET.webp");
+const Logo_AASC = assetImg("brand-logos/AASC.webp");
+const Logo_ACCHM = assetImg("brand-logos/ACHM.webp");
+
 
 const brands = [
   { name: "ACHARIYA Siksha Mandir", logo: Logo_ASM, href: "https://asm.edu.in/" },

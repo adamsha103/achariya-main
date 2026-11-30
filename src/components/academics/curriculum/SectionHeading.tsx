@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 
-const LAUREL = "/images/rankings/laurel-left-v2.webp";
+const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 
 // Gold rule, small label and serif heading used by the Curriculum, WOW Schooling and other section pages.
 // Centred headings sit between swaying laurels with a gold diamond rule below.

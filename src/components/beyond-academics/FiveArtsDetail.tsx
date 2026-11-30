@@ -1,24 +1,29 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
 import { FIVE_ARTS_GROUP } from "@/data/subPages";
 import { Mandala } from "@/components/ui/Premium";
 import { CtaDecor } from "@/components/ui/Premium";
-import meditationArt from "@/assets/images/art-elements/art-3-1.webp";
-import meditationPhoto from "@/assets/images/art-elements/medi.webp";
-import malkhambArt from "@/assets/images/art-elements/art-1.webp";
-import yogaArt from "@/assets/images/art-elements/art-2.webp";
-import silambamArt from "@/assets/images/art-elements/art-4.webp";
-import chessArt from "@/assets/images/art-elements/art-5.webp";
-import malkhambPhoto from "@/assets/images/sports/mallakhamb-wide.webp";
-import yogaPhoto from "@/assets/images/sports/art-3.webp";
-import silambamPhoto from "@/assets/images/sports/silambam-wide.webp";
-import chessPhoto from "@/assets/images/wow-students/Wow-16.webp";
-import introPhoto from "@/assets/images/wow-students/Wow-13.webp";
 import Reveal from "@/components/ui/Reveal";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { Band, CreamSection, Diamond, GOLD_TEXT, GoldPhoto, LAUREL, SERIF } from "@/components/beyond-academics/PremiumKit";
+import { assetImg } from "@/data/assetImages";
+
+const meditationArt = assetImg("art-elements/art-3-1.webp");
+const malkhambArt = assetImg("art-elements/art-1.webp");
+const yogaArt = assetImg("art-elements/art-2.webp");
+const silambamArt = assetImg("art-elements/art-4.webp");
+const chessArt = assetImg("art-elements/art-5.webp");
+
+const malkhambPhoto = assetImg("sports/mallakhamb-wide.webp");
+const yogaPhoto = assetImg("sports/art-3.webp");
+const silambamPhoto = assetImg("sports/silambam-wide.webp");
+const chessPhoto = assetImg("wow-students/Wow-16.webp");
+const introPhoto = assetImg("wow-students/Wow-13.webp");
+
+const meditationPhoto = assetImg("art-elements/medi.webp");
 
 export type Art = { id: string; title: string; subtitle: string; text: string; photo: StaticImageData; alt: string; art?: StaticImageData; color: string; aspect?: string };
 

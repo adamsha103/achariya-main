@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { BookOpen, GraduationCap, MapPin, School } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { CreamDecor, LAUREL } from "@/components/beyond-academics/PremiumKit";
@@ -11,17 +11,17 @@ const SERIF = { fontFamily: "var(--font-founder), serif" };
 const count = (...prefixes: string[]) => allSchoolsData.filter((s) => prefixes.some((p) => s.schoolCode.startsWith(p))).length;
 
 const BRANDS = [
-  { name: "ACHARIYA Siksha Mandir", short: "ASM", photo: "/images/infrastructure/asm-villianur.webp", campuses: count("ASM"), text: "The flagship ACHARIYA schools, from Montessori to Class 12, including the residential campus at ACHARIYAPURAM, Villianur." },
-  { name: "ACHARIYA Bala Siksha Mandir", short: "ABSM", photo: "/images/infrastructure/absm-thengaitittu.webp", campuses: count("ABSM"), text: "Neighbourhood schools that bring multiple-intelligence learning close to home across Puducherry and Tamil Nadu." },
-  { name: "Aklavya International School", short: "Aklavya", photo: "/images/infrastructure/aklavya-international-school.webp", campuses: count("AKLAVYA"), text: "International learning in Puducherry, recognised with the British Council International School Award." },
-  { name: "ACHARIYA Sri Sampourna Vidyalayam", short: "SSV", photo: "/images/infrastructure/sri-sampourna-villianur.webp", campuses: count("SSV"), text: "Pre-Montessori to Class 10 at Villianur, winner of the Swachh Vidyalaya Puraskar Award." },
+  { name: "ACHARIYA Siksha Mandir", short: "ASM", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030612/asm-villianur_jhcvvt.webp", campuses: count("ASM"), text: "The flagship ACHARIYA schools, from Montessori to Class 12, including the residential campus at ACHARIYAPURAM, Villianur." },
+  { name: "ACHARIYA Bala Siksha Mandir", short: "ABSM", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030611/absm-thengaitittu_hyc4ke.webp", campuses: count("ABSM"), text: "Neighbourhood schools that bring multiple-intelligence learning close to home across Puducherry and Tamil Nadu." },
+  { name: "Aklavya International School", short: "Aklavya", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030612/aklavya-international-school_vuazbf.webp", campuses: count("AKLAVYA"), text: "International learning in Puducherry, recognised with the British Council International School Award." },
+  { name: "ACHARIYA Sri Sampourna Vidyalayam", short: "SSV", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796030927/sri-sampourna-villianur_en3eof.webp", campuses: count("SSV"), text: "Pre-Montessori to Class 10 at Villianur, winner of the Swachh Vidyalaya Puraskar Award." },
 ];
 
 const STAGES = [
-  { title: "Pre-Primary", grades: "Pre-Montessori & Montessori", photo: "/images/03A Pre Primary 01.webp", text: "Joyful, hands-on early years where curiosity, language and confidence take root." },
-  { title: "Primary", grades: "Classes 1 – 5", photo: "/images/03B Primary 01.webp", text: "Strong foundations in literacy and numeracy, taught to each child's multiple intelligences." },
-  { title: "Middle School", grades: "Classes 6 – 8", photo: "/images/03C Middle school.webp", text: "Labs, clubs and projects that turn subjects into skills, with the 5 Arts woven in." },
-  { title: "Secondary & Higher Secondary", grades: "Classes 9 – 12", photo: "/images/03D Secondary & Higher secondary 01.webp", text: "Board-exam excellence alongside career guidance, leadership and competitive-exam readiness." },
+  { title: "Pre-Primary", grades: "Pre-Montessori & Montessori", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033207/03A_Pre_Primary_01_shnevv.webp", text: "Joyful, hands-on early years where curiosity, language and confidence take root." },
+  { title: "Primary", grades: "Classes 1 – 5", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033208/03B_Primary_01_erldpm.webp", text: "Strong foundations in literacy and numeracy, taught to each child's multiple intelligences." },
+  { title: "Middle School", grades: "Classes 6 – 8", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033209/03C_Middle_school_uoyqsf.webp", text: "Labs, clubs and projects that turn subjects into skills, with the 5 Arts woven in." },
+  { title: "Secondary & Higher Secondary", grades: "Classes 9 – 12", photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033211/03D_Secondary_Higher_secondary_01_bd5b4m.webp", text: "Board-exam excellence alongside career guidance, leadership and competitive-exam readiness." },
 ];
 
 function Heading({ kicker, first, accent, sub }: { kicker: string; first: string; accent: string; sub?: string }) {

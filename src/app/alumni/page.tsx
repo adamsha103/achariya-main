@@ -53,7 +53,7 @@ export default function AlumniPage() {
       <JsonLd data={webPageSchema({ title: "ACHARIYA Alumni – ICONs Excelling Across the World", description: "The ACHARIYA Alumni Network: reconnect, share your story and give back.", path: PATH, about: ["Alumni", "Alumni network"] })} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Alumni", path: PATH }])} />
       <VideoSchema page={PATH} />
-      <AboutHero label="Connect" title="Alumni" subtitle="ICONs Excelling Across the World" current="Alumni" photo="/images/Media & Content/Auditorium.webp" photoPosition="object-[50%_50%]" />
+      <AboutHero label="Connect" title="Alumni" subtitle="ICONs Excelling Across the World" current="Alumni" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032503/Auditorium_wm5vyl.webp" photoPosition="object-[50%_50%]" />
 
       {/* Introduction */}
       <CreamSection id="alumni">
@@ -71,7 +71,7 @@ export default function AlumniPage() {
 
           <div className="mt-8 lg:mt-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center max-w-[74rem] mx-auto">
             <Reveal from="left">
-              <GoldPhoto src="/images/alumni-campus.webp" alt="The entrance and gardens of an ACHARIYA campus" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our Campus" />
+              <GoldPhoto src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033417/alumni-campus_e7kh0p.webp" alt="The entrance and gardens of an ACHARIYA campus" aspect="aspect-[3/2]" sizes="(min-width: 1024px) 560px, 92vw" label="Our Campus" />
             </Reveal>
             <Reveal from="right" delay={0.1}>
               <Story icon={GraduationCap}>

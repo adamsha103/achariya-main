@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { CalendarDays } from "lucide-react";
 import { STAGES } from "@/data/curriculum";
 import SectionHeading from "./SectionHeading";

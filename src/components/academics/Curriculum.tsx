@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
 
 // Icons from lucide-react
@@ -12,10 +12,14 @@ import {
 } from "lucide-react";
 
 // Image Imports
-import montessoriPoster from "@/assets/images/banners-and-poster/New-International-Montessori-Poster-08-02.webp";
-import primaryImg from "@/assets/images/academics/Academics-front.webp";
-import middleImg from "@/assets/images/students/Middle.webp";
-import seniorImg from "@/assets/images/students/Higher.webp";
+import { assetImg } from "@/data/assetImages";
+
+const middleImg = assetImg("students/Middle.webp");
+const seniorImg = assetImg("students/Higher.webp");
+
+const montessoriPoster = assetImg("banners-and-poster/New-International-Montessori-Poster-08-02.webp");
+
+const primaryImg = assetImg("academics/Academics-front.webp");
 
 type TabType = "montessori" | "primary" | "middle" | "high-school";
 

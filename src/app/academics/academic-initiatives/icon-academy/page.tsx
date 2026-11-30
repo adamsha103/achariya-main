@@ -1,5 +1,5 @@
 import CardReveal from "@/components/ui/CardReveal";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Link from "next/link";
 import { Activity, ArrowRight, BookOpenText, Brain, Calculator, Eye, Leaf, MessagesSquare, Music, PersonStanding, Quote, Search, Shapes, Sparkle, Sprout, Trophy, UserRound, Users } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
@@ -9,8 +9,6 @@ import SparklesBg from "@/components/awards/Sparkles";
 import FaqAccordion from "@/components/awards/FaqAccordion";
 import Reveal from "@/components/ui/Reveal";
 import { PAGE_BANNERS } from "@/data/pageBanners";
-import iconAcademyLogo from "@/assets/images/assosiates-logo/ICON-ACADEMY-Banner-png.webp";
-import jaihoLogo from "@/assets/images/assosiates-logo/JAIHO.webp";
 import { ICON_ACADEMY_FAQS } from "@/data/pageFaqs";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, pageMeta, webPageSchema } from "@/lib/seo";
@@ -18,6 +16,10 @@ import GroupNavBand from "@/components/ui/GroupNavBand";
 import GroupMoreBand from "@/components/ui/GroupMoreBand";
 import { INITIATIVES_GROUP, INITIATIVES_GROUP_ICON, INITIATIVE_ICONS } from "@/data/initiatives";
 import { StageArt } from "@/components/beyond-academics/StageArt";
+import { assetImg } from "@/data/assetImages";
+
+const iconAcademyLogo = assetImg("assosiates-logo/ICON-ACADEMY-Banner-png.webp");
+const jaihoLogo = assetImg("assosiates-logo/JAIHO.webp");
 
 // Content from the ACHARIYA core content, "5. Academic Initiatives – ICON Academy and JAIHO" (the ICON Academy part)
 
@@ -32,7 +34,7 @@ export const metadata = pageMeta({
 
 const SERIF = { fontFamily: "var(--font-founder), serif" };
 const RED_MEDAL = "bg-[radial-gradient(circle_at_40%_30%,#d23a40_0%,#a8161d_55%,#6e0b10_100%)] ring-[3px] ring-[#f0cf7a] text-[#fbe7b0] shadow-[0_8px_16px_-6px_rgba(110,11,16,0.8)]";
-const LAUREL = "/images/rankings/laurel-left-v2.webp";
+const LAUREL = "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032743/laurel-left-v2_spdos6.webp";
 const GOLD_TEXT = "bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent";
 
 const INTELLIGENCES = [
@@ -126,7 +128,7 @@ export default function IconAcademyPage() {
             <CardReveal from="left">
               <div className="group relative rounded-[1.6rem] bg-white p-2 shadow-[0_26px_50px_-24px_rgba(120,60,0,0.6)] ring-1 ring-[#ecd9ae]">
                 <div className="relative aspect-[10/3] overflow-hidden rounded-[1.2rem]">
-                  <Image src="/images/05 Be a Part of the ACHARIYA Journey.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="(min-width: 1024px) 580px, 92vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
+                  <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033213/05_Be_a_Part_of_the_ACHARIYA_Journey_wde8ll.webp" alt="ACHARIYA campus courtyard with arched corridors" fill sizes="(min-width: 1024px) 580px, 92vw" className="object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
                   <span className="ll-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
                 </div>
                 <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute right-2 bottom-2 z-10 w-3/5 h-8 rounded-br-[1.2rem]" aria-hidden="true">

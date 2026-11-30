@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { useEffect, useRef, useState, useCallback } from "react";
-import logo from "@/assets/images/achariya-logos/achariya-logo-square.webp";
 import {
   Mail,
   PhoneCall,
@@ -21,6 +20,9 @@ import {
 } from "lucide-react";
 import { navConfig, NavItem } from "@/data/navConfig";
 import Link from "@/components/ui/HoverLink";
+import { assetImg } from "@/data/assetImages";
+
+const logo = assetImg("achariya-logos/achariya-logo-square.webp");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Desktop: Recursive flyout submenu

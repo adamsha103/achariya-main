@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { Atom, BookOpen, Brain, Coins, Compass, Crown, GraduationCap, Library, Sparkles, Star, UserCheck } from "lucide-react";
 import { pageSerif } from "@/components/about/PageHero";
 import SectionHeading from "@/components/academics/curriculum/SectionHeading";
@@ -10,8 +10,10 @@ import PremiumHero from "@/components/ui/PremiumHero";
 import Reveal from "@/components/ui/Reveal";
 import type { SubPageGroup } from "@/data/subPages";
 import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
-import overviewImg from "@/assets/images/academics/overview-building-confident-learners.webp";
 import PageFaqs from "@/components/seo/PageFaqs";
+import { assetImg } from "@/data/assetImages";
+
+const overviewImg = assetImg("academics/overview-building-confident-learners.webp");
 
 const PATH = "/academics";
 
@@ -35,10 +37,10 @@ const ACADEMICS_GROUP: SubPageGroup = {
     { slug: "faculty", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014570/card-faculty_yu8ogp.webp", label: "Faculty", text: "Lifelong mentors, value carriers and torchbearers of transformation, many with us for over two decades." },
     { slug: "library", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014572/card-library_epffqt.webp", label: "Library", text: "A genre-diverse physical library, a digital library, and a curated Classroom Library in every classroom." },
     { slug: "advanced-laboratories", label: "Advanced Laboratories", text: "Science, computer and innovation labs where learning is hands-on." },
-    { slug: "academic-initiatives/icon-academy", image: "/images/initiatives/tile-icon-academy.webp", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
-    { slug: "academic-initiatives/jaiho", image: "/images/initiatives/tile-jaiho.webp", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
-    { slug: "academic-initiatives/miway", image: "/images/initiatives/tile-miway.webp", label: "MI Way", text: "The proprietary MiWay curriculum, developed with MIWAY Publishing around MI principles." },
-    { slug: "academic-initiatives/wow-in-me", image: "/images/initiatives/tile-wow-in-me.webp", label: "WOW in Me", text: "Helping every child find and celebrate the WOW within." },
+    { slug: "academic-initiatives/icon-academy", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032015/tile-icon-academy_vf6gto.webp", label: "ICON Academy", text: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club." },
+    { slug: "academic-initiatives/jaiho", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032015/tile-jaiho_wjqmms.webp", label: "JAIHO", text: "Journey to Achieve, Inspire, Harness Opportunities: nurturing entrepreneurship and financial intelligence." },
+    { slug: "academic-initiatives/miway", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032015/tile-miway_djbaps.webp", label: "MI Way", text: "The proprietary MiWay curriculum, developed with MIWAY Publishing around MI principles." },
+    { slug: "academic-initiatives/wow-in-me", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032015/tile-wow-in-me_hyzzfh.webp", label: "WOW in Me", text: "Helping every child find and celebrate the WOW within." },
   ],
 };
 

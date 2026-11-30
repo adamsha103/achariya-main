@@ -1,5 +1,6 @@
 import React from "react";
-import Image, { StaticImageData } from "next/image";
+import Image from "@/components/ui/SmartImage";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -45,7 +46,7 @@ const TOPICS = [
     title: "Learning for Every Stage",
     text: "ICSE, CBSE and State Board schools and career-focused colleges in Arts & Science, Engineering and Hotel Management.",
     href: "/#find-campuses",
-    photo: "/images/02A What Makes ACHARIYA Unique.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033197/02A_What_Makes_ACHARIYA_Unique_cvbqol.webp",
     position: "object-[50%_30%]",
   },
   {
@@ -53,7 +54,7 @@ const TOPICS = [
     title: "A Curriculum Built Around the Child",
     text: "Dasavadani curriculum that integrates academics, leadership, creativity, physical development and life skills.",
     href: "/academics/curriculum",
-    photo: "/images/02B What Makes ACHARIYA Unique.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033199/02B_What_Makes_ACHARIYA_Unique_gbjvd2.webp",
     position: "object-top",
   },
   {
@@ -61,7 +62,7 @@ const TOPICS = [
     title: "Learning Together with Parents",
     text: "WOW Parenting Programme has engaged and empowered 10,000+ parents, strengthening home-school learning.",
     href: "#programmes",
-    photo: "/images/02C What Makes ACHARIYA Unique.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033202/02C_What_Makes_ACHARIYA_Unique_jhgdt7.webp",
     position: "object-[50%_25%]",
   },
   {
@@ -69,7 +70,7 @@ const TOPICS = [
     title: "Learning Beyond Borders",
     text: "Heguru early learning with 9 centres and 21 more partnerships, and global collaborations with Finland, UK, Japan and France (Indo-French exchange).",
     href: "#global",
-    photo: "/images/02D What Makes ACHARIYA Unique.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033204/02D_What_Makes_ACHARIYA_Unique_w3pdfa.webp",
     position: "object-[50%_20%]",
   },
   {
@@ -77,7 +78,7 @@ const TOPICS = [
     title: "A Culture of Excellence",
     text: "Our students have earned 600+ world records, 300+ national championships and 1,000+ state-level titles.",
     href: "/awards",
-    photo: "/images/02E What Makes ACHARIYA Unique.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033205/02E_What_Makes_ACHARIYA_Unique_ublhvj.webp",
     position: "object-[50%_20%]",
   },
   {
@@ -85,7 +86,7 @@ const TOPICS = [
     title: "The Journey Ahead",
     text: "From Shambala and Maha Shambala towards Future Ready 2035, with real-life learning simulators for every class, from Pre-KG to Grade 12.",
     href: "#future-ready",
-    photo: "/images/02F What Makes ACHARIYA Unique.webp",
+    photo: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033206/02F_What_Makes_ACHARIYA_Unique_whplu5.webp",
     position: "object-[50%_20%]",
   },
 ];
@@ -604,7 +605,7 @@ export default function AboutOverview() {
               icon={BookOpen}
               title="Dasavadani Curriculum"
               text="Multiple-intelligence-based holistic learning."
-              photo="/images/03A Our Programmes & Initiatives.webp"
+              photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033206/03A_Our_Programmes_Initiatives_hobf9t.webp"
               photoPosition="object-[50%_20%]"
             />
             </Reveal>
@@ -614,7 +615,7 @@ export default function AboutOverview() {
               icon={HeartHandshake}
               title="WOW Parenting Programme"
               text="10,000+ parents empowered for better learning outcomes."
-              photo="/images/03B Our Programmes & Initiatives.webp"
+              photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033208/03B_Our_Programmes_Initiatives_usmdgj.webp"
               photoPosition="object-[60%_30%]"
             />
             </Reveal>
@@ -624,7 +625,7 @@ export default function AboutOverview() {
               icon={Sparkles}
               title="WOW Schooling"
               text="Wellbeing-focused, joyful learning."
-              photo="/images/03C Our Programmes & Initiatives.webp"
+              photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033210/03C_Our_Programmes_Initiatives_hqgpjs.webp"
               photoPosition="object-[50%_25%]"
             />
             </Reveal>
@@ -784,7 +785,7 @@ export default function AboutOverview() {
             rel="noreferrer"
             className="group h-full relative overflow-hidden rounded-3xl bg-[#14183a] text-white p-6 sm:p-8 min-h-[260px] flex flex-col justify-center ring-1 ring-white/10 shadow-[0_24px_44px_-24px_rgba(20,24,58,0.9)] transition-all duration-300 hover:-translate-y-1 hover:ring-brand-gold"
           >
-            <Image src="/images/shambala/maha-shambala.webp" alt="Maha Shambala gathering, a crowd holding candles at night" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032859/maha-shambala_y6wfty.webp" alt="Maha Shambala gathering, a crowd holding candles at night" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-[linear-gradient(90deg,#14183a_0%,#14183a_38%,rgba(20,24,58,0.75)_60%,rgba(20,24,58,0.1)_85%)]" aria-hidden="true" />
             <div className="relative max-w-[62%]">
               <PartyPopper size={32} strokeWidth={1.7} className="text-brand-gold" />
@@ -813,7 +814,7 @@ export function AboutCta() {
   return (
     <section className="relative overflow-hidden bg-[linear-gradient(100deg,#0e1130_0%,#14183a_55%,#2a3270_100%)] text-white">
       <div className="absolute inset-y-0 right-0 w-full lg:w-[42%] opacity-25 lg:opacity-100 lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-        <Image src="/images/04 Be a Part of the ACHARIYA Journey.webp" alt="" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[50%_60%]" />
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033212/04_Be_a_Part_of_the_ACHARIYA_Journey_htyesp.webp" alt="" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[50%_60%]" />
       </div>
       <div className="relative site-container py-10 sm:py-14">
         <div className="lg:max-w-[56%]">

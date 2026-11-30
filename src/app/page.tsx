@@ -24,8 +24,10 @@ import VideoSchema from "@/components/seo/VideoSchema";
 import { campusesSchema } from "@/lib/campusSchema";
 import { HOME_FAQS } from "@/data/pageFaqs";
 import { faqSchema, organizationSchema, pageMeta, webPageSchema } from "@/lib/seo";
-import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.webp";
 import ScrollEnter from "@/components/ui/ScrollEnter";
+import { assetImg } from "@/data/assetImages";
+
+const logo = assetImg("achariya-logos/Achariya-Logo-01.webp");
 
 export const metadata = pageMeta({
   title: "ACHARIYA | Schools & Colleges in Puducherry & Tamil Nadu",
@@ -42,7 +44,7 @@ export default function Home() {
       {/* The organisation, its founder and the website: on the home page only */}
       <JsonLd data={organizationSchema(logo.src)} />
       <JsonLd data={faqSchema(HOME_FAQS)} />
-      <BannerImageSchema src="/images/og-achariya.webp" width={1200} height={630} title="ACHARIYA World Class Education" subtitle="Students learning together at an ACHARIYA campus" />
+      <BannerImageSchema src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033437/og-achariya_mxsshj.webp" width={1200} height={630} title="ACHARIYA World Class Education" subtitle="Students learning together at an ACHARIYA campus" />
       <JsonLd data={campusesSchema()} />
       <VideoSchema page="/" />
       <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: "/", about: ["Schools in Puducherry", "Schools in Tamil Nadu", "CBSE, ICSE and State Board schools", "Colleges"] })} />

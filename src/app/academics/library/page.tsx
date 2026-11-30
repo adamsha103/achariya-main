@@ -1,6 +1,6 @@
 import { BookOpen, Gauge, Landmark, Laptop, MessagesSquare, PenLine, Presentation, Sparkles } from "lucide-react";
 import EnrolCTA from "@/components/awards/EnrolCTA";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
 import Reveal from "@/components/ui/Reveal";
 import AboutHero from "@/components/about/AboutHero";
@@ -26,8 +26,8 @@ const enter = (i: number, cols: number) => `he-enter ${i % cols === 0 ? "he-ente
 const enterDelay = (i: number, cols: number) => ({ animationDelay: `${(i % cols) * 0.12}s` });
 
 const SLIDES = [
-  { src: "/images/library/library-bookshelves.webp", alt: "Rows of white bookshelves filled with books in a library" },
-  { src: "/images/library/library-reading-room-new.webp", alt: "Library reading room with bookshelves, tables and stacks of books" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032153/library-bookshelves_zg5pgu.webp", alt: "Rows of white bookshelves filled with books in a library" },
+  { src: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032153/library-reading-room-new_fbwbcw.webp", alt: "Library reading room with bookshelves, tables and stacks of books" },
 ];
 
 const LIBRARIES = [

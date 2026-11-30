@@ -1,8 +1,10 @@
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
-import facultyImg from "@/assets/images/academics/faculty-torchbearers.webp";
 import { UserCheck, Award, Heart, CheckCircle2 } from "lucide-react";
+import { assetImg } from "@/data/assetImages";
+
+const facultyImg = assetImg("academics/faculty-torchbearers.webp");
 
 export default function Faculty() {
   const highlights = [

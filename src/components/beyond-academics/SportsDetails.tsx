@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SmartImage";
 import Heading from "@/components/ui/Heading";
 import { Trophy, Star, ShieldCheck, Dumbbell } from "lucide-react";
 import SportsGallery from "@/components/beyond-academics/SportsGallery";
