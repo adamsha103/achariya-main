@@ -1,8 +1,13 @@
 import React from "react";
 import WhyAchariya from "@/components/WhyAchariya";
-import PageSchema from "@/components/seo/PageSchema";
-import VideoSchema from "@/components/seo/VideoSchema";
+import JsonLd from "@/components/seo/JsonLd";
 import { pageMeta } from "@/lib/seo";
+import {
+  TESTIMONIALS_BREADCRUMB_SCHEMA,
+  TESTIMONIALS_FAQ_SCHEMA,
+  TESTIMONIALS_PAGE_SCHEMA,
+  TESTIMONIALS_VIDEOS_SCHEMA,
+} from "@/data/testimonialsSchemas";
 import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/testimonials";
@@ -18,10 +23,12 @@ export default function WhyChooseAchariyaPage() {
 function WhyChooseAchariyaPageContent() {
   return (
     <>
-      <PageSchema title="Why Choose ACHARIYA" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Why ACHARIYA", path: "/testimonials" }]} about={["Multiple Intelligence education","Testimonials"]} />
-      <VideoSchema page={PATH} />
+      <JsonLd data={TESTIMONIALS_PAGE_SCHEMA} />
+      <JsonLd data={TESTIMONIALS_BREADCRUMB_SCHEMA} />
+      <JsonLd data={TESTIMONIALS_VIDEOS_SCHEMA} />
+      <JsonLd data={TESTIMONIALS_FAQ_SCHEMA} />
       <WhyAchariya />
-      <PageFaqs path={PATH} />
+      <PageFaqs path={PATH} includeSchema={false} />
     </>
   );
 }

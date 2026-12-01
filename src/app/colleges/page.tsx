@@ -1,7 +1,13 @@
 import { pageSerif } from "@/components/about/PageHero";
 import HigherEducation from "@/components/academics/HigherEducation";
 import JsonLd from "@/components/seo/JsonLd";
-import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import {
+  COLLEGES_BREADCRUMB_SCHEMA,
+  COLLEGES_FAQ_SCHEMA,
+  COLLEGES_ITEM_LIST_SCHEMA,
+  COLLEGES_PAGE_SCHEMA,
+} from "@/data/collegesSchemas";
 import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/colleges";
@@ -16,10 +22,12 @@ export const metadata = pageMeta({
 export default function CollegesPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Colleges", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
+      <JsonLd data={COLLEGES_PAGE_SCHEMA} />
+      <JsonLd data={COLLEGES_BREADCRUMB_SCHEMA} />
+      <JsonLd data={COLLEGES_ITEM_LIST_SCHEMA} />
+      <JsonLd data={COLLEGES_FAQ_SCHEMA} />
       <HigherEducation />
-    <PageFaqs path={PATH} />
+      <PageFaqs path={PATH} includeSchema={false} />
     </main>
   );
 }

@@ -5,8 +5,15 @@ import BoardsDetail from "@/components/schools/BoardsDetail";
 import CampusFinder from "@/components/home/CampusFinder";
 import SchoolsOverview from "@/components/schools/SchoolsOverview";
 import JsonLd from "@/components/seo/JsonLd";
-import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import { campusesSchema } from "@/lib/campusSchema";
+import {
+  SCHOOLS_BOARDS_SERVICE_SCHEMA,
+  SCHOOLS_BREADCRUMB_SCHEMA,
+  SCHOOLS_FAMILY_SCHEMA,
+  SCHOOLS_FAQ_SCHEMA,
+  SCHOOLS_PAGE_SCHEMA,
+} from "@/data/schoolsSchemas";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 import PageFaqs from "@/components/seo/PageFaqs";
 
@@ -22,9 +29,12 @@ export const metadata = pageMeta({
 export default function SchoolsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
+      <JsonLd data={SCHOOLS_PAGE_SCHEMA} />
+      <JsonLd data={SCHOOLS_BREADCRUMB_SCHEMA} />
+      <JsonLd data={SCHOOLS_FAMILY_SCHEMA} />
+      <JsonLd data={SCHOOLS_BOARDS_SERVICE_SCHEMA} />
+      <JsonLd data={SCHOOLS_FAQ_SCHEMA} />
       <JsonLd data={campusesSchema("/schools")} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Schools", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <ScrollEnter />
       <AboutHero
         label="Our Institutions"
@@ -35,7 +45,7 @@ export default function SchoolsPage() {
       <BoardsDetail />
       <SchoolsOverview />
       <CampusFinder />
-      <PageFaqs path={PATH} />
+      <PageFaqs path={PATH} includeSchema={false} />
       <EnrolCTA />
     </main>
   );

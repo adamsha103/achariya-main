@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
@@ -77,6 +78,22 @@ export default function RootLayout({
         <CursorGlow />
         {/* Headings, text, cards and gold dividers animate in as they scroll into view */}
         <ScrollReveal />
+        {/* Google Tags (all pages) */}
+        <Script
+          id="gtm-5ccnv4b2"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5CCNV4B2"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtm-aw-16467219642"
+          src="https://www.googletagmanager.com/gtm.js?id=AW-16467219642"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
       </body>
     </html>
   );

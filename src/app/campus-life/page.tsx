@@ -6,11 +6,17 @@ import EnrolCTA from "@/components/awards/EnrolCTA";
 import { CreamSection, KitHeading, RedMedal } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import { GOLD_BORDER, IVORY } from "@/components/home/PremiumParts";
-import PageSchema from "@/components/seo/PageSchema";
+import JsonLd from "@/components/seo/JsonLd";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import CardReveal from "@/components/ui/CardReveal";
 import Reveal from "@/components/ui/Reveal";
 import { pageMeta } from "@/lib/seo";
+import {
+  CAMPUS_LIFE_BREADCRUMB_SCHEMA,
+  CAMPUS_LIFE_FAQ_SCHEMA,
+  CAMPUS_LIFE_ITEM_LIST_SCHEMA,
+  CAMPUS_LIFE_PAGE_SCHEMA,
+} from "@/data/campusLifeSchemas";
 import PageFaqs from "@/components/seo/PageFaqs";
 import { assetImg } from "@/data/assetImages";
 
@@ -87,7 +93,10 @@ const cards = [
 export default function BeyondAcademicsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <PageSchema title="Campus Life" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Campus Life", path: "/campus-life" }]} type="CollectionPage" about={["Campus life","Co-curricular activities"]} />
+      <JsonLd data={CAMPUS_LIFE_PAGE_SCHEMA} />
+      <JsonLd data={CAMPUS_LIFE_BREADCRUMB_SCHEMA} />
+      <JsonLd data={CAMPUS_LIFE_ITEM_LIST_SCHEMA} />
+      <JsonLd data={CAMPUS_LIFE_FAQ_SCHEMA} />
       <BannerAndBreadCrumb title="Campus Life" />
 
       {/* Introduction and the eight parts of campus life, in the same cream-and-gold design as the other section pages */}
@@ -138,7 +147,7 @@ export default function BeyondAcademicsPage() {
           </ul>
         </div>
       </CreamSection>
-      <PageFaqs path={PATH} />
+      <PageFaqs path={PATH} includeSchema={false} />
       <EnrolCTA />
     </main>
   );

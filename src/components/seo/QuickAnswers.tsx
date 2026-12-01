@@ -9,11 +9,11 @@ import { faqSchema, type Faq } from "@/lib/seo";
 // Answers stay in the page even when closed, so they can always be read by crawlers.
 // `laurels`: gold laurels either side of the heading
 // `art`: optional decorations (such as floating gold icons) placed along the sides of the section
-export default function QuickAnswers({ faqs, title = "Quick Answers", intro, maroon = false, art, laurels = false }: { faqs: Faq[]; title?: string; intro?: string; maroon?: boolean; art?: React.ReactNode; laurels?: boolean }) {
+export default function QuickAnswers({ faqs, title = "Quick Answers", intro, maroon = false, art, laurels = false, includeSchema = true }: { faqs: Faq[]; title?: string; intro?: string; maroon?: boolean; art?: React.ReactNode; laurels?: boolean; includeSchema?: boolean }) {
   return (
     <section aria-label={title} className="relative overflow-hidden py-8 lg:py-10 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_60%,#f9f1e1_100%)]">
       {art}
-      <JsonLd data={faqSchema(faqs)} />
+      {includeSchema && <JsonLd data={faqSchema(faqs)} />}
       <div className="relative site-container max-w-4xl">
         <div className="relative text-center">
           {laurels && (

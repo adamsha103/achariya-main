@@ -9,7 +9,13 @@ import JsonLd from "@/components/seo/JsonLd";
 import PremiumHero from "@/components/ui/PremiumHero";
 import Reveal from "@/components/ui/Reveal";
 import type { SubPageGroup } from "@/data/subPages";
-import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import {
+  ACADEMICS_BREADCRUMB_SCHEMA,
+  ACADEMICS_FAQ_SCHEMA,
+  ACADEMICS_ITEM_LIST_SCHEMA,
+  ACADEMICS_PAGE_SCHEMA,
+} from "@/data/academicsSchemas";
 import PageFaqs from "@/components/seo/PageFaqs";
 import { assetImg } from "@/data/assetImages";
 
@@ -61,8 +67,10 @@ const ICONS = {
 export default function AcademicsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
+      <JsonLd data={ACADEMICS_PAGE_SCHEMA} />
+      <JsonLd data={ACADEMICS_BREADCRUMB_SCHEMA} />
+      <JsonLd data={ACADEMICS_ITEM_LIST_SCHEMA} />
+      <JsonLd data={ACADEMICS_FAQ_SCHEMA} />
       <PremiumHero title="Academics" subtitle="Building Confident & Skilled Learners" />
 
       <CreamSection flow id="academics-intro">
@@ -112,7 +120,7 @@ export default function AcademicsPage() {
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
       />
 
-      <PageFaqs path={PATH} />
+      <PageFaqs path={PATH} includeSchema={false} />
       {/* Gold drawing of the domed campus building, leading into the enrolment band */}
       <div className="bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] pt-10 lg:pt-14" aria-hidden="true">
         <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014575/strip-campus-dome_d1jyqi.webp" alt="" width={1227} height={595} sizes="(min-width: 1024px) 620px, 86vw" className="mx-auto block w-[86%] max-w-[620px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />

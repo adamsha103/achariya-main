@@ -308,7 +308,7 @@ export default function Hero({
   const startWithSound = (video: HTMLVideoElement | null) => {
     video?.play().catch(() => {
       video.muted = true;
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     });
   };
 
@@ -425,9 +425,8 @@ export default function Hero({
                   fill
                   loading="eager"
                   sizes="(min-width: 1280px) 60vw, 100vw"
-                  className={`object-cover ${slide.photoPosition} transition-opacity duration-700 ${
-                    i === activeSlide ? "opacity-100" : "opacity-0"
-                  }`}
+                  className={`object-cover ${slide.photoPosition} transition-opacity duration-700 ${i === activeSlide ? "opacity-100" : "opacity-0"
+                    }`}
                 />
               ))}
             </button>
@@ -473,7 +472,7 @@ export default function Hero({
               aria-hidden="true"
             >
               <defs>
-                <linearGradient id="hero-curve-gold" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="hero-curve-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600">
                   <stop offset="0%" stopColor="#fff1a8" />
                   <stop offset="40%" stopColor="#fad000" />
                   <stop offset="75%" stopColor="#f2a900" />
@@ -481,44 +480,44 @@ export default function Hero({
                 </linearGradient>
               </defs>
               <path d="M0 0H130C30 170 20 420 175 600H0Z" fill="#ffffff" />
-              <path d="M130 0C30 170 20 420 175 600" stroke="url(#hero-curve-gold)" strokeWidth="24" fill="none" vectorEffect="non-scaling-stroke" />
-              <path d="M160 0C62 170 56 420 210 600" stroke="#98141a" strokeWidth="8" fill="none" vectorEffect="non-scaling-stroke" />
-              <path d="M96 0C0 170 -4 330 52 470" stroke="#98141a" strokeWidth="5" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+              <path d="M150 -34L130 0C30 170 20 420 175 600L206 636" stroke="url(#hero-curve-gold)" strokeWidth="24" fill="none" vectorEffect="non-scaling-stroke" />
+              <path d="M180 -34L160 0C62 170 56 420 210 600L241 636" stroke="#98141a" strokeWidth="8" fill="none" vectorEffect="non-scaling-stroke" />
+              <path d="M115 -34L96 0C0 170 -4 330 52 470" stroke="#98141a" strokeWidth="5" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
 
             {/* Glowing gold orbit that sweeps around the students (desktop) */}
             {!isVideoPlaying && (
               <div className="hidden xl:block absolute left-[8%] right-0 bottom-[6%] h-[46%] pointer-events-none" aria-hidden="true">
-              <svg
-                className="absolute inset-0 w-full h-full"
-                viewBox="0 0 1000 300"
-                preserveAspectRatio="none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="hero-orbit-gold" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#fad000" stopOpacity="0" />
-                    <stop offset="25%" stopColor="#ffd84a" stopOpacity="0.9" />
-                    <stop offset="65%" stopColor="#fff4c2" />
-                    <stop offset="100%" stopColor="#fad000" stopOpacity="0.2" />
-                  </linearGradient>
-                  <filter id="hero-orbit-glow" x="-10%" y="-50%" width="120%" height="200%">
-                    <feGaussianBlur stdDeviation="6" />
-                  </filter>
-                </defs>
-                <path className="hero-orbit" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="url(#hero-orbit-gold)" strokeWidth="14" strokeLinecap="round" filter="url(#hero-orbit-glow)" pathLength={100} />
-                <path className="hero-orbit" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="url(#hero-orbit-gold)" strokeWidth="3.5" strokeLinecap="round" pathLength={100} />
-                {/* Spark that runs from start to finish along the orbit, fading in and out */}
-                <path className="hero-orbit-spark" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="#fff8d6" strokeWidth="5" strokeLinecap="round" pathLength={100} />
-              </svg>
-              {/* Gold dot at the orbit's end that bursts into a twinkling star when the spark arrives */}
-              <span className="absolute left-[82%] top-[6.67%] -translate-x-1/2 -translate-y-1/2 w-12 h-12">
-                <svg className="hero-orbit-star absolute inset-0 w-full h-full" viewBox="0 0 48 48">
-                  <path d="M24 2Q24 24 46 24Q24 24 24 46Q24 24 2 24Q24 24 24 2Z" fill="#fff4c2" />
-                  <path d="M24 12Q24 24 36 24Q24 24 24 36Q24 24 12 24Q24 24 24 12Z" fill="#fad000" transform="rotate(45 24 24)" />
+                <svg
+                  className="absolute inset-0 w-full h-full"
+                  viewBox="0 0 1000 300"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="hero-orbit-gold" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#fad000" stopOpacity="0" />
+                      <stop offset="25%" stopColor="#ffd84a" stopOpacity="0.9" />
+                      <stop offset="65%" stopColor="#fff4c2" />
+                      <stop offset="100%" stopColor="#fad000" stopOpacity="0.2" />
+                    </linearGradient>
+                    <filter id="hero-orbit-glow" x="-10%" y="-50%" width="120%" height="200%">
+                      <feGaussianBlur stdDeviation="6" />
+                    </filter>
+                  </defs>
+                  <path className="hero-orbit" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="url(#hero-orbit-gold)" strokeWidth="14" strokeLinecap="round" filter="url(#hero-orbit-glow)" pathLength={100} />
+                  <path className="hero-orbit" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="url(#hero-orbit-gold)" strokeWidth="3.5" strokeLinecap="round" pathLength={100} />
+                  {/* Spark that runs from start to finish along the orbit, fading in and out */}
+                  <path className="hero-orbit-spark" d="M40 250C220 300 640 270 860 150C960 95 930 30 820 20" stroke="#fff8d6" strokeWidth="5" strokeLinecap="round" pathLength={100} />
                 </svg>
-              </span>
+                {/* Gold dot at the orbit's end that bursts into a twinkling star when the spark arrives */}
+                <span className="absolute left-[82%] top-[6.67%] -translate-x-1/2 -translate-y-1/2 w-12 h-12">
+                  <svg className="hero-orbit-star absolute inset-0 w-full h-full" viewBox="0 0 48 48">
+                    <path d="M24 2Q24 24 46 24Q24 24 24 46Q24 24 2 24Q24 24 24 2Z" fill="#fff4c2" />
+                    <path d="M24 12Q24 24 36 24Q24 24 24 36Q24 24 12 24Q24 24 24 12Z" fill="#fad000" transform="rotate(45 24 24)" />
+                  </svg>
+                </span>
               </div>
             )}
 
@@ -618,9 +617,8 @@ export default function Hero({
                 type="button"
                 onClick={() => setActiveSlide(i)}
                 aria-label={`Show ${slide.title}`}
-                className={`relative w-12 h-9 sm:w-16 sm:h-11 rounded-lg overflow-hidden cursor-pointer transition-all ${
-                  i === activeSlide ? "ring-2 ring-brand-red ring-offset-1" : "opacity-80 hover:opacity-100"
-                }`}
+                className={`relative w-12 h-9 sm:w-16 sm:h-11 rounded-lg overflow-hidden cursor-pointer transition-all ${i === activeSlide ? "ring-2 ring-brand-red ring-offset-1" : "opacity-80 hover:opacity-100"
+                  }`}
               >
                 <Image src={slide.image} alt="" fill sizes="100px" className={`object-cover ${slide.position}`} />
               </button>
@@ -676,9 +674,8 @@ export default function Hero({
               {STATS.map((stat, i) => (
                 <div
                   key={stat.label}
-                  className={`flex flex-col sm:flex-row items-center max-xl:justify-center sm:max-xl:text-left gap-2 sm:gap-3 ${
-                    i > 0 ? "pl-3 sm:pl-4 border-l border-slate-200" : "pr-3"
-                  }`}
+                  className={`flex flex-col sm:flex-row items-center max-xl:justify-center sm:max-xl:text-left gap-2 sm:gap-3 ${i > 0 ? "pl-3 sm:pl-4 border-l border-slate-200" : "pr-3"
+                    }`}
                 >
                   <span className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shrink-0 ${stat.tone}`}>
                     <stat.icon size={22} className="stroke-[2.3]" />

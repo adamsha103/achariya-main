@@ -2,7 +2,13 @@ import AboutOverview, { AboutCta } from "@/components/about/AboutOverview";
 import { GraduationCap, Users } from "lucide-react";
 import AboutHero from "@/components/about/AboutHero";
 import JsonLd from "@/components/seo/JsonLd";
-import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
+import {
+  ABOUT_BREADCRUMB_SCHEMA,
+  ABOUT_EVENT_SCHEMA,
+  ABOUT_FAQ_SCHEMA,
+  ABOUT_PAGE_SCHEMA,
+} from "@/data/aboutSchemas";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 import PageFaqs from "@/components/seo/PageFaqs";
 
@@ -15,8 +21,10 @@ export const metadata = pageMeta({ title, description, path: "/about" });
 export default function AboutPage() {
   return (
     <main className="flex-1 bg-white">
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
+      <JsonLd data={ABOUT_PAGE_SCHEMA} />
+      <JsonLd data={ABOUT_BREADCRUMB_SCHEMA} />
+      <JsonLd data={ABOUT_EVENT_SCHEMA} />
+      <JsonLd data={ABOUT_FAQ_SCHEMA} />
       <ScrollEnter />
       <AboutHero
         label="Discover"
@@ -30,7 +38,7 @@ export default function AboutPage() {
       <div className="relative bg-[#fdf8ef]">
         <AboutOverview />
       </div>
-      <PageFaqs path="/about" />
+      <PageFaqs path="/about" includeSchema={false} />
       <AboutCta />
     </main>
   );
