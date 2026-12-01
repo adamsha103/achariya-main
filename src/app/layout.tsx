@@ -50,6 +50,9 @@ export const metadata: Metadata = {
     icon: [{ url: "/icons/icon.webp", type: "image/webp", sizes: "192x192" }],
     apple: [{ url: "/icons/apple-icon.webp", type: "image/webp", sizes: "180x180" }],
   },
+  verification: {
+    google: "9f0ZJSAE-pR8NzyjZfAe6H67W8y5AOFh7ZBs0UXRd1Q",
+  },
   robots: {
     index: true,
     follow: true,
