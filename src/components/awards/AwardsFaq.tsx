@@ -49,7 +49,6 @@ function Dots({ className = "" }: { className?: string }) {
 export default function AwardsFaq({ faqs }: { faqs: Faq[] }) {
   return (
     <section aria-label="Frequently Asked Questions" className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_0%,#ffffff_0%,#fdf8ef_45%,#f7ecd6_100%)]">
-      <JsonLd data={faqSchema(faqs)} />
 
       {/* Gold sweeps in the top corners, navy and gold waves in the bottom corners */}
       <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="hidden md:block pointer-events-none absolute inset-x-0 top-0 w-full h-16 lg:h-20" aria-hidden="true">

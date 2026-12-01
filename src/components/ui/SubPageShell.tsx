@@ -133,8 +133,6 @@ export default function SubPageShell({ group, page, children, cta, subtitle, hid
   const faqs = ownFaqs ?? faqsFor(subHref(group, page));
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: group.main.label, path: group.main.href }, { name: group.label, path: group.href }, { name: page.label, path: subHref(group, page) }])} />
-      <JsonLd data={webPageSchema({ title: `${page.label} | ${group.label}`, description: page.text, path: subHref(group, page), about: [page.label, group.label] })} />
       <PremiumHero title={page.label} subtitle={subtitle ?? group.label} />
       {navIcons && groupIcon ? (
         <GroupNavBand group={group} page={page} icons={navIcons} groupIcon={groupIcon} />
@@ -167,8 +165,6 @@ export function SinglePageShell({ title, subtitle, trail, children, cta, hero, d
   const faqs = faqsFor(trail[trail.length - 1].path);
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...trail])} />
-      {description && <JsonLd data={webPageSchema({ title: subtitle ? `${title} – ${subtitle}` : title, description, path: trail[trail.length - 1].path })} />}
       {hero ?? <PremiumHero title={title} subtitle={subtitle} />}
       <BrandBand />
       {children}

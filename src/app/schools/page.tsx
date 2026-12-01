@@ -6,7 +6,6 @@ import CampusFinder from "@/components/home/CampusFinder";
 import SchoolsOverview from "@/components/schools/SchoolsOverview";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMeta } from "@/lib/seo";
-import { campusesSchema } from "@/lib/campusSchema";
 import {
   SCHOOLS_BOARDS_SERVICE_SCHEMA,
   SCHOOLS_BREADCRUMB_SCHEMA,
@@ -34,7 +33,6 @@ export default function SchoolsPage() {
       <JsonLd data={SCHOOLS_FAMILY_SCHEMA} />
       <JsonLd data={SCHOOLS_BOARDS_SERVICE_SCHEMA} />
       <JsonLd data={SCHOOLS_FAQ_SCHEMA} />
-      <JsonLd data={campusesSchema("/schools")} />
       <ScrollEnter />
       <AboutHero
         label="Our Institutions"

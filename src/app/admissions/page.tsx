@@ -17,7 +17,6 @@ export const metadata = pageMeta({ title: "Admissions 2027–28 | ACHARIYA Group
 export default function AdmissionsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={campusesSchema(PATH)} />
       <PageSchema title="Admissions 2027–28" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Admissions 2027–28", path: PATH }]} about={["Admissions 2027–28", "Admission enquiry", "Campus contacts"]} />
       <AboutHero {...PAGE_BANNERS[PATH]} label="Admissions Open" title="Admissions 2027–28" subtitle="Register your admission enquiry for the academic year 2027–28." current="Admissions 2027–28" />
       <Contact source="admissions" />

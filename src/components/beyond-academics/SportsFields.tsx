@@ -366,7 +366,6 @@ export default function SportsFields() {
 
       {/* Closing line and quick answers */}
       <section className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-14 bg-[radial-gradient(ellipse_at_50%_30%,#ffffff_0%,#fdf8ef_60%,#f7ead2_100%)]">
-        <JsonLd data={faqSchema(SPORTS_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="sp-q" />
         <svg viewBox="0 0 1440 300" preserveAspectRatio="none" className="hidden md:block pointer-events-none absolute inset-x-0 top-0 w-full h-56" aria-hidden="true">

@@ -28,8 +28,6 @@ export default function ShambalaPage() {
       trail={[{"name":"Campus Life","path":"/campus-life"},{"name":"Shambala","path":"/campus-life/shambala"}]}
       hero={<PremiumHero title="Shambala" subtitle="Oneness Meditation" decor={<ShambalaHeroDecor />} photoClassName="sh-kenburns" />}
     >
-      <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "Join Dr. J. Arawindhan and thousands of seekers for the Maha Shambala initiation, collective Oneness Meditation and spiritual awakening.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032867/maha-shambala-2026-poster_el0pqu.webp" })} />
-      <JsonLd data={faqSchema(SHAMBALA_FAQS)} />
       <VideoSchema page="/campus-life/shambala" />
       <HappyShambalaIntro />
       <Shambala />

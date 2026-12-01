@@ -50,8 +50,6 @@ const GIVE_BACK: { icon: typeof Users; title: string; text: string }[] = [
 export default function AlumniPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "ACHARIYA Alumni – ICONs Excelling Across the World", description: "The ACHARIYA Alumni Network: reconnect, share your story and give back.", path: PATH, about: ["Alumni", "Alumni network"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Alumni", path: PATH }])} />
       <VideoSchema page={PATH} />
       <AboutHero label="Connect" title="Alumni" subtitle="ICONs Excelling Across the World" current="Alumni" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032503/Auditorium_wm5vyl.webp" photoPosition="object-[50%_50%]" />
 

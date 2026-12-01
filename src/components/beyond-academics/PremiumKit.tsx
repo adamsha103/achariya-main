@@ -216,7 +216,6 @@ export function QuoteFlow({ id }: { id: string }) {
 export function QuoteFaq({ id, quote, faqs, title, icons, leftArt, flow = true }: { id: string; quote?: ReactNode; faqs?: Faq[]; title: string; icons?: FaqIcon[]; leftArt?: string; flow?: boolean }) {
   return (
     <section className="relative overflow-hidden pt-8 lg:pt-12 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
-      {faqs && <JsonLd data={faqSchema(faqs)} />}
       <SparklesBg />
       {flow && <QuoteFlow id={id} />}
       {quote && (

@@ -70,9 +70,6 @@ const GROUPS: Group[] = [
 export default function CelebrationPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "Celebrations & Events – We Celebrate Life", description: "Maha Shambala, festivals, Independence Day, family days, the Annual Sports Meet and 5 Arts showcases.", path: PATH, about: ["Maha Shambala","School festivals"] })} />
-      <JsonLd data={eventSchema({ name: "Maha Shambala 2026", description: "The flagship ACHARIYA gathering.", date: "2026-12-21", place: "Puducherry", path: "/campus-life/shambala", image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032859/maha-shambala_y6wfty.webp" })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "Celebrations & Events", path: PATH }])} />
       <AboutHero
         {...PAGE_BANNERS[PATH]}
         label="Campus Life"

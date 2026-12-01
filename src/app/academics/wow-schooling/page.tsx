@@ -22,8 +22,6 @@ export const metadata = pageMeta({
 export default function WowSchoolingPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "WOW Schooling", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="WOW Schooling" subtitle="Class to World Class Education" />
       <WowIntro />
       <GroupCardsBand

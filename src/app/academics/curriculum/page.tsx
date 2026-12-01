@@ -22,8 +22,6 @@ export const metadata = pageMeta({
 export default function CurriculumPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Curriculum", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Academic Curriculum" subtitle="Nurturing Excellence Across All Stages" />
       <CurriculumIntro />
       <GroupCardsBand

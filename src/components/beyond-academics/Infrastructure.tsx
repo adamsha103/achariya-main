@@ -462,7 +462,6 @@ export function ThinkRooms() {
 
       {/* Closing line and quick answers */}
       <section className="relative overflow-hidden pt-8 lg:pt-14 pb-8 lg:pb-14 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
-        <JsonLd data={faqSchema(THINK_ROOM_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="tr-q" />
         {/* Faint gold lines in the corners */}
@@ -977,7 +976,6 @@ export function CentreOfExcellence() {
 
       {/* Closing line and quick answers */}
       <section className="relative overflow-hidden pt-8 lg:pt-10 pb-8 lg:pb-14 bg-[linear-gradient(180deg,#fdf8ef_0%,#faf3e6_100%)]">
-        <JsonLd data={faqSchema(CENTRE_OF_EXCELLENCE_FAQS)} />
         <SparklesBg />
         <QuoteFlow id="ce-q" />
         <Reveal className="relative site-container flex items-center justify-center gap-6 pt-8">

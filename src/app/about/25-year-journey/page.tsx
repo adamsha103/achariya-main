@@ -18,8 +18,6 @@ export const metadata = pageMeta({
 export default function JourneyPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "The 25-Year Journey", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
       <ScrollEnter />
       <AboutHero
         label="2000 – 2025"

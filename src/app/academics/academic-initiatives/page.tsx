@@ -34,8 +34,6 @@ const LOGOS = { "icon-academy": iconLogo, jaiho: jaihoLogo, miway: miwayLogo, "w
 export default function AcademicInitiativesPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Academic Initiatives", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <AboutHero photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796032014/hero-academic-initiatives_wirgw9.webp" photoPosition="object-[70%_45%]" label="Academics" title="Academic Initiatives" subtitle="Change-makers, Choice-makers and Chance-makers" trail={[{ label: "Academics", href: "/academics" }]} current="Academic Initiatives" />
       {/* The four initiatives with their logos */}
       <CreamSection flow id="initiatives-intro">

@@ -64,8 +64,6 @@ const DASAVADHANI = [
 export default function IconAcademyPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "ICON Academy – Where Every Intelligence Finds Its Stage", description: "ACHARIYA's flagship initiative for nurturing the multiple intelligences of every student, and the Dasavadhani Club.", path: PATH, about: ["Multiple intelligences","Dasavadhani"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "ICON Academy", path: PATH }])} />
       <AboutHero
         {...PAGE_BANNERS[PATH]}
         label="Academic Initiatives"
@@ -289,7 +287,6 @@ export default function IconAcademyPage() {
 
       {/* Quick answers, closing line and the other initiative */}
       <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
-        <JsonLd data={faqSchema(ICON_ACADEMY_FAQS)} />
         <SparklesBg />
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>

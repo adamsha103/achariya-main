@@ -21,8 +21,6 @@ export const metadata = pageMeta({
 export default function AwardsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "Awards & Honours – The Crown of Honours", description: "600+ World Records, 540+ National Awards and Accolades, 300+ National Champions and 1,000+ State-Level Champions.", path: PATH, about: ["Awards","World records","School rankings"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Awards & Honours", path: PATH }])} />
       <ScrollEnter />
       <AboutHero
         label="About ACHARIYA"

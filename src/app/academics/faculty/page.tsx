@@ -59,8 +59,6 @@ const AREAS = [
 export default function FacultyPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "Faculty – Mentors Who Empower, Enliven and Enrich", description: "1,000+ faculty members in a class ratio of 20 students to 1 teacher, trained and certified by the ACHARIYA Centre of Excellence.", path: "/academics/faculty", about: ["Teachers","Teacher training","Student–teacher ratio"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "Faculty", path: "/academics/faculty" }])} />
       <ScrollEnter />
       <AboutHero
         {...PAGE_BANNERS["/academics/faculty"]}
@@ -269,7 +267,6 @@ export default function FacultyPage() {
       {/* Closing line and quick answers */}
       <section className="relative isolate overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
         <FlowArt id="faculty-flow-3" lines={false} className="-z-10" />
-        <JsonLd data={faqSchema(FACULTY_FAQS)} />
         <SparklesBg />
         <span className="aw-float hidden xl:block pointer-events-none absolute left-[6%] top-12 w-52 h-40" aria-hidden="true">
           <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796020831/cap-books_cmjehu.webp" alt="" fill sizes="360px" className="object-contain mix-blend-multiply [mask-image:radial-gradient(closest-side,#000_78%,transparent_100%)]" />

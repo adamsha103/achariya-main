@@ -19,8 +19,6 @@ export const metadata = pageMeta({
 export default function FiveArtsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "5 Arts – Five Arts. One Awakening.", description: "Meditation, Mallakhamb, Yoga, Silambam and Chess, practised from pre-primary to Grade 12.", path: PATH, about: ["Meditation","Mallakhamb","Yoga","Silambam","Chess"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "5 Arts Curriculum", path: PATH }])} />
       <AboutHero {...PAGE_BANNERS[PATH]} label="Campus Life" title="5 Arts" subtitle="Five Arts. One Awakening." trail={[{ label: "Campus Life", href: "/campus-life" }]} current="5 Arts" />
       <FiveArtsAwakening />
       <QuoteFaq id="five-arts" faqs={FIVE_ARTS_CORE_FAQS} title="5 Arts" icons={["search", "award", "chart"]} />

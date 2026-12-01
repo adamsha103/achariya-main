@@ -20,8 +20,6 @@ export const metadata = pageMeta({
 export default function InfluentialFactorsPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: GROUP.label, path: GROUP.href }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Influential Factors" subtitle="Proactive Support, Constant Progression" />
       <CreamSection flow id="inf-intro" className="pt-10 pb-10 lg:pt-16 lg:pb-20">
         <div className="site-container">

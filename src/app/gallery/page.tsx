@@ -80,9 +80,6 @@ const GROUPS = ["Celebrations", "Sports", "5 Arts", "Learning", "Campuses"];
 export default function GalleryPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Gallery", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
-      <JsonLd data={imageGallerySchema({ name: "Life at ACHARIYA in Pictures", description: String(metadata.description), path: PATH, images: PHOTOS.map((p) => ({ src: p.src, caption: p.alt })) })} />
       <AboutHero label="Media" title="Gallery" subtitle="Life at ACHARIYA in Pictures" current="Gallery" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033426/banner-gallery_bo8swq.webp" photoPosition="object-[62%_50%]" />
 
       <CreamSection id="gallery" className="pt-10 pb-10 lg:pt-16 lg:pb-20" bottom={false}>

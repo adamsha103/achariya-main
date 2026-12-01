@@ -76,8 +76,6 @@ const STAGES = [
 export default function JaihoPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "JAIHO – Journey to Achieve, Inspire, Harness Opportunities", description: "Entrepreneurship and financial intelligence through JAIHO Clubs in school and the JAIHO Batch for BBA students in college.", path: PATH, about: ["Entrepreneurship education","Financial literacy"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Academics", path: "/academics" }, { name: "JAIHO", path: PATH }])} />
       <AboutHero
         {...PAGE_BANNERS[PATH]}
         label="Academic Initiatives"
@@ -259,7 +257,6 @@ export default function JaihoPage() {
 
       {/* Quick answers, closing line and the other initiative */}
       <section className="relative overflow-hidden pt-8 lg:pt-12 pb-10 lg:pb-24 bg-[radial-gradient(ellipse_at_top,#ffffff_0%,#fdf8ef_70%,#faf3e6_100%)]">
-        <JsonLd data={faqSchema(JAIHO_FAQS)} />
         <SparklesBg />
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-14 sm:h-24" aria-hidden="true">
           <defs>

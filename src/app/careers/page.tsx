@@ -37,8 +37,6 @@ const CULTURE = ["Empower", "Enliven", "Enrich", "Ensure", "Enable"];
 export default function CareersPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "Careers – Come as a Professional. Grow as a Transformer.", description: "Careers in teaching, administration and campus services across 43 schools and 3 college streams.", path: PATH, about: ["Teaching jobs","Careers in education"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Careers", path: PATH }])} />
       <AboutHero label="Connect" title="Careers" subtitle="Come as a Professional. Grow as a Transformer." current="Careers" photo="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033422/banner-careers_xshaht.webp" photoPosition="object-[58%_50%]" />
 
       {/* Introduction */}

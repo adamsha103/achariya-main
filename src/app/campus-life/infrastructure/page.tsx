@@ -16,8 +16,6 @@ export const metadata = pageMeta({
 export default function InfrastructurePage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "Infrastructure & Facilities", path: PATH }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "CollectionPage" })} />
       <PremiumHero title="Infrastructure & Facilities" subtitle="Spaces That Inspire Learning" />
       <InfrastructureOverview />
       <InfrastructureCTA />

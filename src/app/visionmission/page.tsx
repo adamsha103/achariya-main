@@ -173,8 +173,6 @@ function GoldRibbon({ flip }: { flip?: boolean }) {
 export default function VisionMissionPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }, { name: "Vision and Mission", path: "/visionmission" }])} />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: String(metadata.alternates?.canonical), type: "AboutPage" })} />
       <ScrollEnter />
       <AboutHero
         label="Purpose • Promise • Possibility"

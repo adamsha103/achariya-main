@@ -19,8 +19,6 @@ export const metadata = pageMeta({
 export default function DayInAchariyaPage() {
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd data={webPageSchema({ title: "A Day in ACHARIYA Life", description: "The seven steps of a school day at ACHARIYA, from Golden Smile Meditation to My Habit-o-Meter, and the evening at the hostel.", path: "/campus-life/a-day-in-achariya-life", about: ["School day","Golden Smile Meditation","Boarding school"] })} />
-      <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Campus Life", path: "/campus-life" }, { name: "A Day in ACHARIYA Life", path: PATH }])} />
       <AboutHero label="Campus Life" title="A Day in ACHARIYA Life" subtitle="Every Day, from a Little More to Lot More" trail={[{ label: "Campus Life", href: "/campus-life" }]} current="A Day in ACHARIYA Life" />
       <DayInAchariya />
       <QuickAnswers

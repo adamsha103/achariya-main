@@ -43,31 +43,6 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          mainEntityOfPage: absoluteUrl(`/blogs/${post.slug}`),
-          headline: post.title,
-          description: post.description,
-          abstract: post.answer,
-          image: absoluteUrl(post.image),
-          datePublished: post.date,
-          dateModified: post.date,
-          articleSection: post.category,
-          keywords: post.tags.join(", "),
-          inLanguage: "en-IN",
-          author: { "@type": "Organization", name: post.author, url: absoluteUrl("/about") },
-          publisher: { "@id": ORG_ID },
-        }}
-      />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Blog", path: "/blogs" },
-          { name: post.title, path: `/blogs/${post.slug}` },
-        ])}
-      />
 
       {/* The same navy and gold banner as the rest of the site, with the post's own photo */}
       <AboutHero label={post.category} title={post.title} longTitle subtitle={`${post.author} · ${formatDate(post.date)} · ${readTime(post)}`} trail={[{ label: "Blog", href: "/blogs" }]} current={post.title} photo={post.image} photoPosition="object-[50%_35%]" />
