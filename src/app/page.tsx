@@ -20,9 +20,6 @@ import ConnectSection from "@/components/home/ConnectSection";
 import BrandLogos from "@/components/home/BrandLogos";
 import FiveArts from "@/components/home/FiveArtsShowcase";
 import JsonLd from "@/components/seo/JsonLd";
-import BannerImageSchema from "@/components/seo/BannerImageSchema";
-import VideoSchema from "@/components/seo/VideoSchema";
-import { campusesSchema } from "@/lib/campusSchema";
 import {
   HOME_FAQ_SCHEMA,
   HOME_LOCAL_BUSINESS_SCHEMA,
@@ -30,7 +27,7 @@ import {
   HOME_SITE_NAVIGATION_SCHEMA,
   HOME_WEBSITE_SCHEMA,
 } from "@/data/homeSchemas";
-import { pageMeta, webPageSchema } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 import ScrollEnter from "@/components/ui/ScrollEnter";
 
 export const metadata = pageMeta({
@@ -58,10 +55,6 @@ export default function Home() {
       <JsonLd data={HOME_LOCAL_BUSINESS_SCHEMA} />
       <JsonLd data={HOME_WEBSITE_SCHEMA} />
       <JsonLd data={HOME_FAQ_SCHEMA} />
-      <BannerImageSchema src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796033437/og-achariya_mxsshj.webp" width={1200} height={630} title="ACHARIYA World Class Education" subtitle="Students learning together at an ACHARIYA campus" />
-      <JsonLd data={campusesSchema()} />
-      <VideoSchema page="/" />
-      <JsonLd data={webPageSchema({ title: String(metadata.title), description: String(metadata.description), path: "/", about: ["Schools in Puducherry", "Schools in Tamil Nadu", "CBSE, ICSE and State Board schools", "Colleges"] })} />
       <ScrollEnter />
       <Hero
         title="ACHARIYA World Class Education"
