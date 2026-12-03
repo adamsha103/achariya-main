@@ -6,6 +6,7 @@ import { User, Users, Phone, Mail, MapPin, Building2, GraduationCap, MessageSqua
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { higherEducationData } from "@/data/collegesData";
 import { submitForm, onlyDigits, isValidPhone, PHONE_ERROR } from "@/lib/submitForm";
+import { THANK_YOU_STORAGE_KEY } from "@/components/thank-you/ThankYouCard";
 
 interface AdmissionFormProps {
   // "college": asks for a college and programme in place of the school region, campus and grade
@@ -96,10 +97,8 @@ export default function AdmissionForm({
   });
   const isCollege = kind === "college";
 
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  // Reference ID from the Google Sheet; null when it could not be saved there and email was used instead
-  const [savedId, setSavedId] = useState<string | null>(null);
   const [phoneError, setPhoneError] = useState("");
 
   // Initialize default values
@@ -187,59 +186,54 @@ export default function AdmissionForm({
 
     setStatus("submitting");
     const { studentName, parentName, phone, email, region, campus, grade, college, programme, message } = formData;
+    const formType = isCollege ? "college" : sourcePage === "contact" ? "contact" : "school";
     // The Contact page's enquiries go to their own tab in the sheet
     const saved = await submitForm(
-      isCollege ? "college" : sourcePage === "contact" ? "contact" : "school",
+      formType,
       isCollege
         ? { studentName, parentName, phone, email, college, programme, message, sourcePage }
         : { studentName, parentName, phone, email, region, campus, grade, message, sourcePage },
     );
-    setSavedId(saved);
-    setStatus("success");
-    setFormData({ studentName: "", parentName: "", phone: "", email: "", grade: "", region: "", campus: "", college: "", programme: "", message: "" });
-    if (saved !== null) return;
 
-    // Not saved (sheet not set up or offline): hand the enquiry to the visitor's email app so it is not lost
+    try {
+      window.sessionStorage.setItem(
+        THANK_YOU_STORAGE_KEY,
+        JSON.stringify({
+          type: formType,
+          source: sourcePage,
+          ...(saved ? { ref: saved } : {}),
+          ...(saved === null ? { fallback: "email" } : {}),
+        }),
+      );
+    } catch {
+      // Ignore storage restrictions; /thank-you still works without stored details
+    }
+
+    if (saved !== null) {
+      window.location.assign("/thank-you");
+      return;
+    }
+
+    // Not saved (sheet not set up or offline): hand the enquiry to the visitor's email app so it is not lost, then open /thank-you
     const body = [
-      `Student: ${formData.studentName}`,
-      `Parent / Guardian: ${formData.parentName}`,
-      `Phone: ${formData.phone}`,
-      `Email: ${formData.email}`,
+      `Student: ${studentName}`,
+      `Parent / Guardian: ${parentName}`,
+      `Phone: ${phone}`,
+      `Email: ${email}`,
       ...(isCollege
-        ? [`College: ${formData.college}`, `Programme: ${formData.programme}`]
-        : [`Region: ${formData.region}`, `Campus: ${formData.campus}`, `Grade: ${formData.grade}`]),
-      `Message: ${formData.message}`,
+        ? [`College: ${college}`, `Programme: ${programme}`]
+        : [`Region: ${region}`, `Campus: ${campus}`, `Grade: ${grade}`]),
+      `Message: ${message}`,
       `Sent from: ${sourcePage}`,
     ].join("\n");
-    const subject = `${isCollege ? "College" : "Admission"} enquiry: ${formData.studentName}`;
-    window.location.href = `mailto:hello@achariya.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const subject = `${isCollege ? "College" : "Admission"} enquiry: ${studentName}`;
+    const mailtoLink = document.createElement("a");
+    mailtoLink.href = `mailto:hello@achariya.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    mailtoLink.click();
+    window.setTimeout(() => {
+      window.location.assign("/thank-you");
+    }, 400);
   };
-
-  if (status === "success") {
-    return (
-      <div className="bg-white dark:bg-brand-dark/90 border border-emerald-500/20 shadow-xl rounded-2xl p-5 sm:p-8 text-center space-y-4">
-        <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-100 dark:border-emerald-900/50 rounded-full flex items-center justify-center mx-auto text-emerald-500">
-          <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-          </svg>
-        </div>
-        <h3 className="font-heading font-bold text-xl text-brand-dark/95 dark:text-brand-light/95">
-          {savedId !== null ? "Thank you!" : "Almost done!"}
-        </h3>
-        <p className="text-sm text-brand-dark/50 dark:text-brand-light/60 font-medium">
-          {savedId !== null
-            ? <>We have received your enquiry{savedId ? <> (reference <strong className="text-brand-dark dark:text-brand-light">{savedId}</strong>)</> : null}. Our admissions team will call you shortly, or call us on 1800 890 1969.</>
-            : "Your email app has opened with your enquiry filled in. Press Send to reach our admissions team, or call 1800 890 1969."}
-        </p>
-        <button
-          onClick={() => setStatus("idle")}
-          className="mt-4 px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark text-white font-sans font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
-        >
-          Submit Another Enquiry
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className={compact ? "" : "bg-white dark:bg-brand-dark/90 border border-brand-dark/10 dark:border-brand-dark/50 shadow-xl rounded-2xl p-6 md:p-8"}>

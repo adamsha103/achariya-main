@@ -83,13 +83,13 @@ export default function RootLayout({
         <ScrollReveal />
         {/* Google Tags (all pages) */}
         <Script
-          id="gtm-5ccnv4b2"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-5CCNV4B2"
+          id="gtm-wkj3nnbx"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WKJ3NNBX"
           strategy="afterInteractive"
         />
         <Script
-          id="gtm-aw-16467219642"
-          src="https://www.googletagmanager.com/gtm.js?id=AW-16467219642"
+          id="gtm-5v2qbmqv"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5V2QBMQV"
           strategy="afterInteractive"
         />
         <Script id="gtag-init" strategy="afterInteractive">

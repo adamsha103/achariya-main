@@ -95,8 +95,8 @@ export default function AcademicsPage() {
           </Reveal>
         </div>
         {/* Gold drawing of the campus along the bottom of the section */}
-        <div className="site-container mt-8 lg:mt-12" aria-hidden="true">
-          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014576/strip-campus-gold_ldov92.webp" alt="" width={1236} height={359} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto w-full max-w-[820px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+        <div className="site-container mt-6 lg:mt-8" aria-hidden="true">
+          <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014576/strip-campus-gold_ldov92.webp" alt="" width={1236} height={359} sizes="(min-width: 640px) 440px, 82vw" className="mx-auto w-[82%] max-w-[380px] sm:max-w-[440px] h-auto drop-shadow-[0_10px_16px_rgba(150,100,10,0.22)]" />
         </div>
       </CreamSection>
 
@@ -116,14 +116,14 @@ export default function AcademicsPage() {
             <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014567/art-trophy-books_nh5azl.webp" alt="" width={700} height={685} sizes="130px" style={{ animationDelay: "-1.8s" }} className="hidden xl:block pointer-events-none absolute aw-float right-[3%] top-[62%] w-24 h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]" aria-hidden="true" />
           </>
         }
-        footer={<Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014577/strip-campus-night_xajy6j.webp" alt="" width={1240} height={358} sizes="(min-width: 1024px) 820px, 92vw" className="mx-auto mt-10 lg:mt-14 w-full max-w-[820px] h-auto drop-shadow-[0_0_26px_rgba(240,191,60,0.35)]" aria-hidden="true" />}
+        footer={<Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014577/strip-campus-night_xajy6j.webp" alt="" width={1240} height={358} sizes="(min-width: 640px) 440px, 82vw" className="mx-auto mt-6 lg:mt-8 w-[82%] max-w-[380px] sm:max-w-[440px] h-auto drop-shadow-[0_0_20px_rgba(240,191,60,0.32)]" aria-hidden="true" />}
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
       />
 
       <PageFaqs path={PATH} includeSchema={false} />
       {/* Gold drawing of the domed campus building, leading into the enrolment band */}
-      <div className="bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] pt-10 lg:pt-14" aria-hidden="true">
-        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014575/strip-campus-dome_d1jyqi.webp" alt="" width={1227} height={595} sizes="(min-width: 1024px) 620px, 86vw" className="mx-auto block w-[86%] max-w-[620px] h-auto drop-shadow-[0_14px_20px_rgba(150,100,10,0.25)]" />
+      <div className="bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] pt-6 lg:pt-8" aria-hidden="true">
+        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014575/strip-campus-dome_d1jyqi.webp" alt="" width={1227} height={595} sizes="(min-width: 640px) 380px, 76vw" className="mx-auto block w-[76%] max-w-[320px] sm:max-w-[380px] h-auto drop-shadow-[0_10px_16px_rgba(150,100,10,0.22)]" />
       </div>
       <CurriculumCTA />
     </main>
