@@ -8,7 +8,6 @@ import {
   TESTIMONIALS_PAGE_SCHEMA,
   TESTIMONIALS_VIDEOS_SCHEMA,
 } from "@/data/testimonialsSchemas";
-import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/testimonials";
 const DESCRIPTION =
@@ -28,7 +27,6 @@ function WhyChooseAchariyaPageContent() {
       <JsonLd data={TESTIMONIALS_VIDEOS_SCHEMA} />
       <JsonLd data={TESTIMONIALS_FAQ_SCHEMA} />
       <WhyAchariya />
-      <PageFaqs path={PATH} includeSchema={false} />
     </>
   );
 }

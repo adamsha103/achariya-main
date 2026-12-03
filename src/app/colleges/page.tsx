@@ -8,7 +8,6 @@ import {
   COLLEGES_ITEM_LIST_SCHEMA,
   COLLEGES_PAGE_SCHEMA,
 } from "@/data/collegesSchemas";
-import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/colleges";
 
@@ -27,7 +26,6 @@ export default function CollegesPage() {
       <JsonLd data={COLLEGES_ITEM_LIST_SCHEMA} />
       <JsonLd data={COLLEGES_FAQ_SCHEMA} />
       <HigherEducation />
-      <PageFaqs path={PATH} includeSchema={false} />
     </main>
   );
 }

@@ -161,8 +161,8 @@ export default function SubPageShell({ group, page, children, cta, subtitle, hid
 // A single page under a main page, with no group around it
 // hero: an optional banner that replaces the standard one
 // description: when given, the page is also described with WebPage schema
-export function SinglePageShell({ title, subtitle, trail, children, cta, hero, description }: { title: string; subtitle?: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode; hero?: ReactNode; description?: string }) {
-  const faqs = faqsFor(trail[trail.length - 1].path);
+export function SinglePageShell({ title, subtitle, trail, children, cta, hero, description, showFaqs = true }: { title: string; subtitle?: string; trail: { name: string; path: string }[]; children: ReactNode; cta?: ReactNode; hero?: ReactNode; description?: string; showFaqs?: boolean }) {
+  const faqs = showFaqs ? faqsFor(trail[trail.length - 1].path) : undefined;
   return (
     <main className={`founder-page flex-1 ${pageSerif.variable}`}>
       {hero ?? <PremiumHero title={title} subtitle={subtitle} />}

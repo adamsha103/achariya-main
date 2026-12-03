@@ -16,7 +16,6 @@ import {
   ACADEMICS_ITEM_LIST_SCHEMA,
   ACADEMICS_PAGE_SCHEMA,
 } from "@/data/academicsSchemas";
-import PageFaqs from "@/components/seo/PageFaqs";
 import { assetImg } from "@/data/assetImages";
 
 const overviewImg = assetImg("academics/overview-building-confident-learners.webp");
@@ -120,11 +119,6 @@ export default function AcademicsPage() {
         title={<>Explore Our <span className="bg-[linear-gradient(180deg,#ffe28a_0%,#f0bf3c_60%,#d99a1c_100%)] bg-clip-text text-transparent">Academics</span></>}
       />
 
-      <PageFaqs path={PATH} includeSchema={false} />
-      {/* Gold drawing of the domed campus building, leading into the enrolment band */}
-      <div className="bg-[linear-gradient(180deg,#fffdf8_0%,#fbf3e2_100%)] pt-6 lg:pt-8" aria-hidden="true">
-        <Image src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014575/strip-campus-dome_d1jyqi.webp" alt="" width={1227} height={595} sizes="(min-width: 640px) 380px, 76vw" className="mx-auto block w-[76%] max-w-[320px] sm:max-w-[380px] h-auto drop-shadow-[0_10px_16px_rgba(150,100,10,0.22)]" />
-      </div>
       <CurriculumCTA />
     </main>
   );

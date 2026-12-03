@@ -5,10 +5,8 @@ import EventGallery from "@/components/home/EventGallery";
 import { CreamSection, KitHeading, SERIF } from "@/components/beyond-academics/PremiumKit";
 import { StageArt } from "@/components/beyond-academics/StageArt";
 import GalleryGrid, { type GalleryPhoto } from "@/components/gallery/GalleryGrid";
-import JsonLd from "@/components/seo/JsonLd";
 import Reveal from "@/components/ui/Reveal";
-import { breadcrumbSchema, imageGallerySchema, pageMeta, webPageSchema } from "@/lib/seo";
-import PageFaqs from "@/components/seo/PageFaqs";
+import { pageMeta } from "@/lib/seo";
 
 const PATH = "/gallery";
 
@@ -110,7 +108,6 @@ export default function GalleryPage() {
 
       <EventGallery />
 
-      <PageFaqs path={PATH} />
       <EnrolCTA />
     </main>
   );

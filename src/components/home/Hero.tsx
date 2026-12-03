@@ -41,9 +41,10 @@ interface HeroProps {
 const STORY_YOUTUBE = "Oblkm24FDFE";
 
 // youtube: a slide with its own video plays that when the play button is pressed; the others play the ACHARIYA story
-const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; pin: { x: number; y: number }; position: string; photoPosition: string; caption: { icon: LucideIcon; label: string; text: string }; youtube?: string }[] = [
+// videoZoom: optional scale factor to crop out baked-in letterbox bars so the video fills the container edge-to-edge
+const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; pin: { x: number; y: number }; position: string; photoPosition: string; caption: { icon: LucideIcon; label: string; text: string }; youtube?: string; videoZoom?: number }[] = [
   { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021495/achariya-hero-world-class-a_opunbx.webp", title: "Young ACHARIYA students on their way to school", glow: { x: 0.2, y: 0.05 }, pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[18%_30%]", caption: { icon: School, label: "ACHARIYA Schools", text: "Montessori to Grade 12" }, youtube: "HMgth7KsNss" },
-  { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-b_ultpj8.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" } },
+  { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-b_ultpj8.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" }, youtube: "HkNQ-Krhec8", videoZoom: 1.38 },
   { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021497/achariya-hero-world-class-e_jw3jix.webp", title: "An ACHARIYA engineering student at work on a laptop on campus", pin: { x: 0.6, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[30%_30%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" }, youtube: "i4ms71SbKIc" },
   { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-c_a071hz.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" } },
 ];
@@ -432,7 +433,9 @@ export default function Hero({
             </button>
 
             {/* Our Story video fills the photo area like the slides, looping with no player controls. Shifted right on desktop to centre it beside the curve */}
-            {isVideoPlaying && youtubeId && (
+            {isVideoPlaying && youtubeId && (() => {
+              const videoZoom = SLIDES.find((s) => s.youtube === youtubeId)?.videoZoom;
+              return (
               // A slide's own video covers the whole photo area, cropping the overflow, so no black bars show.
               // The ACHARIYA Story video has words on screen, so it is shown whole (never cropped) and as large as fits. Its navy
               // backdrop fills the whole photo area up to the curve (so no slide photo peeks through). On desktop the video is
@@ -444,16 +447,22 @@ export default function Hero({
               // Below desktop the photo area is already a 16:9 card, so the video simply fills it.
               <div className={`absolute inset-0 ${youtubeId === STORY_YOUTUBE ? "bg-[#0e1130]" : "bg-black"}`}>
                 <div className={`absolute overflow-hidden [container-type:size] ${youtubeId === STORY_YOUTUBE ? "inset-0 xl:left-[60px] xl:bottom-[calc(12%+11px)]" : "inset-0"}`}>
-                  <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-                    title={SLIDES[activeSlide].caption.text}
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
-                    className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none ${youtubeId === STORY_YOUTUBE ? "w-[min(100cqw,177.78cqh)] h-[min(100cqh,56.25cqw)]" : "w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)]"}`}
-                  />
+                  <div
+                    className="absolute inset-0 origin-center"
+                    style={videoZoom ? { transform: `scale(${videoZoom})` } : undefined}
+                  >
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                      title={SLIDES[activeSlide].caption.text}
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none ${youtubeId === STORY_YOUTUBE ? "w-[min(100cqw,177.78cqh)] h-[min(100cqh,56.25cqw)]" : "w-[max(100cqw,177.78cqh)] h-[max(100cqh,56.25cqw)]"}`}
+                    />
+                  </div>
                 </div>
               </div>
-            )}
+              );
+            })()}
             {isVideoPlaying && !youtubeId && (
               <video
                 ref={startWithSound}

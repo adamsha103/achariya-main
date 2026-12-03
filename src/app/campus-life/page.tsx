@@ -17,7 +17,6 @@ import {
   CAMPUS_LIFE_ITEM_LIST_SCHEMA,
   CAMPUS_LIFE_PAGE_SCHEMA,
 } from "@/data/campusLifeSchemas";
-import PageFaqs from "@/components/seo/PageFaqs";
 import { assetImg } from "@/data/assetImages";
 
 const fiveArtsPhoto = assetImg("sports/art-3.webp");
@@ -147,7 +146,6 @@ export default function BeyondAcademicsPage() {
           </ul>
         </div>
       </CreamSection>
-      <PageFaqs path={PATH} includeSchema={false} />
       <EnrolCTA />
     </main>
   );

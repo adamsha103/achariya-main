@@ -4,9 +4,6 @@ import { pageSerif } from "@/components/about/PageHero";
 import { PAGE_BANNERS } from "@/data/pageBanners";
 import PageSchema from "@/components/seo/PageSchema";
 import { pageMeta } from "@/lib/seo";
-import { campusesSchema } from "@/lib/campusSchema";
-import JsonLd from "@/components/seo/JsonLd";
-import PageFaqs from "@/components/seo/PageFaqs";
 
 const PATH = "/admissions";
 const DESCRIPTION =
@@ -20,7 +17,6 @@ export default function AdmissionsPage() {
       <PageSchema title="Admissions 2027–28" description={DESCRIPTION} path={PATH} crumbs={[{ name: "Admissions 2027–28", path: PATH }]} about={["Admissions 2027–28", "Admission enquiry", "Campus contacts"]} />
       <AboutHero {...PAGE_BANNERS[PATH]} label="Admissions Open" title="Admissions 2027–28" subtitle="Register your admission enquiry for the academic year 2027–28." current="Admissions 2027–28" />
       <Contact source="admissions" />
-      <PageFaqs path={PATH} />
     </main>
   );
 }
