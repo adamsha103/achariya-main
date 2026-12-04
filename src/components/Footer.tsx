@@ -203,11 +203,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} ACHARIYA World Class Education. All Rights Reserved. Empowering Minds. Enriching Lives.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 sm:gap-4 font-semibold">
-            <a href="#privacy" className="text-white hover:text-brand-gold transition-colors duration-200">Privacy Policy</a>
+            <Link href="/privacy-policy" className="text-white hover:text-brand-gold transition-colors duration-200">Privacy Policy</Link>
             <span className="text-white/30">|</span>
-            <a href="#terms" className="text-white hover:text-brand-gold transition-colors duration-200">Terms of Service</a>
-            <span className="text-white/30">|</span>
-            <a href="#faqs" className="text-white hover:text-brand-gold transition-colors duration-200">FAQs</a>
+            <Link href="/terms-and-conditions" className="text-white hover:text-brand-gold transition-colors duration-200">Terms &amp; Conditions</Link>
           </div>
         </div>
       </div>
