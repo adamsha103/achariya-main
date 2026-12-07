@@ -89,10 +89,10 @@ export const COLLEGES_ITEM_LIST_SCHEMA = {
         telephone: "+91-94422-77028",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Vazhudavoor Road, Ousteri, Pathukannu",
+          streetAddress: "WPVH+3CG, Vazhudavoor Rd, Ousteri, Pathukannu",
           addressLocality: "Puducherry",
           addressRegion: "Puducherry",
-          postalCode: "605110",
+          postalCode: "605502",
           addressCountry: "IN",
         },
       },

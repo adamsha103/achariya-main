@@ -40,13 +40,13 @@ interface HeroProps {
 // The video behind the "Watch the ACHARIYA Story" button
 const STORY_YOUTUBE = "Oblkm24FDFE";
 
-// youtube: a slide with its own video plays that when the play button is pressed; the others play the ACHARIYA story
+// youtube / video: a slide with its own video plays that when the play button is pressed; the others play the ACHARIYA story
 // videoZoom: optional scale factor to crop out baked-in letterbox bars so the video fills the container edge-to-edge
-const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; pin: { x: number; y: number }; position: string; photoPosition: string; caption: { icon: LucideIcon; label: string; text: string }; youtube?: string; videoZoom?: number }[] = [
+const SLIDES: { image: string; title: string; glow?: { x: number; y: number }; pin: { x: number; y: number }; position: string; photoPosition: string; caption: { icon: LucideIcon; label: string; text: string }; youtube?: string; video?: string; videoZoom?: number }[] = [
   { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021495/achariya-hero-world-class-a_opunbx.webp", title: "Young ACHARIYA students on their way to school", glow: { x: 0.2, y: 0.05 }, pin: { x: 0.4, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[18%_30%]", caption: { icon: School, label: "ACHARIYA Schools", text: "Montessori to Grade 12" }, youtube: "HMgth7KsNss" },
   { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-b_ultpj8.webp", title: "Students at the ACHARIYA Arts and Science College", pin: { x: 0.62, y: 0.3 }, position: "object-[45%_35%]", photoPosition: "object-[33%_35%]", caption: { icon: BookOpen, label: "Arts & Science", text: "ACHARIYA Arts and Science College" }, youtube: "HkNQ-Krhec8", videoZoom: 1.38 },
   { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021497/achariya-hero-world-class-e_jw3jix.webp", title: "An ACHARIYA engineering student at work on a laptop on campus", pin: { x: 0.6, y: 0.3 }, position: "object-[30%_30%]", photoPosition: "object-[30%_30%]", caption: { icon: PencilRuler, label: "Engineering", text: "ACHARIYA College of Engineering Technology" }, youtube: "i4ms71SbKIc" },
-  { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-c_a071hz.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" } },
+  { image: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-c_a071hz.webp", title: "Hotel management students at ACHARIYA", pin: { x: 0.6, y: 0.3 }, position: "object-[50%_30%]", photoPosition: "object-[38%_30%]", caption: { icon: GraduationCap, label: "Hotel Management", text: "ACHARIYA College of Hotel Management" }, video: "https://res.cloudinary.com/y2q2jsq0/video/upload/v1796624837/Catering_College_1_fusk0o.mp4" },
 ];
 
 const STATS = [
@@ -297,6 +297,7 @@ export default function Hero({
   const [activeSlide, setActiveSlide] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [youtubeId, setYoutubeId] = useState<string | undefined>();
+  const [activeVideoSrc, setActiveVideoSrc] = useState<string | undefined>();
   const photoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -314,8 +315,9 @@ export default function Hero({
   };
 
   // On phones the photo can be off screen when "Watch Our Story" is tapped
-  const playVideo = (id?: string) => {
+  const playVideo = (id?: string, mp4?: string) => {
     setYoutubeId(id);
+    setActiveVideoSrc(mp4);
     setIsVideoPlaying(true);
     photoRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
@@ -414,7 +416,7 @@ export default function Hero({
           <div ref={photoRef} data-hero-photo className={`relative scroll-mt-32 ${isVideoPlaying ? "aspect-video" : "aspect-[912/470]"} rounded-3xl overflow-hidden shadow-xl xl:shadow-none xl:absolute xl:inset-0 xl:aspect-auto xl:rounded-none`}>
             <button
               type="button"
-              onClick={() => playVideo(SLIDES[activeSlide].youtube)}
+              onClick={() => playVideo(SLIDES[activeSlide].youtube, SLIDES[activeSlide].video)}
               aria-label="Play our story video"
               className="absolute inset-0 cursor-pointer"
             >
@@ -466,10 +468,10 @@ export default function Hero({
             {isVideoPlaying && !youtubeId && (
               <video
                 ref={startWithSound}
-                src={videoSrc}
+                src={activeVideoSrc ?? videoSrc}
                 loop
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover xl:object-[15%_50%]"
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
             )}
 

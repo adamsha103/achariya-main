@@ -23,6 +23,7 @@ export async function GET(request: Request) {
   let items = allSchoolsData.map((c) => ({
     id: c.id,
     code: c.schoolCode,
+    mcbBranchId: c.mcbBranchId ?? null,
     name: c.schoolName,
     shortName: c.shortName,
     region: c.district,

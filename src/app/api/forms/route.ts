@@ -1,19 +1,92 @@
-// Receives every website form and passes it to the Google Sheet (Apps Script web app in google-sheets/Code.gs).
-// Needs SHEETS_WEBHOOK_URL and SHEETS_SECRET in the environment (Vercel settings, or .env.local on this machine).
+// Receives every website form and forwards it to BOTH:
+//   1. MyClassboard (MCB) CRM (Save_EnquiryDetails for Academic Year 2027-2028)
+//   2. Google Sheet backup (Apps Script web app in google-sheets/Code.gs)
 
 import { isValidPhone } from "@/lib/submitForm";
+import { formatDobForMcb, MCB_DEFAULT_ACADEMIC_YEAR_ID, saveMcbEnquiry } from "@/lib/mcb";
 
 const FORMS = {
-  school: ["studentName", "parentName", "phone", "email", "region", "campus", "grade", "message", "sourcePage"],
-  college: ["studentName", "parentName", "phone", "email", "college", "programme", "message", "sourcePage"],
-  contact: ["studentName", "parentName", "phone", "email", "region", "campus", "grade", "message"],
+  school: [
+    "studentName",
+    "parentName",
+    "phone",
+    "email",
+    "region",
+    "campus",
+    "grade",
+    "gender",
+    "dob",
+    "message",
+    "sourcePage",
+    "academicYearId",
+    "mcbBranchId",
+    "mcbClassId",
+    "mcbClassName",
+    "utmSource",
+    "utmCampaign",
+  ],
+  college: [
+    "studentName",
+    "parentName",
+    "phone",
+    "email",
+    "college",
+    "programme",
+    "gender",
+    "dob",
+    "message",
+    "sourcePage",
+    "academicYearId",
+    "mcbBranchId",
+    "mcbClassId",
+    "mcbClassName",
+    "utmSource",
+    "utmCampaign",
+  ],
+  contact: [
+    "studentName",
+    "parentName",
+    "phone",
+    "email",
+    "region",
+    "campus",
+    "grade",
+    "gender",
+    "dob",
+    "message",
+    "sourcePage",
+    "academicYearId",
+    "mcbBranchId",
+    "mcbClassId",
+    "mcbClassName",
+    "utmSource",
+    "utmCampaign",
+  ],
 } as const;
+
 type FormName = keyof typeof FORMS;
 
-export async function POST(request: Request) {
-  const url = process.env.SHEETS_WEBHOOK_URL;
-  if (!url) return Response.json({ ok: false, error: "not configured" }, { status: 503 });
+const OPTIONAL_KEYS = new Set([
+  "message",
+  "sourcePage",
+  "gender",
+  "dob",
+  "academicYearId",
+  "mcbBranchId",
+  "mcbClassId",
+  "mcbClassName",
+  "utmSource",
+  "utmCampaign",
+]);
 
+// Fields expected by the Google Sheet Apps Script webhook (google-sheets/Code.gs)
+const SHEET_KEYS: Record<FormName, readonly string[]> = {
+  school: ["studentName", "parentName", "phone", "email", "region", "campus", "grade", "message", "sourcePage", "gender", "dob", "utmSource", "utmCampaign"],
+  college: ["studentName", "parentName", "phone", "email", "college", "programme", "message", "sourcePage", "gender", "dob", "utmSource", "utmCampaign"],
+  contact: ["studentName", "parentName", "phone", "email", "region", "campus", "grade", "message", "gender", "dob", "utmSource", "utmCampaign"],
+};
+
+export async function POST(request: Request) {
   let body: { form?: string; fields?: Record<string, unknown>; website?: string };
   try {
     body = await request.json();
@@ -31,31 +104,81 @@ export async function POST(request: Request) {
     const v = body.fields?.[key];
     if (typeof v === "string") fields[key] = v.trim().slice(0, 2000);
   }
-  // Every field is required except the message (and the form location, which the site fills in)
-  const missing = FORMS[form].filter((k) => k !== "message" && k !== "sourcePage" && !fields[k]);
+
+  const missing = FORMS[form].filter((k) => !OPTIONAL_KEYS.has(k) && !fields[k]);
   if (missing.length) return Response.json({ ok: false, error: `missing: ${missing.join(", ")}` }, { status: 400 });
-  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return Response.json({ ok: false, error: "invalid email" }, { status: 400 });
+  if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+    return Response.json({ ok: false, error: "invalid email" }, { status: 400 });
+  }
 
   // Phone: only a valid 10-digit mobile number is saved.
-  // A +91 (12 digits) or a leading 0 (11 digits) is dropped; then it must be exactly 10 digits starting 6-9.
-  // Extra digits are never cut off: a wrong number is refused, not trimmed.
   const raw = (fields.phone ?? "").replace(/\D/g, "");
-  const phone = raw.length === 12 && raw.startsWith("91") ? raw.slice(2) : raw.length === 11 && raw.startsWith("0") ? raw.slice(1) : raw;
+  const phone =
+    raw.length === 12 && raw.startsWith("91")
+      ? raw.slice(2)
+      : raw.length === 11 && raw.startsWith("0")
+        ? raw.slice(1)
+        : raw;
   if (!isValidPhone(phone)) return Response.json({ ok: false, error: "invalid phone" }, { status: 400 });
   fields.phone = phone;
 
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ secret: process.env.SHEETS_SECRET ?? "", form, fields }),
-      redirect: "follow",
-      cache: "no-store",
-    });
-    const out = await res.json().catch(() => null);
-    if (!out?.ok) return Response.json({ ok: false, error: "sheet refused" }, { status: 502 });
-    return Response.json({ ok: true, id: out.id });
-  } catch {
-    return Response.json({ ok: false, error: "sheet unreachable" }, { status: 502 });
+  // 1. Send to MyClassboard (MCB) CRM when MCB branch + class + DOB are available (works for schools, contact, and colleges)
+  const canSendMcb =
+    /^\d+$/.test(fields.mcbBranchId ?? "") &&
+    /^\d+$/.test(fields.mcbClassId ?? "") &&
+    Boolean(fields.dob);
+
+  const mcbPromise = canSendMcb
+    ? saveMcbEnquiry({
+        utm_source: fields.utmSource || "Direct",
+        utm_campaign: fields.utmCampaign || "",
+        AcademicYearID: fields.academicYearId || MCB_DEFAULT_ACADEMIC_YEAR_ID,
+        BranchID: fields.mcbBranchId,
+        StudentName: fields.studentName,
+        DOB: formatDobForMcb(fields.dob),
+        Gender: (fields.gender || "Male").toLowerCase() !== "female",
+        FatherName: fields.parentName,
+        FatherMobile: fields.phone,
+        FatherEmailID: fields.email,
+        Class: fields.mcbClassName || fields.grade || fields.programme,
+        ClassID: fields.mcbClassId,
+      })
+    : Promise.resolve({ ok: false, message: "skipped" });
+
+  // 2. Send to Google Sheet webhook (backup / existing flow)
+  const sheetsUrl = process.env.SHEETS_WEBHOOK_URL;
+  const sheetFields: Record<string, string> = {};
+  for (const k of SHEET_KEYS[form]) {
+    if (fields[k] !== undefined) sheetFields[k] = fields[k];
   }
+  const sheetPromise = sheetsUrl
+    ? fetch(sheetsUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ secret: process.env.SHEETS_SECRET ?? "", form, fields: sheetFields }),
+        redirect: "follow",
+        cache: "no-store",
+      })
+        .then(async (res) => {
+          const out = await res.json().catch(() => null);
+          return out?.ok ? { ok: true, id: String(out.id ?? "") } : { ok: false, id: "" };
+        })
+        .catch(() => ({ ok: false, id: "" }))
+    : Promise.resolve({ ok: false, id: "" });
+
+  const [mcbResult, sheetResult] = await Promise.all([mcbPromise, sheetPromise]);
+
+  if (!mcbResult.ok && !sheetResult.ok) {
+    return Response.json(
+      { ok: false, error: "submission failed", mcbError: mcbResult.message },
+      { status: 502 },
+    );
+  }
+
+  return Response.json({
+    ok: true,
+    id: sheetResult.id,
+    mcbSaved: mcbResult.ok,
+    sheetSaved: sheetResult.ok,
+  });
 }

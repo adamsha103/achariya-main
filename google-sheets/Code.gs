@@ -41,6 +41,10 @@ var SHEETS = {
       ["Message", "message"],
       ["Form Location", "sourcePage"],
       ["Status", "status"],
+      ["Gender", "gender"],
+      ["Date of Birth", "dob"],
+      ["UTM Source", "utmSource"],
+      ["UTM Campaign", "utmCampaign"],
     ],
   },
   college: {
@@ -58,6 +62,10 @@ var SHEETS = {
       ["Message", "message"],
       ["Form Location", "sourcePage"],
       ["Status", "status"],
+      ["Gender", "gender"],
+      ["Date of Birth", "dob"],
+      ["UTM Source", "utmSource"],
+      ["UTM Campaign", "utmCampaign"],
     ],
   },
   contact: {
@@ -75,6 +83,10 @@ var SHEETS = {
       ["Grade", "grade"],
       ["Message", "message"],
       ["Status", "status"],
+      ["Gender", "gender"],
+      ["Date of Birth", "dob"],
+      ["UTM Source", "utmSource"],
+      ["UTM Campaign", "utmCampaign"],
     ],
   },
 };
@@ -127,9 +139,9 @@ function doPost(e) {
       if (!/^[6-9]\d{9}$/.test(phone)) return json_({ ok: false, error: "invalid phone" });
       fields.phone = phone;
     }
-    // Every field is required except the message and the form location
+    // Every field is required except optional/metadata fields
     var missing = def.columns.filter(function (c) {
-      return c[1] && !/^(timestamp|id|status|message|sourcePage)$/.test(c[1]) && !String(fields[c[1]] || "").trim();
+      return c[1] && !/^(timestamp|id|status|message|sourcePage|gender|dob|utmSource|utmCampaign)$/.test(c[1]) && !String(fields[c[1]] || "").trim();
     });
     if (missing.length) return json_({ ok: false, error: "missing fields" });
     var now = new Date();

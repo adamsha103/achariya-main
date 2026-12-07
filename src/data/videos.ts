@@ -41,6 +41,16 @@ export const SITE_VIDEOS: SiteVideo[] = [
   { id: "Oblkm24FDFE", pages: [HOME], title: "Achariya Schools Admission Open 2027–2028 | Enroll Now!", description: "Admissions are open for 2027–28 at ACHARIYA schools in Puducherry and Tamil Nadu: academics, foundation coaching, robotics, sports, life skills and holistic development.", uploadDate: "2026-11-20T20:55:30-08:00", seconds: 92 },
   { id: "WbP0xBV-0hw", pages: [HOME], title: "The 21st century belongs to our children. Don't give them a 20th-century education.", description: "25 years of ACHARIYA World Class Education: how ACHARIYA awakens intelligence in every child rather than only teaching lessons.", uploadDate: "2026-02-13T05:34:16-08:00", seconds: 378 },
   {
+    id: "achariya-hotel-management-film",
+    pages: [HOME],
+    title: "ACHARIYA College of Catering and Hotel Management",
+    description: "A look at ACHARIYA School of Tourism and Hotel Management (ASTHM) in Puducherry: culinary training, hospitality skills and international careers.",
+    uploadDate: "2026-12-07T00:00:00+05:30",
+    seconds: 45,
+    file: "https://res.cloudinary.com/y2q2jsq0/video/upload/v1796624837/Catering_College_1_fusk0o.mp4",
+    thumbnail: "https://res.cloudinary.com/y2q2jsq0/image/upload/v1796021496/achariya-hero-world-class-c_a071hz.webp",
+  },
+  {
     id: "achariya-campus-film",
     pages: [HOME],
     title: "ACHARIYA World Class Education | Campus Film",

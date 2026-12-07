@@ -220,11 +220,11 @@ export default function AcademicsOverview() {
             {/* Photo on the right (tablet and up). The image carries its own curved edge and gold line */}
             <div className="hidden md:block absolute inset-y-0 right-0 w-[37%]" aria-hidden="true">
               <Image
-                src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014574/college-streams-pair_hgppot.webp"
+                src="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796622854/05_College_Streams_amknyi.webp"
                 alt=""
                 fill
                 sizes="(min-width: 1280px) 20vw, 34vw"
-                className="object-cover object-[100%_18%]"
+                className="object-cover object-[50%_20%]"
               />
             </div>
           </div>

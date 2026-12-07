@@ -39,14 +39,16 @@ function slotStyle(offset: number): React.CSSProperties {
 export default function AchievementsHighlights() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const count = HIGHLIGHTS.length;
+  const isPaused = paused || hovered;
   const go = (step: number) => setActive((a) => (a + step + count) % count);
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setActive((a) => (a + 1) % count), 4000);
+    if (isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setActive((a) => (a + 1) % count), 1500);
     return () => clearInterval(t);
-  }, [paused, count]);
+  }, [isPaused, count]);
 
   return (
     <section className="relative isolate overflow-hidden pt-6 sm:pt-10 pb-16 sm:pb-40 bg-[linear-gradient(180deg,#fff3ef_0%,#fffaf5_55%,#fff6ea_100%)]">
@@ -89,8 +91,8 @@ export default function AchievementsHighlights() {
         <div
           className="relative mt-6 sm:mt-10 max-w-6xl mx-auto [--w:170px] min-[400px]:[--w:190px] [--near:100px] min-[400px]:[--near:118px] [--far:100px] min-[400px]:[--far:118px] [--far-o:0] sm:[--w:230px] sm:[--near:205px] sm:[--far:205px] lg:[--w:250px] lg:[--near:232px] lg:[--far:405px] lg:[--far-o:1] xl:[--w:290px] xl:[--near:268px] xl:[--far:465px]"
           style={{ height: "calc(var(--w) * 1.58)" }}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
           aria-roledescription="carousel"
         >
           {/* Light behind the centre award */}
@@ -124,7 +126,7 @@ export default function AchievementsHighlights() {
                 tabIndex={Math.abs(offset) <= 1 ? 0 : -1}
                 aria-hidden={Math.abs(offset) > 2}
                 aria-label={isCenter ? award.title : `Show ${award.title}`}
-                className="absolute block origin-bottom cursor-pointer transition-[transform,opacity] duration-700 ease-out motion-reduce:transition-none"
+                className="absolute block origin-bottom cursor-pointer transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none"
                 style={{
                   width: "var(--w)",
                   left: "calc(50% - var(--w) / 2)",
@@ -143,7 +145,7 @@ export default function AchievementsHighlights() {
 
                 {/* Plaque: cream at the sides, red and gold in the centre */}
                 <span className="relative block" style={{ height: "calc(var(--w) * 0.3)" }}>
-                  <span className={`absolute inset-0 transition-opacity duration-700 ${isCenter ? "opacity-0" : "opacity-100"}`}>
+                  <span className={`absolute inset-0 transition-opacity duration-500 ${isCenter ? "opacity-0" : "opacity-100"}`}>
                     <span className="absolute inset-x-0 bottom-0 top-[12%] rounded-b-[50%_24%] bg-[linear-gradient(90deg,#e4dac9_0%,#fffdf8_28%,#fffdf8_72%,#e4dac9_100%)] shadow-[0_10px_16px_-8px_rgba(90,50,0,0.4)]" />
                     <span className="absolute inset-x-0 top-0 h-[30%] rounded-[50%] bg-[linear-gradient(180deg,#fffefb,#f1e8d8)] ring-1 ring-[#e8dcc6]" />
                     <span
@@ -157,7 +159,7 @@ export default function AchievementsHighlights() {
                     </span>
                   </span>
 
-                  <span className={`absolute inset-0 transition-opacity duration-700 ${isCenter ? "opacity-100" : "opacity-0"}`}>
+                  <span className={`absolute inset-0 transition-opacity duration-500 ${isCenter ? "opacity-100" : "opacity-0"}`}>
                     <span className="absolute inset-x-0 bottom-0 top-[12%] rounded-b-[50%_24%] border-b-[3px] border-brand-gold bg-[linear-gradient(90deg,var(--color-brand-red-dark)_0%,var(--color-brand-red)_30%,var(--color-brand-red)_70%,var(--color-brand-red-dark)_100%)] shadow-[0_12px_20px_-8px_rgba(90,10,10,0.6)]" />
                     <span className="absolute inset-x-0 top-0 h-[30%] rounded-[50%] bg-[linear-gradient(180deg,#fff3b8,#d4a437)]" />
                     <span className="absolute inset-x-[5%] top-[34%] bottom-[8%] flex items-center justify-center gap-[3%]">

@@ -21,6 +21,7 @@ export interface HigherEducationCollege {
   landline?: string;
   email: string;
   website: string;
+  mcbBranchId?: number;
 }
 
 export const higherEducationData: HigherEducationCollege[] = [
@@ -43,6 +44,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     landline: "0413-2358009",
     email: "info@achariya.ac.in",
     website: "https://www.aasc.edu.in/",
+    mcbBranchId: 58,
   },
   {
     id: "acet",
@@ -61,6 +63,7 @@ export const higherEducationData: HigherEducationCollege[] = [
     phones: ["+91 94422 44168", "+91 94422 55861"],
     email: "acethead@achariya.org",
     website: "https://www.acet.edu.in/",
+    mcbBranchId: 59,
   },
   {
     id: "asthm",
@@ -75,9 +78,10 @@ export const higherEducationData: HigherEducationCollege[] = [
       "Providing top-tier practical culinary and hospitality training with modern kitchens and domestic & international placements.",
     fullDesc:
       "ACHARIYA School of Tourism and Hotel Management (ASTHM) is a premium destination for hospitality education in Puducherry. Through highly practical programmes in hotel management, culinary arts, and food service, we equip students with the skills required to work in international hotels, luxury resorts, and high-end restaurants worldwide.",
-    location: "Vazhudavoor Rd, Ousteri, Pathukannu, Puducherry 605110",
+    location: "WPVH+3CG, Vazhudavoor Rd, Ousteri, Pathukannu, Puducherry 605502",
     phones: ["+91 94422 77028"],
     email: "admissions@asthm.edu.in",
     website: "https://asthm.edu.in/",
+    mcbBranchId: 60,
   },
 ];

@@ -2,11 +2,44 @@
 
 import React, { useState, useEffect, useMemo, useId } from "react";
 import SelectMenu from "@/components/ui/SelectMenu";
-import { User, Users, Phone, Mail, MapPin, Building2, GraduationCap, MessageSquare, type LucideIcon } from "lucide-react";
+import { User, Users, Phone, Mail, MapPin, Building2, GraduationCap, MessageSquare, Calendar, type LucideIcon } from "lucide-react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { higherEducationData } from "@/data/collegesData";
 import { submitForm, onlyDigits, isValidPhone, PHONE_ERROR } from "@/lib/submitForm";
 import { THANK_YOU_STORAGE_KEY } from "@/components/thank-you/ThankYouCard";
+
+interface McbClassOption {
+  classID: string;
+  className: string;
+}
+
+const UTM_STORAGE_KEY = "achariya_utm";
+const MCB_ACADEMIC_YEAR_ID = "19"; // 2027-2028
+
+function readUtmParams(): { utmSource: string; utmCampaign: string } {
+  if (typeof window === "undefined") return { utmSource: "Direct", utmCampaign: "" };
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const urlSource = sp.get("utm_source")?.trim() ?? "";
+    const urlCampaign = sp.get("utm_campaign")?.trim() ?? "";
+    if (urlSource || urlCampaign) {
+      const next = { utmSource: urlSource || "Direct", utmCampaign: urlCampaign };
+      window.sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    }
+    const stored = window.sessionStorage.getItem(UTM_STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored) as { utmSource?: string; utmCampaign?: string };
+      return {
+        utmSource: parsed.utmSource || "Direct",
+        utmCampaign: parsed.utmCampaign || "",
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return { utmSource: "Direct", utmCampaign: "" };
+}
 
 interface AdmissionFormProps {
   // "college": asks for a college and programme in place of the school region, campus and grade
@@ -29,6 +62,7 @@ const FIELD_ICONS: Record<string, LucideIcon> = {
   parentName: Users,
   phone: Phone,
   email: Mail,
+  dob: Calendar,
   region: MapPin,
   campus: Building2,
   grade: GraduationCap,
@@ -86,6 +120,8 @@ export default function AdmissionForm({
   const [formData, setFormData] = useState({
     studentName: "",
     parentName: "",
+    gender: "Male" as "Male" | "Female",
+    dob: "",
     phone: "",
     email: "",
     grade: "",
@@ -97,9 +133,12 @@ export default function AdmissionForm({
   });
   const isCollege = kind === "college";
 
+  const [mcbClasses, setMcbClasses] = useState<McbClassOption[]>([]);
+  const [loadingClasses, setLoadingClasses] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const todayIso = useMemo(() => new Date().toISOString().split("T")[0], []);
 
   // Initialize default values
   useEffect(() => {
@@ -160,6 +199,70 @@ export default function AdmissionForm({
     }
   }, [formData.region, filteredCampuses, formData.campus]);
 
+  // Selected campus or college MCB Branch ID
+  const selectedCampusObj = useMemo(() => {
+    if (!formData.campus) return undefined;
+    return filteredCampuses.find((s) => s.schoolName === formData.campus);
+  }, [filteredCampuses, formData.campus]);
+
+  const selectedCollegeObj = useMemo(() => {
+    if (!formData.college) return undefined;
+    return higherEducationData.find((c) => c.name === formData.college);
+  }, [formData.college]);
+
+  const activeMcbBranchId = isCollege ? selectedCollegeObj?.mcbBranchId : selectedCampusObj?.mcbBranchId;
+
+  // Fetch live 2027-2028 classes/courses from MCB for the chosen school campus or college branch
+  useEffect(() => {
+    if (!activeMcbBranchId) {
+      setMcbClasses([]);
+      setLoadingClasses(false);
+      return;
+    }
+    const controller = new AbortController();
+    setLoadingClasses(true);
+    fetch(`/api/mcb/classes?branchId=${activeMcbBranchId}&academicYearId=${MCB_ACADEMIC_YEAR_ID}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { classes?: McbClassOption[] } | null) => {
+        if (controller.signal.aborted) return;
+        const list = Array.isArray(data?.classes) ? data.classes : [];
+        setMcbClasses(list);
+        setFormData((prev) => {
+          if (isCollege) {
+            if (!prev.programme) return prev;
+            const validValues = list.length ? list.map((c) => c.className) : PROGRAMMES;
+            return validValues.includes(prev.programme) ? prev : { ...prev, programme: "" };
+          }
+          if (!prev.grade || !list.length) return prev;
+          const stillValid = list.some((c) => c.className === prev.grade);
+          return stillValid ? prev : { ...prev, grade: "" };
+        });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setMcbClasses([]);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoadingClasses(false);
+      });
+    return () => controller.abort();
+  }, [isCollege, activeMcbBranchId]);
+
+  const gradeOptions = useMemo(() => {
+    if (mcbClasses.length > 0) {
+      return mcbClasses.map((c) => ({ value: c.className, label: c.className }));
+    }
+    return GRADES;
+  }, [mcbClasses]);
+
+  const programmeOptions = useMemo(() => {
+    if (mcbClasses.length > 0) {
+      return mcbClasses.map((c) => ({ value: c.className, label: c.className }));
+    }
+    return PROGRAMMES;
+  }, [mcbClasses]);
+
   const setField = (name: keyof typeof formData) => (value: string) => setFormData((prev) => ({ ...prev, [name]: value }));
 
   const handleChange = (
@@ -173,7 +276,9 @@ export default function AdmissionForm({
     e.preventDefault();
     setErrorMessage("");
 
-    const choiceMissing = isCollege ? !formData.college || !formData.programme : !formData.grade || !formData.region || !formData.campus;
+    const choiceMissing = isCollege
+      ? !formData.college || !formData.programme || !formData.dob || !formData.gender
+      : !formData.grade || !formData.region || !formData.campus || !formData.dob || !formData.gender;
     // Everything is required except the message
     if (!formData.studentName.trim() || !formData.parentName.trim() || !formData.phone || !formData.email.trim() || choiceMissing) {
       alert("Please fill in all required fields.");
@@ -185,14 +290,56 @@ export default function AdmissionForm({
     }
 
     setStatus("submitting");
-    const { studentName, parentName, phone, email, region, campus, grade, college, programme, message } = formData;
+    const { studentName, parentName, gender, dob, phone, email, region, campus, grade, college, programme, message } = formData;
     const formType = isCollege ? "college" : sourcePage === "contact" ? "contact" : "school";
-    // The Contact page's enquiries go to their own tab in the sheet
+    const { utmSource, utmCampaign } = readUtmParams();
+    const selectedLabel = isCollege ? programme : grade;
+    const matchedClass = mcbClasses.find((c) => c.className === selectedLabel);
+    const mcbBranchId = activeMcbBranchId ? String(activeMcbBranchId) : "";
+    const mcbClassId = matchedClass?.classID ?? "";
+    const mcbClassName = matchedClass?.className ?? selectedLabel;
+
+    // Sends to both MyClassboard (MCB) CRM and the Google Sheet backup
     const saved = await submitForm(
       formType,
       isCollege
-        ? { studentName, parentName, phone, email, college, programme, message, sourcePage }
-        : { studentName, parentName, phone, email, region, campus, grade, message, sourcePage },
+        ? {
+            studentName,
+            parentName,
+            gender,
+            dob,
+            phone,
+            email,
+            college,
+            programme,
+            message,
+            sourcePage,
+            academicYearId: MCB_ACADEMIC_YEAR_ID,
+            mcbBranchId,
+            mcbClassId,
+            mcbClassName,
+            utmSource,
+            utmCampaign,
+          }
+        : {
+            studentName,
+            parentName,
+            gender,
+            dob,
+            phone,
+            email,
+            region,
+            campus,
+            grade,
+            message,
+            sourcePage,
+            academicYearId: MCB_ACADEMIC_YEAR_ID,
+            mcbBranchId,
+            mcbClassId,
+            mcbClassName,
+            utmSource,
+            utmCampaign,
+          },
     );
 
     try {
@@ -221,8 +368,8 @@ export default function AdmissionForm({
       `Phone: ${phone}`,
       `Email: ${email}`,
       ...(isCollege
-        ? [`College: ${college}`, `Programme: ${programme}`]
-        : [`Region: ${region}`, `Campus: ${campus}`, `Grade: ${grade}`]),
+        ? [`Gender: ${gender}`, `Date of Birth: ${dob}`, `College: ${college}`, `Programme: ${programme}`]
+        : [`Gender: ${gender}`, `Date of Birth: ${dob}`, `Region: ${region}`, `Campus: ${campus}`, `Grade: ${grade}`]),
       `Message: ${message}`,
       `Sent from: ${sourcePage}`,
     ].join("\n");
@@ -357,7 +504,72 @@ export default function AdmissionForm({
           </div>
         </div>
 
-        {/* College mode: which college, and which programme. The college gets the full width, as college names are long */}
+        {/* Date of Birth & Gender (shared by both School and College forms for MCB CRM) */}
+        <div className={`grid grid-cols-1 md:grid-cols-2 ${compact ? "gap-3" : "gap-4"}`}>
+          {/* Date of Birth */}
+          <div>
+            <label className={compact ? "block text-xs font-bold text-[#14183a] mb-1" : labelCls}>
+              Student Date of Birth *
+            </label>
+            <div className="relative">
+              {fieldIcon("dob")}
+              <input
+                type="date"
+                name="dob"
+                value={formData.dob}
+                onChange={handleChange}
+                max={todayIso}
+                required
+                aria-label="Student Date of Birth"
+                className={`${fieldCls} font-medium ${boxH}`}
+              />
+            </div>
+          </div>
+
+          {/* Gender */}
+          <div>
+            <span className={compact ? "block text-xs font-bold text-[#14183a] mb-1" : labelCls}>
+              Gender *
+            </span>
+            <div className={`grid grid-cols-2 gap-2 ${boxH}`} role="radiogroup" aria-label="Student Gender">
+              {(["Male", "Female"] as const).map((g) => {
+                const active = formData.gender === g;
+                return (
+                  <label
+                    key={g}
+                    className={`flex items-center justify-center gap-2 rounded-xl border text-sm font-semibold cursor-pointer transition-all select-none ${
+                      active
+                        ? "border-brand-red bg-brand-red/10 text-brand-red ring-1 ring-brand-red/30"
+                        : compact
+                          ? "border-slate-200 bg-white text-[#14183a] hover:border-slate-300"
+                          : "border-brand-dark/10 bg-brand-dark/5 text-brand-dark hover:border-brand-dark/25"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="gender"
+                      value={g}
+                      checked={active}
+                      onChange={() => setFormData((prev) => ({ ...prev, gender: g }))}
+                      className="sr-only"
+                    />
+                    <span
+                      className={`h-3.5 w-3.5 rounded-full border-2 flex items-center justify-center ${
+                        active ? "border-brand-red" : "border-slate-400"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {active && <span className="h-1.5 w-1.5 rounded-full bg-brand-red" />}
+                    </span>
+                    {g}
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* College mode: which college, and live MCB programme/course (falls back to UG/PG if MCB has no classes yet) */}
         {isCollege && (
           <div className={`grid grid-cols-1 md:grid-cols-2 ${compact ? "gap-3" : "gap-4"}`}>
             <div className="md:col-span-2">
@@ -365,13 +577,23 @@ export default function AdmissionForm({
               <SelectMenu labelId={`${uid}-college`} value={formData.college} onChange={setField("college")} placeholder="Select College *" options={higherEducationData.map((c) => c.name)} icon={compact ? Building2 : undefined} triggerClassName={selectCls} wrap />
             </div>
             <div className="md:col-span-2">
-              <label id={`${uid}-programme`} className={labelCls}>Programme of Interest *</label>
-              <SelectMenu labelId={`${uid}-programme`} value={formData.programme} onChange={setField("programme")} placeholder="Select Programme *" options={PROGRAMMES} icon={compact ? GraduationCap : undefined} triggerClassName={selectCls} wrap />
+              <label id={`${uid}-programme`} className={labelCls}>Programme of Interest (2027&ndash;28) *</label>
+              <SelectMenu
+                labelId={`${uid}-programme`}
+                value={formData.programme}
+                onChange={setField("programme")}
+                placeholder={loadingClasses ? "Loading programmes..." : "Select Programme *"}
+                options={programmeOptions}
+                disabled={loadingClasses}
+                icon={compact ? GraduationCap : undefined}
+                triggerClassName={selectCls}
+                wrap
+              />
             </div>
           </div>
         )}
 
-        {/* School mode: region, then a campus in that region, then the grade */}
+        {/* School mode: region, campus, and live MCB grade */}
         {!isCollege && (
           <>
             <div className={`grid grid-cols-1 md:grid-cols-2 ${compact ? "gap-3" : "gap-4"}`}>
@@ -385,8 +607,18 @@ export default function AdmissionForm({
               </div>
             </div>
             <div>
-              <label id={`${uid}-grade`} className={labelCls}>Grade of Interest *</label>
-              <SelectMenu labelId={`${uid}-grade`} value={formData.grade} onChange={setField("grade")} placeholder="Select Grade *" options={GRADES} icon={compact ? GraduationCap : undefined} triggerClassName={selectCls} wrap />
+              <label id={`${uid}-grade`} className={labelCls}>Grade of Interest (2027&ndash;28) *</label>
+              <SelectMenu
+                labelId={`${uid}-grade`}
+                value={formData.grade}
+                onChange={setField("grade")}
+                placeholder={loadingClasses ? "Loading grades..." : "Select Grade *"}
+                options={gradeOptions}
+                disabled={loadingClasses}
+                icon={compact ? GraduationCap : undefined}
+                triggerClassName={selectCls}
+                wrap
+              />
             </div>
           </>
         )}
