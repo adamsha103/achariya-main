@@ -1,9 +1,10 @@
 // Receives every website form and forwards it to BOTH:
-//   1. MyClassboard (MCB) CRM (Save_EnquiryDetails for Academic Year 2027-2028)
+//   1. MyClassboard (MCB) CRM Call Center Leads (SaveEnquiryLeads, Lead Source = WEBSITE, AY 2027-2028)
 //   2. Google Sheet backup (Apps Script web app in google-sheets/Code.gs)
 
+import { allSchoolsData } from "@/data/allSchoolsData";
 import { isValidPhone } from "@/lib/submitForm";
-import { formatDobForMcb, MCB_DEFAULT_ACADEMIC_YEAR_ID, saveMcbEnquiry } from "@/lib/mcb";
+import { computeChildAgeFromDob, MCB_DEFAULT_ACADEMIC_YEAR_ID, saveMcbEnquiryLead } from "@/lib/mcb";
 
 const FORMS = {
   school: [
@@ -122,26 +123,33 @@ export async function POST(request: Request) {
   if (!isValidPhone(phone)) return Response.json({ ok: false, error: "invalid phone" }, { status: 400 });
   fields.phone = phone;
 
-  // 1. Send to MyClassboard (MCB) CRM when MCB branch + class + DOB are available (works for schools, contact, and colleges)
-  const canSendMcb =
-    /^\d+$/.test(fields.mcbBranchId ?? "") &&
-    /^\d+$/.test(fields.mcbClassId ?? "") &&
-    Boolean(fields.dob);
+  // 1. Send to MyClassboard (MCB) Call Center Manage Leads (Lead Source: WEBSITE)
+  const targetName = form === "college" ? fields.college : fields.campus;
+  const matchedCampus = targetName
+    ? allSchoolsData.find((c) => c.schoolName.toLowerCase() === targetName.toLowerCase())
+    : undefined;
+  const resolvedBranchId = /^\d+$/.test(fields.mcbBranchId ?? "")
+    ? fields.mcbBranchId
+    : matchedCampus?.mcbBranchId
+      ? String(matchedCampus.mcbBranchId)
+      : "";
 
-  const mcbPromise = canSendMcb
-    ? saveMcbEnquiry({
-        utm_source: fields.utmSource || "Direct",
-        utm_campaign: fields.utmCampaign || "",
-        AcademicYearID: fields.academicYearId || MCB_DEFAULT_ACADEMIC_YEAR_ID,
-        BranchID: fields.mcbBranchId,
-        StudentName: fields.studentName,
-        DOB: formatDobForMcb(fields.dob),
-        Gender: (fields.gender || "Male").toLowerCase() !== "female",
-        FatherName: fields.parentName,
-        FatherMobile: fields.phone,
-        FatherEmailID: fields.email,
-        Class: fields.mcbClassName || fields.grade || fields.programme,
-        ClassID: fields.mcbClassId,
+  const mcbUtmCampaign =
+    fields.utmCampaign || (fields.utmSource && fields.utmSource !== "Direct" ? fields.utmSource : "");
+
+  const mcbPromise = resolvedBranchId
+    ? saveMcbEnquiryLead({
+        academicYearId: fields.academicYearId || MCB_DEFAULT_ACADEMIC_YEAR_ID,
+        branchId: resolvedBranchId,
+        childName: fields.studentName,
+        parentName: fields.parentName,
+        phone: fields.phone,
+        grade: fields.mcbClassName || fields.grade || fields.programme || "-",
+        classId: fields.mcbClassId || "0",
+        region: fields.region || matchedCampus?.district || "",
+        area: matchedCampus?.address?.line2 || "-",
+        childAge: computeChildAgeFromDob(fields.dob),
+        utmCampaign: mcbUtmCampaign,
       })
     : Promise.resolve({ ok: false, message: "skipped" });
 
@@ -180,5 +188,6 @@ export async function POST(request: Request) {
     id: sheetResult.id,
     mcbSaved: mcbResult.ok,
     sheetSaved: sheetResult.ok,
+    ...(process.env.NODE_ENV !== "production" && mcbResult.message ? { mcbMessage: mcbResult.message } : {}),
   });
 }
