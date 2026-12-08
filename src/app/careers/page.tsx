@@ -11,8 +11,7 @@ import { breadcrumbSchema, pageMeta, webPageSchema } from "@/lib/seo";
 import { CAREERS_FAQS } from "@/data/pageFaqs";
 
 // Careers (ACHARIYA core content, "15. Careers")
-// Still to come from ACHARIYA: the careers e-mail address or application form link, and the list of current openings.
-// Until then the Apply button opens the Contact page.
+// The Apply button links directly to the ACHARIYA Careers portal (https://careers.achariya.in/).
 
 const PATH = "/careers";
 
@@ -141,9 +140,14 @@ export default function CareersPage() {
         leftArt="https://res.cloudinary.com/y2q2jsq0/image/upload/v1796014564/art-globe-books_bfoldm.webp"
       />
       <div className="relative pt-2 pb-14 flex justify-center bg-[#faf3e6]">
-        <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-7 py-3.5 text-sm font-bold text-white ring-2 ring-[#e8b531] shadow-[0_0_20px_rgba(240,191,60,0.4)] transition-all hover:-translate-y-0.5">
+        <a
+          href="https://careers.achariya.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(100deg,#7a0f14_0%,#98141a_55%,#b3262c_100%)] px-7 py-3.5 text-sm font-bold text-white ring-2 ring-[#e8b531] shadow-[0_0_20px_rgba(240,191,60,0.4)] transition-all hover:-translate-y-0.5"
+        >
           <Users size={16} className="text-[#f6c945]" aria-hidden="true" /> Apply to ACHARIYA <ArrowRight size={16} className="text-[#f6c945]" aria-hidden="true" />
-        </Link>
+        </a>
       </div>
     </main>
   );
